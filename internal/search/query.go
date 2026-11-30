@@ -1,0 +1,102 @@
+// Salafipedia - Developed by lex0de (lex0de@tuta.com)
+// salafipedia/internal/search/query.go
+
+// Package search compiles bounded literal queries and separate Unicode projections.
+package search
+
+import (
+	"fmt"
+	"strings"
+	"unicode"
+	"unicode/utf8"
+
+	"golang.org/x/text/unicode/norm"
+)
+
+// NormalizerVersion identifies reproducible derived fields, never display text.
+const NormalizerVersion = "conservative-v1"
+
+// Normalize preserves hamzah, maddah, waslah, ayn and distinct Arabic letters.
+func Normalize(original string) string {
+	// Repair invalid bytes only in the derived form. Acquisition and queries
+	// reject invalid UTF-8; this also makes the pure function stable under fuzzing.
+	if !utf8.ValidString(original) {
+		original = strings.ToValidUTF8(original, "\uFFFD")
+	}
+	var result strings.Builder
+	latin := false
+	for _, c := range norm.NFD.String(original) {
+		switch {
+		case c == '\u0640', arabicMark(c):
+			continue
+		case unicode.IsMark(c) && latin:
+			continue
+		case c >= '\u0660' && c <= '\u0669':
+			c = '0' + c - '\u0660'
+		case c >= '\u06f0' && c <= '\u06f9':
+			c = '0' + c - '\u06f0'
+		case c == '\u2018', c == '\u2019', c == '\u02bc':
+			c = '\''
+		}
+		if !unicode.IsMark(c) {
+			latin = unicode.In(c, unicode.Latin)
+		}
+		result.WriteRune(unicode.ToLower(c))
+	}
+	return norm.NFC.String(result.String())
+}
+
+func arabicMark(c rune) bool {
+	return c >= '\u0610' && c <= '\u061a' || c >= '\u064b' && c <= '\u0652' || c == '\u0670' || c >= '\u06d6' && c <= '\u06dc' || c >= '\u06df' && c <= '\u06e4' || c >= '\u06e7' && c <= '\u06e8' || c >= '\u06ea' && c <= '\u06ed'
+}
+
+// Query is constructed only by Compile. Expressions contain escaped literals.
+type Query struct{ Expression, Original, Mode string }
+
+// Compile supports ANDed words, or a single original literal exact phrase.
+// User operators, column names, prefixes and quotes never become FTS syntax.
+func Compile(input, mode string) (Query, error) {
+	q := Query{Original: strings.TrimSpace(input), Mode: mode}
+	if mode != "normalized" && mode != "exact" {
+		return q, fmt.Errorf("unknown search mode")
+	}
+	if !utf8.ValidString(input) || utf8.RuneCountInString(input) > 256 {
+		return q, fmt.Errorf("use at most 256 valid UTF-8 characters")
+	}
+	for _, c := range input {
+		if unicode.IsControl(c) {
+			return q, fmt.Errorf("control characters are not allowed")
+		}
+	}
+	quote := func(s string) string { return `"` + strings.ReplaceAll(s, `"`, `""`) + `"` }
+	containsTerm := func(s string) bool {
+		for _, c := range s {
+			if unicode.IsLetter(c) || unicode.IsNumber(c) {
+				return true
+			}
+		}
+		return false
+	}
+	if !containsTerm(input) {
+		return q, fmt.Errorf("enter a word or reference")
+	}
+	if mode == "exact" {
+		q.Expression = quote(q.Original)
+		return q, nil
+	}
+	terms := strings.Fields(Normalize(input))
+	if len(terms) > 16 {
+		return q, fmt.Errorf("use at most 16 search terms")
+	}
+	parts := make([]string, 0, len(terms))
+	for _, term := range terms {
+		if containsTerm(term) {
+			parts = append(parts, quote(term))
+		}
+	}
+	if len(parts) == 0 {
+		return q, fmt.Errorf("enter a searchable term")
+	}
+	q.Expression = strings.Join(parts, " AND ")
+	return q, nil
+}

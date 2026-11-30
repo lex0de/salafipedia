@@ -263,6 +263,8 @@ Remaining blockers include complete Quran artifact/key/basmalah/notes validation
 
 ## M1b readiness
 
+Subsequent approval: the owner authorized M1b using Linux-qualified primitives while retaining native FreeBSD as an open acceptance gate. The paragraphs below preserve the original M1a checkpoint. Current application results and acceptance are recorded in [PROGRESS.md](PROGRESS.md) and [SCHEMA.md](SCHEMA.md).
+
 The Linux-tested primitives are sufficient to propose beginning M1b's minimal scaffold after subsequent owner approval. Native FreeBSD acceptance, all production source admissions, real-corpus relevance/performance, production migrations/rights enforcement and full application backup/purge remain open. Under the original M1a acceptance wording, the milestone is not fully qualified across both native platforms yet. The owner may run the FreeBSD instructions first or explicitly approve carrying that gate into M1b.
 
 Stop at this checkpoint. No M1b package tree, production server, bulk data, deployment, commit or push is authorized by completion of these experiments.

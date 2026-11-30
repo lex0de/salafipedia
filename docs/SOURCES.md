@@ -1,6 +1,6 @@
 # Salafipedia source audit
 
-Research date: 2026-11-30. Status: **source selection criteria and qualification process approved; individual source admission pending**. The owner authorized M0 investigation, the initial versioned registry and synthetic-data M1a work. Initial use is noncommercial. No source becomes approved through architecture approval. Read with [PLAN.md](PLAN.md), [CONTENT_POLICY.md](CONTENT_POLICY.md) and [PROGRESS.md](PROGRESS.md).
+Research date: 2026-11-30. Status: **source selection criteria and qualification process approved; individual source admission pending**. The owner authorized M0/M1a and subsequently M1b infrastructure with synthetic fixtures. Initial use is noncommercial. No source becomes approved through architecture approval. M1b exposes the candidate catalogue but leaves all production bodies disabled. Read with [PLAN.md](PLAN.md), [CONTENT_POLICY.md](CONTENT_POLICY.md) and [PROGRESS.md](PROGRESS.md).
 
 ## Contents
 

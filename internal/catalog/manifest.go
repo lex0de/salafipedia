@@ -1,0 +1,343 @@
+// Salafipedia - Developed by lex0de (lex0de@tuta.com)
+// salafipedia/internal/catalog/manifest.go
+
+// Package catalog validates source identities and exposes public metadata only.
+package catalog
+
+import (
+	"bytes"
+	"crypto/sha256"
+	"encoding/json"
+	"fmt"
+	"io"
+	"net/url"
+	"os"
+	"regexp"
+	"strings"
+	"time"
+	"unicode/utf8"
+
+	"github.com/lex0de/salafipedia/internal/rights"
+	"github.com/lex0de/salafipedia/sources"
+)
+
+// Edition describes an independent, potentially unqualified edition.
+type Edition struct {
+	ID           string   `json:"edition_id"`
+	Title        string   `json:"title"`
+	Language     string   `json:"language"`
+	Statement    *string  `json:"edition_statement"`
+	Authors      []string `json:"authors"`
+	Translators  []string `json:"translators"`
+	Publisher    *string  `json:"publisher"`
+	Numbering    *string  `json:"numbering_scheme"`
+	Review       string   `json:"human_review_status"`
+	Reading      string   `json:"reading,omitempty"`
+	Upstream     string   `json:"upstream_edition,omitempty"`
+	Contributors []struct {
+		Name string `json:"name"`
+		Role string `json:"role"`
+	} `json:"contributors,omitempty"`
+}
+
+// Source keeps private qualification evidence separate from its Public view.
+type Source struct {
+	ID          string   `json:"source_id"`
+	Title       string   `json:"title"`
+	Kind        string   `json:"kind"`
+	Provider    string   `json:"provider"`
+	Publisher   *string  `json:"original_publisher"`
+	Authors     []string `json:"authors"`
+	Translators []string `json:"translators"`
+	Languages   []string `json:"languages"`
+	Formats     []string `json:"formats"`
+	URL         string   `json:"canonical_url"`
+	Status      string   `json:"status"`
+	Enabled     bool     `json:"enabled"`
+	Upstream    struct {
+		Version    *string `json:"version"`
+		Commit     *string `json:"commit"`
+		Kind       string  `json:"revision_kind"`
+		LastUpdate *int64  `json:"last_update,omitempty"`
+	} `json:"upstream"`
+	Editions    []Edition `json:"editions"`
+	Acquisition struct {
+		Method  string  `json:"method"`
+		Network bool    `json:"network_enabled"`
+		URL     *string `json:"artifact_url"`
+		Hash    *string `json:"artifact_sha256"`
+		Parser  *string `json:"parser_version"`
+	} `json:"acquisition"`
+	Rights struct {
+		License     *string            `json:"license"`
+		Terms       *string            `json:"terms_url"`
+		Evidence    []string           `json:"evidence_urls"`
+		Permissions rights.Permissions `json:"permissions"`
+		Conditions  []string           `json:"conditions"`
+		Attribution *string            `json:"attribution"`
+		Metadata    string             `json:"metadata_scope,omitempty"`
+	} `json:"rights"`
+	Verification struct {
+		Date     string  `json:"metadata_reviewed_at"`
+		Body     bool    `json:"body_verified"`
+		Owner    bool    `json:"owner_admitted"`
+		Reviewer *string `json:"reviewer"`
+	} `json:"verification"`
+	Coverage struct {
+		Target   *string `json:"target"`
+		Expected *int    `json:"expected_records"`
+		Claimed  *int    `json:"claimed_records"`
+		Observed *int    `json:"observed_records"`
+		Complete bool    `json:"complete"`
+		Chapters *int    `json:"claimed_chapters,omitempty"`
+	} `json:"coverage"`
+	Blockers []string `json:"blockers"`
+}
+
+// Registry is an immutable startup snapshot; no network acquisition occurs.
+type Registry struct {
+	Schema   int    `json:"schema_version"`
+	Revision int    `json:"registry_revision"`
+	Reviewed string `json:"reviewed_at"`
+	Use      string `json:"project_use"`
+	Scope    string `json:"scope"`
+	Policy   struct {
+		Unknown  string   `json:"unknown_permissions"`
+		Body     bool     `json:"body_ingestion_enabled"`
+		Network  bool     `json:"network_acquisition_enabled"`
+		Hadith   string   `json:"hadith_identity_policy"`
+		Grades   string   `json:"grade_assertion_policy"`
+		Requires []string `json:"admission_requires"`
+		License  string   `json:"application_code_license"`
+	} `json:"default_policy"`
+	Sources []Source `json:"sources"`
+	Hash    string   `json:"-"`
+	raw     []byte
+}
+
+var identity = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9._-]{0,159}$`)
+
+// ValidID excludes path separators and ambiguous URL syntax.
+func ValidID(s string) bool { return identity.MatchString(s) }
+
+// SafeURL permits credential-free HTTPS public links without query credentials.
+func SafeURL(raw string) bool {
+	u, err := url.Parse(raw)
+	return err == nil && u.Scheme == "https" && u.Hostname() != "" && u.User == nil && u.Fragment == "" && !strings.ContainsAny(raw, "\r\n")
+}
+
+// Load reads a bounded local manifest, or the embedded registry for an empty path.
+func Load(path string) (*Registry, error) {
+	b := sources.Manifest()
+	if path != "" {
+		f, err := os.Open(path)
+		if err != nil {
+			return nil, err
+		}
+		b, err = io.ReadAll(io.LimitReader(f, 2<<20+1))
+		closeErr := f.Close()
+		if err != nil {
+			return nil, err
+		}
+		if closeErr != nil {
+			return nil, closeErr
+		}
+	}
+	return Parse(b)
+}
+
+// Parse validates the complete version-one schema. M1b admits no real bodies.
+func Parse(b []byte) (*Registry, error) {
+	if len(b) > 2<<20 || !utf8.Valid(b) {
+		return nil, fmt.Errorf("manifest size or UTF-8 invalid")
+	}
+	d := json.NewDecoder(bytes.NewReader(b))
+	if err := uniqueJSON(d, 0); err != nil {
+		return nil, err
+	}
+	if _, err := d.Token(); err != io.EOF {
+		return nil, fmt.Errorf("trailing manifest data")
+	}
+	d = json.NewDecoder(bytes.NewReader(b))
+	d.DisallowUnknownFields()
+	var r Registry
+	if err := d.Decode(&r); err != nil {
+		return nil, fmt.Errorf("manifest schema: %w", err)
+	}
+	if err := requiredFields(b, "schema_version", "registry_revision", "reviewed_at", "project_use", "scope", "default_policy", "sources"); err != nil {
+		return nil, err
+	}
+	var raw struct {
+		Sources []json.RawMessage `json:"sources"`
+	}
+	if err := json.Unmarshal(b, &raw); err != nil {
+		return nil, err
+	}
+	for _, item := range raw.Sources {
+		if err := requiredFields(item, "source_id", "title", "kind", "provider", "original_publisher", "authors", "translators", "languages", "formats", "canonical_url", "status", "enabled", "upstream", "editions", "acquisition", "rights", "verification", "coverage", "blockers"); err != nil {
+			return nil, err
+		}
+		var nested map[string]json.RawMessage
+		if err := json.Unmarshal(item, &nested); err != nil {
+			return nil, err
+		}
+		for _, part := range []struct {
+			name string
+			keys []string
+		}{
+			{"upstream", []string{"version", "commit", "revision_kind"}},
+			{"acquisition", []string{"method", "network_enabled", "artifact_url", "artifact_sha256", "parser_version"}},
+			{"rights", []string{"license", "terms_url", "evidence_urls", "permissions", "conditions", "attribution"}},
+			{"verification", []string{"metadata_reviewed_at", "body_verified", "owner_admitted", "reviewer"}},
+			{"coverage", []string{"target", "expected_records", "claimed_records", "observed_records", "complete"}},
+		} {
+			if err := requiredFields(nested[part.name], part.keys...); err != nil {
+				return nil, err
+			}
+		}
+	}
+	if r.Schema != 1 || r.Revision < 1 || r.Use != "noncommercial" || r.Policy.Unknown != "deny" || r.Policy.Body || r.Policy.Network || len(r.Sources) == 0 || len(r.Sources) > 1000 {
+		return nil, fmt.Errorf("unsupported registry policy or version")
+	}
+	seen, editions := map[string]bool{}, map[string]bool{}
+	for _, s := range r.Sources {
+		if _, err := time.Parse("2006-01-02", s.Verification.Date); err != nil {
+			return nil, fmt.Errorf("invalid source review date: %s", s.ID)
+		}
+		if !ValidID(s.ID) || strings.HasPrefix(s.ID, "synthetic-") || seen[s.ID] || s.Title == "" || s.Provider == "" || s.Kind == "" || !SafeURL(s.URL) {
+			return nil, fmt.Errorf("invalid source identity: %s", s.ID)
+		}
+		seen[s.ID] = true
+		switch s.Status {
+		case "approved", "conditional", "unknown", "link-only", "rejected":
+		default:
+			return nil, fmt.Errorf("invalid source status: %s", s.ID)
+		}
+		// Enabling a future corpus needs its own reviewed importer/admission milestone.
+		if s.Enabled || s.Acquisition.Network {
+			return nil, fmt.Errorf("M1b production acquisition/admission disabled: %s", s.ID)
+		}
+		if err := s.Rights.Permissions.Validate(); err != nil {
+			return nil, fmt.Errorf("%s: %w", s.ID, err)
+		}
+		for _, e := range s.Editions {
+			if !ValidID(e.ID) || editions[e.ID] || e.Title == "" || e.Language == "" {
+				return nil, fmt.Errorf("invalid or duplicate edition: %s", e.ID)
+			}
+			editions[e.ID] = true
+		}
+		if s.ID == "islamqa-info-links" {
+			if s.Status != "link-only" {
+				return nil, fmt.Errorf("IslamQA must remain link-only")
+			}
+			for _, v := range s.Rights.Permissions {
+				if v != "deny" {
+					return nil, fmt.Errorf("IslamQA body permission must be denied")
+				}
+			}
+		}
+	}
+	r.Hash = fmt.Sprintf("%x", sha256.Sum256(b))
+	r.raw = append([]byte(nil), b...)
+	return &r, nil
+}
+
+func requiredFields(b []byte, keys ...string) error {
+	var object map[string]json.RawMessage
+	if err := json.Unmarshal(b, &object); err != nil {
+		return err
+	}
+	for _, key := range keys {
+		value, ok := object[key]
+		if !ok {
+			return fmt.Errorf("manifest missing required field: %s", key)
+		}
+		if bytes.Equal(bytes.TrimSpace(value), []byte("null")) {
+			switch key {
+			case "original_publisher", "version", "commit", "artifact_url", "artifact_sha256", "parser_version", "license", "terms_url", "attribution", "reviewer", "target", "expected_records", "claimed_records", "observed_records":
+			default:
+				return fmt.Errorf("manifest field cannot be null: %s", key)
+			}
+		}
+	}
+	return nil
+}
+
+// Snapshot returns exact private registry bytes for provenance and backups.
+func (r *Registry) Snapshot() []byte { return append([]byte(nil), r.raw...) }
+
+// uniqueJSON rejects duplicate keys, excessive nesting and malformed containers.
+func uniqueJSON(d *json.Decoder, depth int) error {
+	if depth > 20 {
+		return fmt.Errorf("manifest nesting exceeds limit")
+	}
+	t, err := d.Token()
+	if err != nil {
+		return err
+	}
+	if t == json.Delim('{') {
+		seen := map[string]bool{}
+		for d.More() {
+			t, err := d.Token()
+			if err != nil {
+				return err
+			}
+			key, ok := t.(string)
+			if !ok || seen[key] {
+				return fmt.Errorf("duplicate or invalid JSON key")
+			}
+			seen[key] = true
+			if err := uniqueJSON(d, depth+1); err != nil {
+				return err
+			}
+		}
+		_, err = d.Token()
+		return err
+	}
+	if t == json.Delim('[') {
+		for d.More() {
+			if err := uniqueJSON(d, depth+1); err != nil {
+				return err
+			}
+		}
+		_, err = d.Token()
+		return err
+	}
+	return nil
+}
+
+// PublicSource contains only owner-written catalogue fields, never raw evidence.
+type PublicSource struct {
+	ID, Title, Provider, Kind, URL, Status, Version, Attribution, Coverage, Availability, License, Verification string
+	Languages                                                                                                   []string
+	Editions                                                                                                    []Edition
+	Permissions                                                                                                 rights.Permissions
+}
+
+// Public returns a deliberate whitelist for web/JSON output.
+func (s Source) Public() PublicSource {
+	p := PublicSource{ID: s.ID, Title: s.Title, Provider: s.Provider, Kind: s.Kind, URL: s.URL, Status: s.Status, Languages: s.Languages, Editions: s.Editions, Permissions: s.Rights.Permissions, Availability: "Unavailable locally; not admitted"}
+	p.Verification = fmt.Sprintf("Metadata reviewed %s; body verified: %t; owner admitted: %t", s.Verification.Date, s.Verification.Body, s.Verification.Owner)
+	if s.Upstream.Version != nil {
+		p.Version = *s.Upstream.Version
+	} else if s.Upstream.Commit != nil {
+		p.Version = *s.Upstream.Commit
+	} else {
+		p.Version = "Unversioned"
+	}
+	if s.Rights.Attribution != nil {
+		p.Attribution = *s.Rights.Attribution
+	}
+	if s.Rights.License != nil {
+		p.License = *s.Rights.License
+	}
+	if s.Coverage.Target != nil {
+		p.Coverage = *s.Coverage.Target
+	} else {
+		p.Coverage = "Coverage unverified"
+	}
+	if s.Status == "link-only" {
+		p.Availability = "External links only; no local full text"
+	}
+	return p
+}

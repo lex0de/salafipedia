@@ -1,6 +1,6 @@
 # Salafipedia content policy
 
-Date: 2026-11-30. Status: **approved by the owner**. Initial project use is noncommercial. This policy defines admission and presentation criteria; it does not approve a scholar, dataset, edition or full-text import. M0 and M1a are authorized; later milestones require subsequent approval. Read with [PLAN.md](PLAN.md), the evidence in [SOURCES.md](SOURCES.md) and [PROGRESS.md](PROGRESS.md).
+Date: 2026-11-30. Status: **approved by the owner**. Initial project use is noncommercial. This policy defines admission and presentation criteria; it does not approve a scholar, dataset, edition or full-text import. M1b is authorized using the Linux-qualified architecture, with native FreeBSD acceptance still open. Later milestones require subsequent approval. Read with [PLAN.md](PLAN.md), the evidence in [SOURCES.md](SOURCES.md) and [PROGRESS.md](PROGRESS.md).
 
 ## Contents
 
@@ -42,7 +42,7 @@ One person may hold several roles, but the review record must identify which che
 
 Automation may verify structural invariants, compute hashes, find discrepancies and propose catalogue matches. It may not approve scholarly reliability, decide authenticity, silently correct original text or sign a human review. Every publication decision identifies an actual owner/reviewer and the exact artifact/version accepted.
 
-The owner has authorized M0 source qualification, a versioned candidate registry and M1a synthetic-data Go/SQLite experiments. This does not authorize outreach, API-key requests, bulk corpus acquisition, M1b, deployment, commits or pushes. Later source approval must distinguish rights-holder permission from the owner's editorial decision.
+The owner authorized M0/M1a and subsequently M1b infrastructure with explicitly synthetic fixtures. This does not authorize outreach, API-key requests, bulk corpus acquisition, M2, deployment, commits or pushes. Later source approval must distinguish rights-holder permission from the owner's editorial decision.
 
 ## Scholar and source registry
 
@@ -221,4 +221,4 @@ Before publication, retain affirmative evidence for each applicable item:
 
 The owner approved this policy, the proposed registry criteria and initial noncommercial use. Name actual reviewers, approve exact editions and final topic labels, resolve the Latin transliteration review/rights gap, and decide how the operator will meet provider update obligations. Permission/access requests need separate authorization.
 
-No candidate is admitted by architecture/policy approval. No corpus has been certified complete, and no scholarly or religious authority is claimed by the software or this audit. Stop after the authorized M0/M1a checkpoint before beginning M1b.
+No candidate is admitted by architecture/policy approval. No corpus has been certified complete, and no scholarly or religious authority is claimed by the software or this audit. Stop after M1b; subsequent corpus milestones require approval and their own admission evidence.

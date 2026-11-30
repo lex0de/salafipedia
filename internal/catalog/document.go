@@ -1,0 +1,27 @@
+// Salafipedia - Developed by lex0de (lex0de@tuta.com)
+// salafipedia/internal/catalog/document.go
+
+package catalog
+
+// Document is a currently readable immutable version with actual locators.
+type Document struct {
+	ID, Version, Title, Work, EditionID, Edition, EditionLanguage, EditionStatement  string
+	SourceID, Locator, SourceURL, Author, Translator, Original, Language, CitationID string
+	Synthetic                                                                        bool
+}
+
+// Page has stable identity ordering, a bounded page size and a generation cursor.
+type Page struct {
+	Documents  []Document
+	Next       string
+	Generation int64
+}
+
+// Excerpt returns a contiguous prefix of original text, never normalized text.
+func (d Document) Excerpt() string {
+	runes := []rune(d.Original)
+	if len(runes) > 220 {
+		return string(runes[:220]) + "…"
+	}
+	return d.Original
+}

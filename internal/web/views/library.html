@@ -1,0 +1,76 @@
+<!-- Salafipedia - Developed by lex0de (lex0de@tuta.com) -->
+<!-- salafipedia/internal/web/views/library.html -->
+{{define "layout"}}<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="color-scheme" content="light">
+	<title>{{.Title}} · Salafipedia</title>
+	<link rel="stylesheet" href="/static/style.css">
+	<script src="/static/citation.js" defer></script>
+</head>
+<body>
+	<a class="skip" href="#main">Skip to content</a>
+	<div class="masthead-note"><span>An Islamic reference library</span><span>Preserved text. Traceable sources.</span></div>
+	<header class="site-header">
+		<a class="brand" href="/" aria-label="Salafipedia home"><span class="brand-mark" aria-hidden="true">س</span><span>Salafipedia<small>THE REFERENCE LIBRARY</small></span></a>
+		<form class="header-search" action="/search" method="get" role="search" aria-label="Global search">
+			<label class="sr-only" for="global-query">Search the library</label>
+			<input id="global-query" name="q" type="search" placeholder="Search Arabic or English…" value="{{.Query}}" maxlength="256" dir="auto">
+			<button type="submit">Search</button>
+		</form>
+		<a class="source-link" href="/sources">Source catalogue <span aria-hidden="true">↗</span></a>
+	</header>
+	<nav class="primary-nav" aria-label="Primary navigation">
+		{{range $name := (navItems)}}<span class="unavailable" aria-disabled="true">{{$name}}<span class="sr-only">: not yet available</span></span>{{end}}
+		<a href="/sources" {{if or (eq .Kind "sources") (eq .Kind "source")}}aria-current="page"{{end}}>Sources</a>
+	</nav>
+	{{if .Synthetic}}<aside class="development"><strong>Synthetic development library.</strong> All local reading samples, authors and editions are invented. No religious corpus has been imported.</aside>{{end}}
+	<main id="main" tabindex="-1">
+	{{if eq .Kind "home"}}
+		<section class="hero">
+			<div class="eyebrow">QURAN · SUNNAH · SCHOLARSHIP</div>
+			<h1>A library built<br>around its sources.</h1>
+			<p class="lead">Read, search and return to the evidence. An Islamic digital library grounded in the Quran, Sunnah, Athari aqidah and the manhaj of the Salaf al-Salih.</p>
+			<form class="main-search" action="/search" method="get" role="search" aria-label="Library search">
+				<label for="home-query">What would you like to find?</label>
+				<div class="search-box"><input id="home-query" name="q" type="search" placeholder="Arabic, English or transliteration" maxlength="256" dir="auto"><button type="submit">Search library <span aria-hidden="true">→</span></button></div>
+				<small>Searches available texts locally. Exact phrase mode is available on the search page.</small>
+			</form>
+		</section>
+		<div class="library-layout">
+			<section><div class="section-heading"><h2>Explore the library</h2><span>Current availability</span></div>
+				<a class="collection available" href="/library"><div><span class="eyebrow">{{if .Synthetic}}DEVELOPMENT COLLECTION{{else}}LOCAL COLLECTION{{end}}</span><h3>{{if .Synthetic}}Synthetic reading samples{{else}}Available texts{{end}}</h3><p>{{.Count}} readable documents{{if .Synthetic}} · Arabic, English & transliteration{{end}}</p></div><span aria-hidden="true">→</span></a>
+				<div class="collection"><div><h3>Quran</h3><p>Uthmani Hafs · Hilali-Khan meanings · reviewed transliteration</p></div><span class="status">Not admitted</span></div>
+				<div class="collection"><div><h3>Hadith</h3><p>The six canonical collections, with separate edition identities</p></div><span class="status">Not admitted</span></div>
+				<div class="collection"><div><h3>Duas, fatawa & books</h3><p>Selected sources await permissions and editorial review</p></div><span class="status">Not admitted</span></div>
+			</section>
+			<aside class="reading-note"><span class="eyebrow">A CITATION-FIRST LIBRARY</span><h2>Know what you are reading.</h2><p>Every admitted text belongs to an identified source and edition. Original wording stays separate from search processing.</p><dl class="figures"><div><dt>Religious corpora admitted</dt><dd>0</dd></div><div><dt>Sources in this catalogue</dt><dd>{{len .Sources}}</dd></div><div><dt>Readable local documents</dt><dd>{{.Count}}</dd></div></dl><a href="/sources">Review sources & restrictions →</a></aside>
+		</div>
+	{{else if eq .Kind "sources"}}
+		<div class="page-heading"><span class="eyebrow">PROVENANCE & PERMISSIONS</span><h1>Sources & availability</h1><p>Candidate status is separate from admission. All production sources remain disabled. Unknown permissions fail closed; link-only sources have no local full text.</p></div>
+		<div class="source-list">{{range .Sources}}<article class="source-row"><div><span class="eyebrow">{{.Kind}} · {{join .Languages ", "}}</span><h2><a href="/sources/{{.ID}}">{{.Title}}</a></h2><p>{{.Provider}}</p></div><div><span class="status">{{.Status}}</span><p>{{.Availability}}</p></div></article>{{end}}</div>
+	{{else if eq .Kind "source"}}
+		<div class="breadcrumb"><a href="/sources">Sources</a> / Source record</div>
+		<div class="page-heading"><span class="eyebrow">{{.Source.Kind}}</span><h1>{{.Source.Title}}</h1><p>{{.Source.Availability}}</p></div>
+		<dl class="metadata"><dt>Provider</dt><dd>{{.Source.Provider}}</dd><dt>Status</dt><dd>{{.Source.Status}}</dd><dt>Languages</dt><dd>{{join .Source.Languages ", "}}</dd><dt>Upstream version</dt><dd><bdi>{{.Source.Version}}</bdi></dd><dt>Coverage target</dt><dd>{{.Source.Coverage}}. Completeness has not been independently established.</dd><dt>Attribution</dt><dd>{{known .Source.Attribution}}</dd><dt>Rights statement</dt><dd>{{known .Source.License}}</dd><dt>Source URL</dt><dd>{{if safeURL .Source.URL}}<a href="{{.Source.URL}}" rel="noreferrer noopener">Visit original source ↗</a>{{else}}No external URL{{end}}</dd></dl>
+		<p class="search-note">{{.Source.Verification}}</p>
+		<h2>Body permissions</h2><p>Affirmative capability decisions alone do not admit an edition. Source and edition review are separate gates.</p>
+		<dl class="permissions">{{range $key,$decision := .Source.Permissions}}<div><dt>{{$key}}</dt><dd>{{$decision}}</dd></div>{{end}}</dl>
+		<h2>Candidate editions</h2>{{range .Source.Editions}}<article class="edition"><h3>{{.Title}}</h3><p>{{.Language}} · {{.Review}}</p><p><bdi>{{.ID}}</bdi></p>{{if .Translators}}<p>Translators: {{join .Translators ", "}}</p>{{end}}</article>{{else}}<p>No individually qualified edition is listed.</p>{{end}}
+	{{else if or (eq .Kind "library") (eq .Kind "search")}}
+		<div class="page-heading"><span class="eyebrow">LOCAL READING & RETRIEVAL</span><h1>{{.Title}}</h1></div>
+		{{if eq .Kind "search"}}<form class="search-form" action="/search" method="get" role="search" aria-label="Detailed library search"><label for="query">Search text</label><div class="search-box"><input id="query" name="q" value="{{.Query}}" maxlength="256" dir="auto" type="search" required><button type="submit">Search</button></div><fieldset><legend>Search mode</legend><label><input type="radio" name="mode" value="normalized" {{if eq .Mode "normalized"}}checked{{end}}> Normalized words</label><label><input type="radio" name="mode" value="exact" {{if eq .Mode "exact"}}checked{{end}}> Literal exact phrase</label></fieldset></form><p class="search-note">Mode: <strong>{{if eq .Mode "exact"}}literal exact phrase{{else}}normalized words{{end}}</strong>. Results use stable document order, not scholarly rank. Curated spelling aliases may match multiple distinct authors; identities are never merged.</p>{{end}}
+		{{range .Documents}}<article class="result"><span class="eyebrow">{{if .Synthetic}}SYNTHETIC{{end}} · {{.Language}} · {{.Locator}}</span><h2><a href="/documents/{{.ID}}/versions/{{.Version}}">{{.Title}}</a></h2><p class="excerpt" lang="{{.Language}}" dir="{{direction .Language}}">{{.Excerpt}}</p><p class="result-citation">{{known .Author}} · {{.Edition}} · <a href="/sources/{{.SourceID}}">{{.SourceID}}</a></p></article>{{else}}<section class="empty-state"><h2>{{if and (eq .Kind "search") .Query}}No matching admitted text{{else}}The reading shelves are not yet populated{{end}}</h2><p>{{if and (eq .Kind "search") .Query}}No match in the currently permitted library under this mode. This does not establish the absence of evidence elsewhere.{{else}}Religious texts await source permissions and edition review. The source catalogue records what is available and what remains unresolved.{{end}}</p><a href="/sources">Browse the source catalogue →</a></section>{{end}}
+		{{if .Next}}<a class="button next" href="{{.Next}}">Next page →</a>{{end}}
+	{{else if eq .Kind "document"}}
+		<div class="breadcrumb"><a href="/library">Available library</a> / <a href="/sources/{{.Document.SourceID}}">Source</a></div>
+		<article class="reader"><header><span class="eyebrow">SYNTHETIC DEVELOPMENT RECORD · {{.Document.Language}}</span><h1>{{.Document.Title}}</h1><p>{{.Document.Edition}}</p></header><div class="original" lang="{{.Document.Language}}" dir="{{direction .Document.Language}}">{{.Document.Original}}</div><section class="citation-panel" aria-labelledby="citation-heading"><h2 id="citation-heading">Source & citation</h2><dl class="metadata"><dt>Author</dt><dd>{{known .Document.Author}}</dd><dt>Work</dt><dd>{{.Document.Work}}</dd><dt>Edition</dt><dd>{{.Document.Edition}} · {{.Document.EditionStatement}}</dd><dt>Translator</dt><dd>{{known .Document.Translator}}</dd><dt>Source</dt><dd><a href="/sources/{{.Document.SourceID}}">{{.Document.SourceID}}</a></dd><dt>Record locator</dt><dd>{{.Document.Locator}}</dd><dt>Document ID</dt><dd><bdi>{{.Document.ID}}</bdi></dd><dt>Version ID</dt><dd><bdi>{{.Document.Version}}</bdi></dd></dl><p>Stable record locators are provided. Print pagination is not recorded. This citation contains bibliographic metadata only.</p><label for="citation-text">Copyable citation</label><textarea id="citation-text" rows="6" readonly>{{.Citation}}</textarea><button type="button" id="copy-citation" hidden>Copy citation</button><span id="copy-status" role="status" aria-live="polite"></span><p><a href="/citations/{{.Document.CitationID}}">Stable citation resolver →</a></p></section></article>
+	{{else if eq .Kind "error"}}
+		<section class="empty-state error-page"><span class="eyebrow">{{.Status}}</span><h1>{{.Title}}</h1><p>{{.Message}}</p><a class="button" href="/">Return to the library</a></section>
+	{{end}}
+	</main>
+	<footer class="site-footer"><a class="footer-brand" href="/">Salafipedia</a><p>A research library, not a source of generated religious rulings.</p><a href="/sources">Sources & attribution</a></footer>
+</body>
+</html>{{end}}

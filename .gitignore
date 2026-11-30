@@ -1,0 +1,10 @@
+# Salafipedia - Developed by lex0de (lex0de@tuta.com)
+# salafipedia/.gitignore
+
+.env
+/bin/
+/salafipedia
+/data/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm

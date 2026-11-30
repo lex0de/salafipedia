@@ -1,6 +1,6 @@
 # Salafipedia development plan
 
-Date: 2026-11-30. Status: **architecture, database model, content policy, selection criteria and roadmap approved by the owner**. Implementation authorization is limited to M0 and M1a. Initial project use is noncommercial. M1b, full application work, bulk acquisition, deployment, commits and pushes require subsequent approval. Source admission remains edition-specific. Source findings are in [SOURCES.md](SOURCES.md); current execution state is in [PROGRESS.md](PROGRESS.md).
+Date: 2026-11-30. Status: **architecture, database model, content policy, selection criteria and roadmap approved by the owner**. M1b is authorized using the Linux-qualified architecture; native FreeBSD acceptance remains open without blocking development. Initial project use is noncommercial. M2, bulk acquisition, deployment, commits and pushes require subsequent approval. Source admission remains edition-specific. Source findings are in [SOURCES.md](SOURCES.md); current execution state is in [PROGRESS.md](PROGRESS.md).
 
 ## Contents
 
@@ -548,7 +548,7 @@ Measure peak resident memory, allocations, import wall time/records per second, 
 
 ## Implementation milestones
 
-The owner has approved the roadmap and authorized M0 and M1a only. Each milestone is a sequence of small file-by-file changes with review opportunities. A schema, dependency or source-policy departure returns to review. Qualitative scope indicates complexity, not invented dates or effort estimates.
+The owner has approved the roadmap and authorized M0, M1a and subsequently M1b on Linux, carrying the native FreeBSD gate. Each milestone is a sequence of small file-by-file changes with review opportunities. A schema, dependency or source-policy departure returns to review. Qualitative scope indicates complexity, not invented dates or effort estimates.
 
 | Milestone                      | Dependencies and proposed files                                                                                                                              | Acceptance and review gate                                                                                                                                                                                     | Scope                                             |
 | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
@@ -573,4 +573,4 @@ Approval record: the owner accepted the architecture, database model, content po
 3. Resolve edition-specific rights, human-reviewed transliteration and provider update obligations before public display. Noncommercial use alone does not clear these gates.
 4. Decide whether to pursue Sunnah.com access and any IslamQA full-text permission. Outreach, credentials and full-text acquisition require separate authorization.
 
-Authorized work: M0 candidate qualification and M1a synthetic-data SQLite experiments. See [PROGRESS.md](PROGRESS.md) and [QUALIFICATION.md](QUALIFICATION.md) for actual results and open gates. Stop before M1b; no application scaffold or bulk content import is authorized.
+Authorized work includes M1b's native scaffold, production storage/rights/search foundation and explicitly synthetic offline website. See [PROGRESS.md](PROGRESS.md), [SCHEMA.md](SCHEMA.md) and [QUALIFICATION.md](QUALIFICATION.md) for implementation, scope reductions and actual results. Stop after M1b; M2 and bulk content import require subsequent approval.

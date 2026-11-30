@@ -5,6 +5,7 @@ package search
 
 import (
 	"context"
+	"fmt"
 	"time"
 
 	"github.com/lex0de/salafipedia/internal/catalog"
@@ -29,10 +30,19 @@ func New(repository Repository, timeout time.Duration) *Service {
 
 // Find compiles literals before allocating database work.
 func (s *Service) Find(ctx context.Context, input, mode, cursor string) (catalog.Page, error) {
+	return s.FindFiltered(ctx, input, mode, cursor, "", "")
+}
+
+// FindFiltered accepts only an explicit edition identity and the Quran corpus.
+func (s *Service) FindFiltered(ctx context.Context, input, mode, cursor, edition, corpus string) (catalog.Page, error) {
 	q, err := Compile(input, mode)
 	if err != nil {
 		return catalog.Page{}, err
 	}
+	if (edition != "" && !catalog.ValidID(edition)) || (corpus != "" && corpus != "quran") {
+		return catalog.Page{}, fmt.Errorf("invalid edition or corpus filter")
+	}
+	q.Edition, q.Corpus = edition, corpus
 	ctx, cancel := context.WithTimeout(ctx, s.timeout)
 	defer cancel()
 	select {

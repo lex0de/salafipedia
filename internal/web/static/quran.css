@@ -1,0 +1,60 @@
+/* Salafipedia - Developed by lex0de (lex0de@tuta.com) */
+/* salafipedia/internal/web/static/quran.css */
+.surah-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem; list-style: none; padding: 0; }
+.surah-grid a { display: flex; align-items: center; gap: 1rem; padding: 1.2rem 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+.surah-grid small { display: block; color: var(--muted); font-size: .75rem; }
+.surah-number { color: var(--gold); min-width: 2rem; font-family: Georgia, serif; }
+.surah-arabic { margin-inline-start: auto; }
+.edition-summary { border-block: 1px solid var(--line); padding-block: 1rem; margin-bottom: 2rem; }
+.edition-summary h2 { margin-top: 0; }
+.quran-reader { --arabic-size: 2rem; --english-size: 1.1rem; max-width: 880px; margin: auto; }
+.quran-heading { text-align: center; margin: 2.5rem 0; }
+.quran-heading h1 span { display: block; }
+.quran-heading [lang="ar"] { font-size: 2.8rem; font-weight: normal; }
+.quran-heading p { color: var(--muted); }
+.quran-controls { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .9rem; border-block: 1px solid var(--line); padding: 1.2rem 0; }
+.quran-controls label { font-size: .78rem; }
+select { display: block; width: 100%; font: inherit; color: var(--ink); background: var(--white); border: 1px solid #a7b0a4; border-radius: 3px; padding: .65rem; }
+.quran-controls button { grid-column: 1 / -1; justify-self: start; }
+.quran-jump, .reader-navigation { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; font-size: .85rem; margin-block: 1.3rem; }
+.quran-jump input { font: inherit; width: 6rem; padding: .5rem; }
+.reader-navigation { justify-content: space-between; }
+.ayah { margin-top: 2rem; padding: 1.6rem 2rem; border: 1px solid var(--line); border-top: 2px solid var(--gold); background: var(--white); scroll-margin-top: 1rem; }
+.ayah h2 { font-size: 1.1rem; margin-top: 0; }
+.quran-panel { padding-bottom: 1rem; }
+.quran-panel:last-child { padding-bottom: 0; }
+.quran-panel h3 { font: .75rem system-ui,sans-serif; font-weight: 600; color: var(--muted); margin-block: 1rem; }
+.quran-original, .quran-header-text { white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--english-size); line-height: 1.9; }
+.quran-original[lang="ar"], .quran-header-text { font-family: "Noto Naskh Arabic", "Amiri Quran", "Amiri", "Geeza Pro", "Traditional Arabic", serif; font-size: var(--arabic-size); line-height: 2.5; letter-spacing: normal; font-weight: 400; }
+.quran-header-text { text-align: center; padding-block: .4rem; }
+.source-field-label { font-size: .7rem; color: var(--muted); }
+.quran-note { border-inline-start: 2px solid var(--line); padding-inline-start: 1rem; margin-top: 1.2rem; }
+.quran-note h4 { font: .75rem system-ui,sans-serif; color: var(--muted); }
+.quran-provenance { font-size: .75rem; margin-top: 1.2rem; }
+summary { cursor: pointer; text-underline-offset: .2em; }
+.quran-provenance .metadata { font-size: .75rem; }
+.source-notice { white-space: pre-wrap; overflow-wrap: anywhere; }
+.edition-unavailable { color: var(--muted); font-size: .85rem; }
+.quran-copies details { margin-block: 1rem; }
+.quran-copies button { margin-top: .6rem; }
+.arabic-size-small { --arabic-size: 1.6rem; }
+.arabic-size-large { --arabic-size: 2.5rem; }
+.arabic-size-extra { --arabic-size: 3rem; }
+.english-size-small { --english-size: 1rem; }
+.english-size-large { --english-size: 1.3rem; }
+.english-size-extra { --english-size: 1.5rem; }
+@media (max-width: 760px) {
+	.surah-grid { grid-template-columns: 1fr; }
+	.quran-controls { grid-template-columns: 1fr; }
+	.ayah { padding: 1rem; }
+	.quran-original[lang="ar"] { line-height: 2.6; }
+}
+@media print {
+	body { background: white; color: black; }
+	.quran-controls, .quran-jump, .reader-navigation, .quran-copies, .skip, .development { display: none; }
+	.quran-reader { max-width: none; }
+	.ayah { padding: .5rem 0; border: 0; background: white; }
+	.quran-provenance > * { display: block; }
+	.quran-provenance summary { display: none; }
+	.quran-original { orphans: 3; widows: 3; }
+}

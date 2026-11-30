@@ -1,15 +1,5 @@
 {
-	"schema_version": 1,
-	"registry_revision": 1,
-	"reviewed_at": "2026-11-30",
-	"project_use": "noncommercial",
-	"scope": "M0 candidate metadata only; no corpus admitted",
 	"default_policy": {
-		"unknown_permissions": "deny",
-		"body_ingestion_enabled": false,
-		"network_acquisition_enabled": false,
-		"hadith_identity_policy": "Keep Arabic and English edition IDs and original numbering separate; link only through reviewed crosswalks.",
-		"grade_assertion_policy": "Retain each named scholar/source assertion with exact wording, source work, edition and reference; missing is unknown, not sahih.",
 		"admission_requires": [
 			"exact artifact and SHA-256",
 			"rights for each intended operation",
@@ -17,160 +7,194 @@
 			"named qualified editorial review",
 			"explicit owner admission"
 		],
-		"application_code_license": "ISC; not applied to third-party content"
+		"application_code_license": "ISC; not applied to third-party content",
+		"body_ingestion_enabled": false,
+		"grade_assertion_policy": "Retain each named scholar/source assertion with exact wording, source work, edition and reference; missing is unknown, not sahih.",
+		"hadith_identity_policy": "Keep Arabic and English edition IDs and original numbering separate; link only through reviewed crosswalks.",
+		"network_acquisition_enabled": true,
+		"unknown_permissions": "deny"
 	},
+	"project_use": "noncommercial",
+	"registry_revision": 2,
+	"reviewed_at": "2026-11-30",
+	"schema_version": 1,
+	"scope": "M2 Quran acquisition qualified; publication requires exact-artifact human review",
 	"sources": [
 		{
-			"source_id": "tanzil-uthmani-hafs",
-			"title": "Tanzil Uthmani Hafs",
-			"kind": "quran-arabic",
-			"provider": "Tanzil Project",
-			"original_publisher": null,
+			"acquisition": {
+				"artifact_sha256": "8c5aeae20363a98f6963720d29fce040ca8b56a8e75f8b564c257fce7f6d0417",
+				"artifact_url": "https://tanzil.net/pub/download/index.php?quranType=uthmani\u0026outType=xml\u0026marks=true\u0026sajdah=true\u0026tatweel=true\u0026agree=true",
+				"method": "explicit-official-export-or-pinned-local-file; exact-report approval required before publication",
+				"network_enabled": true,
+				"parser_version": "quran-v3"
+			},
 			"authors": [],
-			"translators": [],
-			"languages": [
-				"ar"
+			"blockers": [
+				"Exact acquired artifact awaits human editorial review and explicit publication authorization",
+				"Internal normalized index never replaces or exports original religious text; source notices accompany derived storage",
+				"All applicable source conditions must be satisfied at promotion and reading"
 			],
+			"canonical_url": "https://tanzil.net/download/",
+			"coverage": {
+				"claimed_records": null,
+				"complete": true,
+				"expected_records": 6236,
+				"observed_records": 6236,
+				"target": "114 surahs; Uthmani Hafs Arabic"
+			},
+			"editions": [
+				{
+					"authors": [],
+					"edition_id": "tanzil-uthmani-hafs",
+					"edition_statement": null,
+					"human_review_status": "unverified",
+					"language": "ar",
+					"numbering_scheme": "Hafs 6236 numbered ayat",
+					"publisher": null,
+					"reading": "Hafs",
+					"title": "Uthmani Hafs",
+					"translators": []
+				}
+			],
+			"enabled": false,
 			"formats": [
 				"txt",
 				"xml"
 			],
-			"canonical_url": "https://tanzil.net/download/",
-			"status": "conditional",
-			"enabled": false,
-			"upstream": {
-				"version": "1.1",
-				"commit": null,
-				"revision_kind": "published-release"
-			},
-			"editions": [
-				{
-					"edition_id": "tanzil-uthmani-hafs-1.1",
-					"title": "Uthmani Hafs",
-					"language": "ar",
-					"edition_statement": null,
-					"authors": [],
-					"translators": [],
-					"publisher": null,
-					"numbering_scheme": "Hafs 6236 numbered ayat",
-					"human_review_status": "unverified",
-					"reading": "Hafs"
-				}
+			"kind": "quran-arabic",
+			"languages": [
+				"ar"
 			],
-			"acquisition": {
-				"method": "official-download-after-admission",
-				"network_enabled": false,
-				"artifact_url": null,
-				"artifact_sha256": null,
-				"parser_version": null
+			"original_publisher": null,
+			"provider": "Tanzil Project",
+			"quran_ingestion": {
+				"acquired_at": "2026-11-30T16:38:57Z",
+				"acquisition_qualified": true,
+				"bytes": 1541387,
+				"conventions": "Uthmani Hafs as in Madina Mushaf; pause marks, sajdah signs and tatweel selected; no rub-el-hizb option. Al-Fatihah 1:1 numbered basmalah; explicit unnumbered bismillah attributes on first ayah of all other surahs except 9; 27:30 retained in its numbered text. No stripping/insertion. Source-supplied openings of 95 and 97 carry an additional shadda on ba; all 112 openings retained exactly. Provider evidence: https://tanzil.net/docs/a_note_on_bismillah",
+				"edition_id": "tanzil-uthmani-hafs",
+				"format": "tanzil-xml",
+				"max_bytes": 4194304,
+				"notice": "\n\n# PLEASE DO NOT REMOVE OR CHANGE THIS COPYRIGHT BLOCK\n#====================================================================\n#\n#  Tanzil Quran Text (Uthmani, Version 1.1)\n#  Copyright (C) 2007-2026 Tanzil Project\n#  License: Creative Commons Attribution 3.0\n#\n#  This copy of the Quran text is carefully produced, highly \n#  verified and continuously monitored by a group of specialists \n#  at Tanzil Project.\n#\n#  TERMS OF USE:\n#\n#  - Permission is granted to copy and distribute verbatim copies \n#    of this text, but CHANGING IT IS NOT ALLOWED.\n#\n#  - This Quran text can be used in any website or application, \n#    provided that its source (Tanzil Project) is clearly indicated, \n#    and a link is made to tanzil.net to enable users to keep\n#    track of changes.\n#\n#  - This copyright notice shall be included in all verbatim copies \n#    of the text, and shall be reproduced appropriately in all files \n#    derived from or containing substantial portion of this text.\n#\n#  Please check updates at: http://tanzil.net/updates/\n#\n#====================================================================\n\t\n",
+				"requires_current": false,
+				"role": "arabic",
+				"sha256": "8c5aeae20363a98f6963720d29fce040ca8b56a8e75f8b564c257fce7f6d0417",
+				"url": "https://tanzil.net/pub/download/index.php?quranType=uthmani\u0026outType=xml\u0026marks=true\u0026sajdah=true\u0026tatweel=true\u0026agree=true",
+				"validation_status": "structurally-validated-awaiting-editorial-review",
+				"verified_at": "2026-11-30T18:43:22Z",
+				"version": "1.1"
 			},
 			"rights": {
-				"license": "CC-BY-3.0 with additional verbatim conditions",
-				"terms_url": "https://tanzil.net/docs/Text_License",
-				"evidence_urls": [
-					"https://tanzil.net/docs/Text_License"
-				],
-				"permissions": {
-					"fetch": "allow",
-					"store": "allow",
-					"index": "unknown",
-					"display": "allow",
-					"export": "allow",
-					"redistribute": "allow"
-				},
+				"attribution": "Retain exact provider, author, translator, publisher, edition and version notices where applicable.",
 				"conditions": [
 					"verbatim-original",
 					"Tanzil credit/link/notice",
 					"internal projection review",
 					"no normalized text export"
 				],
-				"attribution": "Retain exact provider, author, translator, publisher, edition and version notices where applicable."
+				"evidence_urls": [
+					"https://tanzil.net/docs/Text_License",
+					"https://tanzil.net/docs/a_note_on_bismillah"
+				],
+				"license": "CC-BY-3.0 with additional verbatim conditions",
+				"permissions": {
+					"display": "allow",
+					"export": "allow",
+					"fetch": "allow",
+					"index": "allow",
+					"redistribute": "allow",
+					"store": "allow"
+				},
+				"terms_url": "https://tanzil.net/docs/Text_License"
+			},
+			"source_id": "tanzil-uthmani-hafs",
+			"status": "conditional",
+			"title": "Tanzil Uthmani Hafs",
+			"translators": [],
+			"upstream": {
+				"commit": null,
+				"revision_kind": "published-release",
+				"version": "1.1"
 			},
 			"verification": {
-				"metadata_reviewed_at": "2026-11-30",
 				"body_verified": false,
+				"metadata_reviewed_at": "2026-11-30",
 				"owner_admitted": false,
 				"reviewer": null
-			},
-			"coverage": {
-				"target": "114 surahs; Uthmani Hafs Arabic",
-				"expected_records": 6236,
-				"claimed_records": null,
-				"observed_records": null,
-				"complete": false
-			},
-			"blockers": [
-				"Exact artifact, checksum and text review pending",
-				"Full verse-key and basmalah validation pending",
-				"Confirm search-projection use within verbatim conditions"
-			]
+			}
 		},
 		{
-			"source_id": "quranenc-hilali-khan",
-			"title": "QuranEnc Hilali-Khan meanings",
-			"kind": "quran-translation",
-			"provider": "QuranEnc",
-			"original_publisher": null,
+			"acquisition": {
+				"artifact_sha256": "819ba5c14495ebd37c0b12005ed5d145bf9bdbfa0943e9224ac26cf077e3c9f8",
+				"artifact_url": "https://quranenc.com/downloads/csv/english_hilali_khan_v1.1.3-csv.1.csv",
+				"method": "explicit-official-export-or-pinned-local-file; exact-report approval required before publication",
+				"network_enabled": true,
+				"parser_version": "quran-v3"
+			},
 			"authors": [],
-			"translators": [
-				"Taqi-ud-Din al-Hilali",
-				"Muhammad Muhsin Khan"
+			"blockers": [
+				"Exact acquired artifact awaits human editorial review and explicit publication authorization",
+				"Internal normalized index never replaces or exports original religious text; source notices accompany derived storage",
+				"All applicable source conditions must be satisfied at promotion and reading",
+				"Provider current-version check expires after 24 hours under application policy; explicit operator checks required",
+				"Original print publisher is not identified in the official export"
 			],
-			"languages": [
-				"en"
+			"canonical_url": "https://quranenc.com/en/browse/english_hilali_khan",
+			"coverage": {
+				"claimed_records": null,
+				"complete": true,
+				"expected_records": 6236,
+				"observed_records": 6236,
+				"target": "114 surahs; all meanings, brackets and footnotes"
+			},
+			"editions": [
+				{
+					"authors": [],
+					"edition_id": "quranenc-hilali-khan-english",
+					"edition_statement": null,
+					"human_review_status": "unverified",
+					"language": "en",
+					"numbering_scheme": "surah/ayah; full key validation pending",
+					"publisher": null,
+					"title": "Hilali-Khan translation of meanings",
+					"translators": [
+						"Taqi-ud-Din al-Hilali",
+						"Muhammad Muhsin Khan"
+					]
+				}
 			],
+			"enabled": false,
 			"formats": [
 				"csv",
 				"xml",
 				"json",
 				"sqlite"
 			],
-			"canonical_url": "https://quranenc.com/en/browse/english_hilali_khan",
-			"status": "conditional",
-			"enabled": false,
-			"upstream": {
-				"version": "1.1.3",
-				"commit": null,
-				"revision_kind": "API-edition-version",
-				"last_update": 1793779302
-			},
-			"editions": [
-				{
-					"edition_id": "quranenc-english-hilali-khan-1.1.3",
-					"title": "Hilali-Khan translation of meanings",
-					"language": "en",
-					"edition_statement": null,
-					"authors": [],
-					"translators": [
-						"Taqi-ud-Din al-Hilali",
-						"Muhammad Muhsin Khan"
-					],
-					"publisher": null,
-					"numbering_scheme": "surah/ayah; full key validation pending",
-					"human_review_status": "unverified"
-				}
+			"kind": "quran-translation",
+			"languages": [
+				"en"
 			],
-			"acquisition": {
-				"method": "official-versioned-csv-or-surah-api-after-admission",
-				"network_enabled": false,
-				"artifact_url": "https://quranenc.com/downloads/csv/english_hilali_khan_v1.1.3-csv.1.csv",
-				"artifact_sha256": null,
-				"parser_version": null
+			"original_publisher": null,
+			"provider": "QuranEnc",
+			"quran_ingestion": {
+				"acquired_at": "2026-11-30T18:35:07Z",
+				"acquisition_qualified": true,
+				"bytes": 1624620,
+				"conventions": "Hafs 6236 numbered ayat keyed by sura/aya; unnumbered openings not supplied in CSV. All bracketed explanations and the complete original footnotes field are retained. Print publisher not identified by export.",
+				"edition_id": "quranenc-hilali-khan-english",
+				"format": "quranenc-csv",
+				"max_bytes": 4194304,
+				"notice": "QuranEnc.com. English Translation - Hilali and Khan. Translated by Taqi-ud-Din al-Hilali and Muhammad Muhsin Khan. Version 1.1.3-csv.1. https://quranenc.com/en/browse/english_hilali_khan. Source transcript information accompanies each release. No changes, full credits/version, correction feedback and current updates required; no inappropriate advertising.",
+				"requires_current": true,
+				"role": "translation",
+				"sha256": "819ba5c14495ebd37c0b12005ed5d145bf9bdbfa0943e9224ac26cf077e3c9f8",
+				"url": "https://quranenc.com/downloads/csv/english_hilali_khan_v1.1.3-csv.1.csv",
+				"validation_status": "structurally-validated-awaiting-editorial-review",
+				"verified_at": "2026-11-30T18:43:22Z",
+				"version": "1.1.3"
 			},
 			"rights": {
-				"license": "QuranEnc platform conditions",
-				"terms_url": "https://quranenc.com/en/browse/english_hilali_khan",
-				"evidence_urls": [
-					"https://quranenc.com/en/browse/english_hilali_khan"
-				],
-				"permissions": {
-					"fetch": "unknown",
-					"store": "unknown",
-					"index": "unknown",
-					"display": "unknown",
-					"export": "unknown",
-					"redistribute": "unknown"
-				},
+				"attribution": "Retain exact provider, author, translator, publisher, edition and version notices where applicable.",
 				"conditions": [
 					"unchanged text and explanatory material",
 					"publisher/source/version credit",
@@ -178,27 +202,39 @@
 					"required updates",
 					"no inappropriate adjacent advertising"
 				],
-				"attribution": "Retain exact provider, author, translator, publisher, edition and version notices where applicable."
+				"evidence_urls": [
+					"https://quranenc.com/en/browse/english_hilali_khan"
+				],
+				"license": "QuranEnc platform conditions",
+				"permissions": {
+					"display": "allow",
+					"export": "allow",
+					"fetch": "allow",
+					"index": "allow",
+					"redistribute": "allow",
+					"store": "allow"
+				},
+				"terms_url": "https://quranenc.com/en/browse/english_hilali_khan"
+			},
+			"source_id": "quranenc-hilali-khan",
+			"status": "conditional",
+			"title": "QuranEnc Hilali-Khan meanings",
+			"translators": [
+				"Taqi-ud-Din al-Hilali",
+				"Muhammad Muhsin Khan"
+			],
+			"upstream": {
+				"commit": null,
+				"last_update": 1793779302,
+				"revision_kind": "API-edition-version",
+				"version": "1.1.3"
 			},
 			"verification": {
-				"metadata_reviewed_at": "2026-11-30",
 				"body_verified": false,
+				"metadata_reviewed_at": "2026-11-30",
 				"owner_admitted": false,
 				"reviewer": null
-			},
-			"coverage": {
-				"target": "114 surahs; all meanings, brackets and footnotes",
-				"expected_records": 6236,
-				"claimed_records": null,
-				"observed_records": null,
-				"complete": false
-			},
-			"blockers": [
-				"Publisher and exact edition statement need verification",
-				"All explanatory material/footnotes must be compared",
-				"Artifact hash, coverage and key validation pending",
-				"Offline update obligations need an operational acceptance decision"
-			]
+			}
 		},
 		{
 			"source_id": "tanzil-latin-transliteration",

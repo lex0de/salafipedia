@@ -22,6 +22,7 @@ import (
 	"github.com/lex0de/salafipedia/internal/catalog"
 	"github.com/lex0de/salafipedia/internal/citation"
 	"github.com/lex0de/salafipedia/internal/config"
+	"github.com/lex0de/salafipedia/internal/quran"
 	"github.com/lex0de/salafipedia/internal/search"
 	"github.com/lex0de/salafipedia/internal/store"
 )
@@ -46,6 +47,10 @@ type page struct {
 	Source                                            catalog.PublicSource
 	Document                                          catalog.Document
 	Documents                                         []catalog.Document
+	Quran                                             *quranView
+	Editions                                          []store.QuranEdition
+	Corpus, Edition                                   string
+	Choices                                           []quran.Surah
 }
 
 // New verifies the explicit schema and permission snapshot before serving.
@@ -63,8 +68,8 @@ func New(ctx context.Context, cfg config.Config, s *store.Store, registry *catal
 	if err != nil {
 		return nil, err
 	}
-	functions := template.FuncMap{"navItems": func() []string {
-		return []string{"Quran", "Hadith", "Duas & Adhkar", "Fatawa", "Books", "Scholars", "Topics", "Evidence Finder", "Refutations"}
+	functions := template.FuncMap{"sizeOptions": func() []string { return []string{"small", "medium", "large", "extra"} }, "roleOptions": func() []string { return quranRoles }, "navItems": func() []string {
+		return []string{"Hadith", "Duas & Adhkar", "Fatawa", "Books", "Scholars", "Topics", "Evidence Finder", "Refutations"}
 	}, "known": func(s string) string {
 		if s == "" {
 			return "Not recorded"
@@ -123,7 +128,7 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	}
 	if strings.HasPrefix(r.URL.Path, "/static/") {
 		name := strings.TrimPrefix(r.URL.Path, "/")
-		if name != "static/style.css" && name != "static/citation.js" {
+		if name != "static/style.css" && name != "static/quran.css" && name != "static/citation.js" {
 			s.error(w, r, 404, "This asset is not available.")
 			return
 		}
@@ -144,6 +149,10 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		}
 		return
 	}
+	if r.URL.Path == "/quran" || strings.HasPrefix(r.URL.Path, "/quran/") {
+		s.quranRoute(w, r)
+		return
+	}
 	p := page{Synthetic: s.synthetic, Mode: "normalized"}
 	var err error
 	switch r.URL.Path {
@@ -152,6 +161,9 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		p.Count, err = s.store.Count(ctx)
 		if err == nil {
 			p.Sources, err = s.sources(ctx)
+		}
+		if err == nil {
+			p.Editions, err = s.store.QuranEditions(ctx)
 		}
 	case "/sources":
 		p.Kind, p.Title = "sources", "Sources & availability"
@@ -177,6 +189,16 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			}
 		}
 		p.Kind, p.Title, p.Query = "search", "Search the library", values.Get("q")
+		p.Corpus, p.Edition = values.Get("corpus"), values.Get("edition")
+		if p.Corpus != "" && p.Corpus != "quran" || p.Edition != "" && !catalog.ValidID(p.Edition) {
+			s.error(w, r, 400, "Invalid search filter.")
+			return
+		}
+		p.Editions, err = s.store.QuranEditions(ctx)
+		if err != nil {
+			s.error(w, r, 503, "Available editions could not be loaded.")
+			return
+		}
 		if mode := values.Get("mode"); mode != "" {
 			p.Mode = mode
 		}
@@ -185,15 +207,48 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		if p.Query != "" {
+			ref, recognized, resolveErr := quran.Resolve(p.Query)
+			if recognized {
+				if resolveErr != nil {
+					s.error(w, r, 400, resolveErr.Error())
+					return
+				}
+				if len(ref.Choices) > 0 {
+					p.Choices = ref.Choices
+					break
+				}
+				target := ref.Path()
+				if p.Edition != "" {
+					var selected *store.QuranEdition
+					for _, e := range p.Editions {
+						if e.ID == p.Edition {
+							copy := e
+							selected = &copy
+							break
+						}
+					}
+					if selected == nil {
+						s.error(w, r, 404, "Requested edition is unavailable.")
+						return
+					}
+					separator := "?"
+					if strings.Contains(target, "?") {
+						separator = "&"
+					}
+					target += separator + url.Values{"edition": {selected.ID}, "release": {selected.ReleaseID}}.Encode()
+				}
+				http.Redirect(w, r, target, 303)
+				return
+			}
 			if _, compileErr := search.Compile(p.Query, p.Mode); compileErr != nil {
 				s.error(w, r, 400, compileErr.Error())
 				return
 			}
 			var results catalog.Page
-			results, err = s.search.Find(ctx, p.Query, p.Mode, values.Get("cursor"))
+			results, err = s.search.FindFiltered(ctx, p.Query, p.Mode, values.Get("cursor"), p.Edition, p.Corpus)
 			p.Documents = results.Documents
 			if results.Next != "" {
-				p.Next = "/search?" + url.Values{"q": {p.Query}, "mode": {p.Mode}, "cursor": {results.Next}}.Encode()
+				p.Next = "/search?" + url.Values{"q": {p.Query}, "mode": {p.Mode}, "cursor": {results.Next}, "edition": {p.Edition}, "corpus": {p.Corpus}}.Encode()
 			}
 		}
 	default:
@@ -221,6 +276,10 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			}
 			p.Kind = "document"
 			p.Document, err = s.store.Document(ctx, parts[1], version)
+			if err == nil && p.Document.QuranPath != "" {
+				http.Redirect(w, r, p.Document.QuranPath, 303)
+				return
+			}
 			p.Title = p.Document.Title
 			p.Citation = citation.Reference(s.cfg.BaseURL, p.Document)
 		} else if len(parts) == 2 && parts[0] == "citations" {
@@ -252,9 +311,9 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *site) sources(ctx context.Context) ([]catalog.PublicSource, error) {
-	result := make([]catalog.PublicSource, 0, len(s.registry.Sources)+4)
-	for _, source := range s.registry.Sources {
-		result = append(result, source.Public())
+	result, err := s.store.RuntimeSources(ctx, s.registry)
+	if err != nil {
+		return nil, err
 	}
 	fixtures, err := s.store.FixtureSources(ctx)
 	return append(result, fixtures...), err

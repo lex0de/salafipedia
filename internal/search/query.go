@@ -51,7 +51,7 @@ func arabicMark(c rune) bool {
 }
 
 // Query is constructed only by Compile. Expressions contain escaped literals.
-type Query struct{ Expression, Original, Mode string }
+type Query struct{ Expression, Original, Mode, Edition, Corpus string }
 
 // Compile supports ANDed words, or a single original literal exact phrase.
 // User operators, column names, prefixes and quotes never become FTS syntax.

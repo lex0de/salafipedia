@@ -22,7 +22,14 @@ func TestCLI(t *testing.T) {
 	} {
 		t.Run(strings.Join(tc.args, " "), func(t *testing.T) {
 			var out, errOut bytes.Buffer
-			if code := Run(context.Background(), tc.args, &out, &errOut, lookup); code != tc.code {
+			isolated := filepath.Join(t.TempDir(), "unused")
+			isolatedLookup := func(key string) (string, bool) {
+				if key == "SALAFIPEDIA_DATA_DIR" {
+					return isolated, true
+				}
+				return "", false
+			}
+			if code := Run(context.Background(), tc.args, &out, &errOut, isolatedLookup); code != tc.code {
 				t.Fatalf("exit %d want %d: %s", code, tc.code, errOut.String())
 			}
 		})

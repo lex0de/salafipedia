@@ -2,7 +2,7 @@
 
 Salafipedia is a lightweight, self-hosted Islamic digital library and research platform grounded in the Quran, Sunnah, Athari aqidah and the manhaj of the Salaf al-Salih. It prioritizes preserved original text, traceable editions, direct reading and local Arabic and English search. It retrieves existing texts; it does not generate religious rulings or scholarly refutations.
 
-M1b provides the native executable, explicit migrations, source catalogue, read-only website and synthetic document/search/citation demonstration. **No religious corpus is imported or admitted.** All 36 production candidates remain disabled. The optional development dataset is invented engineering prose, visibly labelled throughout the interface.
+M2 adds a Quran catalogue, edition-aware readers, direct references, local search and an explicit acquire, validate, review and publish workflow. Complete Tanzil Uthmani Hafs 1.1 and QuranEnc Hilali-Khan 1.1.3 artifacts have been structurally validated privately. **Neither edition has received human publication approval in this session.** A complete independently reviewed and permitted transliteration remains unavailable. Full Quran content acceptance stays open.
 
 ## Contents
 
@@ -12,6 +12,7 @@ M1b provides the native executable, explicit migrations, source catalogue, read-
 - [Initialize and run](#initialize-and-run)
 - [CLI commands](#cli-commands)
 - [Development fixtures](#development-fixtures)
+- [Quran acquisition and review](#quran-acquisition-and-review)
 - [Reading and search](#reading-and-search)
 - [Testing](#testing)
 - [Backup and updates](#backup-and-updates)
@@ -37,7 +38,7 @@ CGO_ENABLED=0 go build -trimpath -o bin/salafipedia ./cmd/salafipedia
 ./bin/salafipedia --help
 ```
 
-Keep Go 1.27.4 first on PATH. The existing module uses `go 1.27.0` and `toolchain go1.27.4`; no dependency versions were changed for M1b. HTML, CSS, optional citation JavaScript and the default source registry are embedded. The executable can run outside this checkout.
+Keep Go 1.27.4 first on PATH. The existing module uses `go 1.27.0` and `toolchain go1.27.4`; M2 adds no dependencies. HTML, CSS, optional citation JavaScript, attributed surah metadata and the default source registry are embedded. The executable can run outside this checkout.
 
 ## Configuration
 
@@ -54,7 +55,7 @@ Precedence is explicit CLI flags, then environment, then defaults. Configuration
 
 Without an explicit data directory, nonempty `XDG_DATA_HOME` must be absolute; the default data path is its `salafipedia` child. Otherwise the user home fallback applies. An explicit data directory or usable XDG default does not require HOME to be set. Duration values must be positive and at most five minutes. `--timeout` defaults to `2s` for lock acquisition, database operations and each web query. Increase it explicitly for slower maintenance work. HTTP header and idle timeouts are five and sixty seconds. Search accepts at most 256 characters and 16 normalized terms, with four concurrent searches and twenty results per page.
 
-Use `--manifest PATH` to validate and use a local version-one registry instead of the embedded registry. No arbitrary URL is accepted. M1b rejects enabled production sources and network acquisition. Registry changes require stopping the service and explicitly running `migrate` with the same manifest; startup rejects a mismatched snapshot. The running process uses the validated startup registry, so editing an external file does not change an already running service.
+Use `--manifest PATH` to validate and use a local schema-one registry instead of the embedded registry. No arbitrary URL is accepted. Only individually qualified Quran acquisition specifications enable their fixed provider adapters. A manifest cannot directly admit an edition. Registry changes require stopping the service and explicitly running `migrate` with the same manifest; startup rejects a mismatched snapshot. The running process uses the validated startup registry, so editing an external file does not change an already running service.
 
 ## Initialize and run
 
@@ -80,18 +81,27 @@ The base URL must be an HTTP(S) origin without credentials, path, query or fragm
 
 Common options may appear before or after command words. `--json` enables machine-readable reports for maintenance/source commands. Logs and failures go to stderr; reports go to stdout. `serve` logs server lifecycle only and does not log search text.
 
-| Command                            | Behavior                                                        |
-| ---------------------------------- | --------------------------------------------------------------- |
-| `--help`                           | Show implemented commands and options.                          |
-| `--version`                        | Print application version.                                      |
-| `migrate`                          | Explicitly initialize/update schema and source metadata.        |
-| `serve`                            | Run the read-only local website.                                |
-| `sources list`                     | List public production candidate metadata, without opening DB.  |
-| `sources verify --source ID`       | Validate local metadata and report the blocked admission state. |
-| `verify`                           | Check schema, original/snapshot hashes, projections and FTS.    |
-| `dev fixtures --confirm-synthetic` | Publish the embedded invented dataset into an empty library.    |
+| Command                              | Behavior                                                         |
+| ------------------------------------ | ---------------------------------------------------------------- |
+| `--help`                             | Show implemented commands and options.                           |
+| `--version`                          | Print application version.                                       |
+| `migrate`                            | Explicitly initialize/update schema and source metadata.         |
+| `serve`                              | Run the read-only local website.                                 |
+| `sources list`                       | List public metadata and local admission when a DB exists.       |
+| `sources verify --source ID`         | Validate local metadata and report the blocked admission state.  |
+| `verify`                             | Check schema, original/snapshot hashes, projections and FTS.     |
+| `dev fixtures --confirm-synthetic`   | Publish the embedded invented dataset into an empty library.     |
+| `import --source ID --file PATH`     | Verify pinned local bytes and stage a private validation run.    |
+| `import --source ID --network`       | Explicitly acquire only a qualified fixed provider export.       |
+| `import list`                        | List at most 100 import runs.                                    |
+| `import show --run ID`               | Inspect run identities, state and report/artifact hashes.        |
+| `import report --run ID`             | Emit the exact hashed validation report bytes.                   |
+| `import approve`                     | Record a named exact-report review and publication authority.    |
+| `import promote --run ID`            | Revalidate and atomically activate the approved edition release. |
+| `index rebuild`                      | Atomically rebuild eligible local search projections.            |
+| `sources check --source ID --online` | Record an explicit official current-version check.               |
 
-`sources verify` performs no network check, scholarly review or content acquisition. Its exit code is **3** for every current unadmitted candidate, even though local metadata validation succeeds. `sources list` lists the production registry; synthetic source metadata is available through the website after fixture publication.
+`sources verify` performs no network check, scholarly review or acquisition. It returns **3** when no local records are currently readable for that source. If a database exists, metadata commands check its schema/registry and current admission; without one they inspect the registry only. Synthetic source metadata is available through the website after fixture publication. All maintenance commands require a stopped service.
 
 Exit codes: 0 success/no-op; 1 operational failure; 2 usage/configuration; 3 blocked source admission; 4 manifest/schema/integrity failure; 130 interrupted CLI work. Graceful cancellation of the server returns 0. JSON failures include `code`, `error` and `exit`; no body text, secret evidence or query is emitted.
 
@@ -106,15 +116,33 @@ Use a separate, explicitly named data directory. This command cannot fetch conte
 ./bin/salafipedia serve --data-dir ./data/development
 ```
 
-The six records comprise four readable Arabic/English/transliteration/mixed-language samples and two stored records whose display/index decisions are denied or unknown. A fourth synthetic source is unavailable and has no documents. Invented authors share an ambiguous search alias; results retain their separate identities. Synthetic permissions are isolated by reserved source IDs, a persistent development marker, source/edition grants and a synthetic-only reader gate. Production candidate statuses are unchanged.
+The six records comprise four readable Arabic/English/transliteration/mixed-language samples and two stored records whose display/index decisions are denied or unknown. A fourth synthetic source is unavailable and has no documents. Invented authors share an ambiguous search alias; results retain their separate identities. A development database refuses production Quran admission. Automated Quran tests generate clearly synthetic 114-surah structures separately; no invented Quran verses, hadith or scholarly quotations are used.
+
+## Quran acquisition and review
+
+Use a production data directory separate from development fixtures. Stop the service before these commands. Acquisition and dry runs do not imply editorial approval:
+
+```sh
+./bin/salafipedia migrate --data-dir ./data/library --timeout 30s
+./bin/salafipedia import --source tanzil-uthmani-hafs --network \
+	--data-dir ./data/library --timeout 2m --json
+./bin/salafipedia import --source quranenc-hilali-khan --network \
+	--data-dir ./data/library --timeout 2m --json
+./bin/salafipedia import list --data-dir ./data/library
+./bin/salafipedia import report --run RUN_ID --data-dir ./data/library
+```
+
+For a local export use `--file PATH` instead of `--network`; the registry's exact artifact size and SHA-256 still apply. Add `--dry-run` to validate without creating an approvable run. The report includes all 114 verse counts, original-field digests, notes/headings counts, selected reference hashes and update differences. Review the complete original artifact and conventions before naming a reviewer. [INGESTION.md](docs/INGESTION.md) gives the required approval/promotion commands, update procedure and backup layout. [QURAN-VALIDATION.md](docs/QURAN-VALIDATION.md) identifies the actual private reports and their hashes from this session.
+
+QuranEnc requires current updates. The application uses an explicit version check valid for 24 hours as a conservative operational policy. It makes no background requests: an expired check or a detected newer version hides that edition until conditions are met. Arabic reading remains offline; Hilali-Khan reading is offline within the recorded freshness window. This limit and historical-version restrictions are documented in [QURAN.md](docs/QURAN.md). Do not treat the application window as a provider-specified 24-hour rule.
 
 ## Reading and search
 
-Available routes are `/`, `/library`, `/search`, `/sources`, `/sources/{id}`, `/documents/{id}`, `/documents/{id}/versions/{version}`, `/citations/{id}`, `/healthz` and `/readyz`. Quran, Hadith, Duas/Adhkar, Fatawa, Books, Scholars, Topics, Evidence Finder and Refutations are labelled unavailable navigation sections, not imported collections.
+Available routes include `/quran`, `/quran/{surah}`, `/quran/{surah}/{ayah}`, `/`, `/library`, `/search`, `/sources`, `/sources/{id}`, `/documents/{id}`, `/documents/{id}/versions/{version}`, `/citations/{id}`, `/healthz` and `/readyz`. Quran routes expose metadata and explicit unavailable states before admission. Other corpus sections remain unavailable. Quran readers have server-rendered reading modes, sizes, independent edition selectors, original notes, jump/navigation controls and permitted print/copy tools.
 
 Normalized word search combines literal terms with AND. It folds specified Arabic marks/tatweel, Latin diacritics/apostrophes and Arabic/Persian digits in a separate projection. It preserves hamzah, maddah, waslah, ayn, ta marbutah and alif maqsura distinctions. Exact phrase mode checks the original substring, including case, punctuation, spacing and marks, after FTS candidate selection. Operators supplied by a reader remain literal text. There is no stemming, fuzzy matching or generated answer.
 
-Results use deterministic document-ID order and generation-bound cursors, not scholarly ranking. Excerpts are contiguous original-text prefixes; they are not match highlighting. Citation copying exports metadata and a stable version URL, never the passage body. JavaScript is optional: the copyable citation field and all reading/search controls work without it. Only active, published, permitted versions resolve in M1b; superseded-release browsing is deferred.
+References such as `2:255`, `٢:٢٥٥`, `۲:۲۵۵`, `Qur'an 2:255`, `Al Baqarah 255`, `البقرة 255`, `112` and `112:1-4` resolve before lexical search. `/search` supports `corpus=quran` and an edition ID. Results use deterministic document-ID order and bounded generation/query/filter cursors, not scholarly ranking. Excerpts are original prefixes; note matches are labelled. Quran citations pin an exact release and never silently replace a cited revision. Current rights and QuranEnc conditions also apply to old releases. Text copy and print controls require export permission; complete original fields and notices accompany copied text. Reading, manual citation copying and navigation work without JavaScript.
 
 ## Testing
 
@@ -129,6 +157,8 @@ govulncheck -test ./...
 go test ./internal/search -run '^$' -fuzz FuzzCompile -fuzztime=5s
 go test ./internal/search -run '^$' -fuzz FuzzNormalize -fuzztime=5s
 go test ./internal/catalog -run '^$' -fuzz FuzzManifest -fuzztime=5s
+go test ./internal/ingest -run '^$' -fuzz FuzzQuranParsers -fuzztime=10s -parallel=2
+go test ./internal/quran -run '^$' -fuzz FuzzReference -fuzztime=10s -parallel=2
 ```
 
 Put the selected Go `bin` directory first on PATH for govulncheck, as explained in [QUALIFICATION.md](docs/QUALIFICATION.md). The original SQLite qualification suite remains independent of production packages. See [PROGRESS.md](docs/PROGRESS.md) for executed results, smoke tests, build sizes and open gates. The GitHub workflow is added but has not been executed on GitHub in this session.
@@ -137,9 +167,9 @@ Put the selected Go `bin` directory first on PATH for govulncheck, as explained 
 
 Readers hold shared advisory maintenance locks for the service lifetime. `migrate`, `verify` and fixture publication acquire an exclusive lock with a timeout. Stop the service before maintenance. Do not run another SQLite writer outside this locking protocol.
 
-Migrations are embedded, transactional and SHA-256 tracked. Modified/newer/unrecognized histories are rejected. Repeating `migrate` with the same schema and registry is a no-op. Before changing an existing registry snapshot, the CLI checkpoints WAL, closes SQLite, writes and re-reads a private backup, verifies its SHA-256, writes backup metadata, then reopens the database. Database snapshots contain permission/review records and exact private registry bytes; M1b has no external imported artifacts. Full backup/restore/purge commands are deferred.
+Migrations 001 and 002 are embedded, ordered, transactional and SHA-256 tracked. Modified/newer/gapped/unrecognized histories are rejected. Repeating `migrate` with the same schema and registry is a no-op. Before changing an existing schema or registry, the CLI checkpoints WAL, closes SQLite and writes a hash-verified private database backup plus referenced permitted artifacts and metadata. Snapshots include permission/review records and exact registry bytes. Full operator backup/restore/purge commands remain deferred.
 
-For a manual backup, stop the server, wait for it to exit, run `verify` successfully, then copy the closed `library.sqlite` and all remaining SQLite sidecars together to a private destination. A lone main-file copy while WAL is live is unsafe. Preserve the external manifest if you use one. Never delete sidecars to force a checkpoint. Restore into a new 0700 directory, retain matching sidecars if present, supply the same manifest and run `verify` before serving. Do not overwrite the working directory or revive content whose grants have changed. Later corpus/artifact/withdrawal support will require its own operational acceptance.
+For a manual backup, stop the server, wait for it to exit, run `verify` successfully, then copy the closed `library.sqlite`, any remaining SQLite sidecars, `artifacts/` and the external manifest to a private destination. A lone main-file copy while WAL is live is unsafe. Never delete sidecars to force a checkpoint. Restore into a new 0700 directory, retain matching sidecars if present, supply the matching manifest and run `verify` before serving. Apply current source restrictions before reading. [INGESTION.md](docs/INGESTION.md) explains automatic snapshot restoration and artifact hashes.
 
 ## Permissions and attribution
 
@@ -147,10 +177,10 @@ Application code and original artificial fixtures use [ISC](LICENSE). Third-part
 
 Acquisition (`fetch`), storage, indexing, display, export and redistribution are distinct decisions. Unknown fails closed. No software licence, architecture approval or noncommercial intent admits a corpus. IslamQA.info remains factual link metadata only, with all body capabilities denied. Its questions, answers, title catalogue and snippets are not acquired or indexed.
 
-See [SOURCES.md](docs/SOURCES.md), [CONTENT_POLICY.md](docs/CONTENT_POLICY.md), [SCHEMA.md](docs/SCHEMA.md) and [PLAN.md](docs/PLAN.md). Missing Quran transliteration rights/review, complete edition/notes checks, hadith access/translation/grade provenance and selected work permissions remain external blockers.
+See [SOURCES.md](docs/SOURCES.md), [CONTENT_POLICY.md](docs/CONTENT_POLICY.md), [SCHEMA.md](docs/SCHEMA.md) and [PLAN.md](docs/PLAN.md). Quran text retains Tanzil's notice/link; translations retain QuranEnc credits, version, original transcript information and all supplied explanatory material. Tanzil surah metadata v1.0 is marked CC BY, copyright 2008-2009 Tanzil.info. No font is redistributed. Human Quran edition approval, transliteration rights/review and later corpus qualifications remain open.
 
 ## Platform limitations
 
 Linux/amd64 is executed natively. CGO-free Linux/amd64, Linux/arm64, FreeBSD/amd64 and FreeBSD/arm64 executables cross-build. Other architectures have not been executed natively. **Native FreeBSD acceptance remains open.** See [the application smoke-test instructions](docs/SCHEMA.md#native-freebsd-acceptance) and the retained [database qualification procedure](docs/QUALIFICATION.md#native-freebsd-instructions). No SSH, privileged installation or remote runtime test has been performed.
 
-Desktop/mobile browser inspection could not run because no connected browser was available. HTTP behavior and escaped rendered HTML were tested. Real-corpus relevance, physical purge, power-loss behavior, public deployment and production importer correctness remain outside M1b.
+Desktop/mobile browser inspection could not run because no connected browser was available. HTTP behavior and escaped rendered HTML were tested. System Arabic fonts are used; the installed Amiri Quran covers the acquired edition's code points, but browser shaping and vocalization still need visual review. Admitted real-corpus search performance remains unmeasured while publication approval is pending. Physical purge, power-loss certification and public deployment are deferred.

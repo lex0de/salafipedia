@@ -1,5 +1,114 @@
 # Salafipedia implementation progress
 
+Updated: 2026-11-30. Current milestone: **M2 engineering implemented and validated on Linux, ready for review; Quran content admission and native FreeBSD acceptance remain open**. Reviewed repository baseline: `fde26f2e611e2e0a7bcb718fa57a1057fc868e32` *(`Implement M1b library scaffold and local search`)*. All requested repository files were read in full. This is the persistent implementation handoff. No commit, push or public deployment was performed.
+
+## M2 authorization and decisions
+
+The owner authorized M2 only and acquisition of its specific permission-qualified Quran datasets. Retain the qualified modular Go/SQLite architecture, dependency versions, server-rendered interface and security model. Native FreeBSD remains an open acceptance gate without blocking Linux development. No M3a, unrelated corpus acquisition, remote/privileged access, deployment, commit or push is authorized.
+
+Go remains 1.27.4, with `go 1.27.0` and toolchain `go1.27.4`; modernc.org/sqlite remains v1.63.0 and golang.org/x/text v0.44.0. No runtime dependency, ORM, frontend/migration framework or service was added. The existing 26-module licence/platform review is in [QUALIFICATION.md](QUALIFICATION.md#dependency-and-vulnerability-review). `go.mod`, `go.sum` and applied migration 001 remain unchanged. Production never imports `internal/qualification`. ISC covers original application/test prose, not acquired religious text or upstream metadata.
+
+M2 choices are documented in [SCHEMA.md](SCHEMA.md), [INGESTION.md](INGESTION.md) and [QURAN.md](QURAN.md): numbered sequential migrations; stable logical editions and immutable releases; exact-report named review before atomic promotion; independent explicit Hafs keys; complete original fields separated from normalized projections; source-specific fixed network adapters; and version-aware rights checks. Compatible partial Quran editions can be admitted independently with unavailable roles labelled. Complete three-edition pack acceptance remains separate. QuranEnc current-version checks expire after 24 hours under an application policy, not a provider-stated interval; this limits extended offline English reading and needs owner review.
+
+## M2 completed engineering work
+
+- Added bounded private artifact acquisition, immutable SHA-256 storage, streaming XML/keyed-text and CRLF-preserving CSV parsers, complete structural validation, versioned reports and keyed update comparisons under `internal/ingest`.
+- Added import/list/show/report/approve/promote, explicit source update checks and atomic index rebuild commands. Acquisition never implies editorial approval; dry runs cannot be promoted. Exact artifacts/reports, registry/source/parser identity, staging digest, rights, edition compatibility and explicit review are rechecked at promotion.
+- Extended the migration runner to ordered checksummed sequences and added 002 without editing 001. Added Quran numbering/surah metadata, edition conventions, private runs/staging/reviews, release admissions, explicit verse keys, original note roles/headings, provenance and condition checks. Migrations back up stopped databases and referenced permitted artifacts before changes.
+- Implemented scoped production Quran admission while preserving development isolation. Source/edition storage, indexing, display, export and redistribution remain independent. Unknown/denied gates fail closed. All unrelated sources remain disabled; IslamQA stays link-only.
+- Added the 114-surah catalogue, surah/ayah/range readers, edition/release selectors, five requested reading modes plus explicitly labelled transliteration-only mode, sizes, original explanatory notes, source attribution, jump/previous/next navigation, stable anchors, citations and permitted copy/print views.
+- Added exact Arabic/Persian/Western-digit references and verified names/curated aliases before lexical search, edition/corpus filters and note-match labels. Conservative normalization/tokenization remain unchanged; originals are never normalized. Exact citations never silently upgrade a release. Historical contributor metadata comes from that release's exact source snapshot.
+- Retained M1a/M1b regression tests and added complete invented Quran structures, malformed parser/fuzz cases, tampering/review/permission/isolation tests, update/idempotence/rollback/index consistency, immutable citations, historical attribution, freshness expiry, backup restoration, concurrent reads and production HTTP tests.
+- Retained locally approved source artifacts/reports outside Git for owner review, and documented acquisition, human approval, publishing, updates, source conditions, schema and native platform instructions. No real approval or publication was invented.
+
+## Actual Quran source status
+
+Registry schema 1/revision 2 still contains 36 candidates. Only Tanzil Arabic and QuranEnc Hilali-Khan have individually qualified acquisition specifications. Both remain conditional, disabled by default and unapproved for publication. Other candidates retain their previous restrictions. Structural completeness is not scholarly certification.
+
+| Acquired source          | Coverage                                    | Artifact bytes | Current publication |
+| ------------------------ | ------------------------------------------- | -------------- | ------------------- |
+| Tanzil Uthmani Hafs 1.1  | 114 surahs, 6,236 ayat, 112 source openings | 1,541,387      | Awaiting review     |
+| Hilali-Khan 1.1.3-csv.1  | 114 surahs, 6,236 records, 719 note fields  | 1,624,620      | Awaiting review     |
+| Latin transliteration    | No qualified complete edition               | None acquired  | Unavailable         |
+
+All 6,236 Arabic XML records match the independent official TXT export by explicit key. Twelve difficult QuranEnc API records match the CSV translation and complete notes exactly. Tanzil's source-documented special openings at 95 and 97 are preserved with review warnings. See [QURAN-VALIDATION.md](QURAN-VALIDATION.md) for complete report identities, source/record digests, acquisition times, comparisons and exact human approval/promotion commands. [SOURCES.md](SOURCES.md#m2-acquired-quran-sources-and-follow-up-research) records the additional transliteration leads and unresolved provenance/rights/review.
+
+Persistent private review directory: `/home/lex0de/.local/share/salafipedia-m2-review-20261130`, directory 0700, files 0600. It contains the stopped database, deduplicated artifacts, matching manifest and reports. Verification after copying passed. Current reports use parser `quran-v3` and registry digest `25ff224cac61d230cd0658c78deb58e55cf4968f3006927848015dee4be3201e`.
+
+- Arabic run `55231b4c0e3453769131ec8034d0374e`, report SHA-256 `9fe4e39686e6761fdb600896937101093349333f3c8b0bab4461a9af0f548d47`.
+- English run `d5f281e93c686d0ebe250cd3dc420191`, report SHA-256 `17e74bb1d60046e71a4668038bf952708820f88e392340365dab1bf8805b59a5`.
+
+No production Quran edition is published. Two older parser-v2 runs remain private history; they cannot be approved by the current parser. A real network import of the qualified Tanzil export successfully verified the same artifact and returned the existing current review run without publishing or duplicating it. Official source checks confirmed 1.1 and 1.1.3. Normal reading/startup never performs those requests.
+
+## M2 commands and actual results
+
+Environment: native Linux 7.0.0-44-generic x86_64, unprivileged `lex0de`, Go 1.27.4. Temporary build/comparison logs remain in `/tmp/salafipedia-m2.lakF0P`. No SSH, sudo, doas, remote host or system installation was used.
+
+| Command / operation                                                                        | Actual result                                                                      |
+| ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------- |
+| `gofmt -w` on changed Go; `gofmt -l cmd internal sources`                                  | Applied; final verification returned no files.                                     |
+| `CGO_ENABLED=0 go test -count=1 ./...`                                                     | Pass, M1a/M1b and new M2 suites.                                                   |
+| `go vet ./...`                                                                             | Pass.                                                                              |
+| `go mod verify`                                                                            | Pass, all modules verified.                                                        |
+| `CGO_ENABLED=0 go build -trimpath -o bin/salafipedia ./cmd/salafipedia`                    | Pass; actual native executable built and run.                                      |
+| `go test -race -count=1 ./...`                                                             | Pass on the final code; store 456.255 s, web 208.478 s under race instrumentation. |
+| `govulncheck -test ./...` with selected Go first on PATH                                   | Pass, no vulnerabilities found.                                                    |
+| `govulncheck -mode=binary bin/salafipedia`                                                 | Pass, no vulnerabilities found.                                                    |
+| `go test ./internal/ingest -run '^$' -fuzz '^FuzzQuranParsers$' -fuzztime=10s -parallel=2` | Pass; latest run 241,680 executions.                                               |
+| `go test ./internal/quran -run '^$' -fuzz '^FuzzReference$' -fuzztime=10s -parallel=2`     | Pass; latest run 7,742 executions, no failure.                                     |
+| `SALAFIPEDIA_QURAN_VALIDATION_DIR=... go test -count=1 -v ./internal/ingest/quran`         | Pass; 6,236 XML/TXT and twelve API/CSV comparisons without normalization.          |
+| Committed M1b executable initializes empty and synthetic DBs; M2 `migrate` then `verify`   | Pass for both actual M1b databases, preserving original fixtures.                  |
+| Private stopped Quran database/artifact backup and restoration test                        | Pass with published synthetic Quran records and artifact verification.             |
+| Four `CGO_ENABLED=0 GOOS=... GOARCH=... go build -trimpath ...` application targets        | Pass; final outputs recorded below.                                                |
+
+The optional external provider-comparison test skips without explicitly acquired private files; deterministic pipeline tests run without a network or real corpus. Race tests instrument modernc's Go SQLite engine heavily. The first full-edition HTTP race run hit its two-second test budget in three cases. The complete-edition test now explicitly uses a 30-second budget; production defaults remain two seconds and independent cancellation tests remain. A redundant superseded race run was stopped after further citation fixes; it is not counted as a pass. No driver/version change hid a failure.
+
+Other development failures retained: the first `/quran` route regression still expected M1b's 404, and the first reference parser mistook arbitrary colon strings for references. The route test now verifies the implemented catalogue and the resolver leaves ordinary colon text to safe literal search. CLI metadata tests were isolated from the user's default data directory after runtime catalogue lookup was introduced. The Arabic validation failure at 95:1 was an overstrict source assumption, resolved from primary evidence without changing source text. The first source scanner invocation failed on Go 1.27 syntax through the system Go launcher; the already documented exact-toolchain PATH workaround resolved it.
+
+Scanner environment: `PATH=/home/lex0de/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin:$PATH GOTOOLCHAIN=local`, development scanner `/tmp/salafipedia-m1a.axbihl/tools/govulncheck` v1.10.0, advisory database last reported 2026-11-24 15:56 UTC. Scans cover their selected code/build configuration and known advisories, not undisclosed vulnerabilities. Runtime dependencies and licence obligations are unchanged. The pinned GitHub Actions workflow already includes all-package tests, race, vet, formatting, module verification, vulnerability scan and the four builds; it has not been run on GitHub in this session.
+
+## Measurements and local execution
+
+Final local-file complete acquisition/verification/staging took 0.18 seconds per actual edition. Peak RSS was 24,588 KiB Arabic and 24,384 KiB English. The retained database is 11,517,952 bytes with four private staged runs; two deduplicated source artifacts total 3,166,007 bytes. A fresh earlier one-run-per-edition database was 5,898,240 bytes. These are staging measurements; no actual Quran edition is indexed or published, so admitted-corpus search relevance, publication duration and reading latency remain unmeasured.
+
+The reproducible synthetic benchmark uses one invented full-shaped English edition plus six M1b records: database 15,843,328 bytes; FTS shadow pages 483,328 bytes. The final query-plan experiment measured mean 1.75 ms per verse, 1.76 ms per four-record short surah, 6.38 ms per 286-record long surah, 57.38 ms per common-term search and parallel verse throughput 0.707 ms/op. Run `CGO_ENABLED=0 go test -v ./internal/store -run '^$' -bench '^BenchmarkSyntheticQuran$' -benchtime=50x -count=1`. These figures are not real-corpus relevance or percentile guarantees. A direct join introduced during historical attribution work made SQLite scan versions and increased single-record time to about 33 ms. `EXPLAIN QUERY PLAN` identified the scan; a keyed scalar lookup restored the efficient plan without a schema/dependency change.
+
+The standalone executable initialized, verified and served the private unadmitted library at `http://127.0.0.1:18082/`. Actual HTTP probes returned 200 for home, surah catalogue/reader/range empty states, sources, search, embedded CSS, liveness and readiness; valid references returned 303 and invalid ranges 400. An untrusted Host was not used in citations. SIGTERM logged `library stopped`, exited 0 and closed the listener; post-shutdown verification passed. Full synthetic Quran bodies/citations/denied print/notes/search also pass production HTTP-handler integration tests. The default owner address remains `http://127.0.0.1:8080/` after explicit initialization and serving.
+
+Browser skill setup and documented troubleshooting found no connected browser. Desktop/mobile screenshots, keyboard interaction, print layout and Quranic shaping remain unverified visually. The installed Amiri Quran charset covers all 69 code points in the actual Arabic file; no font is redistributed. Character coverage is not a visual rendering certification.
+
+## Platform results and remaining gates
+
+Only Linux/amd64 executed natively. CGO-free cross-builds cover linux/amd64, linux/arm64, freebsd/amd64 and freebsd/arm64. All four final outputs compiled; sizes and hashes are below. Native Linux/arm64 and both FreeBSD runtime gates remain unexecuted. [SCHEMA.md](SCHEMA.md#native-freebsd-acceptance) contains exact unprivileged test/build/smoke commands; [QUALIFICATION.md](QUALIFICATION.md#native-freebsd-instructions) retains the database procedure. Compilation is not native execution.
+
+| Target        | Compile | Native execution | Bytes      |
+| ------------- | ------- | ---------------- | ---------- |
+| linux/amd64   | Pass    | Pass             | 22,122,038 |
+| linux/arm64   | Pass    | Not available    | 20,786,380 |
+| freebsd/amd64 | Pass    | Gate open        | 21,630,661 |
+| freebsd/arm64 | Pass    | Gate open        | 20,342,739 |
+
+`bin/salafipedia` is the statically linked unstripped Linux executable, 22,122,038 bytes. Final output SHA-256 values:
+
+```text
+linux/amd64   8c9bed5ee5cb3b13e2a675b5cab56c692015302ffd833f85cd7c44da0c1030a8
+linux/arm64   879324d16a8b419e6d4b110ca35551cfb3a09a0e1943f592c820a3c61f557e1a
+freebsd/amd64 a9f7c39c04a4244713dfe90e195520796f87a4ffb515c3df8322e9eacc3c6cbc
+freebsd/arm64 364aab26d483fd1681eab885d5596c4380cc6ecbb8635d4e8a7583f1ab76254d
+```
+
+The final executable repeated the asserted HTTP smoke test against the persistent review directory at `127.0.0.1:18084`, including all fourteen expected route/status/body checks, denied unadmitted body checks and hostile Host/FTS-looking query checks. SIGTERM exited 0, the process and listener were confirmed closed, and `verify` passed again. No server is left running. Final documentation checks resolved 66 local file links; formatting, unchanged dependency/migration-001 checks and `git diff --check` passed.
+
+Source/security review found no unresolved executable path to expose denied/unknown content in the implemented readers, search, notes, citations or application copy/print views. Exact hashes, source snapshots, production/synthetic isolation and transactional publication are covered by tests. The data-directory owner is trusted; integrity checks do not protect against an owner replacing application code/database/files. General physical purge, withdrawal-aware restore automation, a dedicated backup command and public deployment hardening remain later operational work.
+
+Full M2 content acceptance needs actual named review/publication of both acquired editions and a complete independently attributed, human-reviewed, permission-cleared Latin transliteration aligned over all 6,236 keys. Source latest-version conditions, the 24-hour offline English tradeoff, unknown original print publisher details and visual Quran review remain explicit. Arabic/English validation does not close transliteration or human approval gates.
+
+Next checkpoint: owner review of the validated M2 engineering and exact artifacts. Implementation has stopped at M2. M3a may be considered only with subsequent approval and its independent hadith qualification; no M3a work has begun. Native FreeBSD remains separate. Suggested commit message: `Add Quran ingestion, readers and versioned citations`.
+
+## Historical M1b record
+
+The following ledger describes M1b as completed before this M2 authorization. Its then-current authorization and deferral statements are historical and superseded by the M2 record above.
+
 Updated: 2026-11-30. Current milestone: **M1b Linux implementation complete; native FreeBSD gate open**. Reviewed baseline: `1c14b3ddd2b00ec1bb0c162483e6dd159ca883ea` *(`Qualify Go SQLite FTS5 and seed source registry`)*. This is the persistent handoff record. No commit or push has been made during M1b.
 
 ## Authorization and architecture decisions

@@ -1,0 +1,921 @@
+{
+	"Source": "https://tanzil.net/res/text/metadata/quran-data.xml",
+	"Version": "1.0",
+	"License": "cc-by",
+	"Copyright": "(C) 2008-2009 Tanzil.info",
+	"SHA256": "8867c1d88191472adec9db694b3cd9f135b1a2ef580574d32cf888dcb22c5c7a",
+	"Surahs": [
+		{
+			"Number": 1,
+			"Count": 7,
+			"Arabic": "الفاتحة",
+			"Latin": "Al-Faatiha",
+			"English": "The Opening",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 2,
+			"Count": 286,
+			"Arabic": "البقرة",
+			"Latin": "Al-Baqara",
+			"English": "The Cow",
+			"Classification": "Medinan"
+		},
+		{
+			"Number": 3,
+			"Count": 200,
+			"Arabic": "آل عمران",
+			"Latin": "Aal-i-Imraan",
+			"English": "The Family of Imraan",
+			"Classification": "Medinan"
+		},
+		{
+			"Number": 4,
+			"Count": 176,
+			"Arabic": "النساء",
+			"Latin": "An-Nisaa",
+			"English": "The Women",
+			"Classification": "Medinan"
+		},
+		{
+			"Number": 5,
+			"Count": 120,
+			"Arabic": "المائدة",
+			"Latin": "Al-Maaida",
+			"English": "The Table",
+			"Classification": "Medinan"
+		},
+		{
+			"Number": 6,
+			"Count": 165,
+			"Arabic": "الأنعام",
+			"Latin": "Al-An'aam",
+			"English": "The Cattle",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 7,
+			"Count": 206,
+			"Arabic": "الأعراف",
+			"Latin": "Al-A'raaf",
+			"English": "The Heights",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 8,
+			"Count": 75,
+			"Arabic": "الأنفال",
+			"Latin": "Al-Anfaal",
+			"English": "The Spoils of War",
+			"Classification": "Medinan"
+		},
+		{
+			"Number": 9,
+			"Count": 129,
+			"Arabic": "التوبة",
+			"Latin": "At-Tawba",
+			"English": "The Repentance",
+			"Classification": "Medinan"
+		},
+		{
+			"Number": 10,
+			"Count": 109,
+			"Arabic": "يونس",
+			"Latin": "Yunus",
+			"English": "Jonas",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 11,
+			"Count": 123,
+			"Arabic": "هود",
+			"Latin": "Hud",
+			"English": "Hud",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 12,
+			"Count": 111,
+			"Arabic": "يوسف",
+			"Latin": "Yusuf",
+			"English": "Joseph",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 13,
+			"Count": 43,
+			"Arabic": "الرعد",
+			"Latin": "Ar-Ra'd",
+			"English": "The Thunder",
+			"Classification": "Medinan"
+		},
+		{
+			"Number": 14,
+			"Count": 52,
+			"Arabic": "ابراهيم",
+			"Latin": "Ibrahim",
+			"English": "Abraham",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 15,
+			"Count": 99,
+			"Arabic": "الحجر",
+			"Latin": "Al-Hijr",
+			"English": "The Rock",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 16,
+			"Count": 128,
+			"Arabic": "النحل",
+			"Latin": "An-Nahl",
+			"English": "The Bee",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 17,
+			"Count": 111,
+			"Arabic": "الإسراء",
+			"Latin": "Al-Israa",
+			"English": "The Night Journey",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 18,
+			"Count": 110,
+			"Arabic": "الكهف",
+			"Latin": "Al-Kahf",
+			"English": "The Cave",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 19,
+			"Count": 98,
+			"Arabic": "مريم",
+			"Latin": "Maryam",
+			"English": "Mary",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 20,
+			"Count": 135,
+			"Arabic": "طه",
+			"Latin": "Taa-Haa",
+			"English": "Taa-Haa",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 21,
+			"Count": 112,
+			"Arabic": "الأنبياء",
+			"Latin": "Al-Anbiyaa",
+			"English": "The Prophets",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 22,
+			"Count": 78,
+			"Arabic": "الحج",
+			"Latin": "Al-Hajj",
+			"English": "The Pilgrimage",
+			"Classification": "Medinan"
+		},
+		{
+			"Number": 23,
+			"Count": 118,
+			"Arabic": "المؤمنون",
+			"Latin": "Al-Muminoon",
+			"English": "The Believers",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 24,
+			"Count": 64,
+			"Arabic": "النور",
+			"Latin": "An-Noor",
+			"English": "The Light",
+			"Classification": "Medinan"
+		},
+		{
+			"Number": 25,
+			"Count": 77,
+			"Arabic": "الفرقان",
+			"Latin": "Al-Furqaan",
+			"English": "The Criterion",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 26,
+			"Count": 227,
+			"Arabic": "الشعراء",
+			"Latin": "Ash-Shu'araa",
+			"English": "The Poets",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 27,
+			"Count": 93,
+			"Arabic": "النمل",
+			"Latin": "An-Naml",
+			"English": "The Ant",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 28,
+			"Count": 88,
+			"Arabic": "القصص",
+			"Latin": "Al-Qasas",
+			"English": "The Stories",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 29,
+			"Count": 69,
+			"Arabic": "العنكبوت",
+			"Latin": "Al-Ankaboot",
+			"English": "The Spider",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 30,
+			"Count": 60,
+			"Arabic": "الروم",
+			"Latin": "Ar-Room",
+			"English": "The Romans",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 31,
+			"Count": 34,
+			"Arabic": "لقمان",
+			"Latin": "Luqman",
+			"English": "Luqman",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 32,
+			"Count": 30,
+			"Arabic": "السجدة",
+			"Latin": "As-Sajda",
+			"English": "The Prostration",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 33,
+			"Count": 73,
+			"Arabic": "الأحزاب",
+			"Latin": "Al-Ahzaab",
+			"English": "The Clans",
+			"Classification": "Medinan"
+		},
+		{
+			"Number": 34,
+			"Count": 54,
+			"Arabic": "سبإ",
+			"Latin": "Saba",
+			"English": "Sheba",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 35,
+			"Count": 45,
+			"Arabic": "فاطر",
+			"Latin": "Faatir",
+			"English": "The Originator",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 36,
+			"Count": 83,
+			"Arabic": "يس",
+			"Latin": "Yaseen",
+			"English": "Yaseen",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 37,
+			"Count": 182,
+			"Arabic": "الصافات",
+			"Latin": "As-Saaffaat",
+			"English": "Those drawn up in Ranks",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 38,
+			"Count": 88,
+			"Arabic": "ص",
+			"Latin": "Saad",
+			"English": "The letter Saad",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 39,
+			"Count": 75,
+			"Arabic": "الزمر",
+			"Latin": "Az-Zumar",
+			"English": "The Groups",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 40,
+			"Count": 85,
+			"Arabic": "غافر",
+			"Latin": "Al-Ghaafir",
+			"English": "The Forgiver",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 41,
+			"Count": 54,
+			"Arabic": "فصلت",
+			"Latin": "Fussilat",
+			"English": "Explained in detail",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 42,
+			"Count": 53,
+			"Arabic": "الشورى",
+			"Latin": "Ash-Shura",
+			"English": "Consultation",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 43,
+			"Count": 89,
+			"Arabic": "الزخرف",
+			"Latin": "Az-Zukhruf",
+			"English": "Ornaments of gold",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 44,
+			"Count": 59,
+			"Arabic": "الدخان",
+			"Latin": "Ad-Dukhaan",
+			"English": "The Smoke",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 45,
+			"Count": 37,
+			"Arabic": "الجاثية",
+			"Latin": "Al-Jaathiya",
+			"English": "Crouching",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 46,
+			"Count": 35,
+			"Arabic": "الأحقاف",
+			"Latin": "Al-Ahqaf",
+			"English": "The Dunes",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 47,
+			"Count": 38,
+			"Arabic": "محمد",
+			"Latin": "Muhammad",
+			"English": "Muhammad",
+			"Classification": "Medinan"
+		},
+		{
+			"Number": 48,
+			"Count": 29,
+			"Arabic": "الفتح",
+			"Latin": "Al-Fath",
+			"English": "The Victory",
+			"Classification": "Medinan"
+		},
+		{
+			"Number": 49,
+			"Count": 18,
+			"Arabic": "الحجرات",
+			"Latin": "Al-Hujuraat",
+			"English": "The Inner Apartments",
+			"Classification": "Medinan"
+		},
+		{
+			"Number": 50,
+			"Count": 45,
+			"Arabic": "ق",
+			"Latin": "Qaaf",
+			"English": "The letter Qaaf",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 51,
+			"Count": 60,
+			"Arabic": "الذاريات",
+			"Latin": "Adh-Dhaariyat",
+			"English": "The Winnowing Winds",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 52,
+			"Count": 49,
+			"Arabic": "الطور",
+			"Latin": "At-Tur",
+			"English": "The Mount",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 53,
+			"Count": 62,
+			"Arabic": "النجم",
+			"Latin": "An-Najm",
+			"English": "The Star",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 54,
+			"Count": 55,
+			"Arabic": "القمر",
+			"Latin": "Al-Qamar",
+			"English": "The Moon",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 55,
+			"Count": 78,
+			"Arabic": "الرحمن",
+			"Latin": "Ar-Rahmaan",
+			"English": "The Beneficent",
+			"Classification": "Medinan"
+		},
+		{
+			"Number": 56,
+			"Count": 96,
+			"Arabic": "الواقعة",
+			"Latin": "Al-Waaqia",
+			"English": "The Inevitable",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 57,
+			"Count": 29,
+			"Arabic": "الحديد",
+			"Latin": "Al-Hadid",
+			"English": "The Iron",
+			"Classification": "Medinan"
+		},
+		{
+			"Number": 58,
+			"Count": 22,
+			"Arabic": "المجادلة",
+			"Latin": "Al-Mujaadila",
+			"English": "The Pleading Woman",
+			"Classification": "Medinan"
+		},
+		{
+			"Number": 59,
+			"Count": 24,
+			"Arabic": "الحشر",
+			"Latin": "Al-Hashr",
+			"English": "The Exile",
+			"Classification": "Medinan"
+		},
+		{
+			"Number": 60,
+			"Count": 13,
+			"Arabic": "الممتحنة",
+			"Latin": "Al-Mumtahana",
+			"English": "She that is to be examined",
+			"Classification": "Medinan"
+		},
+		{
+			"Number": 61,
+			"Count": 14,
+			"Arabic": "الصف",
+			"Latin": "As-Saff",
+			"English": "The Ranks",
+			"Classification": "Medinan"
+		},
+		{
+			"Number": 62,
+			"Count": 11,
+			"Arabic": "الجمعة",
+			"Latin": "Al-Jumu'a",
+			"English": "Friday",
+			"Classification": "Medinan"
+		},
+		{
+			"Number": 63,
+			"Count": 11,
+			"Arabic": "المنافقون",
+			"Latin": "Al-Munaafiqoon",
+			"English": "The Hypocrites",
+			"Classification": "Medinan"
+		},
+		{
+			"Number": 64,
+			"Count": 18,
+			"Arabic": "التغابن",
+			"Latin": "At-Taghaabun",
+			"English": "Mutual Disillusion",
+			"Classification": "Medinan"
+		},
+		{
+			"Number": 65,
+			"Count": 12,
+			"Arabic": "الطلاق",
+			"Latin": "At-Talaaq",
+			"English": "Divorce",
+			"Classification": "Medinan"
+		},
+		{
+			"Number": 66,
+			"Count": 12,
+			"Arabic": "التحريم",
+			"Latin": "At-Tahrim",
+			"English": "The Prohibition",
+			"Classification": "Medinan"
+		},
+		{
+			"Number": 67,
+			"Count": 30,
+			"Arabic": "الملك",
+			"Latin": "Al-Mulk",
+			"English": "The Sovereignty",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 68,
+			"Count": 52,
+			"Arabic": "القلم",
+			"Latin": "Al-Qalam",
+			"English": "The Pen",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 69,
+			"Count": 52,
+			"Arabic": "الحاقة",
+			"Latin": "Al-Haaqqa",
+			"English": "The Reality",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 70,
+			"Count": 44,
+			"Arabic": "المعارج",
+			"Latin": "Al-Ma'aarij",
+			"English": "The Ascending Stairways",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 71,
+			"Count": 28,
+			"Arabic": "نوح",
+			"Latin": "Nooh",
+			"English": "Noah",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 72,
+			"Count": 28,
+			"Arabic": "الجن",
+			"Latin": "Al-Jinn",
+			"English": "The Jinn",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 73,
+			"Count": 20,
+			"Arabic": "المزمل",
+			"Latin": "Al-Muzzammil",
+			"English": "The Enshrouded One",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 74,
+			"Count": 56,
+			"Arabic": "المدثر",
+			"Latin": "Al-Muddaththir",
+			"English": "The Cloaked One",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 75,
+			"Count": 40,
+			"Arabic": "القيامة",
+			"Latin": "Al-Qiyaama",
+			"English": "The Resurrection",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 76,
+			"Count": 31,
+			"Arabic": "الانسان",
+			"Latin": "Al-Insaan",
+			"English": "Man",
+			"Classification": "Medinan"
+		},
+		{
+			"Number": 77,
+			"Count": 50,
+			"Arabic": "المرسلات",
+			"Latin": "Al-Mursalaat",
+			"English": "The Emissaries",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 78,
+			"Count": 40,
+			"Arabic": "النبإ",
+			"Latin": "An-Naba",
+			"English": "The Announcement",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 79,
+			"Count": 46,
+			"Arabic": "النازعات",
+			"Latin": "An-Naazi'aat",
+			"English": "Those who drag forth",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 80,
+			"Count": 42,
+			"Arabic": "عبس",
+			"Latin": "Abasa",
+			"English": "He frowned",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 81,
+			"Count": 29,
+			"Arabic": "التكوير",
+			"Latin": "At-Takwir",
+			"English": "The Overthrowing",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 82,
+			"Count": 19,
+			"Arabic": "الإنفطار",
+			"Latin": "Al-Infitaar",
+			"English": "The Cleaving",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 83,
+			"Count": 36,
+			"Arabic": "المطففين",
+			"Latin": "Al-Mutaffifin",
+			"English": "Defrauding",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 84,
+			"Count": 25,
+			"Arabic": "الإنشقاق",
+			"Latin": "Al-Inshiqaaq",
+			"English": "The Splitting Open",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 85,
+			"Count": 22,
+			"Arabic": "البروج",
+			"Latin": "Al-Burooj",
+			"English": "The Constellations",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 86,
+			"Count": 17,
+			"Arabic": "الطارق",
+			"Latin": "At-Taariq",
+			"English": "The Morning Star",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 87,
+			"Count": 19,
+			"Arabic": "الأعلى",
+			"Latin": "Al-A'laa",
+			"English": "The Most High",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 88,
+			"Count": 26,
+			"Arabic": "الغاشية",
+			"Latin": "Al-Ghaashiya",
+			"English": "The Overwhelming",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 89,
+			"Count": 30,
+			"Arabic": "الفجر",
+			"Latin": "Al-Fajr",
+			"English": "The Dawn",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 90,
+			"Count": 20,
+			"Arabic": "البلد",
+			"Latin": "Al-Balad",
+			"English": "The City",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 91,
+			"Count": 15,
+			"Arabic": "الشمس",
+			"Latin": "Ash-Shams",
+			"English": "The Sun",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 92,
+			"Count": 21,
+			"Arabic": "الليل",
+			"Latin": "Al-Lail",
+			"English": "The Night",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 93,
+			"Count": 11,
+			"Arabic": "الضحى",
+			"Latin": "Ad-Dhuhaa",
+			"English": "The Morning Hours",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 94,
+			"Count": 8,
+			"Arabic": "الشرح",
+			"Latin": "Ash-Sharh",
+			"English": "The Consolation",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 95,
+			"Count": 8,
+			"Arabic": "التين",
+			"Latin": "At-Tin",
+			"English": "The Fig",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 96,
+			"Count": 19,
+			"Arabic": "العلق",
+			"Latin": "Al-Alaq",
+			"English": "The Clot",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 97,
+			"Count": 5,
+			"Arabic": "القدر",
+			"Latin": "Al-Qadr",
+			"English": "The Power, Fate",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 98,
+			"Count": 8,
+			"Arabic": "البينة",
+			"Latin": "Al-Bayyina",
+			"English": "The Evidence",
+			"Classification": "Medinan"
+		},
+		{
+			"Number": 99,
+			"Count": 8,
+			"Arabic": "الزلزلة",
+			"Latin": "Az-Zalzala",
+			"English": "The Earthquake",
+			"Classification": "Medinan"
+		},
+		{
+			"Number": 100,
+			"Count": 11,
+			"Arabic": "العاديات",
+			"Latin": "Al-Aadiyaat",
+			"English": "The Chargers",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 101,
+			"Count": 11,
+			"Arabic": "القارعة",
+			"Latin": "Al-Qaari'a",
+			"English": "The Calamity",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 102,
+			"Count": 8,
+			"Arabic": "التكاثر",
+			"Latin": "At-Takaathur",
+			"English": "Competition",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 103,
+			"Count": 3,
+			"Arabic": "العصر",
+			"Latin": "Al-Asr",
+			"English": "The Declining Day, Epoch",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 104,
+			"Count": 9,
+			"Arabic": "الهمزة",
+			"Latin": "Al-Humaza",
+			"English": "The Traducer",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 105,
+			"Count": 5,
+			"Arabic": "الفيل",
+			"Latin": "Al-Fil",
+			"English": "The Elephant",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 106,
+			"Count": 4,
+			"Arabic": "قريش",
+			"Latin": "Quraish",
+			"English": "Quraysh",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 107,
+			"Count": 7,
+			"Arabic": "الماعون",
+			"Latin": "Al-Maa'un",
+			"English": "Almsgiving",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 108,
+			"Count": 3,
+			"Arabic": "الكوثر",
+			"Latin": "Al-Kawthar",
+			"English": "Abundance",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 109,
+			"Count": 6,
+			"Arabic": "الكافرون",
+			"Latin": "Al-Kaafiroon",
+			"English": "The Disbelievers",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 110,
+			"Count": 3,
+			"Arabic": "النصر",
+			"Latin": "An-Nasr",
+			"English": "Divine Support",
+			"Classification": "Medinan"
+		},
+		{
+			"Number": 111,
+			"Count": 5,
+			"Arabic": "المسد",
+			"Latin": "Al-Masad",
+			"English": "The Palm Fibre",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 112,
+			"Count": 4,
+			"Arabic": "الإخلاص",
+			"Latin": "Al-Ikhlaas",
+			"English": "Sincerity",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 113,
+			"Count": 5,
+			"Arabic": "الفلق",
+			"Latin": "Al-Falaq",
+			"English": "The Dawn",
+			"Classification": "Meccan"
+		},
+		{
+			"Number": 114,
+			"Count": 6,
+			"Arabic": "الناس",
+			"Latin": "An-Naas",
+			"English": "Mankind",
+			"Classification": "Meccan"
+		}
+	]
+}

@@ -7,6 +7,7 @@ package catalog
 import (
 	"bytes"
 	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -42,18 +43,19 @@ type Edition struct {
 
 // Source keeps private qualification evidence separate from its Public view.
 type Source struct {
-	ID          string   `json:"source_id"`
-	Title       string   `json:"title"`
-	Kind        string   `json:"kind"`
-	Provider    string   `json:"provider"`
-	Publisher   *string  `json:"original_publisher"`
-	Authors     []string `json:"authors"`
-	Translators []string `json:"translators"`
-	Languages   []string `json:"languages"`
-	Formats     []string `json:"formats"`
-	URL         string   `json:"canonical_url"`
-	Status      string   `json:"status"`
-	Enabled     bool     `json:"enabled"`
+	Quran       *QuranSource `json:"quran_ingestion,omitempty"`
+	ID          string       `json:"source_id"`
+	Title       string       `json:"title"`
+	Kind        string       `json:"kind"`
+	Provider    string       `json:"provider"`
+	Publisher   *string      `json:"original_publisher"`
+	Authors     []string     `json:"authors"`
+	Translators []string     `json:"translators"`
+	Languages   []string     `json:"languages"`
+	Formats     []string     `json:"formats"`
+	URL         string       `json:"canonical_url"`
+	Status      string       `json:"status"`
+	Enabled     bool         `json:"enabled"`
 	Upstream    struct {
 		Version    *string `json:"version"`
 		Commit     *string `json:"commit"`
@@ -94,6 +96,32 @@ type Source struct {
 	Blockers []string `json:"blockers"`
 }
 
+// QuranSource qualifies acquisition and format; exact content review stays per run.
+type QuranSource struct {
+	EditionID       string `json:"edition_id"`
+	Role            string `json:"role"`
+	Format          string `json:"format"`
+	Version         string `json:"version"`
+	SHA256          string `json:"sha256"`
+	Bytes           int64  `json:"bytes"`
+	MaxBytes        int64  `json:"max_bytes"`
+	URL             string `json:"url"`
+	Qualified       bool   `json:"acquisition_qualified"`
+	Synthetic       bool   `json:"synthetic,omitempty"`
+	Conventions     string `json:"conventions"`
+	Notice          string `json:"notice"`
+	VerifiedAt      string `json:"verified_at"`
+	AcquiredAt      string `json:"acquired_at"`
+	Validation      string `json:"validation_status"`
+	RequiresCurrent bool   `json:"requires_current"`
+}
+
+// CanStage separates verified acquisition/storage from editorial publication.
+func (s Source) CanStage() bool {
+	q := s.Quran
+	return q != nil && q.Qualified && s.Status != "rejected" && s.Status != "link-only" && s.Rights.Permissions.Allows("fetch", "store") && ValidID(q.EditionID) && len(q.EditionID) <= 108 && q.Version != "" && len(q.SHA256) == 64 && q.Bytes > 0 && q.MaxBytes >= q.Bytes && q.MaxBytes <= 16<<20 && q.Conventions != "" && q.Notice != ""
+}
+
 // Registry is an immutable startup snapshot; no network acquisition occurs.
 type Registry struct {
 	Schema   int    `json:"schema_version"`
@@ -123,7 +151,7 @@ func ValidID(s string) bool { return identity.MatchString(s) }
 // SafeURL permits credential-free HTTPS public links without query credentials.
 func SafeURL(raw string) bool {
 	u, err := url.Parse(raw)
-	return err == nil && u.Scheme == "https" && u.Hostname() != "" && u.User == nil && u.Fragment == "" && !strings.ContainsAny(raw, "\r\n")
+	return err == nil && u.Scheme == "https" && u.Hostname() != "" && u.User == nil && !strings.ContainsAny(raw, "\r\n")
 }
 
 // Load reads a bounded local manifest, or the embedded registry for an empty path.
@@ -196,7 +224,7 @@ func Parse(b []byte) (*Registry, error) {
 			}
 		}
 	}
-	if r.Schema != 1 || r.Revision < 1 || r.Use != "noncommercial" || r.Policy.Unknown != "deny" || r.Policy.Body || r.Policy.Network || len(r.Sources) == 0 || len(r.Sources) > 1000 {
+	if r.Schema != 1 || r.Revision < 1 || r.Use != "noncommercial" || r.Policy.Unknown != "deny" || r.Policy.Body || len(r.Sources) == 0 || len(r.Sources) > 1000 {
 		return nil, fmt.Errorf("unsupported registry policy or version")
 	}
 	seen, editions := map[string]bool{}, map[string]bool{}
@@ -214,8 +242,43 @@ func Parse(b []byte) (*Registry, error) {
 			return nil, fmt.Errorf("invalid source status: %s", s.ID)
 		}
 		// Enabling a future corpus needs its own reviewed importer/admission milestone.
-		if s.Enabled || s.Acquisition.Network {
-			return nil, fmt.Errorf("M1b production acquisition/admission disabled: %s", s.ID)
+		if s.Enabled || (s.Acquisition.Network && (!s.CanStage() || !r.Policy.Network)) {
+			return nil, fmt.Errorf("manifest cannot directly admit production content: %s", s.ID)
+		}
+		if s.Quran != nil {
+			if s.Quran.Synthetic || !s.CanStage() || !SafeURL(s.Quran.URL) {
+				return nil, fmt.Errorf("invalid Quran acquisition specification: %s", s.ID)
+			}
+			if _, err := hex.DecodeString(s.Quran.SHA256); err != nil {
+				return nil, fmt.Errorf("invalid Quran artifact hash")
+			}
+			if _, err := time.Parse(time.RFC3339, s.Quran.VerifiedAt); err != nil {
+				return nil, fmt.Errorf("invalid Quran version check date")
+			}
+			if _, err := time.Parse(time.RFC3339, s.Quran.AcquiredAt); err != nil {
+				return nil, fmt.Errorf("invalid Quran acquisition date")
+			}
+			if s.Acquisition.Hash == nil || *s.Acquisition.Hash != s.Quran.SHA256 || s.Acquisition.URL == nil || *s.Acquisition.URL != s.Quran.URL || s.Acquisition.Parser == nil {
+				return nil, fmt.Errorf("inconsistent Quran acquisition pins")
+			}
+			if s.Quran.Validation != "structurally-validated-awaiting-editorial-review" && s.Quran.Validation != "awaiting-validation" {
+				return nil, fmt.Errorf("invalid Quran validation status")
+			}
+			switch s.ID {
+			case "tanzil-uthmani-hafs", "quranenc-hilali-khan", "tanzil-latin-transliteration", "understandquran-transliteration", "eliyasee-publisher-edition":
+			default:
+				return nil, fmt.Errorf("Quran source requires an independently reviewed adapter: %s", s.ID)
+			}
+			if s.Quran.Role != "arabic" && s.Quran.Role != "translation" && s.Quran.Role != "transliteration" {
+				return nil, fmt.Errorf("invalid Quran role")
+			}
+			found := false
+			for _, edition := range s.Editions {
+				found = found || edition.ID == s.Quran.EditionID
+			}
+			if !found {
+				return nil, fmt.Errorf("Quran edition identity missing")
+			}
 		}
 		if err := s.Rights.Permissions.Validate(); err != nil {
 			return nil, fmt.Errorf("%s: %w", s.ID, err)
@@ -308,6 +371,7 @@ func uniqueJSON(d *json.Decoder, depth int) error {
 
 // PublicSource contains only owner-written catalogue fields, never raw evidence.
 type PublicSource struct {
+	ReadableRecords                                                                                             int
 	ID, Title, Provider, Kind, URL, Status, Version, Attribution, Coverage, Availability, License, Verification string
 	Languages                                                                                                   []string
 	Editions                                                                                                    []Edition

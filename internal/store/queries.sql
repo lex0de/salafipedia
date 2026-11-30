@@ -3,6 +3,10 @@
 
 -- name: tables
 SELECT name FROM sqlite_schema WHERE type='table' AND name NOT LIKE 'sqlite_%';
+-- name: quran-surah-insert
+INSERT INTO quran_surahs VALUES('hafs-6236',?,?,?,?,?,?) ON CONFLICT(scheme,number) DO NOTHING;
+-- name: quran-check-initial
+INSERT INTO source_checks VALUES(?,?,?,?) ON CONFLICT(source_id) DO NOTHING;
 -- name: history-create
 CREATE TABLE schema_migrations(version INTEGER PRIMARY KEY, sha256 TEXT NOT NULL CHECK(length(sha256)=64), applied_at TEXT NOT NULL, application_version TEXT NOT NULL) STRICT;
 -- name: history
@@ -98,25 +102,27 @@ SELECT v.document_id,v.id,v.title,v.work_title,v.edition_id,v.edition_title,v.ed
 (SELECT group_concat(a.name,', ') FROM work_contributors wc JOIN agents a ON a.id=wc.agent_id WHERE wc.work_id=v.work_id AND wc.role='author'),
 (SELECT group_concat(a.name,', ') FROM edition_contributors ec JOIN agents a ON a.id=ec.agent_id WHERE ec.edition_id=v.edition_id AND ec.role='translator'),
 p.original,p.language,c.id
-FROM readable_versions v JOIN passages p ON p.version_id=v.id AND p.ordinal=0 JOIN citations c ON c.version_id=v.id
-WHERE v.document_id=? AND (?='' OR v.id=?);
+FROM permitted_versions v JOIN passages p ON p.version_id=v.id AND p.ordinal=0 JOIN citations c ON c.version_id=v.id
+WHERE v.document_id=? AND ((?='' AND v.release_id=(SELECT active_release_id FROM editions WHERE id=v.edition_id)) OR v.id=?);
 -- name: citation
-SELECT v.document_id,v.id FROM citations c JOIN readable_versions v ON v.id=c.version_id WHERE c.id=?;
+SELECT v.document_id,v.id FROM citations c JOIN permitted_versions v ON v.id=c.version_id WHERE c.id=?;
 -- name: search-normalized
 SELECT v.document_id,v.id,v.title,v.work_title,v.edition_id,v.edition_title,v.edition_language,v.edition_statement,v.source_id,v.record_locator,v.source_url,v.synthetic,
 (SELECT group_concat(a.name,', ') FROM work_contributors wc JOIN agents a ON a.id=wc.agent_id WHERE wc.work_id=v.work_id AND wc.role='author'),
 (SELECT group_concat(a.name,', ') FROM edition_contributors ec JOIN agents a ON a.id=ec.agent_id WHERE ec.edition_id=v.edition_id AND ec.role='translator'),
-p.original,p.language,c.id
+p.original,p.language,c.id,min(p.ordinal)
 FROM normalized_fts JOIN passages p ON p.id=normalized_fts.rowid JOIN readable_versions v ON v.id=p.version_id JOIN citations c ON c.version_id=v.id
 WHERE normalized_fts MATCH ? AND v.source_index='allow' AND v.edition_index='allow' AND v.document_id>?
-ORDER BY v.document_id LIMIT ?;
+AND (?='' OR v.edition_id=?) AND (?='' OR v.kind=?)
+GROUP BY v.document_id ORDER BY v.document_id LIMIT ?;
 -- name: search-exact
 SELECT v.document_id,v.id,v.title,v.work_title,v.edition_id,v.edition_title,v.edition_language,v.edition_statement,v.source_id,v.record_locator,v.source_url,v.synthetic,
 (SELECT group_concat(a.name,', ') FROM work_contributors wc JOIN agents a ON a.id=wc.agent_id WHERE wc.work_id=v.work_id AND wc.role='author'),
 (SELECT group_concat(a.name,', ') FROM edition_contributors ec JOIN agents a ON a.id=ec.agent_id WHERE ec.edition_id=v.edition_id AND ec.role='translator'),
-p.original,p.language,c.id
+p.original,p.language,c.id,min(p.ordinal)
 FROM original_fts JOIN passages p ON p.id=original_fts.rowid JOIN readable_versions v ON v.id=p.version_id JOIN citations c ON c.version_id=v.id
 WHERE original_fts MATCH ? AND instr(p.original,?)>0 AND v.source_index='allow' AND v.edition_index='allow' AND v.document_id>?
-ORDER BY v.document_id LIMIT ?;
+AND (?='' OR v.edition_id=?) AND (?='' OR v.kind=?)
+GROUP BY v.document_id ORDER BY v.document_id LIMIT ?;
 -- name: fixture-source-list
 SELECT public_metadata FROM sources WHERE synthetic=1 ORDER BY id;

@@ -8,7 +8,15 @@ type Document struct {
 	ID, Version, Title, Work, EditionID, Edition, EditionLanguage, EditionStatement  string
 	SourceID, Locator, SourceURL, Author, Translator, Original, Language, CitationID string
 	Synthetic                                                                        bool
+	Passages                                                                         []Passage
+	CanExport                                                                        bool
+	MatchType                                                                        string
+	Notice, FrontMatter, UpstreamVersion                                             string
+	QuranPath                                                                        string
 }
+
+// Passage is one unchanged source field, with its original order and role.
+type Passage struct{ Original, Language, Role string }
 
 // Page has stable identity ordering, a bounded page size and a generation cursor.
 type Page struct {

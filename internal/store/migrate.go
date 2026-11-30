@@ -6,7 +6,7 @@ package store
 import (
 	"context"
 	"crypto/sha256"
-	_ "embed"
+	"embed"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -17,16 +17,43 @@ import (
 	"unicode/utf8"
 
 	"github.com/lex0de/salafipedia/internal/catalog"
+	"github.com/lex0de/salafipedia/internal/ingest"
+	"github.com/lex0de/salafipedia/internal/quran"
 )
 
 //go:embed migrations/001_catalog.sql
 var migration string
 
+//go:embed migrations/*.sql
+var migrationFiles embed.FS
+
+func migrations() ([]string, error) {
+	entries, err := migrationFiles.ReadDir("migrations")
+	if err != nil {
+		return nil, err
+	}
+	var result []string
+	for i, entry := range entries {
+		if !strings.HasPrefix(entry.Name(), fmt.Sprintf("%03d_", i+1)) || !strings.HasSuffix(entry.Name(), ".sql") {
+			return nil, fmt.Errorf("invalid embedded migration sequence")
+		}
+		b, err := migrationFiles.ReadFile("migrations/" + entry.Name())
+		if err != nil {
+			return nil, err
+		}
+		result = append(result, string(b))
+	}
+	return result, nil
+}
+
 //go:embed queries.sql
 var queryFile string
 
+//go:embed quran.sql
+var quranQueries string
+
 func query(name string) string {
-	for _, section := range strings.Split(queryFile, "-- name: ")[1:] {
+	for _, section := range strings.Split(queryFile+"\n"+quranQueries, "-- name: ")[1:] {
 		key, body, _ := strings.Cut(section, "\n")
 		if strings.TrimSpace(key) == name {
 			return body
@@ -43,7 +70,11 @@ func (s *Store) CheckSchema(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
-	if version != 1 {
+	sequence, err := migrations()
+	if err != nil {
+		return err
+	}
+	if version != len(sequence) {
 		return fmt.Errorf("%w: explicit migrate required", ErrIntegrity)
 	}
 	return nil
@@ -80,6 +111,10 @@ func (s *Store) history(ctx context.Context) (int, error) {
 	if err != nil {
 		return 0, err
 	}
+	sequence, err := migrations()
+	if err != nil {
+		return 0, errors.Join(err, rows.Close())
+	}
 	count := 0
 	for rows.Next() {
 		var version int
@@ -88,7 +123,7 @@ func (s *Store) history(ctx context.Context) (int, error) {
 			return 0, errors.Join(err, rows.Close())
 		}
 		count++
-		if version != 1 || hash != migrationHash() || count != 1 {
+		if version != count || version > len(sequence) || hash != fmt.Sprintf("%x", sha256.Sum256([]byte(sequence[version-1]))) {
 			return 0, errors.Join(fmt.Errorf("%w: incompatible migration history", ErrIntegrity), rows.Close())
 		}
 	}
@@ -112,12 +147,16 @@ func (s *Store) Migrate(ctx context.Context, registry *catalog.Registry, appVers
 	if err != nil {
 		return err
 	}
-	if version == 1 {
+	sequence, err := migrations()
+	if err != nil {
+		return err
+	}
+	if version > 0 {
 		_, _, hash, err := s.State(ctx)
 		if err != nil {
 			return err
 		}
-		if hash == registry.Hash {
+		if hash == registry.Hash && version == len(sequence) {
 			return nil
 		}
 		if err := s.backup(ctx); err != nil {
@@ -133,11 +172,24 @@ func (s *Store) Migrate(ctx context.Context, registry *catalog.Registry, appVers
 		if _, err := tx.ExecContext(ctx, query("history-create")); err != nil {
 			return err
 		}
-		if _, err := tx.ExecContext(ctx, migration); err != nil {
-			return fmt.Errorf("migration 001: %w", err)
+	}
+	for i := version; i < len(sequence); i++ {
+		if _, err := tx.ExecContext(ctx, sequence[i]); err != nil {
+			return fmt.Errorf("migration %03d: %w", i+1, err)
 		}
-		if _, err := tx.ExecContext(ctx, query("history-insert"), 1, migrationHash(), time.Now().UTC().Format(time.RFC3339Nano), appVersion); err != nil {
+		if _, err := tx.ExecContext(ctx, query("history-insert"), i+1, fmt.Sprintf("%x", sha256.Sum256([]byte(sequence[i]))), time.Now().UTC().Format(time.RFC3339Nano), appVersion); err != nil {
 			return err
+		}
+	}
+	if len(sequence) >= 2 {
+		surahs, err := quran.Catalogue()
+		if err != nil {
+			return err
+		}
+		for _, surah := range surahs {
+			if _, err := tx.ExecContext(ctx, query("quran-surah-insert"), surah.Number, surah.Count, surah.Arabic, surah.Latin, surah.English, surah.Classification); err != nil {
+				return err
+			}
 		}
 	}
 	if _, err := tx.ExecContext(ctx, query("registry-disable")); err != nil {
@@ -155,12 +207,26 @@ func (s *Store) Migrate(ctx context.Context, registry *catalog.Registry, appVers
 		if _, err := tx.ExecContext(ctx, query("grant-upsert"), source.ID, p["fetch"], p["store"], p["index"], p["display"], p["export"], p["redistribute"], "registry-sha256:"+registry.Hash); err != nil {
 			return err
 		}
+		if source.Quran != nil && source.Quran.RequiresCurrent {
+			verified, err := time.Parse(time.RFC3339, source.Quran.VerifiedAt)
+			if err != nil {
+				return err
+			}
+			if _, err := tx.ExecContext(ctx, query("quran-check-initial"), source.ID, source.Quran.Version, source.Quran.VerifiedAt, verified.Add(24*time.Hour).UTC().Format(time.RFC3339)); err != nil {
+				return err
+			}
+		}
 	}
 	if _, err := tx.ExecContext(ctx, query("registry-update"), registry.Hash); err != nil {
 		return err
 	}
 	if _, err := tx.ExecContext(ctx, query("registry-snapshot"), registry.Hash, registry.Snapshot()); err != nil {
 		return err
+	}
+	if len(sequence) >= 2 {
+		if err := rebuild(ctx, tx); err != nil {
+			return err
+		}
 	}
 	return tx.Commit()
 }
@@ -187,6 +253,40 @@ func (s *Store) CheckRegistry(ctx context.Context, r *catalog.Registry) error {
 }
 
 func (s *Store) backup(ctx context.Context) error {
+	version, err := s.history(ctx)
+	if err != nil {
+		return err
+	}
+	sequence, err := migrations()
+	if err != nil {
+		return err
+	}
+	var schema []string
+	for _, body := range sequence[:version] {
+		schema = append(schema, ingest.Hash([]byte(body)))
+	}
+	var artifacts []ingest.Artifact
+	if version >= 2 {
+		rows, err := s.db.QueryContext(ctx, query("backup-artifacts"))
+		if err != nil {
+			return err
+		}
+		for rows.Next() {
+			var a ingest.Artifact
+			var allowed string
+			if err := rows.Scan(&a.SHA256, &a.Bytes, &allowed); err != nil {
+				return errors.Join(err, rows.Close())
+			}
+			if allowed != "allow" {
+				return errors.Join(fmt.Errorf("%w: artifact backup storage permission", ingest.ErrPermission), rows.Close())
+			}
+			a.Path = "artifacts/sha256/" + a.SHA256
+			artifacts = append(artifacts, a)
+		}
+		if err := errors.Join(rows.Err(), rows.Close()); err != nil {
+			return err
+		}
+	}
 	var busy, log, checkpointed int
 	if err := s.db.QueryRowContext(ctx, query("wal-checkpoint")).Scan(&busy, &log, &checkpointed); err != nil {
 		return err
@@ -230,7 +330,37 @@ func (s *Store) backup(ctx context.Context) error {
 	if fmt.Sprintf("%x", actual.Sum(nil)) != fmt.Sprintf("%x", hash.Sum(nil)) {
 		return fmt.Errorf("%w: backup hash mismatch", ErrIntegrity)
 	}
-	notice := struct{ Format, Application, SchemaHash, DatabaseSHA256 string }{"salafipedia-stopped-backup-v1", "M1b", migrationHash(), fmt.Sprintf("%x", hash.Sum(nil))}
+	// A stopped database snapshot also retains each referenced immutable artifact.
+	for _, a := range artifacts {
+		if err := ingest.VerifyArtifact(ctx, s.dir, a); err != nil {
+			return err
+		}
+		if err := s.root.MkdirAll(name+".artifacts", 0700); err != nil {
+			return err
+		}
+		input, err := ingest.OpenArtifact(s.dir, a)
+		if err != nil {
+			return err
+		}
+		output, err := s.root.OpenFile(name+".artifacts/"+a.SHA256, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0600)
+		if err != nil {
+			return errors.Join(err, input.Close())
+		}
+		digest := sha256.New()
+		n, copyErr := io.Copy(io.MultiWriter(output, digest), input)
+		err = errors.Join(copyErr, output.Sync(), output.Close(), input.Close())
+		if err != nil {
+			return err
+		}
+		if n != a.Bytes || fmt.Sprintf("%x", digest.Sum(nil)) != a.SHA256 {
+			return fmt.Errorf("%w: backup artifact hash", ErrIntegrity)
+		}
+	}
+	notice := struct {
+		Format, Application, DatabaseSHA256 string
+		Schema                              []string
+		Artifacts                           []ingest.Artifact
+	}{"salafipedia-stopped-backup-v2", "M2", fmt.Sprintf("%x", hash.Sum(nil)), schema, artifacts}
 	b, err := json.MarshalIndent(notice, "", "\t")
 	if err != nil {
 		return err
@@ -325,5 +455,5 @@ func (s *Store) Verify(ctx context.Context) error {
 			}
 		}
 	}
-	return nil
+	return s.verifyQuran(ctx)
 }

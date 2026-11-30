@@ -17,12 +17,13 @@ import (
 
 	"github.com/lex0de/salafipedia/internal/catalog"
 	"github.com/lex0de/salafipedia/internal/config"
+	"github.com/lex0de/salafipedia/internal/ingest"
 	"github.com/lex0de/salafipedia/internal/store"
 	"github.com/lex0de/salafipedia/internal/web"
 )
 
 // Version identifies this milestone; release automation may set it with -ldflags.
-var Version = "0.1.0-dev.m1b"
+var Version = "0.2.0-dev.m2"
 
 const help = `Salafipedia - a local Islamic reference library
 
@@ -34,6 +35,15 @@ Usage: salafipedia [options] COMMAND [options]
   sources list                   List public candidate metadata (offline)
   sources verify --source ID      Check candidate metadata and admission state
   verify                         Check schema, hashes, constraints and indexes
+  import --source ID (--file PATH | --network) [--dry-run]
+                                 Stage a complete pinned Quran edition privately
+  import list | import show --run ID | import report --run ID
+  import approve --run ID --report-sha256 HASH --reviewer NAME
+         --attest-reviewed --authorize-publication
+  import promote --run ID         Publish only an exact approved validation report
+  index rebuild                  Rebuild eligible text indexes transactionally
+  sources check --source ID --online
+                                 Explicit provider version check; never automatic
   dev fixtures --confirm-synthetic
                                  Publish invented data into an empty library
 
@@ -45,10 +55,12 @@ Development fixtures require an explicit --data-dir; never loaded by serve.
 `
 
 type options struct {
-	command                string
-	flags                  map[string]string
-	source                 string
-	confirm, help, version bool
+	command                                    string
+	flags                                      map[string]string
+	source                                     string
+	confirm, help, version                     bool
+	file, run, reportHash, reviewer            string
+	network, dryRun, attest, authorize, online bool
 }
 
 func parse(args []string) (options, error) {
@@ -64,6 +76,15 @@ func parse(args []string) (options, error) {
 	fs.BoolVar(&o.confirm, "confirm-synthetic", false, "")
 	fs.BoolVar(&o.help, "help", false, "")
 	fs.BoolVar(&o.version, "version", false, "")
+	fs.StringVar(&o.file, "file", "", "")
+	fs.StringVar(&o.run, "run", "", "")
+	fs.StringVar(&o.reportHash, "report-sha256", "", "")
+	fs.StringVar(&o.reviewer, "reviewer", "", "")
+	fs.BoolVar(&o.network, "network", false, "")
+	fs.BoolVar(&o.dryRun, "dry-run", false, "")
+	fs.BoolVar(&o.attest, "attest-reviewed", false, "")
+	fs.BoolVar(&o.authorize, "authorize-publication", false, "")
+	fs.BoolVar(&o.online, "online", false, "")
 	var flags, words []string
 	for i := 0; i < len(args); i++ {
 		arg := args[i]
@@ -73,7 +94,7 @@ func parse(args []string) (options, error) {
 		}
 		flags = append(flags, arg)
 		name := strings.TrimLeft(strings.SplitN(arg, "=", 2)[0], "-")
-		if !strings.Contains(arg, "=") && name != "json" && name != "help" && name != "version" && name != "confirm-synthetic" {
+		if !strings.Contains(arg, "=") && name != "json" && name != "help" && name != "version" && name != "confirm-synthetic" && name != "network" && name != "dry-run" && name != "attest-reviewed" && name != "authorize-publication" && name != "online" {
 			if i+1 >= len(args) {
 				return o, fmt.Errorf("missing value for %s", arg)
 			}
@@ -86,7 +107,7 @@ func parse(args []string) (options, error) {
 	}
 	fs.Visit(func(f *flag.Flag) {
 		switch f.Name {
-		case "source", "confirm-synthetic", "help", "version":
+		case "source", "confirm-synthetic", "help", "version", "file", "run", "report-sha256", "reviewer", "network", "dry-run", "attest-reviewed", "authorize-publication", "online":
 		default:
 			o.flags[f.Name] = f.Value.String()
 		}
@@ -96,15 +117,18 @@ func parse(args []string) (options, error) {
 		return o, nil
 	}
 	switch o.command {
-	case "serve", "migrate", "sources list", "sources verify", "verify", "dev fixtures":
+	case "serve", "migrate", "sources list", "sources verify", "verify", "dev fixtures", "import", "import list", "import show", "import report", "import approve", "import promote", "index rebuild", "sources check":
 	default:
 		return o, fmt.Errorf("choose an implemented command; see --help")
 	}
-	if o.source != "" && o.command != "sources verify" {
+	if o.source != "" && o.command != "sources verify" && o.command != "sources check" && o.command != "import" {
 		return o, fmt.Errorf("--source requires sources verify")
 	}
 	if o.command == "sources verify" && o.source == "" {
 		return o, fmt.Errorf("--source is required")
+	}
+	if err := validateImportOptions(o); err != nil {
+		return o, err
 	}
 	if o.confirm && o.command != "dev fixtures" {
 		return o, fmt.Errorf("--confirm-synthetic requires dev fixtures")
@@ -139,9 +163,9 @@ func Run(ctx context.Context, args []string, out, errOut io.Writer, lookup func(
 		return failure(errOut, cfg.JSON, 4, "manifest_invalid", err)
 	}
 	if o.command == "sources list" {
-		public := make([]catalog.PublicSource, 0, len(registry.Sources))
-		for _, s := range registry.Sources {
-			public = append(public, s.Public())
+		public, err := publicSources(ctx, cfg, registry)
+		if err != nil {
+			return operationFailure(errOut, cfg.JSON, err)
 		}
 		if cfg.JSON {
 			return output(out, public)
@@ -154,18 +178,25 @@ func Run(ctx context.Context, args []string, out, errOut io.Writer, lookup func(
 		return 0
 	}
 	if o.command == "sources verify" {
-		for _, s := range registry.Sources {
+		public, err := publicSources(ctx, cfg, registry)
+		if err != nil {
+			return operationFailure(errOut, cfg.JSON, err)
+		}
+		for _, s := range public {
 			if s.ID == o.source {
 				report := struct {
 					Source                      catalog.PublicSource
 					MetadataValid, BodyAdmitted bool
-				}{s.Public(), true, false}
+				}{s, true, s.ReadableRecords > 0}
 				if cfg.JSON {
 					if code := output(out, report); code != 0 {
 						return code
 					}
 				} else {
-					fmt.Fprintf(out, "%s: metadata valid; body admission blocked (%s). No network acquisition performed.\n", s.ID, s.Status)
+					fmt.Fprintf(out, "%s: metadata valid; %d currently readable local records (%s). No network acquisition performed.\n", s.ID, s.ReadableRecords, s.Status)
+				}
+				if s.ReadableRecords > 0 {
+					return 0
 				}
 				return 3
 			}
@@ -197,9 +228,14 @@ func Run(ctx context.Context, args []string, out, errOut io.Writer, lookup func(
 			if err == nil {
 				err = s.SeedDevelopment(workCtx)
 			}
+		default:
+			err = s.CheckRegistry(workCtx, registry)
+			if err == nil {
+				code, err = runImportCommand(workCtx, o, cfg, s, registry, out)
+			}
 		}
 		cancel()
-		if err == nil {
+		if err == nil && !isImportCommand(o.command) {
 			if cfg.JSON {
 				code = output(out, struct{ Command, Status string }{o.command, "ok"})
 			} else {
@@ -236,7 +272,10 @@ func operationFailure(out io.Writer, jsonOutput bool, err error) int {
 	if errors.Is(err, context.Canceled) {
 		return failure(out, jsonOutput, 130, "interrupted", err)
 	}
-	if errors.Is(err, store.ErrIntegrity) {
+	if errors.Is(err, ingest.ErrPermission) {
+		return failure(out, jsonOutput, 3, "permission_blocked", err)
+	}
+	if errors.Is(err, store.ErrIntegrity) || errors.Is(err, ingest.ErrIntegrity) {
 		return failure(out, jsonOutput, 4, "integrity", err)
 	}
 	return failure(out, jsonOutput, 1, "operation_failed", err)

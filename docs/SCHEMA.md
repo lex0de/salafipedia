@@ -1,12 +1,12 @@
-# Implemented M1b storage and native acceptance
+# Implemented storage and native acceptance
 
-Date: 2026-11-30. Scope: production infrastructure with explicitly synthetic content only. This documents the implemented subset of [PLAN.md](PLAN.md), not a replacement final schema. The initial migration is [001_catalog.sql](../internal/store/migrations/001_catalog.sql). All original source text and derived search representations are separate.
+Date: 2026-11-30. Scope: M1b shared catalogue plus M2 Quran ingestion/publication and readers. This documents the implemented subset of [PLAN.md](PLAN.md), not a replacement final schema. [001_catalog.sql](../internal/store/migrations/001_catalog.sql) is unchanged; [002_quran.sql](../internal/store/migrations/002_quran.sql) adds the Quran domain and scoped admission. All original source text and derived search representations are separate. Actual production artifacts remain awaiting human review.
 
 ## Package boundaries
 
 `cmd/salafipedia` installs signal handling and delegates to `internal/app`. `app` parses standard-library flags, resolves configuration and composes the store and website. `config` has no database side effects. `catalog` validates the embedded/local registry and defines deliberate public metadata and document views. `rights` defines independent fail-closed capability decisions. `store` owns locks, SQLite, SQL, migrations, fixture publication and permission-filtered reads. `search` owns conservative normalization, safe literal query compilation and query concurrency/deadlines. `citation` formats metadata-only references. `web` owns `net/http`, escaped templates and embedded local assets.
 
-Production packages never import `internal/qualification`. Its independent M1a tests remain regression evidence. The default registry is embedded by the small `sources` package so the executable remains usable outside the checkout. Development JSON is embedded under `internal/store/testdata`; no general corpus importer or future empty packages were created.
+Production packages never import `internal/qualification`. Its independent M1a tests remain regression evidence. The default registry is embedded by `sources`. `internal/quran` owns explicit Hafs keys, attributed metadata and reference recognition; `internal/ingest` owns bounded acquisition and validation evidence, with provider parsers under `internal/ingest/quran`. Persistence and transactional publication remain in `store`; ingestion does not depend on HTTP. `internal/ingest/ingesttest` constructs invented test structures and is imported only by tests. No future corpus packages were created.
 
 ## Implemented tables
 
@@ -35,19 +35,41 @@ Production packages never import `internal/qualification`. Its independent M1a t
 
 FTS5 also owns its internal shadow tables. `original_fts` indexes original candidates through the `indexed_originals` view, which contains only passages with projections. `normalized_fts` uses `search_projections` as external content. Neither FTS table determines publication permission. Index writes are explicit and transactional; no untrusted SQL or FTS triggers are executed. SQLite `STRICT` tables and checks reject invalid states and permission vocabulary. Composite foreign keys prevent document/release/edition/artifact revision mismatches.
 
-The current fixture publisher uses one original passage per version. The schema permits ordered passages; general multi-passage reader/citation formatting is deferred to a corpus milestone. The current reader selects ordinal zero. Fixtures supply stable artificial record locators, not invented religious references or print page numbers. Hashes use SHA-256 over the exact UTF-8 bytes of each stored original string, without newline or Unicode normalization. Artifact hashes cover the exact embedded JSON bytes.
+The M1b fixture publisher uses one original passage per version. M2 readers load all ordered passages; Quran verse fields use ordinal zero and note fields follow in original order. Fixtures supply artificial locators, never invented religious references or pages. Original hashes cover exact stored UTF-8 bytes without newline/Unicode normalization. Full acquired artifact hashes cover original file bytes, independently of decoded XML/CSV field hashes. The CSV parser preserves embedded CRLF deliberately; the standard library CSV reader would normalize it.
 
-Update/delete triggers protect document versions and original passages. Review records are append-only. There is no HTTP or CLI command for editing those bodies. Rights/release status can suppress content without altering original text. Physical purge, corpus import jobs, withdrawal ledgers and superseded-release browsing are deferred. The synthetic review label certifies engineering data only; it never represents a human scholarly review.
+## Quran migration 002
+
+| Table                       | Responsibility and constraints                                                |
+| --------------------------- | ----------------------------------------------------------------------------- |
+| `quran_numbering`           | Hafs keyspace identity, primary metadata URL and exact metadata SHA-256.      |
+| `quran_surahs`              | Explicit scheme/surah key, expected verse count and attributed names/type.    |
+| `quran_edition_conventions` | Independent edition role, numbering scheme, conventions and current checks.   |
+| `import_runs`               | Exact source/specification/registry/artifact/parser, state, report and hash.  |
+| `staged_quran`              | Private run/surah/ayah originals, source opening, notes, upstream ID, digest. |
+| `import_reviews`            | Append-only named exact-report review, UTC time and publication authority.    |
+| `release_admissions`        | Immutable release/run/review binding with production/synthetic separation.    |
+| `source_checks`             | Explicit last-known provider version, verification time and expiry.           |
+| `quran_verses`              | Immutable version/release/scheme/surah/ayah and original provider ID.         |
+| `quran_edition_links`       | Explicit translation/transliteration relationship to Arabic edition IDs.      |
+| `passage_roles`             | Original verse field versus ordered explanatory note.                         |
+| `quran_headers`             | Unnumbered original opening per release/surah and exact text SHA-256.         |
+| `quran_release_details`     | Immutable per-release notice, source front matter and conventions.            |
+
+Quran keys have uniqueness and per-surah upper-bound checks, composite numbering foreign keys and document/release ownership guards. An import validates all 114 surahs and 6,236 explicit keys independently before publication. Translation and transliteration never inherit another edition's source numbering through array position. Headings are separate original fields, not additional numbered ayat. Their update/delete guards and staged-release insert gate preserve source text. Source-specific record IDs survive promotion. Source/front-matter strings and their hashes remain available in private runs and release details.
+
+Edition IDs identify compatible logical editions; releases and source revisions identify exact provider versions/artifacts. Document IDs combine edition ID and explicit key. Version IDs add the immutable run identity; citation IDs identify that exact version. `quran_edition_links` records independently validated alignment relationships without merging text. Complete multi-edition pack acceptance still needs all three required editions and approvals.
+
+Update/delete triggers protect document versions, original passages and Quran headings. Review/admission records are append-only. There is no command for editing these bodies. Rights/release status can suppress content without altering originals. Physical purge and withdrawal ledgers remain deferred. M2 permits rights-qualified historical Quran release resolution without silently upgrading it. Synthetic review labels certify engineering data only.
 
 ## Publication and rights
 
 Fixture publication validates a fixed embedded dataset, requires an empty content database, then creates provenance, sources, independent source/edition grants, authors, works, editions, releases, documents, versions, original hashes, reviews, citations and allowed indexes in one transaction. It publishes releases, activates their pointers and records the development generation atomically. Any failure rolls back the entire transaction, including FTS writes and the development marker. The CLI requires both `--confirm-synthetic` and an explicit `--data-dir`. Reseeding an existing collection is rejected.
 
-`readable_versions` requires an enabled approved **synthetic** source, the development database marker, a currently active published release, synthetic review without a rejected review and affirmative storage/display grants at both source and edition level. Search also requires both indexing grants. Unknown decisions are never coerced to allow. All implemented reader, browse, snippet and citation routes use this boundary. Denied and missing records share a 404 response. There are no body export, print endpoint, administration or external content acquisition APIs.
+Migration 002 replaces the synthetic-only view with `permitted_versions`. Its shared gates require an enabled approved source, a published release, no rejected version review and affirmative source/edition storage and display. Existing M1b samples additionally require the development marker, `kind=synthetic` and synthetic review. Quran text instead requires a matching published run, exact report review, explicit publication authority, matching edition/source/release ownership and matching synthetic class. Production sources cannot enter development databases. QuranEnc additionally requires a current matching unexpired source check. `readable_versions` restricts this boundary to the active release for browsing/search; explicit historical readers use `permitted_versions` without replacing revisions. Search checks both index grants; copy/application print checks both export grants. Denied and missing reader identities return 404. There are no web administration/acquisition APIs.
 
-The synthetic-only gate is deliberate M1b containment, not the final admission engine. It must be reviewed when a later milestone implements exact real-edition qualification. A source cannot be admitted merely by flipping a manifest field; M1b rejects enabled production entries. IslamQA.info must remain link-only with six body denials. Private evidence is retained only in the database/registry; public DTOs exclude acquisition paths, evidence URLs, blockers, correspondence and credentials.
+A manifest cannot directly enable an edition. M2 only qualifies the exact Quran adapters for acquisition; publication requires the exact review/promotion workflow. IslamQA.info remains link-only with six body denials. Private evidence stays in the database/registry; public DTOs exclude acquisition paths, evidence URLs, correspondence and credentials. Provider notices, edition conventions and current check times are public reading metadata.
 
-The web source catalogue reports the validated startup registry plus explicit synthetic source metadata. It distinguishes desired coverage from locally admitted coverage. `sources list` and `sources verify` operate on the production registry without a database or network access. Metadata verification does not establish text integrity, upstream availability, complete coverage, rights or scholarly accuracy.
+The source catalogue intersects validated registry metadata with actual local readable counts/admission and separately labelled synthetic sources. CLI metadata commands do likewise when a database exists, otherwise they report registry candidates. They make no network request. Metadata verification does not establish scholarly accuracy; `sources check --online` is the separate explicit provider-version operation.
 
 ## Connections, migrations and maintenance
 
@@ -55,11 +77,11 @@ The reader has at most four pooled connections; the exclusive CLI writer has one
 
 Data directories must be real private directories, with database/sidecars private regular files. Rooted filesystem operations and no-follow lock creation protect the local boundary. Advisory `flock` locks are shared by readers for their whole lifetime and exclusive for maintenance. Lock waits honor `--timeout`. Do not bypass this protocol with other SQLite clients. Local filesystems are required; NFS/SMB are not qualified. No system installation or privileged operation is involved.
 
-Migration 001 and registry synchronization execute transactionally. The history must be exactly the known version/checksum; unrecognized, changed, newer and empty histories in nonempty databases fail closed. `serve` never runs migrations and checks the registry digest. Existing schema/registry changes need a stopped service and a closed-file, hash-verified backup first. Current code has one migration: repeated unchanged invocation is a no-op. Before adding migration 002, extend the ordered migration loader/history compatibility checks and keep the existing backup gate; do not edit applied migration 001.
+Numbered embedded migrations and registry synchronization execute in one transaction. Histories must be contiguous, ordered and checksummed; unrecognized, gapped, changed, newer and empty histories in nonempty databases fail closed. Fresh databases receive 001 then 002. Existing M1b databases receive only 002 after backup, preserving 001 exactly. `serve` never migrates and checks the registry digest. Repeating an unchanged invocation is a no-op. Changed registries conservatively disable production admission and rebuild eligible projections transactionally; renewed review is required before publication.
 
-Backup files are private `backups/pre-migrate-<UTC timestamp>.sqlite` with JSON format/schema/database-hash metadata. Before copying, WAL is successfully truncated and all DB connections closed. The copy is synced, re-read and hash checked. Permission/review records and exact registry snapshots live inside the database. There are no external corpus artifacts to copy in M1b. The fixture artifact is embedded in the application. Restore tests reopen a new private destination and verify originals, permissions, indexes and the original registry digest. This is not an online backup, physical purge or power-loss certification.
+Backup files are private `backups/pre-migrate-<UTC timestamp>.sqlite` with JSON format/application/applied-schema/database-hash metadata. Before copying, WAL is truncated and all DB connections closed. The database copy is synced, re-read and hash checked. M2 copies referenced permitted immutable artifacts into an adjoining `.sqlite.artifacts` directory and records their hashes/sizes. Permission/review records and exact registry snapshots live inside the database. Restore tests reopen a new private destination and verify original Quran hashes, artifacts, indexes and registry. [INGESTION.md](INGESTION.md) documents restoration. This is not an online backup, physical purge or power-loss certification.
 
-`verify` checks migration history, current external registry identity, SQLite integrity, foreign keys, original hashes, projection/normalizer agreement, registry snapshot hashes and FTS external-content integrity. It acquires the exclusive maintenance lock because FTS integrity commands use SQLite write syntax. The web readiness probe checks reachability and schema compatibility; liveness remains independent of DB availability. Startup performs read integrity checks; exclusive CLI verification performs the additional FTS integrity commands.
+`verify` checks migration history, current external registry identity, SQLite integrity, foreign keys, original hashes, projection/normalizer agreement, registry snapshot hashes and FTS external-content integrity. M2 additionally reconstructs each published Quran release's keyed record digest and cardinalities from original fields, verifies headings/report hashes and retained artifact bytes. It acquires the exclusive lock because FTS integrity commands use write syntax. Startup performs read integrity checks; CLI verification performs additional FTS integrity commands. Readiness checks DB reachability/schema; liveness remains independent.
 
 ## Search and citation behavior
 
@@ -67,24 +89,26 @@ Tokenizer: `unicode61 remove_diacritics 0 categories 'L* N* Co Mn Mc Me'`. The p
 
 Normalized search quotes each literal whitespace-delimited term and joins with application-owned AND operators. Exact mode quotes one entire phrase and postfilters with a case/space/punctuation-sensitive original substring check. Quotes and FTS operators supplied by a reader never become syntax. Limits: 256 runes, sixteen normalized terms, four simultaneous searches, configured timeout and twenty results per page. Ordering is document ID. Cursors bind query/mode and catalogue generation, rejecting stale or cross-query cursors. This deliberately avoids inventing a ranking model before real-corpus experiments.
 
-The fixture aliases demonstrate spelling variants and ambiguity, not a production scholar-identity resolver. All returned excerpts are contiguous original prefixes; there is no normalized display or generated highlighting. Citations use recorded author/work/edition/translator/source/locator/document/version fields and the configured canonical origin. No Host or forwarded header contributes an absolute URL. Copying emits metadata only; no passage export is enabled. Unknown fields stay unknown. The resolver and historical-version route apply the same current rights/release checks as the reader.
+Fixture aliases demonstrate spelling variants and ambiguity, not a scholar-identity resolver. Excerpts are original prefixes without generated highlighting. M2 recognizes exact verified Quran references first, applies corpus/edition filters and labels note matches separately. Cursors also bind those filters. Citations use actual metadata and the configured canonical origin. No Host or forwarded header contributes an absolute URL. Quran text-copy/print requires export permission and includes all notes/notices; other citations remain metadata only. Unknown fields stay unknown. Historical routes apply current rights and provider conditions.
 
 ## Deviations and deferred plan elements
 
-These are scope reductions within M1b, not changes to the approved architecture or content policy:
+M2 retains the approved architecture and content policy with these explicit scope choices:
 
-- One numbered production migration is implemented, rather than a general migration framework. Future migrations must extend the explicit ordered loader and preserve hashes/backups.
+- A small ordered migration loader replaces the M1b one-version runner; no framework was added.
 - Registry snapshots are retained inside SQLite so M1b backups include exact private source provenance without a second configuration store.
-- CLI metadata verification is offline and returns blocked-admission exit 3 for current candidates. It does not claim a remote source/edition audit.
-- Only synthetic releases can enter readers. Real admission, source revocation/purge commands, corpus-specific models, import runs/jobs, translation mappings, real contributor evidence, topics and dossiers remain deferred.
+- CLI metadata verification is offline; explicit fixed-provider version checks are separate.
+- Quran admission is scoped to individually qualified sources and exact reports. Later corpus models, revocation/purge commands, withdrawal ledgers, topics and dossiers remain deferred.
 - Deterministic ID ordering replaces the proposed future multi-tier relevance ranking. Generation-bound pagination is retained; match-prefix snippets are original text without highlighting.
-- Only current active versions resolve; preservation of immutable history does not imply unrestricted historical display.
+- Historical Quran releases resolve only when current rights and provider conditions still allow them. QuranEnc's latest-version condition can block older citations.
+- Independent partial Quran availability is labelled accurately; complete three-edition pack acceptance is not claimed. A separate pack-activation object is deferred while required transliteration/review is unavailable.
+- A 24-hour QuranEnc version-check window conservatively enforces updates without startup traffic, limiting extended offline English reading. This application policy needs owner review; the provider does not specify that interval.
 - No `.env` loader, font download, external CSS library, authentication, deployment services or optional empty packages were added.
 - Native FreeBSD execution and browser visual/accessibility acceptance remain open separately from successful Linux HTTP tests and four cross-builds.
 
 ## Native FreeBSD acceptance
 
-Run these commands on an actual FreeBSD host, using an unprivileged account, a private local disk and Go 1.27.4 already made available by the owner. No remote access or installation is implied. Check out the exact reviewed M1b files, then run the database procedure in [QUALIFICATION.md](QUALIFICATION.md#native-freebsd-instructions) and the application checks below. Native FreeBSD/amd64 and FreeBSD/arm64 require separate execution records.
+Run these commands on an actual FreeBSD host, using an unprivileged account, a private local disk and Go 1.27.4 already made available by the owner. No remote access or installation is implied. Use the exact reviewed M2 files, then run the database procedure in [QUALIFICATION.md](QUALIFICATION.md#native-freebsd-instructions) and the application checks below. Native FreeBSD/amd64 and FreeBSD/arm64 need separate execution records. The full Go suite includes M2 synthetic Quran import/promotion/read/search/rollback tests.
 
 ```sh
 uname -srm
@@ -100,8 +124,8 @@ sha256 /tmp/salafipedia
 freebsd_data=$(mktemp -d /tmp/salafipedia-native.XXXXXX)
 /tmp/salafipedia migrate --data-dir "$freebsd_data" --timeout 10s
 /tmp/salafipedia verify --data-dir "$freebsd_data" --timeout 10s
-/tmp/salafipedia sources list --json
-/tmp/salafipedia sources verify --source islamqa-info-links --json
+/tmp/salafipedia sources list --data-dir "$freebsd_data" --json
+/tmp/salafipedia sources verify --data-dir "$freebsd_data" --source islamqa-info-links --json
 # The preceding command must return 3: metadata is valid, body admission blocked.
 /tmp/salafipedia dev fixtures --data-dir "$freebsd_data" --confirm-synthetic --timeout 10s
 /tmp/salafipedia verify --data-dir "$freebsd_data" --timeout 10s
@@ -116,6 +140,10 @@ With the server ready, use a browser at that address or, if curl is already avai
 curl -fsS http://127.0.0.1:18080/healthz
 curl -fsS http://127.0.0.1:18080/readyz
 curl -fsS http://127.0.0.1:18080/sources
+curl -fsS http://127.0.0.1:18080/quran
+curl -fsS http://127.0.0.1:18080/quran/2/255
+curl -sS -o /dev/null -w '%{http_code}\n' --get --data-urlencode 'q=٢:٢٥٥' http://127.0.0.1:18080/search
+# Expect a 303 reference redirect; no Quran body is admitted in this development DB.
 curl -fsS http://127.0.0.1:18080/documents/synthetic-arabic
 curl -fsS --get --data-urlencode 'q=مكتبة' http://127.0.0.1:18080/search
 curl -fsS --get --data-urlencode 'q=quiet reading room' \

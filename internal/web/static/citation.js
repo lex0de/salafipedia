@@ -19,3 +19,20 @@ if (citationButton && citationText && citationStatus) {
 		}
 	});
 }
+for (const button of document.querySelectorAll('.copy-field')) {
+	const text = document.getElementById(button.dataset.copy);
+	const status = button.nextElementSibling;
+	if (!text || !status) continue;
+	button.hidden = false;
+	button.addEventListener('click', async () => {
+		try {
+			if (!navigator.clipboard) throw new Error('Clipboard unavailable');
+			await navigator.clipboard.writeText(text.value);
+			status.textContent = 'Copied.';
+		} catch {
+			text.focus();
+			text.select();
+			status.textContent = 'Selected. Use your copy shortcut.';
+		}
+	});
+}

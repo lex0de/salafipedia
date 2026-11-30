@@ -1,6 +1,6 @@
 # Salafipedia content policy
 
-Date: 2026-11-30. Status: **approved by the owner**. Initial project use is noncommercial. This policy defines admission and presentation criteria; it does not approve a scholar, dataset, edition or full-text import. M1b is authorized using the Linux-qualified architecture, with native FreeBSD acceptance still open. Later milestones require subsequent approval. Read with [PLAN.md](PLAN.md), the evidence in [SOURCES.md](SOURCES.md) and [PROGRESS.md](PROGRESS.md).
+Date: 2026-11-30. Status: **approved by the owner**. Initial project use is noncommercial. This policy defines admission and presentation criteria; it does not itself approve a scholar, dataset or edition. M2 and its specifically required permission-qualified Quran acquisition are authorized using the Linux architecture. Each exact artifact still requires actual editorial review and explicit publication authority. Native FreeBSD acceptance stays open; later milestones need subsequent approval. Read with [PLAN.md](PLAN.md), [SOURCES.md](SOURCES.md), [INGESTION.md](INGESTION.md) and [PROGRESS.md](PROGRESS.md).
 
 ## Contents
 

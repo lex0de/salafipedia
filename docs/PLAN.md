@@ -1,6 +1,6 @@
 # Salafipedia development plan
 
-Date: 2026-11-30. Status: **proposed, awaiting owner approval**. This document authorizes no application implementation, bulk acquisition or deployment. Source findings are in [SOURCES.md](SOURCES.md); the proposed editorial and admission rules are in [CONTENT_POLICY.md](CONTENT_POLICY.md).
+Date: 2026-11-30. Status: **architecture, database model, content policy, selection criteria and roadmap approved by the owner**. Implementation authorization is limited to M0 and M1a. Initial project use is noncommercial. M1b, full application work, bulk acquisition, deployment, commits and pushes require subsequent approval. Source admission remains edition-specific. Source findings are in [SOURCES.md](SOURCES.md); current execution state is in [PROGRESS.md](PROGRESS.md).
 
 ## Contents
 
@@ -548,7 +548,7 @@ Measure peak resident memory, allocations, import wall time/records per second, 
 
 ## Implementation milestones
 
-No milestone starts until the owner approves the plan. Each milestone is a sequence of small file-by-file changes with review opportunities. A schema, dependency or source-policy departure returns to review. Qualitative scope indicates complexity, not invented dates or effort estimates.
+The owner has approved the roadmap and authorized M0 and M1a only. Each milestone is a sequence of small file-by-file changes with review opportunities. A schema, dependency or source-policy departure returns to review. Qualitative scope indicates complexity, not invented dates or effort estimates.
 
 | Milestone                      | Dependencies and proposed files                                                                                                                              | Acceptance and review gate                                                                                                                                                                                     | Scope                                             |
 | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
@@ -566,12 +566,11 @@ Corpus clearance can proceed independently after M0, but each implementation mil
 
 ## Owner decisions and next step
 
-Before implementation, review these concrete proposals:
+Approval record: the owner accepted the architecture, database model, content policy, source selection criteria, versioned registry, citation model, transactional publication approach and roadmap on 2026-11-30. The initial project is noncommercial. No source was thereby admitted. Remaining decisions are:
 
-1. Approve the Go/SQLite/server-rendered architecture and the proposed native qualification targets. Confirm access to a native FreeBSD test host later; no remote access is authorized now.
-2. Approve the identity/version/schema model and atomic publication approach, including historical citations and explicit import review/promotion.
-3. Approve the initial scholar/topic registry and who can review attributions, bilingual text, grades and dossiers. The named scholars in the brief remain candidates, not automatic imports.
-4. Choose the exact source/edition shortlist, a qualified transliteration route, and noncommercial versus broader deployment scope. Accept or resolve provider update obligations before public display.
-5. Decide whether to pursue Sunnah.com access and any IslamQA full-text permission. Outreach, credentials and full-text acquisition require separate authorization; the plan does not send requests.
+1. Provide a separately authorized native FreeBSD qualification environment or run the documented tests there. No remote access is authorized now.
+2. Name reviewers for attributions, bilingual text, transliteration, grades and dossiers. The named scholars remain work-specific candidates, not automatic imports.
+3. Resolve edition-specific rights, human-reviewed transliteration and provider update obligations before public display. Noncommercial use alone does not clear these gates.
+4. Decide whether to pursue Sunnah.com access and any IslamQA full-text permission. Outreach, credentials and full-text acquisition require separate authorization.
 
-Recommended next step after approval: M0 source/fixture qualification followed by M1a's synthetic-data portability experiment. Do not begin the application scaffold or content ingestion during this planning task. Planning checks are document/link/structure checks only; no application correctness, FreeBSD support or performance result is claimed.
+Authorized work: M0 candidate qualification and M1a synthetic-data SQLite experiments. See [PROGRESS.md](PROGRESS.md) and [QUALIFICATION.md](QUALIFICATION.md) for actual results and open gates. Stop before M1b; no application scaffold or bulk content import is authorized.

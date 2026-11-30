@@ -1,0 +1,21 @@
+{
+	"fixture_only": true,
+	"description": "Artificial language and identity examples, not religious quotations, translations, rulings or scholarly assertions.",
+	"records": [
+		{"id": 1, "original": "اختبار البِدْعَة في مكتبة تجريبية", "aliases": ["Bidah", "Bid'ah", "Bidʿah", "بدعة"]},
+		{"id": 2, "original": "اختبار البحث العربي المتعدد الكلمات", "aliases": []},
+		{"id": 3, "original": "Synthetic English phrase: wiping over socks. No ruling is asserted.", "aliases": []},
+		{"id": 4, "original": "Synthetic label: Tawḥīd", "aliases": ["Tawhid", "Tawheed", "Tawḥīd", "توحيد"]},
+		{"id": 5, "original": "Synthetic label: ʿAqīdah", "aliases": ["Aqidah", "Aqeedah", "ʿAqīdah", "عقيدة"]},
+		{"id": 6, "original": "Synthetic label: Manhaj", "aliases": ["Manhaj", "منهج"]},
+		{"id": 7, "original": "Synthetic identity label: Ibn Taymiyyah", "aliases": ["Ibn Taymiyyah", "Ibn Taymiyya", "ابن تيمية"]},
+		{"id": 8, "original": "Synthetic identity label: Ibn al-Qayyim", "aliases": ["Ibn al-Qayyim", "Ibn Qayyim al-Jawziyyah", "ابن قيم الجوزية"]},
+		{"id": 9, "original": "اختبار تـطـويـل ورمز ۖ تجريبي", "aliases": []},
+		{"id": 10, "original": "اختبار أَلَم آثار إيمان ووصل ٱسم", "aliases": []},
+		{"id": 11, "original": "اختبار علم رحمة على", "aliases": []},
+		{"id": 12, "original": "اختبار الم رحمه علي", "aliases": []},
+		{"id": 13, "original": "Synthetic reference digits ٢:٢٥٥ and ۲:۲۵۵", "aliases": []},
+		{"id": 14, "original": "Synthetic apostrophes Bid’ah and Bidʼah and Bid‘ah", "aliases": []},
+		{"id": 15, "original": "Synthetic Unicode café café \"quoted\" عَرَبِيّ\u200f", "aliases": []}
+	]
+}

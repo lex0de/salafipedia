@@ -1,6 +1,6 @@
 # Salafipedia source audit
 
-Research date: 2026-11-30. Status: proposed for owner review. Read with [PLAN.md](PLAN.md) and [CONTENT_POLICY.md](CONTENT_POLICY.md).
+Research date: 2026-11-30. Status: **source selection criteria and qualification process approved; individual source admission pending**. The owner authorized M0 investigation, the initial versioned registry and synthetic-data M1a work. Initial use is noncommercial. No source becomes approved through architecture approval. Read with [PLAN.md](PLAN.md), [CONTENT_POLICY.md](CONTENT_POLICY.md) and [PROGRESS.md](PROGRESS.md).
 
 ## Contents
 
@@ -15,6 +15,7 @@ Research date: 2026-11-30. Status: proposed for owner review. Read with [PLAN.md
 - [Permission decisions](#permission-decisions)
 - [Versioned manifest proposal](#versioned-manifest-proposal)
 - [Import qualification and outstanding work](#import-qualification-and-outstanding-work)
+- [M0 qualification record](#m0-qualification-record)
 
 ## Evidence and status rules
 
@@ -350,6 +351,30 @@ Each approved import adds immutable artifact and import-run records, retrieval t
 4. Resolve every blocking field: translator, publisher, edition, page/verse/report locators, missing material and rights. Preserve genuine unknowns; exclude an item if its citation would mislead.
 5. Run the native Go dry-run and integrity checks defined in [PLAN.md](PLAN.md). Produce a record-level diff for updates; obtain editorial acceptance before promotion.
 
-Immediate owner decisions are the source/edition shortlist, human-reviewed transliteration path, commercial versus noncommercial deployment scope, update obligations and who can approve texts/dossiers. Immediate external dependencies are Sunnah.com access/rights, Hisn edition metadata, and any desired IslamQA full-text permission. None blocks planning or a later approved synthetic-data scaffold; each blocks claims that the affected corpus is complete.
+The owner has approved the selection criteria and initial noncommercial use. Remaining admission decisions are the exact edition shortlist, human-reviewed transliteration path, update obligations and named reviewers. External dependencies are Sunnah.com access/rights, Hisn edition metadata, and any desired IslamQA full-text permission. None blocks the authorized synthetic-data experiments; each blocks claims that the affected corpus is complete.
 
-Audit limitations: some sites were rate-limited, challenged, JavaScript-only or unavailable; these are recorded above, not bypassed. No Go import, FTS5 execution, native FreeBSD run, corpus integrity suite or performance benchmark was performed. After plan approval, start with M0 source/fixture qualification and the M1 database portability experiment, before enabling any full-text source.
+Planning audit limitations: some sites were rate-limited, challenged, JavaScript-only or unavailable; these were recorded, not bypassed. The initial planning audit ran no Go import, FTS5 experiment, native FreeBSD run, corpus integrity suite or performance benchmark. Subsequent synthetic M1a results are recorded separately in [QUALIFICATION.md](QUALIFICATION.md); no corpus integrity or scholarly accuracy certification follows from them.
+
+## M0 qualification record
+
+The initial [versioned registry](../sources/manifest.json) records 36 candidate entries and remains disabled for body ingestion/network acquisition. Its source statuses are separate from the owner's architecture approval. The two priority hadith provider entries carry independent candidate Arabic/English edition IDs for each of the six collections. No report-number equivalence or common grading authority is inferred. The registry's `complete: false` and null observed counts mean that no complete corpus has been validated.
+
+Fresh checks on 2026-11-30 confirmed QuranEnc's Hilali-Khan API version 1.1.3 and translators, and unchanged inspected Git revisions for fawazahmed0, risan, uthumany and OpenITI. Sunnah.com's developers page still describes a checked subset, key-required access and an unavailable offline dump. No key request, publisher outreach or complete-edition acquisition was performed. Synthetic SQLite qualification results are separate and recorded in [QUALIFICATION.md](QUALIFICATION.md).
+
+### Additional transliteration leads
+
+[Understand Quran Academy's three-page introduction](https://download.understandquran.com/fileadmin/user_upload/vocabulary/transliteration/Introduction%20and%20Transliteration%20Table.pdf), dated 2006-01-19, identifies a word/syllable transliteration compilation. It names Abul Bashar, Tareq Maghrabi, Naseer Imtiaz, Mrs. and Mr. Waseem A. Khan, and Abdulazeez Abdulraheem as compilers, credits AbdulGhafoor Parekh and Aisha Fozia with text contributions, and Samah Abdulazeez with a final check. It describes adapting references including Eliyasee. This supplies human provenance absent from the Tanzil catalogue, but is not independent certification. Its word boxes must be read in right-to-left order while Latin text inside each box reads left-to-right, making naive PDF extraction unsafe.
+
+Status: `conditional` as a lead only. No complete parts were acquired; exact underlying Arabic edition, all 6,236 keyed verses, independent accuracy review and reuse permissions remain unverified. Attempted resources/terms URLs were unavailable. Seek a permission-backed publisher text export before considering reviewed conversion. No artificial reconstruction or automatic box rearrangement is authorized.
+
+[Darussalam US's catalogue entry](https://darussalamus.com/collections/quran-english-transliteration/products/9788190583299) identifies Roman-script transliteration by M. A. H. Eliyasee in a 2014 Saeed International edition, ISBN 9788190583299. This is an edition-identifiable acquisition lead, not evidence of a licensed machine-readable export or independent accuracy review. Status: `unknown`. Verify title-page/copyright evidence, rights and transliteration conventions; the associated Yusuf Ali translation is not a substitute for Hilali-Khan. Do not assign this author's identity to Tanzil's unnamed transliteration without evidence.
+
+### Hisn edition identities
+
+The official catalogue now provides two separately identified leads: [item 2846907](https://islamhouse.com/en/books/2846907/) lists al-Qahtani's Hisn with the Two Holy Mosques message service as publisher and a 2.21 MB PDF attachment; [item 39062](https://islamhouse.com/en/books/39062/) is an older Fortification of the Muslim item dated 2007-07-05. Neither attachment was acquired. Translator identity, complete references/repetitions, Arabic/transliteration inclusion and attachment-specific rights remain unresolved. One attachment date is rendered `2026-16-11`; preserve that source uncertainty rather than guessing its interpretation. Do not merge these items because their work titles refer to Hisn.
+
+### Literature and link-only policy
+
+Noncommercial use is now approved for the project, so selected OpenITI versions can proceed to individual edition qualification under their applicable conditions. The registry names Wasitiyyah JK000359 and Majmu al-Fatawa Shamela0007289 separately, retaining the removed-paratext and placeholder-metadata blockers. This does not approve all OpenITI/Shamela works. IslamHouse attachments and official scholar sites still need exact publisher/translator/edition and rights evidence.
+
+IslamQA.info's registry entry explicitly denies body fetch, storage, indexing, display, export and redistribution; it permits only the separately reviewed factual-link policy described above. Scraped derivatives remain rejected. This encodes the approved policy in M0 metadata; no web catalogue or importer exists at M1a. All production source admission gates remain open, without blocking synthetic infrastructure development.

@@ -1,6 +1,6 @@
 # Salafipedia content policy
 
-Date: 2026-11-30. Status: **proposed for owner approval**. This policy defines admission and presentation criteria; it does not approve a scholar, dataset, edition or full-text import. Read with [PLAN.md](PLAN.md) and the evidence in [SOURCES.md](SOURCES.md).
+Date: 2026-11-30. Status: **approved by the owner**. Initial project use is noncommercial. This policy defines admission and presentation criteria; it does not approve a scholar, dataset, edition or full-text import. M0 and M1a are authorized; later milestones require subsequent approval. Read with [PLAN.md](PLAN.md), the evidence in [SOURCES.md](SOURCES.md) and [PROGRESS.md](PROGRESS.md).
 
 ## Contents
 
@@ -16,7 +16,7 @@ Date: 2026-11-30. Status: **proposed for owner approval**. This policy defines a
 - [Review, corrections and withdrawal](#review-corrections-and-withdrawal)
 - [Search and reader presentation](#search-and-reader-presentation)
 - [Admission checklist](#admission-checklist)
-- [Decisions awaiting approval](#decisions-awaiting-approval)
+- [Remaining admission decisions](#remaining-admission-decisions)
 
 ## Purpose and editorial scope
 
@@ -42,7 +42,7 @@ One person may hold several roles, but the review record must identify which che
 
 Automation may verify structural invariants, compute hashes, find discrepancies and propose catalogue matches. It may not approve scholarly reliability, decide authenticity, silently correct original text or sign a human review. Every publication decision identifies an actual owner/reviewer and the exact artifact/version accepted.
 
-This planning exercise authorizes research and the three documents only. It does not authorize contacting websites, requesting API keys, communicating with scholars/publishers, scraping corpora or implementing the application. Later source approval must distinguish rights-holder permission from the owner's editorial decision.
+The owner has authorized M0 source qualification, a versioned candidate registry and M1a synthetic-data Go/SQLite experiments. This does not authorize outreach, API-key requests, bulk corpus acquisition, M1b, deployment, commits or pushes. Later source approval must distinguish rights-holder permission from the owner's editorial decision.
 
 ## Scholar and source registry
 
@@ -217,8 +217,8 @@ Before publication, retain affirmative evidence for each applicable item:
 8. **Operations:** dry-run/diff reviewed, promotion atomic, reimport idempotent, withdrawal/restore tested and applicable update obligations accepted.
 9. **Decision:** actual reviewer/owner/date and exact accepted version are recorded. Any unmet mandatory item keeps the release unpublished or explicitly outside the completed scope.
 
-## Decisions awaiting approval
+## Remaining admission decisions
 
-Approve this policy, the work-specific registry criteria, initial topic labels, reviewer roles and the first exact edition shortlist. Resolve the Latin transliteration review/rights gap and intended commercial/noncommercial scope. Decide how the operator will meet provider update obligations and whether to pursue permission/access requests separately.
+The owner approved this policy, the proposed registry criteria and initial noncommercial use. Name actual reviewers, approve exact editions and final topic labels, resolve the Latin transliteration review/rights gap, and decide how the operator will meet provider update obligations. Permission/access requests need separate authorization.
 
-No candidate is admitted by these documents. No corpus has been certified complete, and no scholarly or religious authority is claimed by the software or this planning audit. Application work begins only after the owner reviews and approves the plan.
+No candidate is admitted by architecture/policy approval. No corpus has been certified complete, and no scholarly or religious authority is claimed by the software or this audit. Stop after the authorized M0/M1a checkpoint before beginning M1b.

@@ -1,0 +1,2949 @@
+{
+	"schema_version": 1,
+	"registry_revision": 1,
+	"reviewed_at": "2026-11-30",
+	"project_use": "noncommercial",
+	"scope": "M0 candidate metadata only; no corpus admitted",
+	"default_policy": {
+		"unknown_permissions": "deny",
+		"body_ingestion_enabled": false,
+		"network_acquisition_enabled": false,
+		"hadith_identity_policy": "Keep Arabic and English edition IDs and original numbering separate; link only through reviewed crosswalks.",
+		"grade_assertion_policy": "Retain each named scholar/source assertion with exact wording, source work, edition and reference; missing is unknown, not sahih.",
+		"admission_requires": [
+			"exact artifact and SHA-256",
+			"rights for each intended operation",
+			"edition/corpus validation",
+			"named qualified editorial review",
+			"explicit owner admission"
+		],
+		"application_code_license": "ISC; not applied to third-party content"
+	},
+	"sources": [
+		{
+			"source_id": "tanzil-uthmani-hafs",
+			"title": "Tanzil Uthmani Hafs",
+			"kind": "quran-arabic",
+			"provider": "Tanzil Project",
+			"original_publisher": null,
+			"authors": [],
+			"translators": [],
+			"languages": [
+				"ar"
+			],
+			"formats": [
+				"txt",
+				"xml"
+			],
+			"canonical_url": "https://tanzil.net/download/",
+			"status": "conditional",
+			"enabled": false,
+			"upstream": {
+				"version": "1.1",
+				"commit": null,
+				"revision_kind": "published-release"
+			},
+			"editions": [
+				{
+					"edition_id": "tanzil-uthmani-hafs-1.1",
+					"title": "Uthmani Hafs",
+					"language": "ar",
+					"edition_statement": null,
+					"authors": [],
+					"translators": [],
+					"publisher": null,
+					"numbering_scheme": "Hafs 6236 numbered ayat",
+					"human_review_status": "unverified",
+					"reading": "Hafs"
+				}
+			],
+			"acquisition": {
+				"method": "official-download-after-admission",
+				"network_enabled": false,
+				"artifact_url": null,
+				"artifact_sha256": null,
+				"parser_version": null
+			},
+			"rights": {
+				"license": "CC-BY-3.0 with additional verbatim conditions",
+				"terms_url": "https://tanzil.net/docs/Text_License",
+				"evidence_urls": [
+					"https://tanzil.net/docs/Text_License"
+				],
+				"permissions": {
+					"fetch": "allow",
+					"store": "allow",
+					"index": "unknown",
+					"display": "allow",
+					"export": "allow",
+					"redistribute": "allow"
+				},
+				"conditions": [
+					"verbatim-original",
+					"Tanzil credit/link/notice",
+					"internal projection review",
+					"no normalized text export"
+				],
+				"attribution": "Retain exact provider, author, translator, publisher, edition and version notices where applicable."
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-11-30",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "114 surahs; Uthmani Hafs Arabic",
+				"expected_records": 6236,
+				"claimed_records": null,
+				"observed_records": null,
+				"complete": false
+			},
+			"blockers": [
+				"Exact artifact, checksum and text review pending",
+				"Full verse-key and basmalah validation pending",
+				"Confirm search-projection use within verbatim conditions"
+			]
+		},
+		{
+			"source_id": "quranenc-hilali-khan",
+			"title": "QuranEnc Hilali-Khan meanings",
+			"kind": "quran-translation",
+			"provider": "QuranEnc",
+			"original_publisher": null,
+			"authors": [],
+			"translators": [
+				"Taqi-ud-Din al-Hilali",
+				"Muhammad Muhsin Khan"
+			],
+			"languages": [
+				"en"
+			],
+			"formats": [
+				"csv",
+				"xml",
+				"json",
+				"sqlite"
+			],
+			"canonical_url": "https://quranenc.com/en/browse/english_hilali_khan",
+			"status": "conditional",
+			"enabled": false,
+			"upstream": {
+				"version": "1.1.3",
+				"commit": null,
+				"revision_kind": "API-edition-version",
+				"last_update": 1793779302
+			},
+			"editions": [
+				{
+					"edition_id": "quranenc-english-hilali-khan-1.1.3",
+					"title": "Hilali-Khan translation of meanings",
+					"language": "en",
+					"edition_statement": null,
+					"authors": [],
+					"translators": [
+						"Taqi-ud-Din al-Hilali",
+						"Muhammad Muhsin Khan"
+					],
+					"publisher": null,
+					"numbering_scheme": "surah/ayah; full key validation pending",
+					"human_review_status": "unverified"
+				}
+			],
+			"acquisition": {
+				"method": "official-versioned-csv-or-surah-api-after-admission",
+				"network_enabled": false,
+				"artifact_url": "https://quranenc.com/downloads/csv/english_hilali_khan_v1.1.3-csv.1.csv",
+				"artifact_sha256": null,
+				"parser_version": null
+			},
+			"rights": {
+				"license": "QuranEnc platform conditions",
+				"terms_url": "https://quranenc.com/en/browse/english_hilali_khan",
+				"evidence_urls": [
+					"https://quranenc.com/en/browse/english_hilali_khan"
+				],
+				"permissions": {
+					"fetch": "unknown",
+					"store": "unknown",
+					"index": "unknown",
+					"display": "unknown",
+					"export": "unknown",
+					"redistribute": "unknown"
+				},
+				"conditions": [
+					"unchanged text and explanatory material",
+					"publisher/source/version credit",
+					"retain metadata",
+					"required updates",
+					"no inappropriate adjacent advertising"
+				],
+				"attribution": "Retain exact provider, author, translator, publisher, edition and version notices where applicable."
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-11-30",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "114 surahs; all meanings, brackets and footnotes",
+				"expected_records": 6236,
+				"claimed_records": null,
+				"observed_records": null,
+				"complete": false
+			},
+			"blockers": [
+				"Publisher and exact edition statement need verification",
+				"All explanatory material/footnotes must be compared",
+				"Artifact hash, coverage and key validation pending",
+				"Offline update obligations need an operational acceptance decision"
+			]
+		},
+		{
+			"source_id": "tanzil-latin-transliteration",
+			"title": "Tanzil listed Latin transliteration",
+			"kind": "quran-transliteration",
+			"provider": "Tanzil Project",
+			"original_publisher": null,
+			"authors": [],
+			"translators": [],
+			"languages": [
+				"ar-Latn"
+			],
+			"formats": [
+				"txt",
+				"xml"
+			],
+			"canonical_url": "https://tanzil.net/trans/",
+			"status": "unknown",
+			"enabled": false,
+			"upstream": {
+				"version": null,
+				"commit": null,
+				"revision_kind": "unversioned"
+			},
+			"editions": [
+				{
+					"edition_id": "tanzil-en-transliteration-candidate",
+					"title": "English Transliteration catalogue entry",
+					"language": "ar-Latn",
+					"edition_statement": null,
+					"authors": [],
+					"translators": [],
+					"publisher": null,
+					"numbering_scheme": null,
+					"human_review_status": "unverified"
+				}
+			],
+			"acquisition": {
+				"method": "discovery-only",
+				"network_enabled": false,
+				"artifact_url": null,
+				"artifact_sha256": null,
+				"parser_version": null
+			},
+			"rights": {
+				"license": "Separate noncommercial translation catalogue terms",
+				"terms_url": "https://tanzil.net/trans/",
+				"evidence_urls": [
+					"https://tanzil.net/trans/"
+				],
+				"permissions": {
+					"fetch": "unknown",
+					"store": "unknown",
+					"index": "unknown",
+					"display": "unknown",
+					"export": "unknown",
+					"redistribute": "unknown"
+				},
+				"conditions": [
+					"not covered by Tanzil Arabic text grant",
+					"do not redistribute translation catalogue"
+				],
+				"attribution": "Retain exact provider, author, translator, publisher, edition and version notices where applicable."
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-11-30",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "Complete human-reviewed Latin transliteration",
+				"expected_records": 6236,
+				"claimed_records": null,
+				"observed_records": null,
+				"complete": false
+			},
+			"blockers": [
+				"Catalogue does not name the transliterator",
+				"Exact underlying edition and independent review unresolved",
+				"Specific storage/index/display/export permissions unresolved"
+			]
+		},
+		{
+			"source_id": "understandquran-transliteration",
+			"title": "Understand Quran word/syllable transliteration",
+			"kind": "quran-transliteration",
+			"provider": "Understand Quran Academy",
+			"original_publisher": null,
+			"authors": [
+				"Abul Bashar",
+				"Tareq Maghrabi",
+				"Naseer Imtiaz",
+				"Mrs. and Mr. Waseem A. Khan",
+				"Abdulazeez Abdulraheem"
+			],
+			"translators": [],
+			"languages": [
+				"ar",
+				"ar-Latn"
+			],
+			"formats": [
+				"pdf"
+			],
+			"canonical_url": "https://download.understandquran.com/fileadmin/user_upload/vocabulary/transliteration/Introduction%20and%20Transliteration%20Table.pdf",
+			"status": "conditional",
+			"enabled": false,
+			"upstream": {
+				"version": "preface dated 2006-01-19",
+				"commit": null,
+				"revision_kind": "publisher-preface"
+			},
+			"editions": [
+				{
+					"edition_id": "understandquran-transliteration-2006-candidate",
+					"title": "Word-for-word and syllable-for-syllable transliteration",
+					"language": "ar-Latn",
+					"edition_statement": null,
+					"authors": [],
+					"translators": [],
+					"publisher": null,
+					"numbering_scheme": null,
+					"human_review_status": "Publisher preface credits Samah Abdulazeez with final checking; independent qualification pending",
+					"contributors": [
+						{
+							"name": "AbdulGhafoor Parekh",
+							"role": "transliteration text contributor"
+						},
+						{
+							"name": "Aisha Fozia",
+							"role": "transliteration text contributor"
+						},
+						{
+							"name": "Samah Abdulazeez",
+							"role": "final check as stated by publisher"
+						}
+					]
+				}
+			],
+			"acquisition": {
+				"method": "publisher-text-export-preferred; PDF conversion deferred",
+				"network_enabled": false,
+				"artifact_url": null,
+				"artifact_sha256": null,
+				"parser_version": null
+			},
+			"rights": {
+				"license": null,
+				"terms_url": "https://understandquran.com/",
+				"evidence_urls": [
+					"https://understandquran.com/"
+				],
+				"permissions": {
+					"fetch": "unknown",
+					"store": "unknown",
+					"index": "unknown",
+					"display": "unknown",
+					"export": "unknown",
+					"redistribute": "unknown"
+				},
+				"conditions": [
+					"no reuse grant verified"
+				],
+				"attribution": "Retain exact provider, author, translator, publisher, edition and version notices where applicable."
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-11-30",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "Complete Latin transliteration, if all parts qualify",
+				"expected_records": 6236,
+				"claimed_records": null,
+				"observed_records": null,
+				"complete": false
+			},
+			"blockers": [
+				"Inspected only three-page introduction/table, not complete edition",
+				"Underlying references include Eliyasee with stated changes; exact Arabic edition unverified",
+				"No bulk-text/index/display/export grant established",
+				"Word boxes run right-to-left; extraction/reassembly and full alignment require qualified review"
+			]
+		},
+		{
+			"source_id": "eliyasee-publisher-edition",
+			"title": "M. A. H. Eliyasee publisher edition lead",
+			"kind": "quran-transliteration",
+			"provider": "Darussalam US catalogue",
+			"original_publisher": "Saeed International, as catalogued",
+			"authors": [
+				"M. A. H. Eliyasee"
+			],
+			"translators": [],
+			"languages": [
+				"ar-Latn"
+			],
+			"formats": [
+				"print"
+			],
+			"canonical_url": "https://darussalamus.com/collections/quran-english-transliteration/products/9788190583299",
+			"status": "unknown",
+			"enabled": false,
+			"upstream": {
+				"version": "2014; ISBN 9788190583299 as catalogued",
+				"commit": null,
+				"revision_kind": "catalogue-edition"
+			},
+			"editions": [
+				{
+					"edition_id": "eliyasee-isbn-9788190583299-candidate",
+					"title": "Roman-script transliteration attributed to M. A. H. Eliyasee",
+					"language": "ar-Latn",
+					"edition_statement": null,
+					"authors": [
+						"M. A. H. Eliyasee"
+					],
+					"translators": [],
+					"publisher": "Saeed International, as catalogued",
+					"numbering_scheme": null,
+					"human_review_status": "unverified"
+				}
+			],
+			"acquisition": {
+				"method": "discovery-only",
+				"network_enabled": false,
+				"artifact_url": null,
+				"artifact_sha256": null,
+				"parser_version": null
+			},
+			"rights": {
+				"license": null,
+				"terms_url": null,
+				"evidence_urls": [],
+				"permissions": {
+					"fetch": "unknown",
+					"store": "unknown",
+					"index": "unknown",
+					"display": "unknown",
+					"export": "unknown",
+					"redistribute": "unknown"
+				},
+				"conditions": [],
+				"attribution": null
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-11-30",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": null,
+				"expected_records": null,
+				"claimed_records": null,
+				"observed_records": null,
+				"complete": false
+			},
+			"blockers": [
+				"Catalogue attribution is not independent accuracy review",
+				"No machine-readable licensed export established",
+				"Obtain exact title-page/copyright evidence and full verse alignment",
+				"Associated Yusuf Ali translation is not a substitute for Hilali-Khan"
+			]
+		},
+		{
+			"source_id": "risan-quran-json",
+			"title": "risan/quran-json",
+			"kind": "quran-mixed",
+			"provider": "risan/quran-json",
+			"original_publisher": null,
+			"authors": [],
+			"translators": [],
+			"languages": [
+				"ar",
+				"en",
+				"ar-Latn"
+			],
+			"formats": [
+				"json"
+			],
+			"canonical_url": "https://github.com/risan/quran-json",
+			"status": "rejected",
+			"enabled": false,
+			"upstream": {
+				"version": null,
+				"commit": "6523a9ad3b73bb7e8cb3a9cdf0ea774b8bab3123",
+				"revision_kind": "git-commit"
+			},
+			"editions": [],
+			"acquisition": {
+				"method": "discovery-only",
+				"network_enabled": false,
+				"artifact_url": null,
+				"artifact_sha256": null,
+				"parser_version": null
+			},
+			"rights": {
+				"license": "CC-BY-SA-4.0 plus underlying source terms",
+				"terms_url": "https://github.com/risan/quran-json/blob/6523a9ad3b73bb7e8cb3a9cdf0ea774b8bab3123/README.md",
+				"evidence_urls": [
+					"https://github.com/risan/quran-json/blob/6523a9ad3b73bb7e8cb3a9cdf0ea774b8bab3123/README.md"
+				],
+				"permissions": {
+					"fetch": "unknown",
+					"store": "unknown",
+					"index": "unknown",
+					"display": "unknown",
+					"export": "unknown",
+					"redistribute": "unknown"
+				},
+				"conditions": [
+					"project-generated transliterations are not qualified defaults"
+				],
+				"attribution": "Retain exact provider, author, translator, publisher, edition and version notices where applicable."
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-11-30",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": null,
+				"expected_records": null,
+				"claimed_records": null,
+				"observed_records": null,
+				"complete": false
+			},
+			"blockers": [
+				"Current transliterations are machine-generated and explicitly unreviewed",
+				"Other editions require their own separate source/rights review"
+			]
+		},
+		{
+			"source_id": "mushaf-learning-quran-translations",
+			"title": "Mushaf-Learning translation index",
+			"kind": "quran-mixed",
+			"provider": "Mushaf-Learning",
+			"original_publisher": null,
+			"authors": [],
+			"translators": [],
+			"languages": [
+				"en",
+				"ar-Latn"
+			],
+			"formats": [
+				"json",
+				"xml",
+				"txt"
+			],
+			"canonical_url": "https://github.com/Mushaf-Learning/quran-translations",
+			"status": "unknown",
+			"enabled": false,
+			"upstream": {
+				"version": null,
+				"commit": "40377ccdf6c0eb46cb075f7d21946528eb5f90cb",
+				"revision_kind": "git-commit"
+			},
+			"editions": [],
+			"acquisition": {
+				"method": "discovery-only",
+				"network_enabled": false,
+				"artifact_url": null,
+				"artifact_sha256": null,
+				"parser_version": null
+			},
+			"rights": {
+				"license": "MIT scripts; translation rights separate",
+				"terms_url": "https://github.com/Mushaf-Learning/quran-translations/blob/40377ccdf6c0eb46cb075f7d21946528eb5f90cb/README.md",
+				"evidence_urls": [
+					"https://github.com/Mushaf-Learning/quran-translations/blob/40377ccdf6c0eb46cb075f7d21946528eb5f90cb/README.md"
+				],
+				"permissions": {
+					"fetch": "unknown",
+					"store": "unknown",
+					"index": "unknown",
+					"display": "unknown",
+					"export": "unknown",
+					"redistribute": "unknown"
+				},
+				"conditions": [
+					"not a blanket translation grant"
+				],
+				"attribution": "Retain exact provider, author, translator, publisher, edition and version notices where applicable."
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-11-30",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": null,
+				"expected_records": null,
+				"claimed_records": null,
+				"observed_records": null,
+				"complete": false
+			},
+			"blockers": [
+				"Discovery index only",
+				"Transliteration author/edition and all underlying rights unresolved"
+			]
+		},
+		{
+			"source_id": "fawaz-hadith-api",
+			"title": "fawazahmed0 hadith JSON",
+			"kind": "hadith",
+			"provider": "fawazahmed0/hadith-api",
+			"original_publisher": null,
+			"authors": [],
+			"translators": [],
+			"languages": [
+				"ar",
+				"en"
+			],
+			"formats": [
+				"json"
+			],
+			"canonical_url": "https://github.com/fawazahmed0/hadith-api",
+			"status": "unknown",
+			"enabled": false,
+			"upstream": {
+				"version": "API branch 1",
+				"commit": "df57907be35291c91ad6a6691180e22ca9920784",
+				"revision_kind": "git-commit"
+			},
+			"editions": [
+				{
+					"edition_id": "fawaz-ara-bukhari",
+					"title": "Sahih al-Bukhari",
+					"language": "ar",
+					"edition_statement": null,
+					"authors": [
+						"al-Bukhari"
+					],
+					"translators": [],
+					"publisher": null,
+					"numbering_scheme": "source-specific; crosswalk unverified",
+					"human_review_status": "unverified",
+					"upstream_edition": "ara-bukhari"
+				},
+				{
+					"edition_id": "fawaz-eng-bukhari",
+					"title": "Sahih al-Bukhari",
+					"language": "en",
+					"edition_statement": null,
+					"authors": [
+						"al-Bukhari"
+					],
+					"translators": [
+						"Muhsin Khan"
+					],
+					"publisher": null,
+					"numbering_scheme": "source-specific; crosswalk unverified",
+					"human_review_status": "unverified",
+					"upstream_edition": "eng-bukhari"
+				},
+				{
+					"edition_id": "fawaz-ara-muslim",
+					"title": "Sahih Muslim",
+					"language": "ar",
+					"edition_statement": null,
+					"authors": [
+						"Muslim ibn al-Hajjaj"
+					],
+					"translators": [],
+					"publisher": null,
+					"numbering_scheme": "source-specific; crosswalk unverified",
+					"human_review_status": "unverified",
+					"upstream_edition": "ara-muslim"
+				},
+				{
+					"edition_id": "fawaz-eng-muslim",
+					"title": "Sahih Muslim",
+					"language": "en",
+					"edition_statement": null,
+					"authors": [
+						"Muslim ibn al-Hajjaj"
+					],
+					"translators": [
+						"Abdul Hamid Siddiqui"
+					],
+					"publisher": null,
+					"numbering_scheme": "source-specific; crosswalk unverified",
+					"human_review_status": "unverified",
+					"upstream_edition": "eng-muslim"
+				},
+				{
+					"edition_id": "fawaz-ara-abudawud",
+					"title": "Sunan Abi Dawud",
+					"language": "ar",
+					"edition_statement": null,
+					"authors": [
+						"Abu Dawud"
+					],
+					"translators": [],
+					"publisher": null,
+					"numbering_scheme": "source-specific; crosswalk unverified",
+					"human_review_status": "unverified",
+					"upstream_edition": "ara-abudawud"
+				},
+				{
+					"edition_id": "fawaz-eng-abudawud",
+					"title": "Sunan Abi Dawud",
+					"language": "en",
+					"edition_statement": null,
+					"authors": [
+						"Abu Dawud"
+					],
+					"translators": [],
+					"publisher": null,
+					"numbering_scheme": "source-specific; crosswalk unverified",
+					"human_review_status": "unverified",
+					"upstream_edition": "eng-abudawud"
+				},
+				{
+					"edition_id": "fawaz-ara-tirmidhi",
+					"title": "Jami al-Tirmidhi",
+					"language": "ar",
+					"edition_statement": null,
+					"authors": [
+						"al-Tirmidhi"
+					],
+					"translators": [],
+					"publisher": null,
+					"numbering_scheme": "source-specific; crosswalk unverified",
+					"human_review_status": "unverified",
+					"upstream_edition": "ara-tirmidhi"
+				},
+				{
+					"edition_id": "fawaz-eng-tirmidhi",
+					"title": "Jami al-Tirmidhi",
+					"language": "en",
+					"edition_statement": null,
+					"authors": [
+						"al-Tirmidhi"
+					],
+					"translators": [],
+					"publisher": null,
+					"numbering_scheme": "source-specific; crosswalk unverified",
+					"human_review_status": "unverified",
+					"upstream_edition": "eng-tirmidhi"
+				},
+				{
+					"edition_id": "fawaz-ara-nasai",
+					"title": "Sunan al-Nasa'i",
+					"language": "ar",
+					"edition_statement": null,
+					"authors": [
+						"al-Nasa'i"
+					],
+					"translators": [],
+					"publisher": null,
+					"numbering_scheme": "source-specific; crosswalk unverified",
+					"human_review_status": "unverified",
+					"upstream_edition": "ara-nasai"
+				},
+				{
+					"edition_id": "fawaz-eng-nasai",
+					"title": "Sunan al-Nasa'i",
+					"language": "en",
+					"edition_statement": null,
+					"authors": [
+						"al-Nasa'i"
+					],
+					"translators": [],
+					"publisher": null,
+					"numbering_scheme": "source-specific; crosswalk unverified",
+					"human_review_status": "unverified",
+					"upstream_edition": "eng-nasai"
+				},
+				{
+					"edition_id": "fawaz-ara-ibnmajah",
+					"title": "Sunan Ibn Majah",
+					"language": "ar",
+					"edition_statement": null,
+					"authors": [
+						"Ibn Majah"
+					],
+					"translators": [],
+					"publisher": null,
+					"numbering_scheme": "source-specific; crosswalk unverified",
+					"human_review_status": "unverified",
+					"upstream_edition": "ara-ibnmajah"
+				},
+				{
+					"edition_id": "fawaz-eng-ibnmajah",
+					"title": "Sunan Ibn Majah",
+					"language": "en",
+					"edition_statement": null,
+					"authors": [
+						"Ibn Majah"
+					],
+					"translators": [],
+					"publisher": null,
+					"numbering_scheme": "source-specific; crosswalk unverified",
+					"human_review_status": "unverified",
+					"upstream_edition": "eng-ibnmajah"
+				}
+			],
+			"acquisition": {
+				"method": "pinned-per-edition-JSON-after-admission",
+				"network_enabled": false,
+				"artifact_url": null,
+				"artifact_sha256": null,
+				"parser_version": null
+			},
+			"rights": {
+				"license": "Repository Unlicense; text/translation rights unestablished",
+				"terms_url": "https://github.com/fawazahmed0/hadith-api/blob/df57907be35291c91ad6a6691180e22ca9920784/References.md",
+				"evidence_urls": [
+					"https://github.com/fawazahmed0/hadith-api/blob/df57907be35291c91ad6a6691180e22ca9920784/References.md"
+				],
+				"permissions": {
+					"fetch": "unknown",
+					"store": "unknown",
+					"index": "unknown",
+					"display": "unknown",
+					"export": "unknown",
+					"redistribute": "unknown"
+				},
+				"conditions": [
+					"retain separate translator and grade sources"
+				],
+				"attribution": "Retain exact provider, author, translator, publisher, edition and version notices where applicable."
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-11-30",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "Six collections, separate Arabic and English editions",
+				"expected_records": null,
+				"claimed_records": null,
+				"observed_records": null,
+				"complete": false
+			},
+			"blockers": [
+				"Individual translation and grading reuse rights unresolved",
+				"Several translators/source fields unknown",
+				"Full record counts, omissions and numbering crosswalks unverified",
+				"Named grades require source-work/edition/reference qualification"
+			]
+		},
+		{
+			"source_id": "sunnah-official-api",
+			"title": "Sunnah.com official API",
+			"kind": "hadith",
+			"provider": "Sunnah.com",
+			"original_publisher": null,
+			"authors": [],
+			"translators": [],
+			"languages": [
+				"ar",
+				"en"
+			],
+			"formats": [
+				"json"
+			],
+			"canonical_url": "https://sunnah.com/developers",
+			"status": "conditional",
+			"enabled": false,
+			"upstream": {
+				"version": "API schema 1.0",
+				"commit": "8fdbe7afcaa37abaf20e3d507522ce6c347acd2d",
+				"revision_kind": "API-code-commit; content revision unknown"
+			},
+			"editions": [
+				{
+					"edition_id": "sunnah-bukhari-ar-candidate",
+					"title": "Sahih al-Bukhari",
+					"language": "ar",
+					"edition_statement": null,
+					"authors": [
+						"al-Bukhari"
+					],
+					"translators": [],
+					"publisher": null,
+					"numbering_scheme": null,
+					"human_review_status": "unverified"
+				},
+				{
+					"edition_id": "sunnah-bukhari-en-candidate",
+					"title": "Sahih al-Bukhari",
+					"language": "en",
+					"edition_statement": null,
+					"authors": [
+						"al-Bukhari"
+					],
+					"translators": [],
+					"publisher": null,
+					"numbering_scheme": null,
+					"human_review_status": "unverified"
+				},
+				{
+					"edition_id": "sunnah-muslim-ar-candidate",
+					"title": "Sahih Muslim",
+					"language": "ar",
+					"edition_statement": null,
+					"authors": [
+						"Muslim ibn al-Hajjaj"
+					],
+					"translators": [],
+					"publisher": null,
+					"numbering_scheme": null,
+					"human_review_status": "unverified"
+				},
+				{
+					"edition_id": "sunnah-muslim-en-candidate",
+					"title": "Sahih Muslim",
+					"language": "en",
+					"edition_statement": null,
+					"authors": [
+						"Muslim ibn al-Hajjaj"
+					],
+					"translators": [],
+					"publisher": null,
+					"numbering_scheme": null,
+					"human_review_status": "unverified"
+				},
+				{
+					"edition_id": "sunnah-abudawud-ar-candidate",
+					"title": "Sunan Abi Dawud",
+					"language": "ar",
+					"edition_statement": null,
+					"authors": [
+						"Abu Dawud"
+					],
+					"translators": [],
+					"publisher": null,
+					"numbering_scheme": null,
+					"human_review_status": "unverified"
+				},
+				{
+					"edition_id": "sunnah-abudawud-en-candidate",
+					"title": "Sunan Abi Dawud",
+					"language": "en",
+					"edition_statement": null,
+					"authors": [
+						"Abu Dawud"
+					],
+					"translators": [],
+					"publisher": null,
+					"numbering_scheme": null,
+					"human_review_status": "unverified"
+				},
+				{
+					"edition_id": "sunnah-tirmidhi-ar-candidate",
+					"title": "Jami al-Tirmidhi",
+					"language": "ar",
+					"edition_statement": null,
+					"authors": [
+						"al-Tirmidhi"
+					],
+					"translators": [],
+					"publisher": null,
+					"numbering_scheme": null,
+					"human_review_status": "unverified"
+				},
+				{
+					"edition_id": "sunnah-tirmidhi-en-candidate",
+					"title": "Jami al-Tirmidhi",
+					"language": "en",
+					"edition_statement": null,
+					"authors": [
+						"al-Tirmidhi"
+					],
+					"translators": [],
+					"publisher": null,
+					"numbering_scheme": null,
+					"human_review_status": "unverified"
+				},
+				{
+					"edition_id": "sunnah-nasai-ar-candidate",
+					"title": "Sunan al-Nasa'i",
+					"language": "ar",
+					"edition_statement": null,
+					"authors": [
+						"al-Nasa'i"
+					],
+					"translators": [],
+					"publisher": null,
+					"numbering_scheme": null,
+					"human_review_status": "unverified"
+				},
+				{
+					"edition_id": "sunnah-nasai-en-candidate",
+					"title": "Sunan al-Nasa'i",
+					"language": "en",
+					"edition_statement": null,
+					"authors": [
+						"al-Nasa'i"
+					],
+					"translators": [],
+					"publisher": null,
+					"numbering_scheme": null,
+					"human_review_status": "unverified"
+				},
+				{
+					"edition_id": "sunnah-ibnmajah-ar-candidate",
+					"title": "Sunan Ibn Majah",
+					"language": "ar",
+					"edition_statement": null,
+					"authors": [
+						"Ibn Majah"
+					],
+					"translators": [],
+					"publisher": null,
+					"numbering_scheme": null,
+					"human_review_status": "unverified"
+				},
+				{
+					"edition_id": "sunnah-ibnmajah-en-candidate",
+					"title": "Sunan Ibn Majah",
+					"language": "en",
+					"edition_statement": null,
+					"authors": [
+						"Ibn Majah"
+					],
+					"translators": [],
+					"publisher": null,
+					"numbering_scheme": null,
+					"human_review_status": "unverified"
+				}
+			],
+			"acquisition": {
+				"method": "official-keyed-API-after-access-and-rights-clearance",
+				"network_enabled": false,
+				"artifact_url": null,
+				"artifact_sha256": null,
+				"parser_version": null
+			},
+			"rights": {
+				"license": null,
+				"terms_url": "https://sunnah.com/developers",
+				"evidence_urls": [
+					"https://sunnah.com/developers"
+				],
+				"permissions": {
+					"fetch": "unknown",
+					"store": "unknown",
+					"index": "unknown",
+					"display": "unknown",
+					"export": "unknown",
+					"redistribute": "unknown"
+				},
+				"conditions": [
+					"access to a portion of data",
+					"API key is not content reuse permission"
+				],
+				"attribution": "Retain exact provider, author, translator, publisher, edition and version notices where applicable."
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-11-30",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "Six collections in Arabic and English if available",
+				"expected_records": null,
+				"claimed_records": null,
+				"observed_records": null,
+				"complete": false
+			},
+			"blockers": [
+				"No API key requested or available",
+				"Accessible edition inventory/quotas unverified",
+				"Offline dump page still says not available",
+				"Storage/index/display/export grants pending"
+			]
+		},
+		{
+			"source_id": "ahmedbaset-hadith-json",
+			"title": "AhmedBaset Sunnah.com derivative",
+			"kind": "hadith",
+			"provider": "AhmedBaset",
+			"original_publisher": null,
+			"authors": [],
+			"translators": [],
+			"languages": [
+				"ar",
+				"en"
+			],
+			"formats": [
+				"json"
+			],
+			"canonical_url": "https://github.com/AhmedBaset/hadith-json",
+			"status": "unknown",
+			"enabled": false,
+			"upstream": {
+				"version": null,
+				"commit": "70b83d6d21995bb32f8d7271cd75501be5a922a7",
+				"revision_kind": "git-commit"
+			},
+			"editions": [],
+			"acquisition": {
+				"method": "discovery-only",
+				"network_enabled": false,
+				"artifact_url": null,
+				"artifact_sha256": null,
+				"parser_version": null
+			},
+			"rights": {
+				"license": null,
+				"terms_url": "https://github.com/AhmedBaset/hadith-json",
+				"evidence_urls": [
+					"https://github.com/AhmedBaset/hadith-json"
+				],
+				"permissions": {
+					"fetch": "unknown",
+					"store": "unknown",
+					"index": "unknown",
+					"display": "unknown",
+					"export": "unknown",
+					"redistribute": "unknown"
+				},
+				"conditions": [
+					"upstream text rights unresolved"
+				],
+				"attribution": "Retain exact provider, author, translator, publisher, edition and version notices where applicable."
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-11-30",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "Edition-specific hadith collections",
+				"expected_records": null,
+				"claimed_records": 50884,
+				"observed_records": null,
+				"complete": false
+			},
+			"blockers": [
+				"No content reuse grant established",
+				"Documented Musnad Ahmad chapter omissions",
+				"Documented schema lacks sufficient edition/grade provenance"
+			]
+		},
+		{
+			"source_id": "hadeethenc-selected",
+			"title": "HadeethEnc selected explanations",
+			"kind": "hadith-explanation",
+			"provider": "HadeethEnc",
+			"original_publisher": null,
+			"authors": [],
+			"translators": [],
+			"languages": [
+				"ar",
+				"en"
+			],
+			"formats": [
+				"json"
+			],
+			"canonical_url": "https://hadeethenc.com/en/home/about",
+			"status": "conditional",
+			"enabled": false,
+			"upstream": {
+				"version": null,
+				"commit": null,
+				"revision_kind": "unversioned"
+			},
+			"editions": [],
+			"acquisition": {
+				"method": "discovery-only",
+				"network_enabled": false,
+				"artifact_url": null,
+				"artifact_sha256": null,
+				"parser_version": null
+			},
+			"rights": {
+				"license": "Platform policy, authority and item exceptions pending",
+				"terms_url": "https://github.com/IslamHouse-API/multilingual-quran-hadith-islamic-content-database-api-hub/blob/2d8afef6ad3b994f2e21f06671497157b0b8cf1e/README.md",
+				"evidence_urls": [
+					"https://github.com/IslamHouse-API/multilingual-quran-hadith-islamic-content-database-api-hub/blob/2d8afef6ad3b994f2e21f06671497157b0b8cf1e/README.md"
+				],
+				"permissions": {
+					"fetch": "unknown",
+					"store": "unknown",
+					"index": "unknown",
+					"display": "unknown",
+					"export": "unknown",
+					"redistribute": "unknown"
+				},
+				"conditions": [
+					"preserve text, attribution, versions and updates"
+				],
+				"attribution": "Retain exact provider, author, translator, publisher, edition and version notices where applicable."
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-11-30",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": null,
+				"expected_records": null,
+				"claimed_records": null,
+				"observed_records": null,
+				"complete": false
+			},
+			"blockers": [
+				"Selected anthology, not complete six collections",
+				"Current endpoint/authentication/quotas not verified",
+				"Confirm policy authority and grade/edition-specific provenance"
+			]
+		},
+		{
+			"source_id": "uthumany-hisn-json",
+			"title": "uthumany Hisn al-Muslim JSON",
+			"kind": "dua",
+			"provider": "uthumany",
+			"original_publisher": null,
+			"authors": [
+				"Sa'id ibn Ali ibn Wahf al-Qahtani, underlying work"
+			],
+			"translators": [],
+			"languages": [
+				"ar",
+				"en",
+				"ar-Latn"
+			],
+			"formats": [
+				"json"
+			],
+			"canonical_url": "https://github.com/uthumany/hisn-al-muslim-api",
+			"status": "unknown",
+			"enabled": false,
+			"upstream": {
+				"version": "v1",
+				"commit": "1bbf6249fbec6d0ed6872e7887f0ad8327438258",
+				"revision_kind": "git-commit"
+			},
+			"editions": [],
+			"acquisition": {
+				"method": "discovery-only",
+				"network_enabled": false,
+				"artifact_url": null,
+				"artifact_sha256": null,
+				"parser_version": null
+			},
+			"rights": {
+				"license": "README claims MIT; source text rights unresolved",
+				"terms_url": "https://github.com/uthumany/hisn-al-muslim-api",
+				"evidence_urls": [
+					"https://github.com/uthumany/hisn-al-muslim-api"
+				],
+				"permissions": {
+					"fetch": "unknown",
+					"store": "unknown",
+					"index": "unknown",
+					"display": "unknown",
+					"export": "unknown",
+					"redistribute": "unknown"
+				},
+				"conditions": [
+					"no inference of repetitions or grades"
+				],
+				"attribution": "Retain exact provider, author, translator, publisher, edition and version notices where applicable."
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-11-30",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "Hisn Arabic/English/transliteration/references/repetitions",
+				"expected_records": null,
+				"claimed_records": 267,
+				"claimed_chapters": 132,
+				"observed_records": null,
+				"complete": false
+			},
+			"blockers": [
+				"Sample transliteration and footnote fields null",
+				"Original translator/publisher/edition and reuse rights unresolved",
+				"References/counts/complete text require comparison"
+			]
+		},
+		{
+			"source_id": "wafaa-hisn-json",
+			"title": "wafaaelmaandy Hisn JSON",
+			"kind": "dua",
+			"provider": "wafaaelmaandy",
+			"original_publisher": null,
+			"authors": [],
+			"translators": [],
+			"languages": [
+				"ar",
+				"en"
+			],
+			"formats": [
+				"json"
+			],
+			"canonical_url": "https://github.com/wafaaelmaandy/Hisn-Muslim-Json",
+			"status": "unknown",
+			"enabled": false,
+			"upstream": {
+				"version": null,
+				"commit": "d0dcf9d5736ac3bc73b38fe5015b74c081d00d58",
+				"revision_kind": "git-commit"
+			},
+			"editions": [],
+			"acquisition": {
+				"method": "discovery-only",
+				"network_enabled": false,
+				"artifact_url": null,
+				"artifact_sha256": null,
+				"parser_version": null
+			},
+			"rights": {
+				"license": null,
+				"terms_url": null,
+				"evidence_urls": [],
+				"permissions": {
+					"fetch": "unknown",
+					"store": "unknown",
+					"index": "unknown",
+					"display": "unknown",
+					"export": "unknown",
+					"redistribute": "unknown"
+				},
+				"conditions": [],
+				"attribution": null
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-11-30",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": null,
+				"expected_records": null,
+				"claimed_records": null,
+				"observed_records": null,
+				"complete": false
+			},
+			"blockers": [
+				"Only husn_en.json listed; no licence/README observed",
+				"Edition, translator, references, repetitions and completeness unresolved"
+			]
+		},
+		{
+			"source_id": "islamhouse-hisn-2846907",
+			"title": "IslamHouse Hisn item 2846907",
+			"kind": "dua",
+			"provider": "IslamHouse",
+			"original_publisher": "Message of The Two Holy Mosques: risala.prh.gov.sa, as catalogued",
+			"authors": [
+				"Sa'id ibn Ali ibn Wahf al-Qahtani"
+			],
+			"translators": [],
+			"languages": [
+				"en"
+			],
+			"formats": [
+				"pdf"
+			],
+			"canonical_url": "https://islamhouse.com/en/books/2846907/",
+			"status": "conditional",
+			"enabled": false,
+			"upstream": {
+				"version": "catalogue publication 2026-10-19",
+				"commit": null,
+				"revision_kind": "unversioned-item"
+			},
+			"editions": [
+				{
+					"edition_id": "islamhouse-2846907-en-candidate",
+					"title": "Hisn al-Muslim",
+					"language": "en",
+					"edition_statement": null,
+					"authors": [
+						"Sa'id ibn Ali ibn Wahf al-Qahtani"
+					],
+					"translators": [],
+					"publisher": "Message of The Two Holy Mosques: risala.prh.gov.sa, as catalogued",
+					"numbering_scheme": null,
+					"human_review_status": "unverified"
+				}
+			],
+			"acquisition": {
+				"method": "discovery-only",
+				"network_enabled": false,
+				"artifact_url": null,
+				"artifact_sha256": null,
+				"parser_version": null
+			},
+			"rights": {
+				"license": "Platform policy and publisher attachment clearance pending",
+				"terms_url": "https://islamhouse.com/en/books/2846907/",
+				"evidence_urls": [
+					"https://islamhouse.com/en/books/2846907/"
+				],
+				"permissions": {
+					"fetch": "unknown",
+					"store": "unknown",
+					"index": "unknown",
+					"display": "unknown",
+					"export": "unknown",
+					"redistribute": "unknown"
+				},
+				"conditions": [
+					"retain complete original references/metadata"
+				],
+				"attribution": "Retain exact provider, author, translator, publisher, edition and version notices where applicable."
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-11-30",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "Full Hisn edition; PDF listed as 2.21 MB",
+				"expected_records": null,
+				"claimed_records": null,
+				"observed_records": null,
+				"complete": false
+			},
+			"blockers": [
+				"No attachment acquired",
+				"Translator, full references/counts, Arabic/transliteration coverage and PDF extraction not verified",
+				"No machine-readable publisher export established",
+				"Record shows malformed attachment date 2026-16-11; retain uncertainty"
+			]
+		},
+		{
+			"source_id": "islamhouse-hisn-39062",
+			"title": "IslamHouse Fortification item 39062",
+			"kind": "dua",
+			"provider": "IslamHouse",
+			"original_publisher": null,
+			"authors": [
+				"Sa'id ibn Ali ibn Wahf al-Qahtani"
+			],
+			"translators": [],
+			"languages": [
+				"en"
+			],
+			"formats": [
+				"pdf"
+			],
+			"canonical_url": "https://islamhouse.com/en/books/39062/",
+			"status": "conditional",
+			"enabled": false,
+			"upstream": {
+				"version": "catalogue publication 2007-07-05",
+				"commit": null,
+				"revision_kind": "unversioned-item"
+			},
+			"editions": [],
+			"acquisition": {
+				"method": "discovery-only",
+				"network_enabled": false,
+				"artifact_url": null,
+				"artifact_sha256": null,
+				"parser_version": null
+			},
+			"rights": {
+				"license": null,
+				"terms_url": null,
+				"evidence_urls": [],
+				"permissions": {
+					"fetch": "unknown",
+					"store": "unknown",
+					"index": "unknown",
+					"display": "unknown",
+					"export": "unknown",
+					"redistribute": "unknown"
+				},
+				"conditions": [],
+				"attribution": null
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-11-30",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": null,
+				"expected_records": null,
+				"claimed_records": null,
+				"observed_records": null,
+				"complete": false
+			},
+			"blockers": [
+				"Distinct from item 2846907; do not merge by title",
+				"Translator/publisher, exact content, rights, references/repetitions and extraction remain unverified"
+			]
+		},
+		{
+			"source_id": "islamhouse-library",
+			"title": "IslamHouse selected literature",
+			"kind": "books-fatwa",
+			"provider": "IslamHouse",
+			"original_publisher": null,
+			"authors": [],
+			"translators": [],
+			"languages": [
+				"ar",
+				"en"
+			],
+			"formats": [
+				"json",
+				"html",
+				"pdf",
+				"epub"
+			],
+			"canonical_url": "https://islamhouse.com/",
+			"status": "conditional",
+			"enabled": false,
+			"upstream": {
+				"version": null,
+				"commit": null,
+				"revision_kind": "unversioned"
+			},
+			"editions": [],
+			"acquisition": {
+				"method": "discovery-only",
+				"network_enabled": false,
+				"artifact_url": null,
+				"artifact_sha256": null,
+				"parser_version": null
+			},
+			"rights": {
+				"license": "Platform policy; item-level review required",
+				"terms_url": "https://github.com/IslamHouse-API/multilingual-quran-hadith-islamic-content-database-api-hub/blob/2d8afef6ad3b994f2e21f06671497157b0b8cf1e/README.md",
+				"evidence_urls": [
+					"https://github.com/IslamHouse-API/multilingual-quran-hadith-islamic-content-database-api-hub/blob/2d8afef6ad3b994f2e21f06671497157b0b8cf1e/README.md"
+				],
+				"permissions": {
+					"fetch": "unknown",
+					"store": "unknown",
+					"index": "unknown",
+					"display": "unknown",
+					"export": "unknown",
+					"redistribute": "unknown"
+				},
+				"conditions": [
+					"unaltered original, complete credits and versions",
+					"required updates",
+					"no exclusive ownership claims"
+				],
+				"attribution": "Retain exact provider, author, translator, publisher, edition and version notices where applicable."
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-11-30",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": null,
+				"expected_records": null,
+				"claimed_records": null,
+				"observed_records": null,
+				"complete": false
+			},
+			"blockers": [
+				"No whole-library admission",
+				"Identify exact work/edition/translator and attachment grant",
+				"Verify current API contract and policy authority"
+			]
+		},
+		{
+			"source_id": "openiti-wasitiyya-jk",
+			"title": "OpenITI Wasitiyyah JK000359",
+			"kind": "book",
+			"provider": "OpenITI",
+			"original_publisher": null,
+			"authors": [
+				"Ibn Taymiyyah"
+			],
+			"translators": [],
+			"languages": [
+				"ar"
+			],
+			"formats": [
+				"openiti-markdown",
+				"yaml"
+			],
+			"canonical_url": "https://github.com/OpenITI/RELEASE/tree/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0728IbnTaymiyya/0728IbnTaymiyya.CaqidaWasitiyya",
+			"status": "conditional",
+			"enabled": false,
+			"upstream": {
+				"version": "v2025.1.9",
+				"commit": "cfc4157a3cf2054c0888f133970a4eaa3e22e58c",
+				"revision_kind": "git-tag-and-commit"
+			},
+			"editions": [
+				{
+					"edition_id": "0728IbnTaymiyya.CaqidaWasitiyya.JK000359-ara1",
+					"title": "al-Aqidah al-Wasitiyyah",
+					"language": "ar",
+					"edition_statement": null,
+					"authors": [
+						"Ibn Taymiyyah"
+					],
+					"translators": [],
+					"publisher": null,
+					"numbering_scheme": null,
+					"human_review_status": "unverified"
+				}
+			],
+			"acquisition": {
+				"method": "discovery-only",
+				"network_enabled": false,
+				"artifact_url": null,
+				"artifact_sha256": null,
+				"parser_version": null
+			},
+			"rights": {
+				"license": "CC-BY-NC-SA-4.0; edition-specific rights review",
+				"terms_url": "https://openiti.org/documentation/",
+				"evidence_urls": [
+					"https://openiti.org/documentation/"
+				],
+				"permissions": {
+					"fetch": "unknown",
+					"store": "unknown",
+					"index": "unknown",
+					"display": "unknown",
+					"export": "unknown",
+					"redistribute": "unknown"
+				},
+				"conditions": [
+					"noncommercial",
+					"source/version attribution",
+					"share-alike obligations as applicable",
+					"disclose removed paratext"
+				],
+				"attribution": "Retain exact provider, author, translator, publisher, edition and version notices where applicable."
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-11-30",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": null,
+				"expected_records": null,
+				"claimed_records": null,
+				"observed_records": null,
+				"complete": false
+			},
+			"blockers": [
+				"Underlying print edition and rights must be resolved",
+				"Cleaned version removed paratext; not a full facsimile",
+				"Qualified text/locator review and artifact hash pending"
+			]
+		},
+		{
+			"source_id": "openiti-majmu-shamela",
+			"title": "OpenITI Majmu al-Fatawa Shamela0007289",
+			"kind": "book",
+			"provider": "OpenITI",
+			"original_publisher": null,
+			"authors": [
+				"Ibn Taymiyyah"
+			],
+			"translators": [],
+			"languages": [
+				"ar"
+			],
+			"formats": [
+				"openiti-markdown",
+				"yaml"
+			],
+			"canonical_url": "https://github.com/OpenITI/RELEASE/tree/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0728IbnTaymiyya/0728IbnTaymiyya.MajmucFatawa",
+			"status": "conditional",
+			"enabled": false,
+			"upstream": {
+				"version": "v2025.1.9",
+				"commit": "cfc4157a3cf2054c0888f133970a4eaa3e22e58c",
+				"revision_kind": "git-tag-and-commit"
+			},
+			"editions": [
+				{
+					"edition_id": "0728IbnTaymiyya.MajmucFatawa.Shamela0007289-ara1",
+					"title": "Majmu al-Fatawa",
+					"language": "ar",
+					"edition_statement": null,
+					"authors": [
+						"Ibn Taymiyyah"
+					],
+					"translators": [],
+					"publisher": null,
+					"numbering_scheme": null,
+					"human_review_status": "unverified"
+				}
+			],
+			"acquisition": {
+				"method": "discovery-only",
+				"network_enabled": false,
+				"artifact_url": null,
+				"artifact_sha256": null,
+				"parser_version": null
+			},
+			"rights": {
+				"license": "CC-BY-NC-SA-4.0; edition-specific rights review",
+				"terms_url": "https://openiti.org/documentation/",
+				"evidence_urls": [
+					"https://openiti.org/documentation/"
+				],
+				"permissions": {
+					"fetch": "unknown",
+					"store": "unknown",
+					"index": "unknown",
+					"display": "unknown",
+					"export": "unknown",
+					"redistribute": "unknown"
+				},
+				"conditions": [
+					"noncommercial",
+					"attribution",
+					"share-alike obligations as applicable"
+				],
+				"attribution": "Retain exact provider, author, translator, publisher, edition and version notices where applicable."
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-11-30",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": null,
+				"expected_records": null,
+				"claimed_records": null,
+				"observed_records": null,
+				"complete": false
+			},
+			"blockers": [
+				"Version metadata contains bibliographic placeholders",
+				"Print edition, all volumes, page mappings and editorial rights unresolved",
+				"No full-text acquisition or completeness check"
+			]
+		},
+		{
+			"source_id": "shamela-official",
+			"title": "Shamela selected editions",
+			"kind": "books",
+			"provider": "Shamela",
+			"original_publisher": null,
+			"authors": [],
+			"translators": [],
+			"languages": [
+				"ar"
+			],
+			"formats": [
+				"html",
+				"database"
+			],
+			"canonical_url": "https://shamela.ws/",
+			"status": "unknown",
+			"enabled": false,
+			"upstream": {
+				"version": null,
+				"commit": null,
+				"revision_kind": "unversioned"
+			},
+			"editions": [],
+			"acquisition": {
+				"method": "discovery-only",
+				"network_enabled": false,
+				"artifact_url": null,
+				"artifact_sha256": null,
+				"parser_version": null
+			},
+			"rights": {
+				"license": null,
+				"terms_url": null,
+				"evidence_urls": [],
+				"permissions": {
+					"fetch": "unknown",
+					"store": "unknown",
+					"index": "unknown",
+					"display": "unknown",
+					"export": "unknown",
+					"redistribute": "unknown"
+				},
+				"conditions": [],
+				"attribution": null
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-11-30",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": null,
+				"expected_records": null,
+				"claimed_records": null,
+				"observed_records": null,
+				"complete": false
+			},
+			"blockers": [
+				"Free reading is not mirror permission",
+				"Select individual work/edition and verify editorial rights",
+				"No whole-corpus admission"
+			]
+		},
+		{
+			"source_id": "authenticilm-shamela",
+			"title": "AuthenticIlm Shamela derivative",
+			"kind": "books",
+			"provider": "AuthenticIlm",
+			"original_publisher": null,
+			"authors": [],
+			"translators": [],
+			"languages": [
+				"ar"
+			],
+			"formats": [
+				"jsonl",
+				"json",
+				"parquet"
+			],
+			"canonical_url": "https://huggingface.co/datasets/AuthenticIlm/Shamela4_Full_DB",
+			"status": "unknown",
+			"enabled": false,
+			"upstream": {
+				"version": "extraction 2026-04-26",
+				"commit": "07554bee488a12955dd5231d08487ae7ce767d1e",
+				"revision_kind": "dataset-revision"
+			},
+			"editions": [],
+			"acquisition": {
+				"method": "discovery-only",
+				"network_enabled": false,
+				"artifact_url": null,
+				"artifact_sha256": null,
+				"parser_version": null
+			},
+			"rights": {
+				"license": "MIT metadata badge conflicts with research/personal-use prose",
+				"terms_url": "https://huggingface.co/datasets/AuthenticIlm/Shamela4_Full_DB",
+				"evidence_urls": [
+					"https://huggingface.co/datasets/AuthenticIlm/Shamela4_Full_DB"
+				],
+				"permissions": {
+					"fetch": "unknown",
+					"store": "unknown",
+					"index": "unknown",
+					"display": "unknown",
+					"export": "unknown",
+					"redistribute": "unknown"
+				},
+				"conditions": [
+					"do not treat uploader badge as edition rights"
+				],
+				"attribution": "Retain exact provider, author, translator, publisher, edition and version notices where applicable."
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-11-30",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": null,
+				"expected_records": null,
+				"claimed_records": null,
+				"observed_records": null,
+				"complete": false
+			},
+			"blockers": [
+				"Compilation/editor/publisher rights unresolved",
+				"Counts are uploader claims",
+				"No bulk acquisition or entire-corpus admission"
+			]
+		},
+		{
+			"source_id": "ibntaymiyyah-retrieval-derivative",
+			"title": "IbnTaymiyyahMajmu retrieval project",
+			"kind": "book-derivative",
+			"provider": "IbnTaymiyyahMajmu",
+			"original_publisher": null,
+			"authors": [
+				"Ibn Taymiyyah, claimed underlying work"
+			],
+			"translators": [],
+			"languages": [
+				"ar"
+			],
+			"formats": [
+				"text",
+				"derived-passages"
+			],
+			"canonical_url": "https://github.com/IbnTaymiyyahMajmu/IbnTaymiyyah",
+			"status": "unknown",
+			"enabled": false,
+			"upstream": {
+				"version": null,
+				"commit": "8c8bbde2f4d8ed24e325bae46a7b349ed49e8807",
+				"revision_kind": "git-commit"
+			},
+			"editions": [],
+			"acquisition": {
+				"method": "discovery-only",
+				"network_enabled": false,
+				"artifact_url": null,
+				"artifact_sha256": null,
+				"parser_version": null
+			},
+			"rights": {
+				"license": null,
+				"terms_url": null,
+				"evidence_urls": [],
+				"permissions": {
+					"fetch": "unknown",
+					"store": "unknown",
+					"index": "unknown",
+					"display": "unknown",
+					"export": "unknown",
+					"redistribute": "unknown"
+				},
+				"conditions": [],
+				"attribution": null
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-11-30",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": null,
+				"expected_records": null,
+				"claimed_records": null,
+				"observed_records": null,
+				"complete": false
+			},
+			"blockers": [
+				"Prefer primary OpenITI version",
+				"Edition/volume/completeness claims unverified",
+				"English retrieval is not proof of English translation",
+				"Generated citation labels are not verified scholarship"
+			]
+		},
+		{
+			"source_id": "islamqa-info-links",
+			"title": "IslamQA.info factual link catalogue",
+			"kind": "fatwa-links",
+			"provider": "IslamQA.info",
+			"original_publisher": null,
+			"authors": [],
+			"translators": [],
+			"languages": [
+				"ar",
+				"en"
+			],
+			"formats": [
+				"manual-metadata"
+			],
+			"canonical_url": "https://islamqa.info/en/terms",
+			"status": "link-only",
+			"enabled": false,
+			"upstream": {
+				"version": null,
+				"commit": null,
+				"revision_kind": "unversioned"
+			},
+			"editions": [],
+			"acquisition": {
+				"method": "manual-owner-authored-factual-links-only",
+				"network_enabled": false,
+				"artifact_url": null,
+				"artifact_sha256": null,
+				"parser_version": null
+			},
+			"rights": {
+				"license": "Terms section 10; full-text consent absent",
+				"terms_url": "https://islamqa.info/en/terms",
+				"evidence_urls": [
+					"https://islamqa.info/en/terms"
+				],
+				"permissions": {
+					"fetch": "deny",
+					"store": "deny",
+					"index": "deny",
+					"display": "deny",
+					"export": "deny",
+					"redistribute": "deny"
+				},
+				"conditions": [
+					"no full-text/question/answer/snippet/embedding import"
+				],
+				"attribution": "Retain exact provider, author, translator, publisher, edition and version notices where applicable.",
+				"metadata_scope": "Only separately reviewed owner-authored factual descriptions, verified source identity, locators and links; no bulk scraped titles."
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-11-30",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": null,
+				"expected_records": null,
+				"claimed_records": null,
+				"observed_records": null,
+				"complete": false
+			},
+			"blockers": [
+				"Full-text permission absent",
+				"Actual credited author/institution must be verified per record",
+				"No web/CLI catalogue implementation exists in M1a"
+			]
+		},
+		{
+			"source_id": "islamqa-mcp-derivative",
+			"title": "ovehbe IslamQA scraper",
+			"kind": "fatwa-derivative",
+			"provider": "ovehbe",
+			"original_publisher": null,
+			"authors": [],
+			"translators": [],
+			"languages": [
+				"ar",
+				"en"
+			],
+			"formats": [
+				"json",
+				"sqlite"
+			],
+			"canonical_url": "https://github.com/ovehbe/islamqa-mcp",
+			"status": "rejected",
+			"enabled": false,
+			"upstream": {
+				"version": null,
+				"commit": "25c3672ec87c4124c031af88af8f617d7dfa96e9",
+				"revision_kind": "git-commit"
+			},
+			"editions": [],
+			"acquisition": {
+				"method": "discovery-only",
+				"network_enabled": false,
+				"artifact_url": null,
+				"artifact_sha256": null,
+				"parser_version": null
+			},
+			"rights": {
+				"license": "GPL-3.0-only code does not clear IslamQA text",
+				"terms_url": "https://islamqa.info/en/terms",
+				"evidence_urls": [
+					"https://islamqa.info/en/terms"
+				],
+				"permissions": {
+					"fetch": "deny",
+					"store": "deny",
+					"index": "deny",
+					"display": "deny",
+					"export": "deny",
+					"redistribute": "deny"
+				},
+				"conditions": [
+					"no scraper execution or full-text reuse"
+				],
+				"attribution": "Retain exact provider, author, translator, publisher, edition and version notices where applicable."
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-11-30",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": null,
+				"expected_records": null,
+				"claimed_records": null,
+				"observed_records": null,
+				"complete": false
+			},
+			"blockers": [
+				"Upstream consent absent"
+			]
+		},
+		{
+			"source_id": "islamqa-huggingface",
+			"title": "IslamQA/islamqa scraped embeddings",
+			"kind": "fatwa-derivative",
+			"provider": "Hugging Face uploader IslamQA; affiliation unverified",
+			"original_publisher": null,
+			"authors": [],
+			"translators": [],
+			"languages": [],
+			"formats": [
+				"tar.xz",
+				"embeddings"
+			],
+			"canonical_url": "https://huggingface.co/datasets/IslamQA/islamqa",
+			"status": "rejected",
+			"enabled": false,
+			"upstream": {
+				"version": "2024 dataset",
+				"commit": "4d33a08077ea2cebde97f354ec365c1719e26b2b",
+				"revision_kind": "dataset-revision"
+			},
+			"editions": [],
+			"acquisition": {
+				"method": "discovery-only",
+				"network_enabled": false,
+				"artifact_url": null,
+				"artifact_sha256": null,
+				"parser_version": null
+			},
+			"rights": {
+				"license": null,
+				"terms_url": "https://islamqa.info/en/terms",
+				"evidence_urls": [
+					"https://islamqa.info/en/terms"
+				],
+				"permissions": {
+					"fetch": "deny",
+					"store": "deny",
+					"index": "deny",
+					"display": "deny",
+					"export": "deny",
+					"redistribute": "deny"
+				},
+				"conditions": [
+					"no inferred reuse rights"
+				],
+				"attribution": "Retain exact provider, author, translator, publisher, edition and version notices where applicable."
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-11-30",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": null,
+				"expected_records": null,
+				"claimed_records": null,
+				"observed_records": null,
+				"complete": false
+			},
+			"blockers": [
+				"Upstream consent absent",
+				"Embeddings cannot supply exact original citation text"
+			]
+		},
+		{
+			"source_id": "quranpedia-dumps",
+			"title": "Quranpedia selected dumps",
+			"kind": "quran-tafsir",
+			"provider": "Quranpedia / OsoulCenter",
+			"original_publisher": null,
+			"authors": [],
+			"translators": [],
+			"languages": [
+				"ar",
+				"en"
+			],
+			"formats": [
+				"json.gz"
+			],
+			"canonical_url": "https://api.quranpedia.net/dumps?lang=en",
+			"status": "conditional",
+			"enabled": false,
+			"upstream": {
+				"version": "2026-11-24",
+				"commit": null,
+				"revision_kind": "dump-manifest"
+			},
+			"editions": [],
+			"acquisition": {
+				"method": "discovery-only",
+				"network_enabled": false,
+				"artifact_url": null,
+				"artifact_sha256": null,
+				"parser_version": null
+			},
+			"rights": {
+				"license": "Quranpedia data terms with third-party exceptions",
+				"terms_url": "https://api.quranpedia.net/dumps/LICENSE.md",
+				"evidence_urls": [
+					"https://api.quranpedia.net/dumps/LICENSE.md"
+				],
+				"permissions": {
+					"fetch": "unknown",
+					"store": "unknown",
+					"index": "unknown",
+					"display": "unknown",
+					"export": "unknown",
+					"redistribute": "unknown"
+				},
+				"conditions": [
+					"dump version/source attribution",
+					"updates",
+					"separate translation/morphology rights"
+				],
+				"attribution": "Retain exact provider, author, translator, publisher, edition and version notices where applicable."
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-11-30",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": null,
+				"expected_records": null,
+				"claimed_records": null,
+				"observed_records": null,
+				"complete": false
+			},
+			"blockers": [
+				"Select a file and exact edition",
+				"No wholesale admission or API scraping",
+				"Coverage/rights/checksum validation pending"
+			]
+		},
+		{
+			"source_id": "quranic-arabic-corpus",
+			"title": "Quranic Arabic Corpus morphology",
+			"kind": "linguistic-annotation",
+			"provider": "Quranic Arabic Corpus",
+			"original_publisher": null,
+			"authors": [
+				"Kais Dukes"
+			],
+			"translators": [],
+			"languages": [
+				"ar"
+			],
+			"formats": [
+				"structured-text"
+			],
+			"canonical_url": "https://corpus.quran.com/download/",
+			"status": "conditional",
+			"enabled": false,
+			"upstream": {
+				"version": "0.4",
+				"commit": null,
+				"revision_kind": "published-release"
+			},
+			"editions": [],
+			"acquisition": {
+				"method": "discovery-only",
+				"network_enabled": false,
+				"artifact_url": null,
+				"artifact_sha256": null,
+				"parser_version": null
+			},
+			"rights": {
+				"license": "GNU GPL label with additional verbatim conditions; review interaction",
+				"terms_url": "https://corpus.quran.com/download/",
+				"evidence_urls": [
+					"https://corpus.quran.com/download/"
+				],
+				"permissions": {
+					"fetch": "unknown",
+					"store": "unknown",
+					"index": "unknown",
+					"display": "unknown",
+					"export": "unknown",
+					"redistribute": "unknown"
+				},
+				"conditions": [
+					"source attribution/link",
+					"verbatim annotation notices"
+				],
+				"attribution": "Retain exact provider, author, translator, publisher, edition and version notices where applicable."
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-11-30",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": null,
+				"expected_records": null,
+				"claimed_records": null,
+				"observed_records": null,
+				"complete": false
+			},
+			"blockers": [
+				"Outside M1a content scope",
+				"No contact-email form submitted",
+				"Full licence/use and schema review pending"
+			]
+		},
+		{
+			"source_id": "alquran-cloud",
+			"title": "Al Quran Cloud secondary reference",
+			"kind": "quran-mixed",
+			"provider": "Islamic Network",
+			"original_publisher": null,
+			"authors": [],
+			"translators": [],
+			"languages": [
+				"ar",
+				"en",
+				"ar-Latn"
+			],
+			"formats": [
+				"json"
+			],
+			"canonical_url": "https://alquran.cloud/api",
+			"status": "conditional",
+			"enabled": false,
+			"upstream": {
+				"version": null,
+				"commit": null,
+				"revision_kind": "unversioned"
+			},
+			"editions": [],
+			"acquisition": {
+				"method": "discovery-only",
+				"network_enabled": false,
+				"artifact_url": null,
+				"artifact_sha256": null,
+				"parser_version": null
+			},
+			"rights": {
+				"license": "Service terms; underlying translation rights separate",
+				"terms_url": "https://alquran.cloud/terms-and-conditions",
+				"evidence_urls": [
+					"https://alquran.cloud/terms-and-conditions"
+				],
+				"permissions": {
+					"fetch": "unknown",
+					"store": "unknown",
+					"index": "unknown",
+					"display": "unknown",
+					"export": "unknown",
+					"redistribute": "unknown"
+				},
+				"conditions": [
+					"contact required for full mirroring scope review"
+				],
+				"attribution": "Retain exact provider, author, translator, publisher, edition and version notices where applicable."
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-11-30",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": null,
+				"expected_records": null,
+				"claimed_records": null,
+				"observed_records": null,
+				"complete": false
+			},
+			"blockers": [
+				"Exact transliteration author/edition/human review unresolved",
+				"Not independent if sourced from Tanzil",
+				"Not a default source substitution"
+			]
+		},
+		{
+			"source_id": "binbaz",
+			"title": "Ibn Baz",
+			"kind": "scholarly-website",
+			"provider": "Ibn Baz",
+			"original_publisher": null,
+			"authors": [],
+			"translators": [],
+			"languages": [
+				"ar"
+			],
+			"formats": [
+				"html",
+				"pdf"
+			],
+			"canonical_url": "https://binbaz.org.sa/",
+			"status": "link-only",
+			"enabled": false,
+			"upstream": {
+				"version": null,
+				"commit": null,
+				"revision_kind": "unversioned"
+			},
+			"editions": [],
+			"acquisition": {
+				"method": "discovery-only",
+				"network_enabled": false,
+				"artifact_url": null,
+				"artifact_sha256": null,
+				"parser_version": null
+			},
+			"rights": {
+				"license": null,
+				"terms_url": null,
+				"evidence_urls": [],
+				"permissions": {
+					"fetch": "unknown",
+					"store": "unknown",
+					"index": "unknown",
+					"display": "unknown",
+					"export": "unknown",
+					"redistribute": "unknown"
+				},
+				"conditions": [],
+				"attribution": null
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-11-30",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": null,
+				"expected_records": null,
+				"claimed_records": null,
+				"observed_records": null,
+				"complete": false
+			},
+			"blockers": [
+				"No general full-text or bulk acquisition grant verified",
+				"Canonical authority, exact edition, author/translator and item permissions need individual review"
+			]
+		},
+		{
+			"source_id": "binothaimeen",
+			"title": "Ibn Uthaymin",
+			"kind": "scholarly-website",
+			"provider": "Ibn Uthaymin",
+			"original_publisher": null,
+			"authors": [],
+			"translators": [],
+			"languages": [
+				"ar"
+			],
+			"formats": [
+				"html",
+				"pdf"
+			],
+			"canonical_url": "https://binothaimeen.net/",
+			"status": "unknown",
+			"enabled": false,
+			"upstream": {
+				"version": null,
+				"commit": null,
+				"revision_kind": "unversioned"
+			},
+			"editions": [],
+			"acquisition": {
+				"method": "discovery-only",
+				"network_enabled": false,
+				"artifact_url": null,
+				"artifact_sha256": null,
+				"parser_version": null
+			},
+			"rights": {
+				"license": null,
+				"terms_url": null,
+				"evidence_urls": [],
+				"permissions": {
+					"fetch": "unknown",
+					"store": "unknown",
+					"index": "unknown",
+					"display": "unknown",
+					"export": "unknown",
+					"redistribute": "unknown"
+				},
+				"conditions": [],
+				"attribution": null
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-11-30",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": null,
+				"expected_records": null,
+				"claimed_records": null,
+				"observed_records": null,
+				"complete": false
+			},
+			"blockers": [
+				"No general full-text or bulk acquisition grant verified",
+				"Canonical authority, exact edition, author/translator and item permissions need individual review"
+			]
+		},
+		{
+			"source_id": "alifta",
+			"title": "Permanent Committee / al-Ifta",
+			"kind": "scholarly-website",
+			"provider": "Permanent Committee / al-Ifta",
+			"original_publisher": null,
+			"authors": [],
+			"translators": [],
+			"languages": [
+				"ar"
+			],
+			"formats": [
+				"html",
+				"pdf"
+			],
+			"canonical_url": "https://alifta.gov.sa/ar/home",
+			"status": "unknown",
+			"enabled": false,
+			"upstream": {
+				"version": null,
+				"commit": null,
+				"revision_kind": "unversioned"
+			},
+			"editions": [],
+			"acquisition": {
+				"method": "discovery-only",
+				"network_enabled": false,
+				"artifact_url": null,
+				"artifact_sha256": null,
+				"parser_version": null
+			},
+			"rights": {
+				"license": null,
+				"terms_url": null,
+				"evidence_urls": [],
+				"permissions": {
+					"fetch": "unknown",
+					"store": "unknown",
+					"index": "unknown",
+					"display": "unknown",
+					"export": "unknown",
+					"redistribute": "unknown"
+				},
+				"conditions": [],
+				"attribution": null
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-11-30",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": null,
+				"expected_records": null,
+				"claimed_records": null,
+				"observed_records": null,
+				"complete": false
+			},
+			"blockers": [
+				"No general full-text or bulk acquisition grant verified",
+				"Canonical authority, exact edition, author/translator and item permissions need individual review"
+			]
+		},
+		{
+			"source_id": "albani",
+			"title": "Al-Albani heritage portal",
+			"kind": "scholarly-website",
+			"provider": "Al-Albani heritage portal",
+			"original_publisher": null,
+			"authors": [],
+			"translators": [],
+			"languages": [
+				"ar"
+			],
+			"formats": [
+				"html",
+				"pdf"
+			],
+			"canonical_url": "https://www.al-albany.com/",
+			"status": "link-only",
+			"enabled": false,
+			"upstream": {
+				"version": null,
+				"commit": null,
+				"revision_kind": "unversioned"
+			},
+			"editions": [],
+			"acquisition": {
+				"method": "discovery-only",
+				"network_enabled": false,
+				"artifact_url": null,
+				"artifact_sha256": null,
+				"parser_version": null
+			},
+			"rights": {
+				"license": null,
+				"terms_url": null,
+				"evidence_urls": [],
+				"permissions": {
+					"fetch": "unknown",
+					"store": "unknown",
+					"index": "unknown",
+					"display": "unknown",
+					"export": "unknown",
+					"redistribute": "unknown"
+				},
+				"conditions": [],
+				"attribution": null
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-11-30",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": null,
+				"expected_records": null,
+				"claimed_records": null,
+				"observed_records": null,
+				"complete": false
+			},
+			"blockers": [
+				"No general full-text or bulk acquisition grant verified",
+				"Canonical authority, exact edition, author/translator and item permissions need individual review"
+			]
+		},
+		{
+			"source_id": "fawzan",
+			"title": "Salih al-Fawzan",
+			"kind": "scholarly-website",
+			"provider": "Salih al-Fawzan",
+			"original_publisher": null,
+			"authors": [],
+			"translators": [],
+			"languages": [
+				"ar"
+			],
+			"formats": [
+				"html",
+				"pdf"
+			],
+			"canonical_url": "https://www.alfawzan.af.org.sa/",
+			"status": "unknown",
+			"enabled": false,
+			"upstream": {
+				"version": null,
+				"commit": null,
+				"revision_kind": "unversioned"
+			},
+			"editions": [],
+			"acquisition": {
+				"method": "discovery-only",
+				"network_enabled": false,
+				"artifact_url": null,
+				"artifact_sha256": null,
+				"parser_version": null
+			},
+			"rights": {
+				"license": null,
+				"terms_url": null,
+				"evidence_urls": [],
+				"permissions": {
+					"fetch": "unknown",
+					"store": "unknown",
+					"index": "unknown",
+					"display": "unknown",
+					"export": "unknown",
+					"redistribute": "unknown"
+				},
+				"conditions": [],
+				"attribution": null
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-11-30",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": null,
+				"expected_records": null,
+				"claimed_records": null,
+				"observed_records": null,
+				"complete": false
+			},
+			"blockers": [
+				"No general full-text or bulk acquisition grant verified",
+				"Canonical authority, exact edition, author/translator and item permissions need individual review"
+			]
+		},
+		{
+			"source_id": "muqbel",
+			"title": "Muqbil al-Wadi'i",
+			"kind": "scholarly-website",
+			"provider": "Muqbil al-Wadi'i",
+			"original_publisher": null,
+			"authors": [],
+			"translators": [],
+			"languages": [
+				"ar"
+			],
+			"formats": [
+				"html",
+				"pdf"
+			],
+			"canonical_url": "https://muqbel.net/",
+			"status": "link-only",
+			"enabled": false,
+			"upstream": {
+				"version": null,
+				"commit": null,
+				"revision_kind": "unversioned"
+			},
+			"editions": [],
+			"acquisition": {
+				"method": "discovery-only",
+				"network_enabled": false,
+				"artifact_url": null,
+				"artifact_sha256": null,
+				"parser_version": null
+			},
+			"rights": {
+				"license": null,
+				"terms_url": null,
+				"evidence_urls": [],
+				"permissions": {
+					"fetch": "unknown",
+					"store": "unknown",
+					"index": "unknown",
+					"display": "unknown",
+					"export": "unknown",
+					"redistribute": "unknown"
+				},
+				"conditions": [],
+				"attribution": null
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-11-30",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": null,
+				"expected_records": null,
+				"claimed_records": null,
+				"observed_records": null,
+				"complete": false
+			},
+			"blockers": [
+				"No general full-text or bulk acquisition grant verified",
+				"Canonical authority, exact edition, author/translator and item permissions need individual review"
+			]
+		},
+		{
+			"source_id": "abbaad",
+			"title": "Abd al-Muhsin al-Abbad",
+			"kind": "scholarly-website",
+			"provider": "Abd al-Muhsin al-Abbad",
+			"original_publisher": null,
+			"authors": [],
+			"translators": [],
+			"languages": [
+				"ar"
+			],
+			"formats": [
+				"html",
+				"pdf"
+			],
+			"canonical_url": "https://al-abbaad.com/",
+			"status": "unknown",
+			"enabled": false,
+			"upstream": {
+				"version": null,
+				"commit": null,
+				"revision_kind": "unversioned"
+			},
+			"editions": [],
+			"acquisition": {
+				"method": "discovery-only",
+				"network_enabled": false,
+				"artifact_url": null,
+				"artifact_sha256": null,
+				"parser_version": null
+			},
+			"rights": {
+				"license": null,
+				"terms_url": null,
+				"evidence_urls": [],
+				"permissions": {
+					"fetch": "unknown",
+					"store": "unknown",
+					"index": "unknown",
+					"display": "unknown",
+					"export": "unknown",
+					"redistribute": "unknown"
+				},
+				"conditions": [],
+				"attribution": null
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-11-30",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": null,
+				"expected_records": null,
+				"claimed_records": null,
+				"observed_records": null,
+				"complete": false
+			},
+			"blockers": [
+				"No general full-text or bulk acquisition grant verified",
+				"Canonical authority, exact edition, author/translator and item permissions need individual review"
+			]
+		},
+		{
+			"source_id": "badr",
+			"title": "Abd al-Razzaq al-Badr",
+			"kind": "scholarly-website",
+			"provider": "Abd al-Razzaq al-Badr",
+			"original_publisher": null,
+			"authors": [],
+			"translators": [],
+			"languages": [
+				"ar"
+			],
+			"formats": [
+				"html",
+				"pdf"
+			],
+			"canonical_url": "https://al-badr.net/",
+			"status": "link-only",
+			"enabled": false,
+			"upstream": {
+				"version": null,
+				"commit": null,
+				"revision_kind": "unversioned"
+			},
+			"editions": [],
+			"acquisition": {
+				"method": "discovery-only",
+				"network_enabled": false,
+				"artifact_url": null,
+				"artifact_sha256": null,
+				"parser_version": null
+			},
+			"rights": {
+				"license": null,
+				"terms_url": null,
+				"evidence_urls": [],
+				"permissions": {
+					"fetch": "unknown",
+					"store": "unknown",
+					"index": "unknown",
+					"display": "unknown",
+					"export": "unknown",
+					"redistribute": "unknown"
+				},
+				"conditions": [],
+				"attribution": null
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-11-30",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": null,
+				"expected_records": null,
+				"claimed_records": null,
+				"observed_records": null,
+				"complete": false
+			},
+			"blockers": [
+				"No general full-text or bulk acquisition grant verified",
+				"Canonical authority, exact edition, author/translator and item permissions need individual review",
+				"Respect site warning against unauthorized conversion of audio lessons into books"
+			]
+		},
+		{
+			"source_id": "al-fatawa-aggregator",
+			"title": "Al-Fatawa aggregator",
+			"kind": "scholarly-website",
+			"provider": "Al-Fatawa aggregator",
+			"original_publisher": null,
+			"authors": [],
+			"translators": [],
+			"languages": [
+				"ar"
+			],
+			"formats": [
+				"html",
+				"pdf"
+			],
+			"canonical_url": "https://al-fatawa.com/en/",
+			"status": "link-only",
+			"enabled": false,
+			"upstream": {
+				"version": null,
+				"commit": null,
+				"revision_kind": "unversioned"
+			},
+			"editions": [],
+			"acquisition": {
+				"method": "discovery-only",
+				"network_enabled": false,
+				"artifact_url": null,
+				"artifact_sha256": null,
+				"parser_version": null
+			},
+			"rights": {
+				"license": null,
+				"terms_url": null,
+				"evidence_urls": [],
+				"permissions": {
+					"fetch": "unknown",
+					"store": "unknown",
+					"index": "unknown",
+					"display": "unknown",
+					"export": "unknown",
+					"redistribute": "unknown"
+				},
+				"conditions": [],
+				"attribution": null
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-11-30",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": null,
+				"expected_records": null,
+				"claimed_records": null,
+				"observed_records": null,
+				"complete": false
+			},
+			"blockers": [
+				"No general full-text or bulk acquisition grant verified",
+				"Canonical authority, exact edition, author/translator and item permissions need individual review"
+			]
+		}
+	]
+}

@@ -1,0 +1,355 @@
+# Salafipedia source audit
+
+Research date: 2026-11-30. Status: proposed for owner review. Read with [PLAN.md](PLAN.md) and [CONTENT_POLICY.md](CONTENT_POLICY.md).
+
+## Contents
+
+- [Evidence and status rules](#evidence-and-status-rules)
+- [Recommended source order](#recommended-source-order)
+- [Quran and transliteration](#quran-and-transliteration)
+- [Hadith](#hadith)
+- [Duas and adhkar](#duas-and-adhkar)
+- [Fatawa and scholarly websites](#fatawa-and-scholarly-websites)
+- [Books and text corpora](#books-and-text-corpora)
+- [Additional resources](#additional-resources)
+- [Permission decisions](#permission-decisions)
+- [Versioned manifest proposal](#versioned-manifest-proposal)
+- [Import qualification and outstanding work](#import-qualification-and-outstanding-work)
+
+## Evidence and status rules
+
+The root `AGENTS.md`, `CODEX-PLAN.md` and `SOURCE-CANDIDATES.md` were read in full. This audit covers every named seed candidate, plus additional resources discovered through primary documentation. Research used public documentation, repository metadata, small records and directory listings. No complete corpus was downloaded, application parser run, API key requested, publisher contacted or upstream code executed.
+
+Verified observations below are narrower than upstream claims. A repository description or download counter does not establish completeness, authenticity or rights. An API returning a record does not establish that the record agrees with its printed edition. Except for the specific metadata and schema observations listed below, independent text comparison remains outstanding. No proposed dataset has passed production admission.
+
+| Status        | Meaning                                                                                                                                           |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `approved`    | Evidence covers the stated uses and exact edition; owner has accepted the entry and its validation report.                                        |
+| `conditional` | A plausible grant or usable technical source exists, with named conditions or validation still outstanding. Disabled until those conditions pass. |
+| `unknown`     | Rights, identity, format or coverage could not be established. No full-text admission.                                                            |
+| `link-only`   | Local catalogue of approved factual metadata and external links; no imported body, excerpt, answer or full-text index.                            |
+| `rejected`    | Unsuitable for the stated use in this plan. Reconsider only with new evidence.                                                                    |
+
+No entry is marked `approved` in this proposed registry. Permission decisions concern fetch, local storage, indexing, display, export and redistribution separately. A code licence applies only to material the licensor can license. Software remains ISC; third-party texts retain their own terms. Owner approval cannot replace permission from the rights holder.
+
+For websites without an immutable release, the exact revision is **unversioned, reviewed 2026-11-30**, unless a version is specified. A future approved acquisition must save an artifact SHA-256, retrieval time, relevant terms evidence and parser version. No checksums are fabricated here. Unknown sizes are deliberately unestimated. Git repository sizes include history and are not corpus download sizes.
+
+## Recommended source order
+
+| Corpus                       | Preferred route                                          | Fallback                                         | Present blocker                                                                                         |
+| ---------------------------- | -------------------------------------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
+| Uthmani Hafs Arabic          | Tanzil official TXT/XML                                  | Separately cleared official Hafs export          | Approve exact release, search representation and rendering; validate all verse keys.                    |
+| Hilali-Khan meanings         | QuranEnc official versioned CSV or surah JSON            | Authorized publisher copy                        | Complete notes/edition comparison and owner acceptance of update conditions.                            |
+| Latin transliteration        | A named, reviewed edition from Tanzil or its publisher   | Another permission-backed human-reviewed edition | No complete attributed edition cleared. Current risan generated editions fail the default quality gate. |
+| Six hadith collections       | Sunnah.com authorized API or publisher export            | Edition-cleared fawazahmed0 JSON                 | Access, translation rights, coverage and numbering crosswalks remain unresolved.                        |
+| Selected hadith explanations | HadeethEnc official API                                  | Cleared official local export                    | Confirm current endpoint contract and platform policy authority. This is not the six collections.       |
+| Hisn al-Muslim               | Publisher-backed IslamHouse edition/export               | Cleared JSON derivative after edition comparison | JSON candidates lack sufficient source references and rights evidence.                                  |
+| Books                        | Selected OpenITI Arabic versions and IslamHouse editions | Authorized local files                           | Work-by-work rights, edition identification and text review.                                            |
+| Fatawa                       | Primary scholar/institution sources with permission      | Approved factual link catalogue                  | No general mirroring grant verified for the named scholar websites.                                     |
+| IslamQA.info                 | Link catalogue                                           | Permission-backed local/API adapter later        | Section 10 requires prior consent for repurposing downloaded content.                                   |
+
+The source target and the deliverable coverage must stay separate. Rights delays do not authorize silently substituting another translation, a selected hadith anthology or an incomplete book for a required corpus.
+
+## Quran and transliteration
+
+### Q1. Tanzil Arabic
+
+- Upstream: [official download](https://tanzil.net/download/), [download release information](https://tanzil.net/pub/download/index.php), [text terms](https://tanzil.net/docs/Text_License). Observed published release: **1.1, February 2021**. Provider: Tanzil Project; choose Uthmani Hafs explicitly. TXT/XML are suitable for `bufio` or `encoding/xml` in Go.
+- Rights: the page names CC BY 3.0 and additional verbatim-use requirements. It permits application display and copying, requires Tanzil attribution, a source link and its notice, and prohibits changing the text. Preserve the notice outside verse bodies as well as in permitted exports. Do not treat this as permission for Tanzil translations.
+- Status: `conditional`. Preserve source bytes; any search-only normalization must be documented as an internal representation, never a replacement edition. Obtain clarification if the intended derived/exported representation exceeds the grant. No normalized text export by default.
+- Coverage: advertised complete Quran; not counted in this audit. Before admission check 114 surahs, all 6,236 numbered Hafs ayat, per-surah counts, unique verse keys, basmalah conventions and source text hashes. Never remove a basmalah string by heuristic. Artifact byte size and SHA-256 await authorized acquisition.
+
+### Q2. QuranEnc Hilali-Khan
+
+- Upstream: [edition page and embedded conditions](https://quranenc.com/en/browse/english_hilali_khan), [API documentation](https://quranenc.com/en/home/api/), [English edition inventory](https://quranenc.com/api/v1/translations/list/en). Provider: QuranEnc. Translators returned by the API: Taqi-ud-Din al-Hilali and Muhammad Muhsin Khan. Preserve the edition's own publisher/credit information; the inventory alone does not identify a print edition.
+- Observed live version: **1.1.3**, `last_update=1793779302`. The inventory offers [versioned CSV](https://quranenc.com/downloads/csv/english_hilali_khan_v1.1.3-csv.1.csv), reported **1,624,620 bytes**, and [versioned XML](https://quranenc.com/downloads/xml/english_hilali_khan_v1.1.3-xml.1.xml), **2,101,140 bytes**. It also lists SQLite ZIP/direct SQLite; those paths are mutable. These are upstream metadata sizes, not downloaded or verified artifacts.
+- The inspected [1:1 API record](https://quranenc.com/api/v1/translation/aya/english_hilali_khan/1/1) has `id`, `sura`, `aya`, `arabic_text`, `translation`, `footnotes`; its footnotes field is empty. This verifies the schema of one record, not note completeness. The documented surah endpoint is `/api/v1/translation/sura/english_hilali_khan/{surah}`. Prefer versioned CSV if it retains all fields; otherwise use bounded per-surah JSON, checking the edition version before and after acquisition.
+- Conditions allow unchanged republication with publisher/source credits, version and document information, correction feedback and updates; unsuitable adjacent advertising is forbidden. The separate conditions URL returned HTTP 429; conditions were readable on the edition page. Status: `conditional`, including an explicit offline-update policy decision. Compare 1:1, 1:7, 2:255, note-bearing verses, 9:1, 27:30 and 114:6 against the official reader, then validate every key. Full bracketed explanations and notes are mandatory; no alternative translation is an implicit fallback.
+
+### Q3. Mushaf-Learning/quran-translations
+
+[Repository](https://github.com/Mushaf-Learning/quran-translations), inspected commit `40377ccdf6c0eb46cb075f7d21946528eb5f90cb`. [Pinned README](https://github.com/Mushaf-Learning/quran-translations/blob/40377ccdf6c0eb46cb075f7d21946528eb5f90cb/README.md) lists `en.hilali` and `en.transliteration`, JSON/XML/TXT layouts and Tanzil provenance. The root listing includes an index and download scripts. The advertised language and verse counts were not independently checked.
+
+The current README explicitly distinguishes MIT scripts from translation rights and retracts an earlier blanket MIT claim. Status: `unknown` for ingestion; useful discovery index only. Fetch an exact cleared edition from its original provider instead of trusting a redistributed copy. Do not run its scripts or import generated SQL. A Go adapter would stream the edition's own keyed JSON/XML, retaining translator, revision and notices. Author/rights of `en.transliteration` remain unresolved.
+
+### Q4. risan/quran-json
+
+[Repository](https://github.com/risan/quran-json), commit `6523a9ad3b73bb7e8cb3a9cdf0ea774b8bab3123`; [pinned README](https://github.com/risan/quran-json/blob/6523a9ad3b73bb7e8cb3a9cdf0ea774b8bab3123/README.md). Current published layout includes `/manifest.json`, `/translations/index.json`, `/transliteration/index.json`, `/meta/sources.json`, `/meta/qa.json` and per-chapter JSON. These endpoint descriptions were inspected; a complete emitted manifest was not independently audited.
+
+The README describes three project-generated transliterations, `id-skb`, `en` and `en-simple`, derived from Kemenag text and not reviewed by a qualified reader. Status: `rejected` as the default verified transliteration. The repository's CC BY-SA 4.0 label does not remove underlying source conditions. Other Arabic/translation editions are `conditional` discovery candidates only. Pin each source snapshot; inspect correction history and underlying notices. The legacy `v3.1.2` package is a separate revision requiring its own audit, not a presumed safe fallback. Never align arrays by position as in the quick-start example.
+
+### Q5. Tanzil transliteration
+
+[Translation catalogue and terms](https://tanzil.net/trans/): UTF-8 exports and a separate noncommercial-use policy, with translator/publisher permission needed for other uses. The page also restricts republication of its translation list. Do not copy that list into Salafipedia.
+
+Status: `unknown` pending exact transliteration authorship, revision, completeness, intended-use rights and qualified review. Arabic text terms are not a blanket grant. Go can parse keyed TXT or XML without an SDK, but the parser must first establish the actual numbering and header conventions. A 6,236-line file alone cannot prove correct alignment or pronunciation. This remains a named M2 blocker.
+
+## Hadith
+
+### H1. fawazahmed0/hadith-api
+
+[Repository](https://github.com/fawazahmed0/hadith-api), commit `df57907be35291c91ad6a6691180e22ca9920784`; [edition inventory](https://github.com/fawazahmed0/hadith-api/blob/df57907be35291c91ad6a6691180e22ca9920784/editions.json), [provenance references](https://github.com/fawazahmed0/hadith-api/blob/df57907be35291c91ad6a6691180e22ca9920784/References.md).
+
+The inspected inventory includes Arabic and English editions for Bukhari, Muslim, Abu Dawud, Tirmidhi, Nasa'i and Ibn Majah, plus Malik and selected forties. It does not establish coverage of every extension collection in the brief. English Bukhari credits Muhsin Khan; Muslim credits Abdul Hamid Siddiqui. Several other edition authors are `Unknown` and `source` values are empty. The `ara-...1` variants are explicitly stripped of diacritics; these cannot replace the preserved Arabic edition.
+
+The small [English Abu Dawud 1035 record](https://github.com/fawazahmed0/hadith-api/blob/df57907be35291c91ad6a6691180e22ca9920784/editions/eng-abudawud/1035.json) contains `hadithnumber`, `arabicnumber`, `text`, `reference.book`, `reference.hadith` and three separate named grades. Their presence is verified; their underlying scholarly references were not independently collated. Keep each grade, including compound terminology, as an assertion. Do not turn the `reference.book` field into a print volume.
+
+Repository licence: Unlicense; content provenance spans multiple sites and publishers. It does not establish translation/grade republication rights. Status: `unknown` for full-text admission, technically promising after clearance. Go can stream `editions/{edition}.json`, recording the pinned commit instead of a moving CDN branch. Validate section ranges, empty/missing records, suffixes, duplicate IDs, Arabic/English crosswalks and grade citations. Actual complete-edition counts and sizes remain unverified. No Node service or CDN is needed locally.
+
+### H2. AhmedBaset/hadith-json
+
+[Repository](https://github.com/AhmedBaset/hadith-json), commit `70b83d6d21995bb32f8d7271cd75501be5a922a7`; [pinned README](https://github.com/AhmedBaset/hadith-json/blob/70b83d6d21995bb32f8d7271cd75501be5a922a7/README.md). It reports **50,884 records across 17 books**, scraped from Sunnah.com, with Arabic and English. This is a maintainer count, not an audited edition total.
+
+Layouts: `db/by_book/` and `db/by_chapter/`; README schema includes `id`, `chapterId`, `bookId`, `arabic`, `english.narrator`, `english.text`. That documented shape does not include named grades or sufficient print-edition/translation metadata. The advertised `types/index.d.ts` fetch returned 404 at the inspected commit; resolve the actual schema before writing an adapter.
+
+The README specifically reports **Musnad Ahmad chapters 8 through 30 missing** from its source. No complete Musnad claim is acceptable. No repository licence file appeared in the inspected root listing. Status: `unknown` for storage/display, `rejected` as evidence of complete collection coverage. Use bounded streaming JSON after rights and schema qualification; do not execute the scraper. Inspect actual source locators instead of assuming numeric dataset IDs equal Sunnah.com IDs.
+
+### H3. Sunnah.com official API
+
+[Developers page](https://sunnah.com/developers), [official repository](https://github.com/sunnah-com/api), commit `8fdbe7afcaa37abaf20e3d507522ce6c347acd2d`; [OpenAPI file](https://github.com/sunnah-com/api/blob/8fdbe7afcaa37abaf20e3d507522ce6c347acd2d/spec.v1.yml).
+
+The site offers a manually checked **portion** of its data and requires a requested API key. Its page says an offline dump may be requested but is not available yet. No authenticated request or permission request was made. The schema documents paginated collection/book/chapter routes and an API-key security scheme. It is an API implementation, not proof of an openly licensed complete corpus.
+
+Status: `conditional` on access, current quotas and explicit storage/index/display/export rights for each translation/edition. Actual accessible collections, record counts and sizes are unknown. Prefer an authorized official export if available later; otherwise stream approved API pages with checkpoints. Keep keys outside URLs/logs where the contract allows. Preserve HTML-derived text, all identifiers and named grades without trusting HTML. Do not deploy upstream Python/MySQL in Salafipedia. A native Go HTTP client is sufficient.
+
+### H4. HadeethEnc
+
+[Official project description](https://hadeethenc.com/en/home/about), [API documentation](https://documenter.getpostman.com/view/5211979/TVev3j7q), [API hub policy](https://github.com/IslamHouse-API/multilingual-quran-hadith-islamic-content-database-api-hub/blob/2d8afef6ad3b994f2e21f06671497157b0b8cf1e/README.md).
+
+It selects frequently used prophetic hadiths and supplies translations and explanations. Arabic/English are present in its language navigation. It is an anthology, not a complete replacement for the six books. The official site links developer documentation, but Postman yielded no readable schema here; the speculative `/api/v1/hadeeths/list/` probe returned 404. That route is **not verified** and must not be built into the plan as working.
+
+Status: `conditional`. The hub explicitly grants offline storage, display and indexing under attribution, preservation and update conditions; establish its authority through an official platform confirmation/link and check record-level exceptions before admission. Discover the current documented endpoint, authentication, pagination and limits at M0/M3. Save actual Arabic and English response versions and explanatory-source credits. Record count, exact content revision, publisher details per record and artifact size remain unknown. Use Go JSON/HTTP once qualified.
+
+## Duas and adhkar
+
+### D1. uthumany/hisn-al-muslim-api
+
+[Repository](https://github.com/uthumany/hisn-al-muslim-api), commit `1bbf6249fbec6d0ed6872e7887f0ad8327438258`; [README](https://github.com/uthumany/hisn-al-muslim-api/blob/1bbf6249fbec6d0ed6872e7887f0ad8327438258/README.md), [metadata](https://github.com/uthumany/hisn-al-muslim-api/blob/1bbf6249fbec6d0ed6872e7887f0ad8327438258/api/v1/meta.json), [item 1](https://github.com/uthumany/hisn-al-muslim-api/blob/1bbf6249fbec6d0ed6872e7887f0ad8327438258/api/v1/items/1.json).
+
+Metadata reports **267 items and 132 chapters**, static API version `v1`. The inspected item has Arabic/English text; `transliteration` and `footnote` are null, while transliteration-like material is under `LANGUAGE_ARABIC_TRANSLATED_TEXT.raw`. Chapter Arabic/title fields are also null. These are actual observed gaps, despite the general feature list. Do not fill these fields from model knowledge or infer source references/repetitions from prose.
+
+The README credits wafaaelmaandy's repository and claims MIT, but the root listing has no licence file. Neither establishes rights over the book/translation. Status: `unknown`; incomplete metadata prevents verified Hisn admission. Stream static chapter/item JSON in Go; compare against an authorized edition, preserving footnotes and source-specific numbering. Do not run Express, copy audio or use placeholder audio timings. `items.json` is documented as only its first page, not the full collection.
+
+### D2. wafaaelmaandy/Hisn-Muslim-Json
+
+[Repository](https://github.com/wafaaelmaandy/Hisn-Muslim-Json), commit `d0dcf9d5736ac3bc73b38fe5015b74c081d00d58`. The inspected root contains only `husn_en.json`, **284,245 bytes** according to GitHub metadata; no README or licence. The repository describes Arabic/English Hisn data. Full content and edition completeness were not downloaded or independently checked.
+
+Status: `unknown`. Require original translator/publisher, rights, reference and repetition coverage. A Go JSON adapter is straightforward only after field-level inspection; this audit does not invent that schema. It is not independent confirmation of D1, which cites it as its source.
+
+### D3. Publisher-backed Hisn edition
+
+The [IslamHouse English books catalogue](https://islamhouse.com/index.php/ar/books/en/1) identifies an English PDF of *Hisn al-Muslim min adhkar al-kitab wa-al-sunnah*, by Sa'id ibn Ali ibn Wahf al-Qahtani, published through the Two Holy Mosques message service. It verifies a discovery route, not the PDF's translator, embedded permission notice, notes or complete text.
+
+Status: `conditional`. Prefer a publisher text/EPUB export or request one. If only PDF exists, defer full-text ingestion until page-aligned extraction and human comparison are approved. Publisher references are more useful than restoring missing references from a derivative JSON. No PDF downloaded in this audit.
+
+## Fatawa and scholarly websites
+
+### F1. IslamQA.info
+
+[Terms](https://islamqa.info/en/terms), unversioned, inspected 2026-11-30. Section 10 reserves content rights and limits redistribution, modification and repurposing without prior consent. The site wording names International Islamic Academy Society; retain the actual terms evidence rather than inferring ownership or contacts from that name. Personal reading does not authorize a full-text research mirror.
+
+Status: `link-only`. Allow owner-written factual catalogue fields, answer ID, verified credited author/institution, language and source URL when permitted. No scraped question, answer, title catalogue, snippet, embedding or cached page body by default. Review metadata permissions separately; do not assume the terms grant bulk metadata scraping. Link-only content is absent from full-text coverage and remains external when offline.
+
+An authorized full-text adapter is deferred, not implemented as a crawler. Any later permission must name allowed acquisition, storage, search, display, export and distribution, with attribution and update/withdrawal conditions. Attribute each answer to its actual credited source; do not assign every answer to one scholar. IslamQA.org is a separate service and is outside this candidate entry.
+
+### F2. ovehbe/islamqa-mcp
+
+[Repository](https://github.com/ovehbe/islamqa-mcp), commit `25c3672ec87c4124c031af88af8f617d7dfa96e9`; [README](https://github.com/ovehbe/islamqa-mcp/blob/25c3672ec87c4124c031af88af8f617d7dfa96e9/README.md). Describes a non-affiliated scraper for roughly 32,000 English/Arabic answers, local JSON/SQLite and external embeddings. Corpus files are described as gitignored, not an included authorized dump.
+
+Status: `rejected` as a content source under current evidence. GPL-3.0-only code does not clear upstream answers. Schema ideas can inform provenance requirements without copying its implementation. Do not execute scripts, obtain embeddings or adopt a required model service. Size and corpus completeness are unknown.
+
+### F3. Hugging Face IslamQA/islamqa
+
+[Dataset card](https://huggingface.co/datasets/IslamQA/islamqa), revision `4d33a08077ea2cebde97f354ec365c1719e26b2b`; repository last modified 2024-09-22. The card describes April 2024 scraped questions, answer embeddings and metadata across multiple languages. It mentions truncated-answer and sentence embeddings. Listed files are two TAR.XZ archives; displayed total is about **1.1 GB**. No archive downloaded. The viewer fails and API `cardData` is null.
+
+Status: `rejected` for full-text admission. No permission from IslamQA.info was established; a Hugging Face namespace is not proof of publisher affiliation. Embeddings cannot reconstruct exact cited answers and are outside the proposed architecture. Actual answer-text coverage/schema are unverified.
+
+### F4. IslamHouse and its API hub
+
+[IslamHouse](https://islamhouse.com/), [v3 documentation](https://documenter.getpostman.com/view/7929737/TzkyMfPc), [hub repository](https://github.com/IslamHouse-API/multilingual-quran-hadith-islamic-content-database-api-hub), commit `2d8afef6ad3b994f2e21f06671497157b0b8cf1e`.
+
+The hub is documentation and policy, not a bulk text database: inspected root has README files and a licence. Its policy expressly covers offline storage, republication, search and indexing, with preserved text/credits/version and updates. MIT covers its technical material separately. It also limits claims of exclusive ownership/new editions and excessive pricing. Confirm official authority and item-level publisher/attachment conditions before applying that grant to a particular book or translation.
+
+Status: `conditional`; strongest official-platform discovery route for multilingual books, articles and fatawa. Site requests sometimes returned 429 and Postman produced no readable endpoint schema. Authentication, quotas, current endpoint contract and attachment formats remain to be established. Do not invent v3 URLs or include API keys from examples. A catalogue item can be HTML text, PDF, EPUB or other attachment, not necessarily searchable text. Prefer metadata followed by selected permitted text attachments, streamed in Go. Validate authors, translators, publishers, item IDs, dates and versions individually.
+
+### F5. Primary scholar and institutional sites
+
+All rows below are proposed discovery entries, not a preapproved scholar registry. Exact revision: unversioned, reviewed 2026-11-30. No official bulk API or blanket full-text grant was verified for these sites. Sizes and complete edition coverage are unknown. Use approved factual links initially; a future HTML/file adapter requires permission, robots/terms checks and a sample edition audit. Do not infer an API from hidden application routes.
+
+| Source                                                         | Observation and provenance limit                                                                                                                                                            | Proposed status |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
+| [Ibn Baz](https://binbaz.org.sa/)                              | Arabic fatawa, book and lesson navigation readable; homepage examples carry collection references. Preserve actual author, question/answer and cited volume/page.                           | `link-only`     |
+| [Ibn Uthaymin](https://binothaimeen.net/)                      | Page title identifies the official site; fetched page had no readable body. No text schema/terms verified.                                                                                  | `unknown`       |
+| [Permanent Committee / al-Ifta](https://alifta.gov.sa/ar/home) | Seed domain redirects here; response requires JavaScript. Institution, edition and original committee signatories need record-level review.                                                 | `unknown`       |
+| [Al-Albani heritage portal](https://www.al-albany.com/)        | Arabic books, audio, transcripts and grading sections readable. Site identifies a heritage portal; legal publisher authority and individual edition rights remain unverified.               | `link-only`     |
+| [Salih al-Fawzan](https://www.alfawzan.af.org.sa/)             | Current fetch timed out; indexed pages included a suspended-account response. Canonical operation and rights need rechecking.                                                               | `unknown`       |
+| [Muqbil al-Wadi'i](https://muqbel.net/)                        | Arabic book/fatwa/audio routes readable; portal also links warnings about unauthorized print editions. Do not confuse a separate empty MediaWiki subdomain with an authoritative export.    | `link-only`     |
+| [Abd al-Muhsin al-Abbad](https://al-abbaad.com/)               | Verification challenge prevented inspection. Do not bypass it. Operator authority, terms and current content remain unverified.                                                             | `unknown`       |
+| [Abd al-Razzaq al-Badr](https://al-badr.net/)                  | Books/articles and lessons readable. Site warns against converting his audio lessons into printed books. This is not a general grant for transcription or republication.                    | `link-only`     |
+| [al-fatawa.com](https://al-fatawa.com/en/)                     | Multi-scholar aggregator advertises linked sources and AI/smart search. Translation and indexing methodology, source rights and completeness not verified. Not a primary edition authority. | `link-only`     |
+
+For HTML after clearance, use `golang.org/x/net/html`, retain the original permitted artifact and extract reviewed semantic blocks. Display escaped plain text or a small application-owned structure. Never use imported HTML as `template.HTML`. Preserve all footnotes; sanitization must not silently erase scholarly text.
+
+## Books and text corpora
+
+### B1. OpenITI RELEASE
+
+[Release repository](https://github.com/OpenITI/RELEASE), tag **v2025.1.9**, commit `cfc4157a3cf2054c0888f133970a4eaa3e22e58c`; [documentation](https://openiti.org/documentation/). Tag resolution was checked against the public tags API. Use per-work files and metadata, not a multi-gigabyte repository clone.
+
+Provider: Open Islamicate Texts Initiative; largely Arabic, with version URIs identifying digitization provenance. Format: UTF-8 OpenITI mARkdown plus author/work/version metadata. The project states CC BY-NC-SA 4.0 for releases, variable text quality and removal of copyrighted editorial material during annotation. A cleaned transcription therefore may omit a printed edition's footnotes or front matter. Neither release size nor old README statistics establishes current completeness.
+
+Status: `conditional` for selected noncommercial uses after edition and rights review. Cite exact release, URI, underlying edition and annotators where documented; keep notices and applicable share-alike material separate from ISC software. Commercial use needs separate clearance. Preserve explicit volume/page markers and record absent sections. A native Go line parser can handle headers, section markers and page boundaries; use a constrained metadata parser, or a reviewed conversion of metadata into the source manifest. Never treat metadata scalar text as executable YAML or instructions.
+
+Verified file discovery:
+
+| Work/version URI                                   | Evidence                                                                                                                                                                                                                                       | Qualification gap                                                                                                              |
+| -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `0728IbnTaymiyya.MajmucFatawa.Shamela0007289-ara1` | [Pinned directory](https://github.com/OpenITI/RELEASE/tree/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0728IbnTaymiyya/0728IbnTaymiyya.MajmucFatawa); file metadata reports 29,192,521 bytes.                                                | Version YAML contains placeholder bibliographic fields. Print edition, volumes, page mapping and completeness not established. |
+| `0728IbnTaymiyya.MajmucFatawa.JK000381-ara1`       | Same directory; separate file, 28,662,193 bytes.                                                                                                                                                                                               | Do not merge or treat as interchangeable with the Shamela version.                                                             |
+| `0728IbnTaymiyya.CaqidaWasitiyya.JK000359-ara1`    | [Pinned directory](https://github.com/OpenITI/RELEASE/tree/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0728IbnTaymiyya/0728IbnTaymiyya.CaqidaWasitiyya); 48,960 bytes. Version YAML labels it cleaned and says paratext was removed in 2023. | Underlying edition attribution needs verification; disclose removed paratext. It is not a complete facsimile.                  |
+
+These are directory/YAML observations. No full book was downloaded or page-by-page collated. Page sizes are not RAM estimates. For an approved import, stream one selected version, retain the raw transcription and hash segments without modifying its text.
+
+### B2. Shamela and AuthenticIlm/Shamela4_Full_DB
+
+[Shamela](https://shamela.ws/) identifies itself as the official library and exposes Arabic full-text books with edition metadata. Free reading/copying does not establish third-party mirror rights.
+
+[AuthenticIlm dataset](https://huggingface.co/datasets/AuthenticIlm/Shamela4_Full_DB), revision `07554bee488a12955dd5231d08487ae7ce767d1e`, modified 2026-05-19. The card reports an extraction dated 2026-04-26 with **8,589 books**, roughly **7.6 million pages**, and about **19 GB** of text; displayed total is **19.8 GB**. These are publisher/uploader claims, not counted here. Metadata API lists 34,373 files. Paths include per-book `manifest.json`, `book_metadata.json`, `toc.jsonl` and `pages.jsonl`, with cross-corpus metadata offered in JSONL/Parquet.
+
+Status: `unknown`, disabled. The card's MIT badge conflicts with its prose reserving compilation/digitization rights and limiting use to research/personal purposes while respecting editors/publishers. That is insufficient for blanket display/export rights. No corpus downloaded. If an edition is separately cleared, stream its JSONL in Go and preserve page IDs, print-pagination flags and notes. Do not import arbitrary SQLite schemas or execute bundled SQL. Avoid a Parquet dependency by using the offered JSONL. Dataset title does not prove complete coverage of every requested work or edition.
+
+### B3. IbnTaymiyyahMajmu/IbnTaymiyyah
+
+[Repository](https://github.com/IbnTaymiyyahMajmu/IbnTaymiyyah), commit `8c8bbde2f4d8ed24e325bae46a7b349ed49e8807`; [README](https://github.com/IbnTaymiyyahMajmu/IbnTaymiyyah/blob/8c8bbde2f4d8ed24e325bae46a7b349ed49e8807/README.md). Claims OpenITI-derived Arabic *Majmu' al-Fatawa*, Ibn Qasim/King Fahd 1416/1995 edition, 35 text volumes and 16,436 passages, with two further index volumes excluded. Those edition/coverage claims were not independently verified. It describes multilingual retrieval over Arabic, not proof of an English translation of the work.
+
+Status: `unknown` as a text source. Prefer the exact original OpenITI version and separately clear edition rights. The inspected root has no licence file. Generated citation recognition and cross-language retrieval are not scholarly verification. Do not import generated labels, translations or passage citations without source comparison. No need to adopt Python, Streamlit, model embeddings or its architecture.
+
+### B4. Priority work qualification queue
+
+This queue preserves the owner's requested scope. It does not certify authorship, a particular digital edition or its rights. Each row requires title-page/source metadata, editor, publisher, edition date, translator if any, volume structure, print/section locators and permission evidence before enablement. A commentary, abridgement and base text require separate work/edition records.
+
+| Requested author/work group                                                                                       | Evidence available now                                                                                                                                      | Admission work still required                                                                                              |
+| ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Ahmad ibn Hanbal; al-Bukhari                                                                                      | Hadith inventories above; no independent writings pack qualified.                                                                                           | Distinguish collection, narrated creed texts and later commentaries; identify exact editions and transmission attribution. |
+| Al-Barbahari, *Sharh al-Sunnah*; Ibn Battah, *al-Ibanah*; al-Lalaka'i, *Sharh usul i'tiqad ahl al-sunnah*         | Requested discovery targets. No exact edition cleared here.                                                                                                 | Verify precise title, attribution, scope of *al-Ibanah* and editor's material.                                             |
+| Ibn Qudamah, *Lum'at al-I'tiqad*                                                                                  | Requested discovery target.                                                                                                                                 | Separate base text from explanations and select a permission-backed Arabic/English edition.                                |
+| Ibn Taymiyyah, *al-Aqidah al-Wasitiyyah*, *al-Hamawiyyah*, *al-Tadmuriyyah*, *Majmu' al-Fatawa*                   | OpenITI directory verified for Wasitiyyah/Majmu'; other titles remain candidates.                                                                           | Exact edition identities, authentic attribution, volume/page review and independent English rights.                        |
+| Ibn al-Qayyim, *I'lam al-Muwaqqi'in*, *Zad al-Ma'ad*                                                              | Requested discovery targets.                                                                                                                                | Identify exact critical edition, editorial content, all volumes and machine-readable provenance.                           |
+| Ibn Kathir, tafsir; al-Sa'di, tafsir                                                                              | Quranpedia dump catalogue/official platform discovery routes.                                                                                               | Select exact tafsir/version; distinguish abridgements, base Arabic and translated editions.                                |
+| Muhammad ibn Abd al-Wahhab, *Kitab al-Tawhid*, *al-Usul al-Thalathah*, *al-Qawa'id al-Arba'*, *Kashf al-Shubuhat* | [IslamHouse catalogue](https://islamhouse.com/en/books/en/2) confirms a named English Three Fundamental Principles item and publisher.                      | Exact item IDs, translators, complete attachments, rights, and base-text/commentary distinctions for each work.            |
+| Al-Albani, *Silsilat al-Ahadith al-Sahihah* and *al-Da'ifah*                                                      | [Heritage portal bibliography](https://www.al-albany.com/books/mualafatuh/index-269) lists weak-hadith series volumes; portal also lists abridged editions. | Exact full titles, complete editions and publisher rights; preserve differing and revised grades.                          |
+| Ibn Baz, Ibn Uthaymin, al-Fawzan, Muqbil, al-Abbad, al-Badr, Permanent Committee fatawa/writings                  | Websites assessed above.                                                                                                                                    | Owner-approved scholar registry and individual collection/transcript/translation clearance.                                |
+
+Do not infer universal agreement or use a modern ideological label as a historical authorship fact. Inclusion criteria are defined in [CONTENT_POLICY.md](CONTENT_POLICY.md).
+
+## Additional resources
+
+### A1. Quranpedia official dumps
+
+[API documentation](https://api.quranpedia.net/), [official dumps](https://api.quranpedia.net/dumps?lang=en), [manifest](https://api.quranpedia.net/dumps/manifest.json), [data terms](https://api.quranpedia.net/dumps/LICENSE.md). Provider identifies itself as Quranpedia, operated by OsoulCenter. Observed manifest and licence version: **2026-11-24**; manifest generation time `2026-11-24T03:32:02+00:00`.
+
+It offers versioned JSON/GZIP files and checksums, preferable to API crawling. API policy specifically discourages bulk scraping and directs full-dataset users to dumps; documented limits are 120 requests/minute and 10,000/day. The data terms permit app use and require source/version credits for downloadable dataset republication, with updates through a changes feed. Translations/contemporary works and third-party morphology retain separate rights.
+
+Status: `conditional`, useful Arabic/tafsir fallback after exact file review. Stream gzip with compressed/decompressed limits in Go. Validate selected Hafs numbering, dump checksums and edition page markers. Do not combine other qira'at with Hafs verse numbers. No full dump was downloaded; exact selected-file coverage and sizes await selection. Prefer Tanzil/QuranEnc for the fixed defaults to avoid unnecessary source mixing.
+
+### A2. Quranic Arabic Corpus
+
+[Official download page](https://corpus.quran.com/download/), **version 0.4**, credits Kais Dukes and University of Leeds; maintained by the Quran.com team according to the page. It offers morphological/syntactic annotation based on Tanzil, with a contact-email download step. Terms label GNU GPL and also impose verbatim/notice/source-link requirements. Do not resolve their interaction by assuming generic GPL alone.
+
+Status: `conditional` for later linguistic research, outside MVP. No form submitted or corpus acquired. Source is useful for explicit word/verse identifiers, not a replacement Quran text or authority for automatic religious interpretation. Review complete licence/version and desired use first. Go can parse a cleared structured text export line by line; actual file schema/size were not inspected. No Java API runtime is required.
+
+### A3. Al Quran Cloud
+
+[API](https://alquran.cloud/api), [terms dated 2026-11-13](https://alquran.cloud/terms-and-conditions). The API documents edition, surah and ayah JSON routes. Terms distinguish Quran text use from translation/recitation ownership and recommend contact for full mirroring. Status: `conditional` as a secondary metadata/reference check; not cleared for the default transliteration or every hosted translation. Confirm original edition provenance and mirroring terms. It cannot provide independent corroboration when its text is derived from the same upstream source. No complete API corpus downloaded.
+
+## Permission decisions
+
+Proposed enforcement below is conservative and operation-specific. `C` means grant evidence exists but conditions/admission are outstanding; `U` means evidence unresolved; `B` means blocked for this plan. `L` means only separately approved factual link metadata. None means a source is automatically enabled.
+
+| Source family                              | Fetch body         | Store body       | Index body       | Display body     | Export body              | Redistribute body        |
+| ------------------------------------------ | ------------------ | ---------------- | ---------------- | ---------------- | ------------------------ | ------------------------ |
+| Tanzil Arabic                              | C                  | C                | C, internal only | C, verbatim      | C, verbatim with notices | C, verbatim with notices |
+| QuranEnc Hilali-Khan                       | C                  | C                | C                | C                | C                        | C                        |
+| Human-reviewed transliteration candidate   | U                  | U                | U                | U                | U                        | U                        |
+| risan unreviewed generated transliteration | B                  | B                | B                | B                | B                        | B                        |
+| Hadith JSON mirrors                        | U                  | U                | U                | U                | U                        | U                        |
+| Sunnah.com API                             | C, access required | U                | U                | U                | U                        | U                        |
+| HadeethEnc / IslamHouse                    | C                  | C                | C                | C                | C                        | C                        |
+| Hisn JSON derivatives                      | U                  | U                | U                | U                | U                        | U                        |
+| IslamQA.info and scraped derivatives       | B                  | B                | B                | B                | B                        | B                        |
+| IslamQA factual link catalogue             | L                  | L                | L, metadata only | L                | L                        | L                        |
+| Individual scholar sites                   | U                  | U                | U                | U                | U                        | U                        |
+| Selected OpenITI text                      | C, noncommercial   | C, noncommercial | C, noncommercial | C, noncommercial | C, licence review        | C, licence review        |
+| Shamela/AuthenticIlm bulk corpus           | U                  | U                | U                | U                | U                        | U                        |
+| Quranpedia selected dump                   | C                  | C                | C                | C                | C, source/version        | C, source/version        |
+
+For composite records, the effective grant is the intersection of every applicable artifact, edition, translator and attachment restriction. An explanatory footnote may have different rights from the base text. No grant to index implies a grant to show snippets. No display grant implies downloadable bulk exports. Backup is a storage operation; delivery to another operator can additionally be redistribution.
+
+QuranEnc/platform policies requiring current versions create a real offline-operation tension. Proposed resolution: explicit operator update checks, visible last-verified version, review of diffs, and disable public display/export if the operator cannot meet required currency. No hidden startup requests. The owner must accept this operational condition or obtain a written alternative. Do not silently keep a stale public mirror or overwrite reviewed content.
+
+## Versioned manifest proposal
+
+This is a **synthetic design example**, not an importable approved manifest. `null` means unknown, not permission. Capability values must be `allow`, `deny` or `unknown`; unknown fails closed. An approved record needs non-null revision/hash evidence and an owner decision. Credentials must never appear here.
+
+```json
+{
+	"schema_version": 1,
+	"source_id": "example-hilali-khan",
+	"provider": "QuranEnc",
+	"original_publisher": null,
+	"authors": [],
+	"translators": ["Taqi-ud-Din al-Hilali", "Muhammad Muhsin Khan"],
+	"content_type": "quran-translation",
+	"languages": ["en"],
+	"edition_id": "example-hilali-khan-edition",
+	"canonical_url": "https://quranenc.com/en/browse/english_hilali_khan",
+	"upstream_revision": "1.1.3",
+	"format": "csv",
+	"artifact_url": "https://quranenc.com/downloads/csv/english_hilali_khan_v1.1.3-csv.1.csv",
+	"artifact_sha256": null,
+	"artifact_bytes": null,
+	"parser_id": "quranenc-csv",
+	"parser_version": null,
+	"rights": {
+		"terms_url": "https://quranenc.com/en/browse/english_hilali_khan",
+		"terms_revision": "reviewed-2026-11-30",
+		"evidence_sha256": null,
+		"capabilities": {
+			"fetch": "unknown",
+			"store": "unknown",
+			"index": "unknown",
+			"display": "unknown",
+			"export": "unknown",
+			"redistribute": "unknown"
+		},
+		"attribution": "Preserve translator, original publisher, QuranEnc and version credits",
+		"conditions": ["verbatim-text", "retain-notes", "version-credit", "required-updates"],
+		"permission_record": null
+	},
+	"reviewed_at": "2026-11-30",
+	"reviewer": null,
+	"owner_approved_at": null,
+	"status": "conditional",
+	"enabled": false,
+	"coverage": {
+		"expected_surahs": 114,
+		"expected_numbered_ayat": 6236,
+		"observed_records": null,
+		"validation_report": null
+	}
+}
+```
+
+Each approved import adds immutable artifact and import-run records, retrieval timestamp, HTTP validator where available, upstream record ID/URL/locator, original text hash, parser version, rights decision and validation report. Distinguish a provider from a translator or author. Store source notices and permissions outside the web root; publish appropriate credits, not private correspondence.
+
+## Import qualification and outstanding work
+
+1. Confirm exact source authority and intended uses. Review current terms, robots rules, access method and item exceptions. No outreach is authorized by this audit.
+2. Approve a small fixture and its rights. Compare it with the official edition, including a difficult note/reference case, not just the first record. Independent corroboration must not reuse the same derivative source.
+3. Pin the artifact/revision, validate checksum, inspect schema and compute observed counts. Perform full-book/full-edition checks only after acquisition is authorized.
+4. Resolve every blocking field: translator, publisher, edition, page/verse/report locators, missing material and rights. Preserve genuine unknowns; exclude an item if its citation would mislead.
+5. Run the native Go dry-run and integrity checks defined in [PLAN.md](PLAN.md). Produce a record-level diff for updates; obtain editorial acceptance before promotion.
+
+Immediate owner decisions are the source/edition shortlist, human-reviewed transliteration path, commercial versus noncommercial deployment scope, update obligations and who can approve texts/dossiers. Immediate external dependencies are Sunnah.com access/rights, Hisn edition metadata, and any desired IslamQA full-text permission. None blocks planning or a later approved synthetic-data scaffold; each blocks claims that the affected corpus is complete.
+
+Audit limitations: some sites were rate-limited, challenged, JavaScript-only or unavailable; these are recorded above, not bypassed. No Go import, FTS5 execution, native FreeBSD run, corpus integrity suite or performance benchmark was performed. After plan approval, start with M0 source/fixture qualification and the M1 database portability experiment, before enabling any full-text source.

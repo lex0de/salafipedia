@@ -110,15 +110,16 @@ SELECT v.document_id,v.id FROM citations c JOIN permitted_versions v ON v.id=c.v
 SELECT v.document_id,v.id,v.title,v.work_title,v.edition_id,v.edition_title,v.edition_language,v.edition_statement,v.source_id,v.record_locator,v.source_url,v.synthetic,
 (SELECT group_concat(a.name,', ') FROM work_contributors wc JOIN agents a ON a.id=wc.agent_id WHERE wc.work_id=v.work_id AND wc.role='author'),
 (SELECT group_concat(a.name,', ') FROM edition_contributors ec JOIN agents a ON a.id=ec.agent_id WHERE ec.edition_id=v.edition_id AND ec.role='translator'),
-p.original,p.language,c.id,min(p.ordinal),p.role,coalesce((SELECT group_concat(ga.scholar||': '||gp.original||' ['||ga.reference||'; '||ga.verification||']', '; ') FROM grade_assertions ga JOIN permitted_passages gp ON gp.id=ga.passage_id WHERE gp.version_id=v.id),'')
+p.original,p.language,c.id,min(p.ordinal),CASE WHEN v.kind='dua' AND p.role='context' THEN (SELECT dc.origin||' context' FROM dua_components dc WHERE dc.passage_id=p.id) ELSE p.role END,coalesce((SELECT group_concat(ga.scholar||': '||gp.original||' ['||ga.reference||'; '||ga.verification||']', '; ') FROM grade_assertions ga JOIN permitted_passages gp ON gp.id=ga.passage_id WHERE gp.version_id=v.id),'')
 FROM normalized_fts JOIN permitted_passages p ON p.id=normalized_fts.rowid JOIN readable_versions v ON v.id=p.version_id JOIN citations c ON c.version_id=v.id
 WHERE normalized_fts MATCH ? AND v.source_index='allow' AND v.edition_index='allow' AND v.document_id>?
 AND (?='' OR v.edition_id=?) AND (?='' OR v.kind=?)
 AND p.component_index=1
 AND (?='' OR p.language=?)
-AND (?='' OR EXISTS(SELECT 1 FROM hadith_entries he WHERE he.version_id=v.id AND he.collection_id=?))
+AND (?='' OR EXISTS(SELECT 1 FROM hadith_entries he WHERE he.version_id=v.id AND he.collection_id=? UNION ALL SELECT 1 FROM dua_entries de WHERE de.version_id=v.id AND de.collection_id=?))
 AND (?='' OR EXISTS(SELECT 1 FROM hadith_entries he WHERE he.version_id=v.id AND he.book_id=?))
-AND (?='' OR EXISTS(SELECT 1 FROM hadith_entries he WHERE he.version_id=v.id AND he.chapter_id=?))
+AND (?='' OR EXISTS(SELECT 1 FROM hadith_entries he WHERE he.version_id=v.id AND he.chapter_id=? UNION ALL SELECT 1 FROM dua_entries de WHERE de.version_id=v.id AND de.chapter_id=?))
+AND (?='' OR EXISTS(SELECT 1 FROM dua_components dc JOIN permitted_passages dp ON dp.id=dc.passage_id WHERE dp.version_id=v.id AND dc.role='context' AND dc.topic=? AND dp.component_index=1))
 AND (?='' OR EXISTS(SELECT 1 FROM permitted_passages np WHERE np.version_id=v.id AND np.role='narrator' AND np.component_index=1 AND np.original=?))
 AND (?='' OR EXISTS(SELECT 1 FROM grade_assertions ga JOIN permitted_passages gp ON gp.id=ga.passage_id WHERE gp.version_id=v.id AND ga.scholar=? AND ga.verification='verified' AND gp.component_index=1 AND (?='' OR gp.original=?)))
 GROUP BY v.document_id ORDER BY v.document_id LIMIT ?;
@@ -126,15 +127,16 @@ GROUP BY v.document_id ORDER BY v.document_id LIMIT ?;
 SELECT v.document_id,v.id,v.title,v.work_title,v.edition_id,v.edition_title,v.edition_language,v.edition_statement,v.source_id,v.record_locator,v.source_url,v.synthetic,
 (SELECT group_concat(a.name,', ') FROM work_contributors wc JOIN agents a ON a.id=wc.agent_id WHERE wc.work_id=v.work_id AND wc.role='author'),
 (SELECT group_concat(a.name,', ') FROM edition_contributors ec JOIN agents a ON a.id=ec.agent_id WHERE ec.edition_id=v.edition_id AND ec.role='translator'),
-p.original,p.language,c.id,min(p.ordinal),p.role,coalesce((SELECT group_concat(ga.scholar||': '||gp.original||' ['||ga.reference||'; '||ga.verification||']', '; ') FROM grade_assertions ga JOIN permitted_passages gp ON gp.id=ga.passage_id WHERE gp.version_id=v.id),'')
+p.original,p.language,c.id,min(p.ordinal),CASE WHEN v.kind='dua' AND p.role='context' THEN (SELECT dc.origin||' context' FROM dua_components dc WHERE dc.passage_id=p.id) ELSE p.role END,coalesce((SELECT group_concat(ga.scholar||': '||gp.original||' ['||ga.reference||'; '||ga.verification||']', '; ') FROM grade_assertions ga JOIN permitted_passages gp ON gp.id=ga.passage_id WHERE gp.version_id=v.id),'')
 FROM original_fts JOIN permitted_passages p ON p.id=original_fts.rowid JOIN readable_versions v ON v.id=p.version_id JOIN citations c ON c.version_id=v.id
 WHERE original_fts MATCH ? AND instr(p.original,?)>0 AND v.source_index='allow' AND v.edition_index='allow' AND v.document_id>?
 AND (?='' OR v.edition_id=?) AND (?='' OR v.kind=?)
 AND p.component_index=1
 AND (?='' OR p.language=?)
-AND (?='' OR EXISTS(SELECT 1 FROM hadith_entries he WHERE he.version_id=v.id AND he.collection_id=?))
+AND (?='' OR EXISTS(SELECT 1 FROM hadith_entries he WHERE he.version_id=v.id AND he.collection_id=? UNION ALL SELECT 1 FROM dua_entries de WHERE de.version_id=v.id AND de.collection_id=?))
 AND (?='' OR EXISTS(SELECT 1 FROM hadith_entries he WHERE he.version_id=v.id AND he.book_id=?))
-AND (?='' OR EXISTS(SELECT 1 FROM hadith_entries he WHERE he.version_id=v.id AND he.chapter_id=?))
+AND (?='' OR EXISTS(SELECT 1 FROM hadith_entries he WHERE he.version_id=v.id AND he.chapter_id=? UNION ALL SELECT 1 FROM dua_entries de WHERE de.version_id=v.id AND de.chapter_id=?))
+AND (?='' OR EXISTS(SELECT 1 FROM dua_components dc JOIN permitted_passages dp ON dp.id=dc.passage_id WHERE dp.version_id=v.id AND dc.role='context' AND dc.topic=? AND dp.component_index=1))
 AND (?='' OR EXISTS(SELECT 1 FROM permitted_passages np WHERE np.version_id=v.id AND np.role='narrator' AND np.component_index=1 AND np.original=?))
 AND (?='' OR EXISTS(SELECT 1 FROM grade_assertions ga JOIN permitted_passages gp ON gp.id=ga.passage_id WHERE gp.version_id=v.id AND ga.scholar=? AND ga.verification='verified' AND gp.component_index=1 AND (?='' OR gp.original=?)))
 GROUP BY v.document_id ORDER BY v.document_id LIMIT ?;

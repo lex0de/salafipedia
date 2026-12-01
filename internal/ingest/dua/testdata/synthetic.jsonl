@@ -1,0 +1,2 @@
+{"format":"salafipedia-dua-jsonl-v1","collection_id":"hisn-al-muslim","edition_id":"synthetic-dua-example","language":"en","version":"1","sections":[{"id":"cards","kind":"chapter","number":"","english":"SYNTHETIC cards","position":1}]}
+{"id":"blue-card","attribution_kind":"editorial","position":1,"chapter":"cards","passages":[{"role":"translation","text":"SYNTHETIC blue catalogue card.","language":"en","source_id":"synthetic-dua-example","permissions":{"fetch":"allow","store":"allow","index":"allow","display":"allow","export":"allow","redistribute":"deny"}}]}

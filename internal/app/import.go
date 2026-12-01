@@ -45,7 +45,7 @@ func publicSources(ctx context.Context, cfg config.Config, r *catalog.Registry) 
 }
 
 func isImportCommand(command string) bool {
-	return strings.HasPrefix(command, "import") || command == "index rebuild" || command == "sources check"
+	return command == "dua resolve" || strings.HasPrefix(command, "import") || command == "index rebuild" || command == "sources check"
 }
 
 func validateImportOptions(o options) error {
@@ -71,6 +71,15 @@ func validateImportOptions(o options) error {
 	if o.command == "import approve" && (o.reportHash == "" || o.reviewer == "" || !o.attest || !o.authorize) {
 		return fmt.Errorf("approval requires --report-sha256, --reviewer, --attest-reviewed and --authorize-publication")
 	}
+	if o.command == "dua resolve" {
+		if o.recordVersion == "" || o.ordinal < 0 || o.targetVersion == "" || o.locator == "" || o.evidence == "" || o.reviewer == "" || !o.attest || o.reportHash != "" || o.authorize {
+			return fmt.Errorf("resolve requires both exact versions, ordinal, locator, evidence and named attestation")
+		}
+		return nil
+	}
+	if o.recordVersion != "" || o.ordinal >= 0 || o.targetVersion != "" || o.locator != "" || o.evidence != "" {
+		return fmt.Errorf("reference flags require dua resolve")
+	}
 	if (o.reportHash != "" || o.reviewer != "" || o.attest || o.authorize) && o.command != "import approve" {
 		return fmt.Errorf("review flags require import approve")
 	}
@@ -87,6 +96,12 @@ func sourceByID(r *catalog.Registry, id string) (catalog.Source, error) {
 }
 
 func runImportCommand(ctx context.Context, o options, cfg config.Config, s *store.Store, r *catalog.Registry, out io.Writer) (int, error) {
+	if o.command == "dua resolve" {
+		if err := s.ReviewDuaReference(ctx, o.recordVersion, o.ordinal, o.locator, o.targetVersion, o.evidence, o.reviewer); err != nil {
+			return 0, err
+		}
+		return output(out, map[string]string{"status": "reference review recorded"}), nil
+	}
 	if o.command == "index rebuild" {
 		if err := s.RebuildIndex(ctx); err != nil {
 			return 0, err

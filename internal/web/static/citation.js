@@ -36,3 +36,11 @@ for (const button of document.querySelectorAll('.copy-field')) {
 		}
 	});
 }
+for (const counter of document.querySelectorAll('.dua-counter')) {
+	const output = counter.querySelector('output');
+	counter.hidden = false;
+	counter.querySelector('[data-increment]').addEventListener('click', () => {
+		output.value = String(Number(output.value) + 1);
+	});
+	counter.querySelector('[data-reset]').addEventListener('click', () => { output.value = '0'; });
+}

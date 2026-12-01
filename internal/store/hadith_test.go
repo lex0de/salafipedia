@@ -284,9 +284,10 @@ func TestUpgradeM2Catalogue(t *testing.T) {
 			// Reconstitute exactly the predecessor schema using unchanged migration 002.
 			// Only this test-owned database is changed; no retained review material is used.
 			if _, err := s.db.Exec(`DROP VIEW permitted_passages; DROP VIEW readable_versions; DROP VIEW permitted_versions;
-		DROP INDEX editorial_review_version; DROP INDEX import_release_identity;
+		DROP TABLE dua_reference_reviews; DROP TABLE dua_mappings; DROP TABLE dua_components; DROP TABLE dua_entries; DROP TABLE dua_chapters; DROP TABLE dua_editions;
+ DROP INDEX editorial_review_version; DROP INDEX import_release_identity;
 		DROP TABLE hadith_relationships; DROP TABLE grade_assertions; DROP TABLE hadith_components; DROP TABLE hadith_numbers; DROP TABLE hadith_entries; DROP TABLE hadith_sections; DROP TABLE hadith_release_details; DROP TABLE staged_hadith; DROP TABLE hadith_editions; DROP TABLE hadith_collections;
-		DELETE FROM schema_migrations WHERE version=3;`); err != nil {
+		DELETE FROM schema_migrations WHERE version>=3;`); err != nil {
 				t.Fatal(err)
 			}
 			sequence, err := migrations()
@@ -316,7 +317,7 @@ func TestUpgradeM2Catalogue(t *testing.T) {
 				}
 			}
 			var count int
-			if err := s.db.QueryRow(`SELECT count(*) FROM schema_migrations`).Scan(&count); err != nil || count != 3 {
+			if err := s.db.QueryRow(`SELECT count(*) FROM schema_migrations`).Scan(&count); err != nil || count != 4 {
 				t.Fatal(count, err)
 			}
 		})

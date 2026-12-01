@@ -80,7 +80,7 @@ func (s *Store) checkImportSource(ctx context.Context, source catalog.Source, re
 	if err := ingest.CheckSource(source); err != nil {
 		return err
 	}
-	if source.Hadith == nil && !source.Quran.Synthetic && (source.Acquisition.Parser == nil || *source.Acquisition.Parser != parser.ParserVersion) {
+	if source.LocalEdition() == nil && !source.Quran.Synthetic && (source.Acquisition.Parser == nil || *source.Acquisition.Parser != parser.ParserVersion) {
 		return fmt.Errorf("%w: registry/parser version mismatch", ingest.ErrIntegrity)
 	}
 	development, _, hash, err := s.State(ctx)
@@ -91,7 +91,7 @@ func (s *Store) checkImportSource(ctx context.Context, source catalog.Source, re
 		return fmt.Errorf("%w: registry changed", ingest.ErrIntegrity)
 	}
 	if source.Synthetic() {
-		if !development || !(strings.HasPrefix(source.ID, "synthetic-quran-") || source.Hadith != nil && strings.HasPrefix(source.ID, "synthetic-hadith-")) {
+		if !development || !(strings.HasPrefix(source.ID, "synthetic-quran-") || source.LocalEdition() != nil && strings.HasPrefix(source.ID, "synthetic-")) {
 			return ingest.ErrPermission
 		}
 	} else if development || strings.HasPrefix(source.ID, "synthetic-") {
@@ -127,7 +127,7 @@ func (s *Store) checkImportSource(ctx context.Context, source catalog.Source, re
 
 // StageImport retains private validated rows/reports but never publishes them.
 func (s *Store) StageImport(ctx context.Context, registry string, source catalog.Source, artifact ingest.Artifact, dryRun bool) (ImportRun, error) {
-	if source.Hadith != nil {
+	if source.LocalEdition() != nil {
 		return s.stageHadith(ctx, registry, source, artifact, dryRun)
 	}
 	var run ImportRun
@@ -316,7 +316,7 @@ func scanStaged(row scanner) (quran.Verse, string, error) {
 }
 
 func (s *Store) validateRun(ctx context.Context, run ImportRun, current catalog.Source, registry string) error {
-	if current.Hadith != nil {
+	if current.LocalEdition() != nil {
 		return s.validateHadithRun(ctx, run, current, registry)
 	}
 	if err := s.checkImportSource(ctx, current, registry); err != nil {

@@ -44,6 +44,7 @@ type Edition struct {
 
 // Source keeps private qualification evidence separate from its Public view.
 type Source struct {
+	Dua         *LocalSource  `json:"dua_ingestion,omitempty"`
 	Quran       *QuranSource  `json:"quran_ingestion,omitempty"`
 	Hadith      *HadithSource `json:"hadith_ingestion,omitempty"`
 	ID          string        `json:"source_id"`
@@ -120,8 +121,8 @@ type QuranSource struct {
 
 // CanStage separates verified acquisition/storage from editorial publication.
 func (s Source) CanStage() bool {
-	if s.Hadith != nil {
-		return s.Quran == nil && s.canStageHadith()
+	if s.LocalEdition() != nil {
+		return s.Quran == nil && !(s.Dua != nil && s.Hadith != nil) && s.canStageLocal()
 	}
 	q := s.Quran
 	return q != nil && q.Qualified && s.Status != "rejected" && s.Status != "link-only" && s.Rights.Permissions.Allows("fetch", "store") && ValidID(q.EditionID) && len(q.EditionID) <= 108 && q.Version != "" && len(q.SHA256) == 64 && q.Bytes > 0 && q.MaxBytes >= q.Bytes && q.MaxBytes <= 16<<20 && q.Conventions != "" && q.Notice != ""
@@ -285,8 +286,8 @@ func Parse(b []byte) (*Registry, error) {
 				return nil, fmt.Errorf("Quran edition identity missing")
 			}
 		}
-		if s.Hadith != nil {
-			if err := s.validateHadith(); err != nil {
+		if s.LocalEdition() != nil {
+			if err := s.validateLocal(); err != nil {
 				return nil, err
 			}
 		}

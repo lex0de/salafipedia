@@ -15,7 +15,7 @@
 		"unknown_permissions": "deny"
 	},
 	"project_use": "noncommercial",
-	"registry_revision": 3,
+	"registry_revision": 4,
 	"reviewed_at": "2026-12-01",
 	"schema_version": 1,
 	"scope": "M3a hadith engineering; Quran acquisition pins retained; all religious publication requires exact-artifact review",
@@ -3131,6 +3131,75 @@
 				"Text and structural completeness, paratext and crosswalk unverified",
 				"No English translator/edition thereby established",
 				"No body acquired"
+			]
+		},
+		{
+			"source_id": "darussalam-hisn-print",
+			"title": "Darussalam Fortress of the Muslim print editions",
+			"kind": "dua",
+			"provider": "Darussalam",
+			"original_publisher": "Darussalam",
+			"authors": [
+				"Sa'id ibn Ali ibn Wahf al-Qahtani"
+			],
+			"translators": [],
+			"languages": [
+				"en"
+			],
+			"formats": [
+				"print"
+			],
+			"canonical_url": "https://darussalam.pk/products/fortress-of-muslim",
+			"status": "conditional",
+			"enabled": false,
+			"upstream": {
+				"version": null,
+				"commit": null,
+				"revision_kind": "unversioned-item"
+			},
+			"editions": [],
+			"acquisition": {
+				"method": "discovery-only",
+				"network_enabled": false,
+				"artifact_url": null,
+				"artifact_sha256": null,
+				"parser_version": null
+			},
+			"rights": {
+				"license": null,
+				"terms_url": null,
+				"evidence_urls": [
+					"https://darussalam.pk/products/fortress-of-muslim"
+				],
+				"permissions": {
+					"fetch": "unknown",
+					"store": "unknown",
+					"index": "unknown",
+					"display": "unknown",
+					"export": "unknown",
+					"redistribute": "unknown"
+				},
+				"conditions": [
+					"retain complete original references/metadata"
+				],
+				"attribution": "Retain exact provider, author, translator, publisher, edition and version notices where applicable."
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-12-01",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "Identify exact print issue, source export and digital permissions",
+				"expected_records": null,
+				"claimed_records": null,
+				"observed_records": null,
+				"complete": false
+			},
+			"blockers": [
+				"Product listing illustrates Arabic, transliteration and English. Exact issue, contributor identities and digital reuse grants unresolved.",
+				"Inventory, references, repetitions and footnotes require comparison to the identified issue."
 			]
 		}
 	]

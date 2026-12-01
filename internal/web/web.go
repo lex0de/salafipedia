@@ -52,6 +52,8 @@ type page struct {
 	Editions                                          []store.QuranEdition
 	Corpus, Edition                                   string
 	Choices                                           []quran.Surah
+	Dua                                               *duaView
+	DuaEditions                                       []store.HadithEdition
 	Hadith                                            *hadithView
 	HadithEditions                                    []store.HadithEdition
 }
@@ -71,8 +73,8 @@ func New(ctx context.Context, cfg config.Config, s *store.Store, registry *catal
 	if err != nil {
 		return nil, err
 	}
-	functions := template.FuncMap{"sizeOptions": func() []string { return []string{"small", "medium", "large", "extra"} }, "roleOptions": func() []string { return quranRoles }, "navItems": func() []string {
-		return []string{"Duas & Adhkar", "Fatawa", "Books", "Scholars", "Topics", "Evidence Finder", "Refutations"}
+	functions := template.FuncMap{"duaCount": duaCountLabel, "duaModes": func() []string { return []string{"combined", "arabic", "english"} }, "sizeOptions": func() []string { return []string{"small", "medium", "large", "extra"} }, "roleOptions": func() []string { return quranRoles }, "navItems": func() []string {
+		return []string{"Fatawa", "Books", "Scholars", "Topics", "Evidence Finder", "Refutations"}
 	}, "known": func(s string) string {
 		if s == "" {
 			return "Not recorded"
@@ -131,7 +133,7 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	}
 	if strings.HasPrefix(r.URL.Path, "/static/") {
 		name := strings.TrimPrefix(r.URL.Path, "/")
-		if name != "static/style.css" && name != "static/quran.css" && name != "static/hadith.css" && name != "static/citation.js" {
+		if name != "static/dua.css" && name != "static/style.css" && name != "static/quran.css" && name != "static/hadith.css" && name != "static/citation.js" {
 			s.error(w, r, 404, "This asset is not available.")
 			return
 		}
@@ -150,6 +152,10 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 				s.log.Debug("asset response interrupted")
 			}
 		}
+		return
+	}
+	if r.URL.Path == "/duas" || strings.HasPrefix(r.URL.Path, "/duas/") || strings.HasPrefix(r.URL.Path, "/adhkar/") {
+		s.duaRoute(w, r)
 		return
 	}
 	if r.URL.Path == "/quran" || strings.HasPrefix(r.URL.Path, "/quran/") {
@@ -200,7 +206,7 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		}
 		p.Kind, p.Title, p.Query = "search", "Search the library", values.Get("q")
 		p.Corpus, p.Edition = values.Get("corpus"), values.Get("edition")
-		if p.Corpus != "" && p.Corpus != "quran" && p.Corpus != "hadith" || p.Edition != "" && !catalog.ValidID(p.Edition) {
+		if p.Corpus != "" && p.Corpus != "quran" && p.Corpus != "hadith" && p.Corpus != "dua" || p.Edition != "" && !catalog.ValidID(p.Edition) {
 			s.error(w, r, 400, "Invalid search filter.")
 			return
 		}
@@ -214,6 +220,11 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			s.error(w, r, 503, "Available hadith editions could not be loaded.")
 			return
 		}
+		p.DuaEditions, err = s.store.DuaEditions(ctx)
+		if err != nil {
+			s.error(w, r, 503, "Dua editions unavailable.")
+			return
+		}
 		if mode := values.Get("mode"); mode != "" {
 			p.Mode = mode
 		}
@@ -222,7 +233,7 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		if p.Query != "" {
-			if ref, recognized, refErr := hadith.Resolve(p.Query); recognized && p.Corpus != "quran" {
+			if ref, recognized, refErr := hadith.Resolve(p.Query); recognized && p.Corpus != "quran" && p.Corpus != "dua" {
 				if refErr != nil {
 					s.error(w, r, 400, refErr.Error())
 					return
@@ -248,7 +259,7 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 				break
 			}
 			ref, recognized, resolveErr := quran.Resolve(p.Query)
-			if recognized && p.Corpus != "hadith" {
+			if recognized && p.Corpus != "hadith" && p.Corpus != "dua" {
 				if resolveErr != nil {
 					s.error(w, r, 400, resolveErr.Error())
 					return
@@ -285,7 +296,7 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 				return
 			}
 			var results catalog.Page
-			filters := search.Filters{Collection: values.Get("collection"), Book: values.Get("book"), Chapter: values.Get("chapter"), Language: values.Get("language"), Narrator: values.Get("narrator"), Scholar: values.Get("scholar"), Grade: values.Get("grade")}
+			filters := search.Filters{Context: values.Get("context"), Collection: values.Get("collection"), Book: values.Get("book"), Chapter: values.Get("chapter"), Language: values.Get("language"), Narrator: values.Get("narrator"), Scholar: values.Get("scholar"), Grade: values.Get("grade")}
 			if validateErr := filters.Validate(); validateErr != nil {
 				s.error(w, r, 400, validateErr.Error())
 				return
@@ -325,6 +336,10 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			p.Document, err = s.store.Document(ctx, parts[1], version)
 			if err == nil && p.Document.QuranPath != "" {
 				http.Redirect(w, r, p.Document.QuranPath, 303)
+				return
+			}
+			if err == nil && strings.HasPrefix(p.Document.ID, "dua-") {
+				http.Redirect(w, r, "/duas/hisn-al-muslim/"+p.Document.EditionID+"/"+p.Document.ID+"?version="+p.Document.Version, 303)
 				return
 			}
 			if err == nil && p.Document.HadithPath != "" {

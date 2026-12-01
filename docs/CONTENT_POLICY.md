@@ -1,6 +1,6 @@
 # Salafipedia content policy
 
-Updated: 2026-12-01. Status: **approved by the owner**. Initial project use is noncommercial. This policy defines admission and presentation criteria; it does not itself approve a scholar, dataset or edition. M2 engineering is approved and M3a hadith development is authorized using the Linux architecture. Each exact artifact still requires individually established rights, actual editorial review and explicit publication authority. Native FreeBSD and Quran content acceptance stay open; M3b and later milestones need subsequent approval. Read with [PLAN.md](PLAN.md), [SOURCES.md](SOURCES.md), [INGESTION.md](INGESTION.md) and [PROGRESS.md](PROGRESS.md).
+Updated: 2026-12-01. Status: **approved by the owner**. Initial project use is noncommercial. This policy defines admission and presentation criteria; it does not itself approve a scholar, dataset or edition. M3a engineering is approved and M3b dua development is authorized using the Linux architecture. Each exact artifact still requires individually established rights, actual editorial review and explicit publication authority. Native FreeBSD and Quran content acceptance stay open; M4 and later milestones need subsequent approval. Read with [PLAN.md](PLAN.md), [SOURCES.md](SOURCES.md), [INGESTION.md](INGESTION.md) and [PROGRESS.md](PROGRESS.md).
 
 ## Contents
 

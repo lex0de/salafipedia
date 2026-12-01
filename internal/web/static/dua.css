@@ -1,0 +1,20 @@
+/* Salafipedia - Developed by lex0de (lex0de@tuta.com) */
+/* salafipedia/internal/web/static/dua.css */
+.dua-library {max-width:54rem;margin:auto}
+.dua-record {padding:1.5rem 0;border-top:1px solid #aca48e}
+.dua-record h3 {font:inherit;font-weight:bold;text-transform:capitalize}
+.dua-record .original {font-size:1.15em;white-space:pre-wrap;overflow-wrap:anywhere}
+.dua-record [lang="ar"].original {font-family:serif;font-size:1.65em;line-height:2.25}
+.dua-record.text-small {font-size:.9rem}
+.dua-record.text-large {font-size:1.3rem}
+.dua-record.text-extra {font-size:1.55rem}
+.dua-library textarea {width:100%;min-height:5rem}
+.dua-library .reader-controls {display:flex;gap:1rem;align-items:end;flex-wrap:wrap;margin-bottom:1rem}
+.print-attribution {display:none}
+@media print {
+	.print-attribution {display:block;overflow-wrap:anywhere}
+	.no-export,.dua-library details,.dua-counter,.reader-controls,.breadcrumb,.site-header,.primary-nav,.masthead-note,.site-footer {display:none!important}
+	.dua-record {max-width:none}
+	.dua-passage h3,.dua-record h2 {break-after:avoid}
+	.dua-passage p {orphans:3;widows:3}
+}

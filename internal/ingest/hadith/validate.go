@@ -12,10 +12,13 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"strings"
+	"unicode"
 	"unicode/utf8"
 
 	"github.com/lex0de/salafipedia/internal/catalog"
 	model "github.com/lex0de/salafipedia/internal/hadith"
+	dua "github.com/lex0de/salafipedia/internal/ingest/dua"
 )
 
 // ParserVersion changes only when this export contract or integrity rules change.
@@ -23,6 +26,10 @@ const ParserVersion = "hadith-jsonl-v1"
 
 // Report binds inventory, complete original records and the source table of contents.
 type Report struct {
+	References                                                                    int `json:",omitempty"`
+	Repetitions                                                                   int `json:",omitempty"`
+	Contexts                                                                      int `json:",omitempty"`
+	Transliterations                                                              int `json:",omitempty"`
 	Records, Books, Chapters, Notes, Grades, VerifiedMappings, UnresolvedMappings int
 	DatasetSHA256, InventorySHA256, HeaderSHA256                                  string
 	Coverage                                                                      string
@@ -50,7 +57,9 @@ func Validate(ctx context.Context, r io.Reader, spec *catalog.HadithSource, sour
 	if spec == nil {
 		return report, fmt.Errorf("missing hadith specification")
 	}
-	scanner := bufio.NewScanner(io.LimitReader(r, spec.MaxBytes+1))
+	isDua := spec.Format == "salafipedia-dua-jsonl-v1"
+	limited := &io.LimitedReader{R: r, N: spec.MaxBytes + 1}
+	scanner := bufio.NewScanner(limited)
 	scanner.Buffer(make([]byte, 4096), 1<<20)
 	if !scanner.Scan() {
 		return report, fmt.Errorf("missing export header")
@@ -62,15 +71,21 @@ func Validate(ctx context.Context, r io.Reader, spec *catalog.HadithSource, sour
 	if h.Format != spec.Format || h.CollectionID != spec.CollectionID || h.EditionID != spec.EditionID || h.Language != spec.Language || h.Version != spec.Version || len(h.Sections) > 5000 {
 		return report, fmt.Errorf("export edition/header mismatch")
 	}
+	chapterInventory := sha256.New()
 	sections := map[string]model.Section{}
 	for i, s := range h.Sections {
-		if !catalog.ValidID(s.ID) || s.Position != i+1 || !model.ValidNumber(s.Number) || (s.Arabic == "" && s.English == "") {
+		if !catalog.ValidID(s.ID) || s.Position != i+1 || (!isDua && !model.ValidNumber(s.Number)) || isDua && !validLocator(s.Number) || (s.Arabic == "" && s.English == "") {
 			return report, fmt.Errorf("invalid section identity/order")
 		}
 		if _, ok := sections[s.ID]; ok {
 			return report, fmt.Errorf("duplicate section")
 		}
-		if s.Kind == "book" && s.Parent == "" {
+		if isDua {
+			if s.Kind != "chapter" || s.Parent != "" {
+				return report, fmt.Errorf("invalid dua chapter")
+			}
+			report.Chapters++
+		} else if s.Kind == "book" && s.Parent == "" {
 			report.Books++
 		} else if p, ok := sections[s.Parent]; s.Kind == "chapter" && ok && p.Kind == "book" {
 			report.Chapters++
@@ -78,6 +93,10 @@ func Validate(ctx context.Context, r io.Reader, spec *catalog.HadithSource, sour
 			return report, fmt.Errorf("section ownership mismatch")
 		}
 		sections[s.ID] = s
+		fmt.Fprintln(chapterInventory, s.ID)
+	}
+	if isDua && (!spec.Synthetic || spec.ExpectedChapters > 0) && (spec.ExpectedChapters != report.Chapters || fmt.Sprintf("%x", chapterInventory.Sum(nil)) != spec.ChapterInventory) {
+		return report, fmt.Errorf("dua chapter inventory mismatch")
 	}
 	if err := emitHeader(h); err != nil {
 		return report, err
@@ -98,10 +117,25 @@ func Validate(ctx context.Context, r io.Reader, spec *catalog.HadithSource, sour
 			return report, err
 		}
 		book, ok := sections[v.Book]
-		if !catalog.ValidID(v.ID) || ids[v.ID] || v.Position != report.Records+1 || !ok || book.Kind != "book" || len(v.Numbers) == 0 || len(v.Numbers) > 16 || len(v.Passages) == 0 || len(v.Passages) > 128 || len(v.Relations) > 64 {
+		validSection := ok && book.Kind == "book"
+		if isDua {
+			chapter, exists := sections[v.Chapter]
+			validSection = v.Book == "" && exists && chapter.Kind == "chapter"
+			for _, p := range v.Passages {
+				if p.Role == "chapter-title" && p.Text != chapter.Arabic && p.Text != chapter.English {
+					return report, fmt.Errorf("chapter title differs from identified source section")
+				}
+			}
+			if err := dua.Record(v, spec.Language); err != nil {
+				return report, err
+			}
+		} else if v.Attribution != "" {
+			return report, fmt.Errorf("unexpected attribution field")
+		}
+		if !catalog.ValidID(v.ID) || ids[v.ID] || v.Position != report.Records+1 || !validSection || !isDua && len(v.Numbers) == 0 || len(v.Numbers) > 16 || len(v.Passages) == 0 || len(v.Passages) > 128 || len(v.Relations) > 64 {
 			return report, fmt.Errorf("record identity/order/ownership mismatch")
 		}
-		if v.Chapter != "" {
+		if !isDua && v.Chapter != "" {
 			chapter, ok := sections[v.Chapter]
 			if !ok || chapter.Kind != "chapter" || chapter.Parent != v.Book {
 				return report, fmt.Errorf("chapter belongs to another book")
@@ -114,18 +148,41 @@ func Validate(ctx context.Context, r io.Reader, spec *catalog.HadithSource, sour
 		local := map[string]bool{}
 		for _, n := range v.Numbers {
 			key := n.Scheme + "\x00" + n.Value
-			if !catalog.ValidID(n.Scheme) || !model.ValidNumber(n.Value) || local[key] {
+			if !catalog.ValidID(n.Scheme) || (!isDua && !model.ValidNumber(n.Value) || isDua && (n.Value == "" || !validLocator(n.Value))) || local[key] {
 				return report, fmt.Errorf("duplicate or malformed numbering")
 			}
 			local[key] = true
 		}
 		bodies := 0
 		for ordinal, p := range v.Passages {
-			if ordinal == 0 && p.Role != "continuous" && p.Role != "isnad" && p.Role != "matn" {
+			if !isDua && ordinal == 0 && p.Role != "continuous" && p.Role != "isnad" && p.Role != "matn" {
 				return report, fmt.Errorf("first passage must be source-identified report text")
 			}
-			if p.Text == "" || len(p.Text) > 256<<10 || p.SourceID != source || p.Language != spec.Language || p.Permissions.Validate() != nil || !p.Permissions.Allows("fetch", "store") {
+			if p.Text == "" || len(p.Text) > 256<<10 || p.SourceID != source || (p.Language != spec.Language && (!isDua || ordinal == 0 || p.Language != "en" && p.Language != "ar" && p.Language != "ar-Latn")) || p.Permissions.Validate() != nil || !p.Permissions.Allows("fetch", "store") {
 				return report, fmt.Errorf("component provenance/permissions invalid")
+			}
+			if isDua {
+				switch p.Role {
+				case "arabic", "translation":
+					bodies++
+				case "transliteration":
+					bodies++
+					report.Transliterations++
+				case "context":
+					report.Contexts++
+				case "reference":
+					report.References++
+				case "repetition":
+					report.Repetitions++
+				case "grade":
+					report.Grades++
+				case "note":
+					report.Notes++
+				}
+				continue
+			}
+			if p.Detail != nil {
+				return report, fmt.Errorf("unexpected dua metadata")
 			}
 			switch p.Role {
 			case "continuous", "isnad", "matn":
@@ -152,7 +209,7 @@ func Validate(ctx context.Context, r io.Reader, spec *catalog.HadithSource, sour
 			return report, fmt.Errorf("missing original report body")
 		}
 		for _, rel := range v.Relations {
-			if !catalog.ValidID(rel.TargetVersion) || rel.Evidence == "" || (rel.Kind != "translation" && rel.Kind != "parallel" && rel.Kind != "related" && rel.Kind != "unresolved") || rel.Kind == "translation" && !rel.Verified {
+			if !catalog.ValidID(rel.TargetVersion) || rel.Evidence == "" || (!isDua && rel.Kind != "translation" && rel.Kind != "parallel" && rel.Kind != "related" && rel.Kind != "unresolved") || rel.Kind == "translation" && !rel.Verified {
 				return report, fmt.Errorf("unverified translation mapping")
 			}
 			if rel.Verified {
@@ -171,6 +228,9 @@ func Validate(ctx context.Context, r io.Reader, spec *catalog.HadithSource, sour
 	if err := scanner.Err(); err != nil {
 		return report, err
 	}
+	if limited.N == 0 {
+		return report, fmt.Errorf("artifact exceeds edition bound")
+	}
 	report.DatasetSHA256 = fmt.Sprintf("%x", digest.Sum(nil))
 	report.InventorySHA256 = fmt.Sprintf("%x", inventory.Sum(nil))
 	if report.Records != spec.ExpectedRecords || report.InventorySHA256 != spec.InventorySHA256 {
@@ -178,3 +238,5 @@ func Validate(ctx context.Context, r io.Reader, spec *catalog.HadithSource, sour
 	}
 	return report, ctx.Err()
 }
+
+func validLocator(s string) bool { return len(s) <= 128 && strings.IndexFunc(s, unicode.IsControl) < 0 }

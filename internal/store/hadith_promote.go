@@ -42,7 +42,12 @@ func (s *Store) promoteHadith(ctx context.Context, id string, current catalog.So
 	if err := s.db.QueryRowContext(ctx, query("import-approved"), id, run.ReportSHA256, run.Synthetic).Scan(&review); err != nil {
 		return ingest.ErrPermission
 	}
-	h := current.Hadith
+	h := current.LocalEdition()
+	isDua := current.Dua != nil
+	documentID := hadithDocument
+	if isDua {
+		documentID = duaDocument
+	}
 	tx, err := s.db.BeginTx(ctx, nil)
 	if err != nil {
 		return err
@@ -55,25 +60,50 @@ func (s *Store) promoteHadith(ctx context.Context, id string, current catalog.So
 			collection = c
 		}
 	}
-	if err := exec("hadith-collection", collection.ID, collection.Arabic, collection.Title, collection.Compiler, "Exact import specification: "+run.ReportSHA256); err != nil {
-		return err
+	if !isDua {
+		if err := exec("hadith-collection", collection.ID, collection.Arabic, collection.Title, collection.Compiler, "Exact import specification: "+run.ReportSHA256); err != nil {
+			return err
+		}
 	}
 	work := "hadith-work-" + h.CollectionID
-	if err := exec("hadith-work", work, collection.Title); err != nil {
+	if isDua {
+		work = "dua-work-" + h.CollectionID
+		collection.Title = "Hisn al-Muslim"
+		if run.Synthetic {
+			collection.Title = "SYNTHETIC supplication collection"
+		}
+		_, err = tx.ExecContext(ctx, `INSERT INTO works VALUES(?,?,'dua') ON CONFLICT(id) DO NOTHING`, work, collection.Title)
+	} else {
+		err = exec("hadith-work", work, collection.Title)
+	}
+	if err != nil {
 		return err
 	}
 	if err := exec("quran-edition", h.EditionID, work, current.ID, current.Title, h.Language, h.Conventions); err != nil {
 		return err
 	}
-	if err := exec("hadith-edition", h.EditionID, h.CollectionID, h.Conventions); err != nil {
-		return err
-	}
-	var source, lang, cid string
-	if err := tx.QueryRowContext(ctx, query("hadith-compatibility"), h.EditionID).Scan(&source, &lang, &cid); err != nil {
-		return err
-	}
-	if source != current.ID || lang != h.Language || cid != h.CollectionID {
-		return ingest.ErrIntegrity
+	if isDua {
+		if _, err := tx.ExecContext(ctx, `INSERT INTO dua_editions VALUES(?,?) ON CONFLICT DO NOTHING`, h.EditionID, h.CollectionID); err != nil {
+			return err
+		}
+		var compatible bool
+		if err := tx.QueryRowContext(ctx, `SELECT EXISTS(SELECT 1 FROM dua_editions d JOIN editions e ON e.id=d.edition_id WHERE e.id=? AND d.collection_id=? AND e.language=? AND e.source_id=? AND e.work_id=?)`, h.EditionID, h.CollectionID, h.Language, current.ID, work).Scan(&compatible); err != nil {
+			return err
+		}
+		if !compatible {
+			return ingest.ErrIntegrity
+		}
+	} else {
+		if err := exec("hadith-edition", h.EditionID, h.CollectionID, h.Conventions); err != nil {
+			return err
+		}
+		var source, lang, cid string
+		if err := tx.QueryRowContext(ctx, query("hadith-compatibility"), h.EditionID).Scan(&source, &lang, &cid); err != nil {
+			return err
+		}
+		if source != current.ID || lang != h.Language || cid != h.CollectionID {
+			return ingest.ErrIntegrity
+		}
 	}
 	for _, name := range current.Authors {
 		agent := "hadith-compiler-" + ingest.Hash([]byte(name))[:24]
@@ -114,10 +144,18 @@ func (s *Store) promoteHadith(ctx context.Context, id string, current catalog.So
 	if err := json.Unmarshal([]byte(run.FrontMatter), &header); err != nil {
 		return err
 	}
-	if err := exec("hadith-release-details", release, run.FrontMatter, ingest.Hash([]byte(run.FrontMatter)), h.Notice, h.Coverage, h.InventoryEvidence); err != nil {
-		return err
+	if !isDua {
+		if err := exec("hadith-release-details", release, run.FrontMatter, ingest.Hash([]byte(run.FrontMatter)), h.Notice, h.Coverage, h.InventoryEvidence); err != nil {
+			return err
+		}
 	}
 	for _, section := range header.Sections {
+		if isDua {
+			if _, err := tx.ExecContext(ctx, `INSERT INTO dua_chapters VALUES(?,?,?,?,?,?)`, release, section.ID, section.Position, section.Number, section.Arabic, section.English); err != nil {
+				return err
+			}
+			continue
+		}
 		if err := exec("hadith-section-insert", release, section.ID, nullable(section.Parent), section.Kind, section.Number, section.Arabic, section.English, section.Position); err != nil {
 			return err
 		}
@@ -131,7 +169,7 @@ func (s *Store) promoteHadith(ctx context.Context, id string, current catalog.So
 		if err != nil {
 			return errors.Join(err, rows.Close())
 		}
-		document := hadithDocument(h.EditionID, v.ID)
+		document := documentID(h.EditionID, v.ID)
 		version := document + "-" + id
 		if !catalog.ValidID(version) {
 			return errors.Join(ingest.ErrIntegrity, rows.Close())
@@ -139,17 +177,28 @@ func (s *Store) promoteHadith(ctx context.Context, id string, current catalog.So
 		if err := exec("quran-document", document, h.EditionID, v.ID); err != nil {
 			return errors.Join(err, rows.Close())
 		}
-		locator := v.Numbers[0].Scheme + " " + v.Numbers[0].Value
+		locator := v.ID
+		if len(v.Numbers) > 0 {
+			locator = v.Numbers[0].Scheme + " " + v.Numbers[0].Value
+		}
 		if err := exec("fixture-version", version, document, h.EditionID, release, revision, artifact, collection.Title+" · "+locator, v.URL, locator); err != nil {
 			return errors.Join(err, rows.Close())
 		}
-		if err := exec("hadith-entry-insert", version, release, h.CollectionID, h.EditionID, v.ID, v.Book, nullable(v.Chapter), v.Position, mustJSON(v), hash); err != nil {
+		if isDua {
+			_, err = tx.ExecContext(ctx, `INSERT INTO dua_entries VALUES(?,?,?,?,?,?,?,?,?)`, version, release, h.EditionID, h.CollectionID, v.Chapter, v.ID, v.Position, mustJSON(v), hash)
+			if err != nil {
+				return errors.Join(err, rows.Close())
+			}
+		} else if err := exec("hadith-entry-insert", version, release, h.CollectionID, h.EditionID, v.ID, v.Book, nullable(v.Chapter), v.Position, mustJSON(v), hash); err != nil {
 			return errors.Join(err, rows.Close())
 		}
 		if err := exec("fixture-citation", "cite-"+version, version, locator); err != nil {
 			return errors.Join(err, rows.Close())
 		}
 		for _, n := range v.Numbers {
+			if isDua {
+				break
+			}
 			if err := exec("hadith-number-insert", version, n.Scheme, n.Value, search.Normalize(n.Value)); err != nil {
 				return errors.Join(err, rows.Close())
 			}
@@ -158,6 +207,12 @@ func (s *Store) promoteHadith(ctx context.Context, id string, current catalog.So
 			var pid int64
 			if err := tx.QueryRowContext(ctx, query("quran-passage"), version, fmt.Sprintf("%s:%d", c.Role, ordinal), ordinal, c.Language, c.Text, ingest.Hash([]byte(c.Text))).Scan(&pid); err != nil {
 				return errors.Join(err, rows.Close())
+			}
+			if isDua {
+				if err := insertDuaComponent(ctx, tx, pid, c); err != nil {
+					return errors.Join(err, rows.Close())
+				}
+				continue
 			}
 			if err := exec("hadith-component-insert", pid, c.Role, c.SourceID, c.Permissions["store"], c.Permissions["index"], c.Permissions["display"], c.Permissions["export"]); err != nil {
 				return errors.Join(err, rows.Close())
@@ -183,7 +238,13 @@ func (s *Store) promoteHadith(ctx context.Context, id string, current catalog.So
 			return errors.Join(err, rows.Close())
 		}
 		for _, rel := range v.Relations {
-			if err := exec("hadith-relation-insert", hadithDocument(h.EditionID, v.ID)+"-"+id, rel.TargetVersion, rel.Kind, rel.Evidence, rel.Verified); err != nil {
+			if isDua {
+				if _, err := tx.ExecContext(ctx, `INSERT INTO dua_mappings VALUES(?,?,?,?)`, documentID(h.EditionID, v.ID)+"-"+id, rel.TargetVersion, rel.Kind, rel.Evidence); err != nil {
+					return errors.Join(ingest.ErrIntegrity, err, rows.Close())
+				}
+				continue
+			}
+			if err := exec("hadith-relation-insert", documentID(h.EditionID, v.ID)+"-"+id, rel.TargetVersion, rel.Kind, rel.Evidence, rel.Verified); err != nil {
 				return errors.Join(fmt.Errorf("%w: relationship target/ownership: %v", ingest.ErrIntegrity, err), rows.Close())
 			}
 		}

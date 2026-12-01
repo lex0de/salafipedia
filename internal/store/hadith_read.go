@@ -55,7 +55,10 @@ type HadithReferenceChoice struct{ ID, Version, Edition, Title, Scheme, Number s
 
 // HadithEditions returns counts independently, without summing incompatible editions.
 func (s *Store) HadithEditions(ctx context.Context) ([]HadithEdition, error) {
-	rows, err := s.db.QueryContext(ctx, query("hadith-editions"))
+	return s.localEditions(ctx, "hadith-editions")
+}
+func (s *Store) localEditions(ctx context.Context, name string) ([]HadithEdition, error) {
+	rows, err := s.db.QueryContext(ctx, query(name))
 	if err != nil {
 		return nil, err
 	}

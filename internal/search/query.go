@@ -57,11 +57,11 @@ type Query struct {
 }
 
 // Filters retains explicit grading authority rather than inventing authenticity.
-type Filters struct{ Collection, Book, Chapter, Language, Narrator, Scholar, Grade string }
+type Filters struct{ Collection, Book, Chapter, Language, Narrator, Scholar, Grade, Context string }
 
 // Validate rejects unsupported identities and authority-free grading filters.
 func (f Filters) Validate() error {
-	for _, s := range []string{f.Collection, f.Book, f.Chapter} {
+	for _, s := range []string{f.Collection, f.Book, f.Chapter, f.Context} {
 		if s != "" && (len(s) > 160 || strings.ContainsAny(s, "/\\\x00\r\n")) {
 			return fmt.Errorf("invalid hadith filter")
 		}

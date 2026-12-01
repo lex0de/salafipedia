@@ -51,14 +51,14 @@ func CheckSource(s catalog.Source) error {
 	if !s.CanStage() {
 		return ErrPermission
 	}
-	if s.Hadith != nil {
-		if s.Hadith.Synthetic {
-			if !strings.HasPrefix(s.ID, "synthetic-hadith-") {
+	if s.LocalEdition() != nil {
+		if s.LocalEdition().Synthetic {
+			if !strings.HasPrefix(s.ID, "synthetic-"+strings.TrimSuffix(s.LocalParser(), "-jsonl-v1")+"-") {
 				return ErrPermission
 			}
 			return nil
 		}
-		if s.Acquisition.Network || s.Acquisition.Parser == nil || *s.Acquisition.Parser != "hadith-jsonl-v1" || len(s.Rights.Evidence) == 0 {
+		if s.Acquisition.Network || s.Acquisition.Parser == nil || *s.Acquisition.Parser != s.LocalParser() || len(s.Rights.Evidence) == 0 {
 			return ErrPermission
 		}
 		return nil
@@ -100,7 +100,7 @@ func ProviderURL(s catalog.Source) (string, error) {
 	if err := CheckSource(s); err != nil {
 		return "", err
 	}
-	if s.Hadith != nil {
+	if s.LocalEdition() != nil {
 		return "", ErrPermission
 	}
 	q := s.Quran

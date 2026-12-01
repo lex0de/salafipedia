@@ -21,7 +21,8 @@ import (
 // HadithReport extends shared evidence without changing existing Quran report bytes.
 type HadithReport struct {
 	ingest.Report
-	Hadith  parser.Report
+	Dua     *parser.Report `json:",omitempty"`
+	Hadith  *parser.Report `json:",omitempty"`
 	Changes HadithChanges
 }
 
@@ -33,7 +34,7 @@ func (s *Store) stageHadith(ctx context.Context, registry string, source catalog
 	if err := s.checkImportSource(ctx, source, registry); err != nil {
 		return run, err
 	}
-	h := source.Hadith
+	h := source.LocalEdition()
 	if a.SHA256 != h.SHA256 || a.Bytes != h.Bytes {
 		return run, ingest.ErrIntegrity
 	}
@@ -43,7 +44,7 @@ func (s *Store) stageHadith(ctx context.Context, registry string, source catalog
 	spec, _ := json.Marshal(source)
 	if !dry {
 		var id string
-		err := s.db.QueryRowContext(ctx, query("import-find-identity"), source.ID, a.SHA256, parser.ParserVersion, string(spec)).Scan(&id)
+		err := s.db.QueryRowContext(ctx, query("import-find-identity"), source.ID, a.SHA256, source.LocalParser(), string(spec)).Scan(&id)
 		if err == nil {
 			return s.ImportRun(ctx, id)
 		}
@@ -66,14 +67,14 @@ func (s *Store) stageHadith(ctx context.Context, registry string, source catalog
 			return run, err
 		}
 		p := source.Rights.Permissions
-		if _, err := tx.ExecContext(ctx, query("grant-upsert"), source.ID, p["fetch"], p["store"], p["index"], p["display"], p["export"], p["redistribute"], "Synthetic hadith engineering fixture only"); err != nil {
+		if _, err := tx.ExecContext(ctx, query("grant-upsert"), source.ID, p["fetch"], p["store"], p["index"], p["display"], p["export"], p["redistribute"], "Synthetic "+source.Kind+" engineering fixture only"); err != nil {
 			return run, err
 		}
 	}
-	if _, err := tx.ExecContext(ctx, query("import-insert"), id, source.ID, h.EditionID, h.Version, a.SHA256, a.Bytes, parser.ParserVersion, registry, string(spec), time.Now().UTC().Format(time.RFC3339), h.Synthetic); err != nil {
+	if _, err := tx.ExecContext(ctx, query("import-insert"), id, source.ID, h.EditionID, h.Version, a.SHA256, a.Bytes, source.LocalParser(), registry, string(spec), time.Now().UTC().Format(time.RFC3339), h.Synthetic); err != nil {
 		return run, err
 	}
-	report := HadithReport{Report: ingest.Report{RunID: id, SourceID: source.ID, EditionID: h.EditionID, Version: h.Version, ArtifactSHA256: a.SHA256, ArtifactBytes: a.Bytes, ParserVersion: parser.ParserVersion, RegistrySHA256: registry}}
+	report := HadithReport{Report: ingest.Report{RunID: id, SourceID: source.ID, EditionID: h.EditionID, Version: h.Version, ArtifactSHA256: a.SHA256, ArtifactBytes: a.Bytes, ParserVersion: source.LocalParser(), RegistrySHA256: registry}}
 	f, err := ingest.OpenArtifact(s.dir, a)
 	if err != nil {
 		return run, err
@@ -87,12 +88,19 @@ func (s *Store) stageHadith(ctx context.Context, registry string, source catalog
 	if err := f.Close(); err != nil {
 		return run, err
 	}
-	report.Hadith = actual
+	if source.Dua != nil {
+		report.Dua = &actual
+	} else {
+		report.Hadith = &actual
+	}
 	report.Records = actual.Records
 	report.DatasetSHA256 = actual.DatasetSHA256
 	report.FrontMatterSHA256 = ingest.Hash([]byte(front))
 	report.Valid = validationErr == nil
 	report.Warnings = []string{"Structural inventory checks do not certify religious accuracy or hadith authenticity. Explicit exact-report review and publication authorization are required.", "Diff key lists are bounded to the first 100 keys; counts cover the entire artifact."}
+	if source.Dua != nil {
+		report.Warnings = []string{"Review original text, edition correspondences, references and instructions against the identified edition."}
+	}
 	state := "awaiting-review"
 	if dry {
 		state = "dry-run"
@@ -100,6 +108,10 @@ func (s *Store) stageHadith(ctx context.Context, registry string, source catalog
 	if validationErr != nil {
 		state = "validation-failed"
 		report.Error = validationErr.Error()
+	} else if source.Dua != nil {
+		if err := compareDua(ctx, tx, id, source, &report); err != nil {
+			return run, err
+		}
 	} else if err := compareHadith(ctx, tx, id, source, &report); err != nil {
 		return run, err
 	}
@@ -126,13 +138,13 @@ func (s *Store) stageHadith(ctx context.Context, registry string, source catalog
 
 func compareHadith(ctx context.Context, tx *sql.Tx, id string, source catalog.Source, report *HadithReport) error {
 	var previous string
-	err := tx.QueryRowContext(ctx, query("import-active-specification"), source.Hadith.EditionID).Scan(&previous)
+	err := tx.QueryRowContext(ctx, query("import-active-specification"), source.LocalEdition().EditionID).Scan(&previous)
 	if err != nil && !errors.Is(err, sql.ErrNoRows) {
 		return err
 	}
 	current, _ := json.Marshal(source)
 	report.Diff.MetadataChanged = previous != "" && previous != string(current)
-	rows, err := tx.QueryContext(ctx, `SELECT s.upstream_id,s.original,coalesce(h.original_record,'') FROM staged_hadith s LEFT JOIN editions e ON e.id=? LEFT JOIN hadith_entries h ON h.release_id=e.active_release_id AND h.upstream_id=s.upstream_id WHERE s.run_id=? ORDER BY s.position`, source.Hadith.EditionID, id)
+	rows, err := tx.QueryContext(ctx, `SELECT s.upstream_id,s.original,coalesce(h.original_record,'') FROM staged_hadith s LEFT JOIN editions e ON e.id=? LEFT JOIN hadith_entries h ON h.release_id=e.active_release_id AND h.upstream_id=s.upstream_id WHERE s.run_id=? ORDER BY s.position`, source.LocalEdition().EditionID, id)
 	if err != nil {
 		return err
 	}
@@ -198,16 +210,16 @@ func compareHadith(ctx context.Context, tx *sql.Tx, id string, source catalog.So
 	if err := errors.Join(rows.Err(), rows.Close()); err != nil {
 		return err
 	}
-	return tx.QueryRowContext(ctx, `SELECT count(*) FROM hadith_entries h JOIN editions e ON e.active_release_id=h.release_id WHERE e.id=? AND NOT EXISTS(SELECT 1 FROM staged_hadith s WHERE s.run_id=? AND s.upstream_id=h.upstream_id)`, source.Hadith.EditionID, id).Scan(&report.Diff.Removed)
+	return tx.QueryRowContext(ctx, `SELECT count(*) FROM hadith_entries h JOIN editions e ON e.active_release_id=h.release_id WHERE e.id=? AND NOT EXISTS(SELECT 1 FROM staged_hadith s WHERE s.run_id=? AND s.upstream_id=h.upstream_id)`, source.LocalEdition().EditionID, id).Scan(&report.Diff.Removed)
 }
 
 func (s *Store) validateHadithRun(ctx context.Context, run ImportRun, current catalog.Source, registry string) error {
 	if err := s.checkImportSource(ctx, current, registry); err != nil {
 		return err
 	}
-	h := current.Hadith
+	h := current.LocalEdition()
 	a, b := mustJSON(run.Specification), mustJSON(current)
-	if a != b || run.SourceID != current.ID || run.Synthetic != h.Synthetic || run.EditionID != h.EditionID || run.Version != h.Version || run.ArtifactSHA256 != h.SHA256 || run.ArtifactBytes != h.Bytes || run.ParserVersion != parser.ParserVersion || ingest.Hash([]byte(run.Report)) != run.ReportSHA256 {
+	if a != b || run.SourceID != current.ID || run.Synthetic != h.Synthetic || run.EditionID != h.EditionID || run.Version != h.Version || run.ArtifactSHA256 != h.SHA256 || run.ArtifactBytes != h.Bytes || run.ParserVersion != current.LocalParser() || ingest.Hash([]byte(run.Report)) != run.ReportSHA256 {
 		return ingest.ErrIntegrity
 	}
 	var expected HadithReport
@@ -234,7 +246,11 @@ func (s *Store) validateHadithRun(ctx context.Context, run ImportRun, current ca
 	if err := errors.Join(parseErr, f.Close()); err != nil {
 		return fmt.Errorf("%w: %v", ingest.ErrIntegrity, err)
 	}
-	if actual != expected.Hadith || expected.DatasetSHA256 != actual.DatasetSHA256 || expected.FrontMatterSHA256 != ingest.Hash([]byte(run.FrontMatter)) {
+	counts := expected.Hadith
+	if current.Dua != nil {
+		counts = expected.Dua
+	}
+	if counts == nil || actual != *counts || expected.DatasetSHA256 != actual.DatasetSHA256 || expected.FrontMatterSHA256 != ingest.Hash([]byte(run.FrontMatter)) {
 		return ingest.ErrIntegrity
 	}
 	rows, err := s.db.QueryContext(ctx, query("hadith-stage-read"), run.ID)

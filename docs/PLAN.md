@@ -1,6 +1,6 @@
 # Salafipedia development plan
 
-Updated: 2026-12-01. Status: **architecture approved; M2 engineering approved; M3a authorized**. The owner authorized the hadith library and acquisition of its specifically required editions only after affirmative acquisition/storage qualification. Native FreeBSD acceptance and full Quran content admission remain open without blocking Linux development. Initial use is noncommercial. Exact-artifact editorial/publication approval, M3b, unrelated corpus acquisition, outreach, deployment, commits and pushes remain separate gates. Source admission stays edition-specific. Findings are in [SOURCES.md](SOURCES.md); execution state is in [PROGRESS.md](PROGRESS.md).
+Updated 2026-12-01. **M3a engineering approved; M3b authorized.** The owner approved engineering for the Hisn al-Muslim and daily adhkar library and limited content-readiness work. Acquisition still requires affirmative edition-specific rights. Exact-artifact review, full corpus admission, native FreeBSD execution and M4 remain separate gates. See [PROGRESS.md](PROGRESS.md) and [CONTENT-READINESS.md](CONTENT-READINESS.md).
 
 ## Contents
 

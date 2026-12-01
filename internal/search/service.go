@@ -44,7 +44,7 @@ func (s *Service) FindWithFilters(ctx context.Context, input, mode, cursor, edit
 	if err != nil {
 		return catalog.Page{}, err
 	}
-	if (edition != "" && !catalog.ValidID(edition)) || (corpus != "" && corpus != "quran" && corpus != "hadith") {
+	if (edition != "" && !catalog.ValidID(edition)) || (corpus != "" && corpus != "quran" && corpus != "hadith" && corpus != "dua") {
 		return catalog.Page{}, fmt.Errorf("invalid edition or corpus filter")
 	}
 	q.Edition, q.Corpus = edition, corpus

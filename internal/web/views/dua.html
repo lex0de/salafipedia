@@ -1,0 +1,39 @@
+<!-- Salafipedia - Developed by lex0de (lex0de@tuta.com) -->
+<!-- salafipedia/internal/web/views/dua.html -->
+{{define "dua"}}
+<section class="dua-library {{if not .Dua.Printable}}no-export{{end}}">
+	<nav class="breadcrumb"><a href="/duas">Duas and adhkar</a> / <a href="/duas/hisn-al-muslim">Hisn al-Muslim</a></nav>
+	<h1>{{.Title}}</h1>
+	{{with .Dua}}{{if .Reading}}
+	<form class="reader-controls" method="get">
+		{{if .Selection.Version}}<input type="hidden" name="version" value="{{.Selection.Version}}">{{end}}
+		<label>Reading mode <select name="mode">{{range duaModes}}<option {{if eq $.Dua.Selection.Mode .}}selected{{end}}>{{.}}</option>{{end}}</select></label>
+		<label>Text size <select name="size">{{range sizeOptions}}<option {{if eq $.Dua.Size .}}selected{{end}}>{{.}}</option>{{end}}</select></label><button>Apply</button>
+		{{if and .Cards .Printable}}<a href="{{.PrintURL}}">Printable reading view</a>{{end}}
+	</form>
+	{{range $i,$r := .Cards}}<article class="dua-record text-{{$.Dua.Size}}">
+		<header><span class="eyebrow">{{.Kind}} · {{.Language}}</span><h2><a href="{{.Path}}">{{.Title}} · {{.Locator}}</a></h2>
+		<p><a href="/duas/hisn-al-muslim/{{.Edition}}/chapters/{{.Chapter}}"><bdi lang="ar">{{.ArabicChapter}}</bdi> {{.EnglishChapter}}</a></p></header>
+		{{range .Texts}}<section class="dua-passage {{if not .CanExport}}no-export{{end}}"><h3>{{.Role}}</h3>
+		<p class="original" lang="{{.Language}}" dir="{{direction .Language}}">{{.Text}}</p>
+		{{if .Scholar}}<p>{{.Scholar}} · {{.Work}}{{with .GradingEdition}} · {{.}}{{end}} · {{.Reference}} · {{.Revision}} · {{.Verification}}{{with .Qualification}} · {{.}}{{end}}</p>{{else if .Reference}}<p>{{.Reference}}</p>{{end}}
+		{{with .Detail}}{{if .Origin}}<p>{{.Origin}} classification · <a href="/duas/topics/{{.Topic}}">{{.Topic}}</a> · {{.Reference}}</p>{{end}}
+		{{if .State}}<p>{{.State}}</p>{{end}}
+		{{if .CountKind}}<p>{{.CountKind}} {{duaCount .Minimum}}{{if .Maximum}} to {{duaCount .Maximum}}{{end}} · {{.Context}} · {{.Reference}}</p>
+		{{if or (not $.Dua.Selection.Daily) (eq $.Dua.Selection.Topic .Topic)}}<div class="dua-counter" hidden><button type="button" data-increment>Count one</button> <output aria-live="polite">0</output> <button type="button" data-reset>Reset</button></div>{{end}}{{end}}{{end}}
+		{{if .Link}}<a href="{{.Link}}" rel="noopener noreferrer">Referenced source</a>{{end}}</section>{{end}}
+		<p class="print-attribution">{{.Citation}}</p><p>{{.Notice}}</p><p>Source · <a href="/sources/{{.Source}}">{{.Provider}}</a>{{if safeURL .URL}} · <a href="{{.URL}}" rel="noopener noreferrer">Original record</a>{{end}}</p>
+		<details><summary>Citation and copying</summary><label>Versioned citation<textarea id="dua-cite-{{$i}}" readonly>{{.Citation}}</textarea></label><button class="copy-field" data-copy="dua-cite-{{$i}}" type="button" hidden>Copy citation</button><span role="status"></span>
+		{{if .Copy}}<label>Attributed {{.Language}} text<textarea id="dua-text-{{$i}}" readonly>{{.Copy}}</textarea></label><button class="copy-field" data-copy="dua-text-{{$i}}" type="button" hidden>Copy edition text</button><span role="status"></span>{{end}}</details>
+		{{if .Previous}}<a href="{{.Previous}}">Previous record</a>{{end}} {{if .Next}}<a href="{{.Next}}">Next record</a>{{end}}
+	</article>{{else}}<p class="empty-state">No admitted text is available for this selection.</p>{{end}}
+	{{if .Combined}}<details><summary>Combined attributed text</summary><textarea id="dua-combined" readonly>{{.Combined}}</textarea><button type="button" class="copy-field" data-copy="dua-combined" hidden>Copy combined text</button><span role="status"></span></details>{{end}}
+	{{if .Next}}<a href="{{.Next}}">Next page</a>{{end}}
+	{{else if .Chapters}}<h2>Chapters</h2><ol>{{range .Chapters}}<li><a href="/duas/hisn-al-muslim/{{$.Dua.Selection.Edition}}/chapters/{{.ID}}">{{.Number}} · <bdi lang="ar">{{.Arabic}}</bdi> {{.English}}</a></li>{{end}}</ol>
+	{{else}}
+	<p>Hisn al-Muslim min Adhkar al-Kitab wa-l-Sunnah · Sa'id ibn Ali ibn Wahf al-Qahtani</p>
+	<h2>Local editions</h2>{{range .Editions}}<p><a href="/duas/hisn-al-muslim/{{.ID}}">{{.Title}}</a> · {{.Language}} · {{.Count}} records · {{.Coverage}} · <a href="/sources/{{.Source}}">Source</a></p>{{else}}<p>Arabic, English and transliteration editions await source qualification and review.</p>{{end}}
+	<h2>Daily adhkar</h2><ul>{{range .Daily}}<li><a href="/adhkar/{{.}}">{{.}}</a></li>{{end}}</ul>
+	{{if .Topics}}<h2>Available contexts</h2><ul>{{range .Topics}}<li><a href="/duas/topics/{{.}}">{{.}}</a></li>{{end}}</ul>{{end}}
+	{{end}}{{end}}
+</section>{{end}}

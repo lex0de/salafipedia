@@ -56,8 +56,11 @@ var quranQueries string
 //go:embed hadith.sql
 var hadithQueries string
 
+//go:embed dua.sql
+var duaQueries string
+
 func query(name string) string {
-	for _, section := range strings.Split(queryFile+"\n"+quranQueries+"\n"+hadithQueries, "-- name: ")[1:] {
+	for _, section := range strings.Split(queryFile+"\n"+quranQueries+"\n"+hadithQueries+"\n"+duaQueries, "-- name: ")[1:] {
 		key, body, _ := strings.Cut(section, "\n")
 		if strings.TrimSpace(key) == name {
 			return body

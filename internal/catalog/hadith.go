@@ -9,9 +9,9 @@ import (
 	"strings"
 )
 
-// HadithSource pins a single independently qualified edition and its inventory.
+// LocalSource pins a single independently qualified edition and its inventory.
 // JSONL is an explicit local export contract, not a claim to a provider API.
-type HadithSource struct {
+type LocalSource struct {
 	CollectionID      string `json:"collection_id"`
 	EditionID         string `json:"edition_id"`
 	Language          string `json:"language"`
@@ -22,6 +22,9 @@ type HadithSource struct {
 	MaxBytes          int64  `json:"max_bytes"`
 	ExpectedRecords   int    `json:"expected_records"`
 	InventorySHA256   string `json:"inventory_sha256"`
+	Transliterator    string `json:"transliteration_credit,omitempty"`
+	ChapterInventory  string `json:"chapter_inventory_sha256,omitempty"`
+	ExpectedChapters  int    `json:"expected_chapters,omitempty"`
 	InventoryEvidence string `json:"inventory_evidence"`
 	Conventions       string `json:"conventions"`
 	Notice            string `json:"notice"`
@@ -30,37 +33,59 @@ type HadithSource struct {
 	Coverage          string `json:"coverage"`
 }
 
+// HadithSource retains the original API for hadith qualification callers.
+type HadithSource = LocalSource
+
 func validHash(s string) bool {
 	b, err := hex.DecodeString(s)
 	return err == nil && len(b) == 32 && s == strings.ToLower(s)
 }
-func (s Source) canStageHadith() bool {
-	h := s.Hadith
-	return h != nil && h.Qualified && (s.Status == "conditional" || s.Status == "approved") && s.Rights.Permissions.Allows("fetch", "store") && ValidID(h.CollectionID) && ValidID(h.EditionID) && len(h.EditionID) <= 80 && h.Version != "" && validHash(h.SHA256) && validHash(h.InventorySHA256) && h.Bytes > 0 && h.Bytes <= h.MaxBytes && h.MaxBytes <= 256<<20 && h.ExpectedRecords > 0 && h.ExpectedRecords <= 100000 && h.Format == "salafipedia-hadith-jsonl-v1" && (h.Language == "ar" || h.Language == "en") && h.Conventions != "" && h.Notice != "" && h.InventoryEvidence != "" && (h.Coverage == "partial" || h.Coverage == "complete")
+
+// LocalEdition returns the independently pinned local JSONL edition.
+func (s Source) LocalEdition() *LocalSource {
+	if s.Dua != nil {
+		return s.Dua
+	}
+	return s.Hadith
 }
-func (s Source) validateHadith() error {
-	h := s.Hadith
-	if h.Synthetic || !s.CanStage() || s.Acquisition.Network || s.Acquisition.Hash == nil || *s.Acquisition.Hash != h.SHA256 || s.Acquisition.Parser == nil || *s.Acquisition.Parser != "hadith-jsonl-v1" || len(s.Rights.Evidence) == 0 || len(s.Authors) == 0 {
-		return fmt.Errorf("invalid hadith qualification: %s", s.ID)
+
+// LocalParser identifies the typed schema used by the shared JSONL workflow.
+func (s Source) LocalParser() string {
+	if s.Dua != nil {
+		return "dua-jsonl-v1"
+	}
+	return "hadith-jsonl-v1"
+}
+func (s Source) canStageLocal() bool {
+	h := s.LocalEdition()
+	return h != nil && h.Qualified && (s.Status == "conditional" || s.Status == "approved") && s.Rights.Permissions.Allows("fetch", "store") && ValidID(h.CollectionID) && ValidID(h.EditionID) && len(h.EditionID) <= 80 && h.Version != "" && validHash(h.SHA256) && validHash(h.InventorySHA256) && h.Bytes > 0 && h.Bytes <= h.MaxBytes && h.MaxBytes <= 256<<20 && h.ExpectedRecords > 0 && h.ExpectedRecords <= 100000 && h.Format == "salafipedia-"+s.LocalParser() && (h.Language == "ar" || h.Language == "en" || s.Dua != nil && h.Language == "ar-Latn") && h.Conventions != "" && h.Notice != "" && h.InventoryEvidence != "" && (h.Coverage == "partial" || h.Coverage == "complete")
+}
+func (s Source) validateLocal() error {
+	h := s.LocalEdition()
+	if s.Dua != nil && (s.Kind != "dua" || h.ExpectedChapters < 1 || h.ExpectedChapters > 5000 || !validHash(h.ChapterInventory) || h.CollectionID != "hisn-al-muslim" || h.Language == "en" && len(s.Translators) == 0 || h.Language == "ar-Latn" && strings.TrimSpace(h.Transliterator) == "") {
+		return fmt.Errorf("unknown dua edition or missing contributor")
+	}
+	if h.Synthetic || !s.CanStage() || s.Acquisition.Network || s.Acquisition.Hash == nil || *s.Acquisition.Hash != h.SHA256 || s.Acquisition.Parser == nil || *s.Acquisition.Parser != s.LocalParser() || len(s.Rights.Evidence) == 0 || len(s.Authors) == 0 {
+		return fmt.Errorf("invalid local edition qualification: %s", s.ID)
 	}
 	foundLanguage := false
 	for _, language := range s.Languages {
 		foundLanguage = foundLanguage || language == h.Language
 	}
 	if !foundLanguage {
-		return fmt.Errorf("hadith language missing from source metadata")
+		return fmt.Errorf("edition language missing from source metadata")
 	}
 	for _, e := range s.Editions {
 		if e.ID == h.EditionID && e.Language == h.Language && (h.Language != "en" || len(e.Translators) > 0) {
 			return nil
 		}
 	}
-	return fmt.Errorf("independent hadith edition/translator missing: %s", h.EditionID)
+	return fmt.Errorf("independent edition/contributor missing: %s", h.EditionID)
 }
 
 // ArtifactPins returns the shared acquisition bounds without changing corpus rules.
 func (s Source) ArtifactPins() (hash string, bytes, limit int64) {
-	if h := s.Hadith; h != nil {
+	if h := s.LocalEdition(); h != nil {
 		return h.SHA256, h.Bytes, h.MaxBytes
 	}
 	if q := s.Quran; q != nil {
@@ -71,5 +96,5 @@ func (s Source) ArtifactPins() (hash string, bytes, limit int64) {
 
 // Synthetic identifies development imports separately from production grants.
 func (s Source) Synthetic() bool {
-	return s.Hadith != nil && s.Hadith.Synthetic || s.Quran != nil && s.Quran.Synthetic
+	return s.LocalEdition() != nil && s.LocalEdition().Synthetic || s.Quran != nil && s.Quran.Synthetic
 }

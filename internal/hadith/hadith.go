@@ -9,6 +9,7 @@ import (
 	"regexp"
 	"strings"
 
+	"github.com/lex0de/salafipedia/internal/dua"
 	"github.com/lex0de/salafipedia/internal/rights"
 	"github.com/lex0de/salafipedia/internal/search"
 )
@@ -50,6 +51,7 @@ type Section struct {
 
 // Component has its own fail-closed rights intersected with its source and edition.
 type Component struct {
+	Detail         *dua.Detail        `json:"dua,omitempty"`
 	Role           string             `json:"role"`
 	Text           string             `json:"text"`
 	Language       string             `json:"language"`
@@ -74,14 +76,15 @@ type Relation struct {
 
 // Record binds explicit numbers and source order to unchanged original passages.
 type Record struct {
-	ID        string      `json:"id"`
-	Position  int         `json:"position"`
-	Book      string      `json:"book"`
-	Chapter   string      `json:"chapter"`
-	Numbers   []Number    `json:"numbers"`
-	Passages  []Component `json:"passages"`
-	Relations []Relation  `json:"relations,omitempty"`
-	URL       string      `json:"url"`
+	Attribution string      `json:"attribution_kind,omitempty"`
+	ID          string      `json:"id"`
+	Position    int         `json:"position"`
+	Book        string      `json:"book"`
+	Chapter     string      `json:"chapter"`
+	Numbers     []Number    `json:"numbers"`
+	Passages    []Component `json:"passages"`
+	Relations   []Relation  `json:"relations,omitempty"`
+	URL         string      `json:"url"`
 }
 
 // Header identifies the export edition independently of record positions.

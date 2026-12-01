@@ -6,6 +6,8 @@ M2 adds a Quran catalogue, edition-aware readers, direct references, local searc
 
 M3a adds the hadith catalogue, edition/book/chapter navigation, versioned readers, textual numbering, explicit bilingual relationships, attributed assessments and permission-filtered search. **No real hadith collection is acquired or admitted.** The shared ingestion workflow supports qualified local JSONL exports and isolated synthetic development editions. See [HADITH.md](docs/HADITH.md) and [the qualification record](docs/HADITH-VALIDATION.md).
 
+M3b adds the Hisn al-Muslim catalogue, daily adhkar pages, independently attributed editions and versioned supplication readers. Production Hisn coverage is zero. The [dua operator guide](docs/DUAS.md) covers the explicit synthetic demo, import format, search, references and print permissions. The [content admission queue](docs/CONTENT-READINESS.md) identifies the next action for each priority corpus.
+
 ## Contents
 
 - [Requirements](#requirements)
@@ -16,6 +18,7 @@ M3a adds the hadith catalogue, edition/book/chapter navigation, versioned reader
 - [Development fixtures](#development-fixtures)
 - [Quran acquisition and review](#quran-acquisition-and-review)
 - [Hadith imports and review](#hadith-imports-and-review)
+- [Duas and daily adhkar](docs/DUAS.md)
 - [Reading and search](#reading-and-search)
 - [Testing](#testing)
 - [Backup and updates](#backup-and-updates)
@@ -94,6 +97,7 @@ Common options may appear before or after command words. `--json` enables machin
 | `sources verify --source ID`              | Validate local metadata and report the blocked admission state.         |
 | `verify`                                  | Check schema, original/snapshot hashes, projections and FTS.            |
 | `dev fixtures --confirm-synthetic`        | Publish the embedded invented dataset into an empty library.            |
+| `dev dua-fixtures --confirm-synthetic`    | Publish three invented reading-card editions in development.             |
 | `dev hadith-fixtures --confirm-synthetic` | Add two isolated six-record invented hadith-shaped editions.            |
 | `import --source ID --file PATH`          | Verify pinned local bytes and stage a private validation run.           |
 | `import --source ID --network`            | Explicitly acquire only a qualified fixed provider export.              |
@@ -151,7 +155,7 @@ Use `import --source ID --file /private/edition.jsonl --manifest /private/manife
 
 ## Reading and search
 
-Available routes include `/quran`, `/quran/{surah}`, `/quran/{surah}/{ayah}`, `/hadith`, edition/book/chapter/report routes documented in [HADITH.md](docs/HADITH.md), `/`, `/library`, `/search`, `/sources`, `/sources/{id}`, `/documents/{id}`, `/documents/{id}/versions/{version}`, `/citations/{id}`, `/healthz` and `/readyz`. Quran and hadith routes expose accurate unavailable states before admission. Other corpus sections remain unavailable. Readers have server-rendered modes, version-aware citations, original notes and permission-checked copy/print tools.
+Available routes include `/duas`, `/adhkar/{routine}`, collection and chapter readers in [DUAS.md](docs/DUAS.md), `/quran`, `/quran/{surah}`, `/quran/{surah}/{ayah}`, `/hadith`, edition/book/chapter/report routes documented in [HADITH.md](docs/HADITH.md), `/`, `/library`, `/search`, `/sources`, `/sources/{id}`, `/documents/{id}`, `/documents/{id}/versions/{version}`, `/citations/{id}`, `/healthz` and `/readyz`. Quran, hadith and dua routes expose accurate unavailable states before admission. Other corpus sections remain unavailable. Readers have server-rendered modes, version-aware citations, original notes and permission-checked copy/print tools.
 
 Normalized word search combines literal terms with AND. It folds specified Arabic marks/tatweel, Latin diacritics/apostrophes and Arabic/Persian digits in a separate projection. It preserves hamzah, maddah, waslah, ayn, ta marbutah and alif maqsura distinctions. Exact phrase mode checks the original substring, including case, punctuation, spacing and marks, after FTS candidate selection. Operators supplied by a reader remain literal text. There is no stemming, fuzzy matching or generated answer.
 

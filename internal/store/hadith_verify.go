@@ -16,7 +16,7 @@ import (
 )
 
 func (s *Store) verifyHadith(ctx context.Context) error {
-	rows, err := s.db.QueryContext(ctx, query("hadith-published-runs"))
+	rows, err := s.db.QueryContext(ctx, `SELECT id FROM import_runs WHERE parser_version IN('hadith-jsonl-v1','dua-jsonl-v1') AND state='published'`)
 	if err != nil {
 		return err
 	}
@@ -43,7 +43,7 @@ func (s *Store) verifyHadith(ctx context.Context) error {
 		if err := json.Unmarshal([]byte(run.Report), &report); err != nil {
 			return err
 		}
-		if !report.Valid || report.RunID != id || report.ParserVersion != parser.ParserVersion || report.ArtifactSHA256 != run.ArtifactSHA256 {
+		if !report.Valid || report.RunID != id || report.ParserVersion != run.Specification.LocalParser() || report.ArtifactSHA256 != run.ArtifactSHA256 {
 			return ingest.ErrIntegrity
 		}
 		a := ingest.Artifact{SHA256: run.ArtifactSHA256, Bytes: run.ArtifactBytes, Path: "artifacts/sha256/" + run.ArtifactSHA256}
@@ -51,13 +51,18 @@ func (s *Store) verifyHadith(ctx context.Context) error {
 			return err
 		}
 		var header, hash string
-		if err := s.db.QueryRowContext(ctx, `SELECT original_header,sha256 FROM hadith_release_details WHERE release_id=?`, run.ReleaseID).Scan(&header, &hash); err != nil {
+		recordQuery := query("hadith-published-records")
+		if run.Specification.Dua != nil {
+			header = run.FrontMatter
+			hash = report.FrontMatterSHA256
+			recordQuery = `SELECT h.original_record,h.sha256,coalesce((SELECT json_group_array(original) FROM (SELECT p.original FROM passages p WHERE p.version_id=h.version_id ORDER BY p.ordinal)),'[]') FROM dua_entries h WHERE release_id=? ORDER BY position`
+		} else if err := s.db.QueryRowContext(ctx, `SELECT original_header,sha256 FROM hadith_release_details WHERE release_id=?`, run.ReleaseID).Scan(&header, &hash); err != nil {
 			return err
 		}
 		if header != run.FrontMatter || ingest.Hash([]byte(header)) != hash {
 			return ingest.ErrIntegrity
 		}
-		rows, err := s.db.QueryContext(ctx, query("hadith-published-records"), run.ReleaseID)
+		rows, err := s.db.QueryContext(ctx, recordQuery, run.ReleaseID)
 		if err != nil {
 			return err
 		}
@@ -93,7 +98,11 @@ func (s *Store) verifyHadith(ctx context.Context) error {
 		if err := errors.Join(rows.Err(), rows.Close()); err != nil {
 			return err
 		}
-		if count != report.Records || fmt.Sprintf("%x", digest.Sum(nil)) != report.Hadith.DatasetSHA256 {
+		counts := report.Hadith
+		if run.Specification.Dua != nil {
+			counts = report.Dua
+		}
+		if counts == nil || count != report.Records || fmt.Sprintf("%x", digest.Sum(nil)) != counts.DatasetSHA256 {
 			return ingest.ErrIntegrity
 		}
 	}

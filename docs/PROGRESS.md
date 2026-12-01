@@ -1,5 +1,19 @@
 # Salafipedia implementation progress
 
+Updated 2026-12-01. **M4a engineering is ready for review on native Linux.** Baseline commit `20506b79072bfa20a9e94d3a384f89c78af38fda` adds the M3b dua library. M4b requires separate authorization.
+
+## M4a implementation record
+
+- Migration 005 extends shared works, agents, passages, source release admission and FTS. There are 44 researched candidate identity records, zero approved identities and 20 prioritized work identities. The registry keeps approval separate from a work or edition. [SCHOLARS.md](SCHOLARS.md)
+- The book pipeline supports the bounded OpenITI Arabic profile and versioned local JSONL. Readers distinguish printed pages, digital boundaries and sections. Reviewed exact references and counterpart editions remain permission-sensitive. The separate synthetic demonstration uses 48 invented records per language. [BOOKS.md](BOOKS.md)
+- The real, permission-qualified Wasitiyyah artifact is held under `~/.local/share/salafipedia-m4a-review/`. One digital volume, five source headings, one navigation root, 46 digital markers and 50 reading units passed structural validation. Edition publication awaits exact review. The report SHA-256 is `4f54707efc25de8c6102d3e6122129e1c7e7106e60a22805e82618b6f6045fce`. [BOOKS-VALIDATION.md](BOOKS-VALIDATION.md)
+- Native Linux smoke, registry snapshots, source and passage access, exact bibliographic links, version resolution, escaped footnotes, and graceful shutdown passed. The untranslated real staged edition remained unavailable by direct URL. [Performance and platform results](BOOKS-VALIDATION.md#measurements)
+- Go 1.27.4, modernc.org/sqlite v1.63.0 and golang.org/x/text v0.44.0 remain pinned. Migrations 001–004 retain their bytes. Four CGO-free target builds succeeded. Native FreeBSD, hosted CI and browser visual review remain open.
+- Both previous Quran reports reproduced the expected SHA-256 on a migrated copy. M3a hadith and M3b dua copies also migrated and verified. All three corpora retain their prior rights gates. [CONTENT-READINESS.md](CONTENT-READINESS.md)
+- `CGO_ENABLED=0 go test -count=1 ./...`, `go vet ./...`, `go mod verify`, `git diff --check`, formatting and `govulncheck -test ./...` passed. `FuzzOpenITI` and `FuzzBookJSONLines` passed in 5-second runs. The full `go test -race -count=1 -timeout 20m ./...` run passed. Targeted race checks also passed after the final reader-query and catalogue changes.
+
+## M3b checkpoint
+
 Updated 2026-12-01. **M3b engineering is ready for review on native Linux.** M3a engineering is approved. Baseline commit `7b8841379be126de165ba859397fbddca428a64c` adds the versioned hadith library. Real Hisn acquisition and admission await edition-specific permissions. [Dua validation and measurements](DUAS-VALIDATION.md) · [Content admission queue](CONTENT-READINESS.md)
 
 ## M3b implementation record

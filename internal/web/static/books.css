@@ -1,0 +1,18 @@
+/* Salafipedia - Developed by lex0de (lex0de@tuta.com) */
+/* salafipedia/internal/web/static/books.css */
+.book-library { max-width: 55rem; margin: auto; overflow-wrap: anywhere; }
+.book-list { padding-inline-start: 1.2rem; }
+.book-list li { margin-block: 1rem; }
+.book-list p { margin: .3rem 0; }
+.book-passage { border-top: 1px solid #a79d87; margin-top: 2rem; padding-top: 1.2rem; }
+.book-part p { white-space: pre-wrap; }
+.book-part[lang=ar] p { font-family: serif; font-size: 1.55rem; line-height: 2.1; }
+.book-passage textarea { display: block; width: 100%; min-height: 6rem; }
+.book-depth-1 { margin-inline-start: 1.4rem; }
+.book-depth-2 { margin-inline-start: 2.8rem; }
+.book-print-citation { display: none; }
+@media print {
+	.book-no-export, .book-controls, .reader-controls, .breadcrumb, .site-header, .primary-nav, .masthead-note, .site-footer { display: none !important; }
+	.book-print-citation { display: block; }
+	.book-passage h2 { break-after: avoid; }
+}

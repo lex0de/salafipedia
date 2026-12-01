@@ -1,0 +1,590 @@
+[
+	{
+		"id": "abu-hanifah",
+		"name": "Abu Hanifah",
+		"arabic": "أبو حنيفة",
+		"period": "early",
+		"language": "ar",
+		"status": "candidate",
+		"sources": [
+			"https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0150AbuHanifa/0150AbuHanifa.yml"
+		]
+	},
+	{
+		"id": "malik",
+		"name": "Malik ibn Anas",
+		"arabic": "مالك بن أنس",
+		"period": "early",
+		"language": "ar",
+		"status": "candidate",
+		"sources": [
+			"https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0179MalikIbnAnas/0179MalikIbnAnas.yml"
+		]
+	},
+	{
+		"id": "al-shafii",
+		"name": "Muhammad ibn Idris al-Shafi'i",
+		"arabic": "محمد بن إدريس الشافعي",
+		"period": "early",
+		"language": "ar",
+		"status": "candidate",
+		"sources": [
+			"https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0204Shafici/0204Shafici.yml"
+		]
+	},
+	{
+		"id": "ahmad-ibn-hanbal",
+		"name": "Ahmad ibn Hanbal",
+		"arabic": "أحمد بن حنبل",
+		"period": "early",
+		"language": "ar",
+		"status": "candidate",
+		"sources": [
+			"https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0241IbnHanbal/0241IbnHanbal.yml"
+		]
+	},
+	{
+		"id": "ishaq-ibn-rahawayh",
+		"name": "Ishaq ibn Rahawayh",
+		"arabic": "إسحاق بن راهويه",
+		"period": "early",
+		"language": "ar",
+		"status": "candidate",
+		"sources": [
+			"https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0238IbnRahawayh/0238IbnRahawayh.yml"
+		]
+	},
+	{
+		"id": "al-bukhari",
+		"name": "Al-Bukhari",
+		"arabic": "البخاري",
+		"period": "early",
+		"language": "ar",
+		"status": "candidate",
+		"sources": [
+			"https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0256Bukhari/0256Bukhari.yml"
+		]
+	},
+	{
+		"id": "muslim",
+		"name": "Muslim ibn al-Hajjaj",
+		"arabic": "مسلم بن الحجاج",
+		"period": "early",
+		"language": "ar",
+		"status": "candidate",
+		"sources": [
+			"https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0261Muslim/0261Muslim.yml"
+		]
+	},
+	{
+		"id": "abu-dawud",
+		"name": "Abu Dawud",
+		"arabic": "أبو داود",
+		"period": "early",
+		"language": "ar",
+		"status": "candidate",
+		"sources": [
+			"https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0275AbuDawudSijistani/0275AbuDawudSijistani.yml"
+		]
+	},
+	{
+		"id": "al-tirmidhi",
+		"name": "Al-Tirmidhi",
+		"arabic": "الترمذي",
+		"period": "early",
+		"language": "ar",
+		"status": "candidate",
+		"sources": [
+			"https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0279Tirmidhi/0279Tirmidhi.yml"
+		]
+	},
+	{
+		"id": "al-nasai",
+		"name": "Al-Nasa'i",
+		"arabic": "النسائي",
+		"period": "early",
+		"language": "ar",
+		"status": "candidate",
+		"sources": [
+			"https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0303Nasai/0303Nasai.yml"
+		]
+	},
+	{
+		"id": "ibn-majah",
+		"name": "Ibn Majah",
+		"arabic": "ابن ماجه",
+		"period": "early",
+		"language": "ar",
+		"status": "candidate",
+		"sources": [
+			"https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0273IbnMaja/0273IbnMaja.yml"
+		]
+	},
+	{
+		"id": "al-darimi",
+		"name": "Al-Darimi",
+		"arabic": "الدارمي",
+		"period": "early",
+		"language": "ar",
+		"status": "candidate",
+		"sources": [
+			"https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0255CabdAllahDarimi/0255CabdAllahDarimi.yml"
+		]
+	},
+	{
+		"id": "ibn-khuzaymah",
+		"name": "Ibn Khuzaymah",
+		"arabic": "ابن خزيمة",
+		"period": "early",
+		"language": "ar",
+		"status": "candidate",
+		"sources": [
+			"https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0311IbnKhuzaymaNaysaburi/0311IbnKhuzaymaNaysaburi.yml"
+		]
+	},
+	{
+		"id": "al-ajurri",
+		"name": "Al-Ajurri",
+		"arabic": "الآجري",
+		"period": "early",
+		"language": "ar",
+		"status": "candidate",
+		"sources": [
+			"https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0360AbuBakrAjurri/0360AbuBakrAjurri.yml"
+		]
+	},
+	{
+		"id": "al-barbahari",
+		"name": "Al-Barbahari",
+		"arabic": "البربهاري",
+		"period": "early",
+		"language": "ar",
+		"status": "candidate",
+		"sources": [
+			"https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0329Barbahari/0329Barbahari.yml"
+		]
+	},
+	{
+		"id": "ibn-battah",
+		"name": "Ibn Battah",
+		"arabic": "ابن بطة",
+		"period": "early",
+		"language": "ar",
+		"status": "candidate",
+		"sources": [
+			"https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0387IbnBattaCukbari/0387IbnBattaCukbari.yml"
+		]
+	},
+	{
+		"id": "al-lalakai",
+		"name": "Al-Lalaka'i",
+		"arabic": "اللالكائي",
+		"period": "early",
+		"language": "ar",
+		"status": "candidate",
+		"sources": [
+			"https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0418HibatAllahLalikai/0418HibatAllahLalikai.yml"
+		]
+	},
+	{
+		"id": "ibn-abd-al-barr",
+		"name": "Ibn Abd al-Barr",
+		"arabic": "ابن عبد البر",
+		"period": "classical",
+		"language": "ar",
+		"status": "candidate",
+		"sources": [
+			"https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0463IbnCabdBarr/0463IbnCabdBarr.yml"
+		]
+	},
+	{
+		"id": "ibn-qudamah",
+		"name": "Ibn Qudamah",
+		"arabic": "ابن قدامة",
+		"period": "classical",
+		"language": "ar",
+		"status": "candidate",
+		"sources": [
+			"https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0620IbnQudamaMaqdisi/0620IbnQudamaMaqdisi.yml"
+		]
+	},
+	{
+		"id": "ibn-taymiyyah",
+		"name": "Ibn Taymiyyah",
+		"arabic": "ابن تيمية",
+		"period": "classical",
+		"language": "ar",
+		"status": "candidate",
+		"sources": [
+			"https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0728IbnTaymiyya/0728IbnTaymiyya.yml",
+			"https://www.loc.gov/aba/publications/FreeLCC/LCC_KB2025TEXT.pdf#page=113"
+		],
+		"facts": [
+			{
+				"label": "Full Arabic name",
+				"value": "أحمد بن عبد الحليم بن تيمية الحراني",
+				"source": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0728IbnTaymiyya/0728IbnTaymiyya.yml"
+			},
+			{
+				"label": "Kunyah",
+				"value": "Abū al-ʿAbbās",
+				"source": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0728IbnTaymiyya/0728IbnTaymiyya.yml"
+			},
+			{
+				"label": "Laqab",
+				"value": "Taqī al-dīn",
+				"source": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0728IbnTaymiyya/0728IbnTaymiyya.yml"
+			},
+			{
+				"label": "Nisbah",
+				"value": "al-Numayrī, al-Ḥarrānī",
+				"source": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0728IbnTaymiyya/0728IbnTaymiyya.yml"
+			},
+			{
+				"label": "Birth",
+				"value": "10 Rabi I 661 AH",
+				"source": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0728IbnTaymiyya/0728IbnTaymiyya.yml"
+			},
+			{
+				"label": "Death",
+				"value": "20 Dhu al-Qa‘dah 728 AH",
+				"source": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0728IbnTaymiyya/0728IbnTaymiyya.yml"
+			},
+			{
+				"label": "Gregorian years",
+				"value": "1263–1328 CE",
+				"source": "https://www.loc.gov/aba/publications/FreeLCC/LCC_KB2025TEXT.pdf#page=113"
+			},
+			{
+				"label": "Origin",
+				"value": "Harran",
+				"source": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0728IbnTaymiyya/0728IbnTaymiyya.yml"
+			},
+			{
+				"label": "Scholarly specializations",
+				"value": "Tafsir, hadith and legal theory",
+				"source": "https://islam.museum/en/person/ibn-taymiyya/"
+			}
+		],
+		"region": "harran",
+		"aliases": [
+			"Ibn Taymiyah",
+			"Ibn Taymiyya",
+			"Ibn Taymīyah",
+			"Aḥmad ibn ʿAbd al-Ḥalīm",
+			"تقي الدين ابن تيمية"
+		],
+		"specializations": [
+			"hadith",
+			"tafsir",
+			"legal-theory"
+		],
+		"relationships": [
+			{
+				"id": "ibn-al-qayyim",
+				"kind": "student",
+				"evidence": "https://knowledge.uchicago.edu/record/951/files/MSR_X-2_2006-Krawietz.pdf#page=1"
+			}
+		]
+	},
+	{
+		"id": "ibn-al-qayyim",
+		"name": "Ibn al-Qayyim",
+		"arabic": "ابن القيم",
+		"period": "classical",
+		"language": "ar",
+		"status": "candidate",
+		"sources": [
+			"https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0751IbnQayyimJawziyya/0751IbnQayyimJawziyya.yml"
+		],
+		"aliases": [
+			"Ibn Qayyim al-Jawziyyah",
+			"ابن قيم الجوزية"
+		],
+		"relationships": [
+			{
+				"id": "ibn-taymiyyah",
+				"kind": "teacher",
+				"evidence": "https://knowledge.uchicago.edu/record/951/files/MSR_X-2_2006-Krawietz.pdf#page=1"
+			}
+		],
+		"facts": [
+			{
+				"label": "Gregorian years",
+				"value": "1292–1350 CE",
+				"source": "https://knowledge.uchicago.edu/record/951/files/MSR_X-2_2006-Krawietz.pdf#page=1"
+			},
+			{
+				"label": "Madhhab",
+				"value": "Hanbali",
+				"source": "https://knowledge.uchicago.edu/record/951/files/MSR_X-2_2006-Krawietz.pdf#page=1"
+			}
+		]
+	},
+	{
+		"id": "al-dhahabi",
+		"name": "Al-Dhahabi",
+		"arabic": "الذهبي",
+		"period": "classical",
+		"language": "ar",
+		"status": "candidate",
+		"sources": [
+			"https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0748Dhahabi/0748Dhahabi.yml"
+		]
+	},
+	{
+		"id": "ibn-kathir",
+		"name": "Ibn Kathir",
+		"arabic": "ابن كثير",
+		"period": "classical",
+		"language": "ar",
+		"status": "candidate",
+		"sources": [
+			"https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0774IbnKathir/0774IbnKathir.yml"
+		]
+	},
+	{
+		"id": "ibn-rajab",
+		"name": "Ibn Rajab al-Hanbali",
+		"arabic": "ابن رجب الحنبلي",
+		"period": "classical",
+		"language": "ar",
+		"status": "candidate",
+		"sources": [
+			"https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0795IbnRajabHanbali/0795IbnRajabHanbali.yml"
+		]
+	},
+	{
+		"id": "ibn-hajar",
+		"name": "Ibn Hajar al-Asqalani",
+		"arabic": "ابن حجر العسقلاني",
+		"period": "classical",
+		"language": "ar",
+		"status": "candidate",
+		"sources": [
+			"https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0852IbnHajarCasqalani/0852IbnHajarCasqalani.yml"
+		]
+	},
+	{
+		"id": "al-nawawi",
+		"name": "Al-Nawawi",
+		"arabic": "النووي",
+		"period": "classical",
+		"language": "ar",
+		"status": "candidate",
+		"sources": [
+			"https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0676Nawawi/0676Nawawi.yml"
+		]
+	},
+	{
+		"id": "al-shawkani",
+		"name": "Al-Shawkani",
+		"arabic": "الشوكاني",
+		"period": "classical",
+		"language": "ar",
+		"status": "candidate",
+		"sources": [
+			"https://quranpedia.net/book/15151"
+		]
+	},
+	{
+		"id": "al-sanani",
+		"name": "Muhammad ibn Isma'il al-San'ani",
+		"arabic": "محمد بن إسماعيل الصنعاني",
+		"period": "classical",
+		"language": "ar",
+		"status": "candidate",
+		"sources": [
+			"https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/1182IbnIsmacilSancani/1182IbnIsmacilSancani.yml"
+		]
+	},
+	{
+		"id": "ibn-abd-al-wahhab",
+		"name": "Muhammad ibn Abd al-Wahhab",
+		"arabic": "محمد بن عبد الوهاب",
+		"period": "classical",
+		"language": "ar",
+		"status": "candidate",
+		"sources": [
+			"https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/1206IbnCabdWahhab/1206IbnCabdWahhab.yml"
+		]
+	},
+	{
+		"id": "al-sadi",
+		"name": "Abd al-Rahman al-Sa'di",
+		"arabic": "عبد الرحمن السعدي",
+		"period": "later",
+		"language": "ar",
+		"status": "candidate",
+		"sources": [
+			"https://quranpedia.net/book/894/1/8"
+		]
+	},
+	{
+		"id": "al-shinqiti",
+		"name": "Muhammad al-Amin al-Shinqiti",
+		"arabic": "محمد الأمين الشنقيطي",
+		"period": "later",
+		"language": "ar",
+		"status": "candidate",
+		"sources": [
+			"https://quranpedia.net/book/894/1/8"
+		]
+	},
+	{
+		"id": "ahmad-shakir",
+		"name": "Ahmad Muhammad Shakir",
+		"arabic": "أحمد محمد شاكر",
+		"period": "later",
+		"language": "ar",
+		"status": "candidate",
+		"sources": [
+			"https://tile.loc.gov/storage-services/master/gdc/gdcebookspublic/20/19/66/80/65/2019668065/2019668065.pdf#page=54"
+		]
+	},
+	{
+		"id": "al-albani",
+		"name": "Muhammad Nasir al-Din al-Albani",
+		"arabic": "محمد ناصر الدين الألباني",
+		"period": "later",
+		"language": "ar",
+		"status": "candidate",
+		"website": "https://www.al-albany.com/",
+		"sources": [
+			"https://www.al-albany.com/"
+		]
+	},
+	{
+		"id": "ibn-baz",
+		"name": "Abd al-Aziz ibn Baz",
+		"arabic": "عبد العزيز بن باز",
+		"period": "later",
+		"language": "ar",
+		"status": "candidate",
+		"website": "https://binbaz.org.sa/",
+		"sources": [
+			"https://binbaz.org.sa/"
+		]
+	},
+	{
+		"id": "al-uthaymin",
+		"name": "Muhammad ibn Salih al-Uthaymin",
+		"arabic": "محمد بن صالح العثيمين",
+		"period": "later",
+		"language": "ar",
+		"status": "candidate",
+		"website": "https://binothaimeen.net/",
+		"sources": [
+			"https://binothaimeen.net/"
+		]
+	},
+	{
+		"id": "al-wadii",
+		"name": "Muqbil ibn Hadi al-Wadi'i",
+		"arabic": "مقبل بن هادي الوادعي",
+		"period": "later",
+		"language": "ar",
+		"status": "candidate",
+		"website": "https://muqbel.net/",
+		"sources": [
+			"https://muqbel.net/"
+		]
+	},
+	{
+		"id": "al-fawzan",
+		"name": "Salih al-Fawzan",
+		"arabic": "صالح الفوزان",
+		"period": "later",
+		"language": "ar",
+		"status": "candidate",
+		"website": "https://www.alfawzan.af.org.sa/",
+		"sources": [
+			"https://www.alfawzan.af.org.sa/"
+		]
+	},
+	{
+		"id": "al-abbad",
+		"name": "Abd al-Muhsin al-Abbad",
+		"arabic": "عبد المحسن العباد",
+		"period": "later",
+		"language": "ar",
+		"status": "candidate",
+		"website": "https://al-abbaad.com/",
+		"sources": [
+			"https://al-abbaad.com/"
+		]
+	},
+	{
+		"id": "al-badr",
+		"name": "Abd al-Razzaq al-Badr",
+		"arabic": "عبد الرزاق البدر",
+		"period": "later",
+		"language": "ar",
+		"status": "candidate",
+		"website": "https://al-badr.net/",
+		"sources": [
+			"https://al-badr.net/"
+		]
+	},
+	{
+		"id": "al-ityubi",
+		"name": "Muhammad ibn Adam al-Ityubi",
+		"arabic": "محمد بن آدم الإتيوبي",
+		"period": "later",
+		"language": "ar",
+		"status": "candidate",
+		"sources": [
+			"https://ibnaljawzi.com/xNRGjG"
+		],
+		"aliases": [
+			"Muhammad ibn Ali ibn Adam al-Ityubi",
+			"محمد علي آدم الإثيوبي",
+			"محمد بن علي بن آدم الإتيوبي"
+		]
+	},
+	{
+		"id": "al-khudayr",
+		"name": "Abd al-Karim al-Khudayr",
+		"arabic": "عبد الكريم الخضير",
+		"period": "later",
+		"language": "ar",
+		"status": "candidate",
+		"sources": [
+			"https://shkhudheir.com/"
+		],
+		"website": "https://shkhudheir.com/"
+	},
+	{
+		"id": "abd-allah-al-sad",
+		"name": "Abd Allah al-Sa'd",
+		"arabic": "عبد الله السعد",
+		"period": "later",
+		"language": "ar",
+		"status": "candidate",
+		"sources": [
+			"https://www.aljam3.com/ar/26097/54325/1"
+		]
+	},
+	{
+		"id": "al-alwan",
+		"name": "Sulayman al-Alwan",
+		"arabic": "سليمان العلوان",
+		"period": "later",
+		"language": "ar",
+		"status": "candidate",
+		"sources": [
+			"https://isamveri.org/pdfdkm/01/DKM011567.pdf#page=46"
+		]
+	},
+	{
+		"id": "al-tarifi",
+		"name": "Abd al-Aziz al-Tarifi",
+		"arabic": "عبد العزيز الطريفي",
+		"period": "later",
+		"language": "ar",
+		"status": "candidate",
+		"sources": [
+			"https://d1.islamhouse.com/data/ar/ih_books/single_09/ar_mokhtasar_gam3_al3lom_wa_alhakam.pdf#page=5"
+		]
+	}
+]

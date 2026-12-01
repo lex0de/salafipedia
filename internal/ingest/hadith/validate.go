@@ -26,6 +26,8 @@ const ParserVersion = "hadith-jsonl-v1"
 
 // Report binds inventory, complete original records and the source table of contents.
 type Report struct {
+	Volumes                                                                       int `json:",omitempty"`
+	Pages                                                                         int `json:",omitempty"`
 	References                                                                    int `json:",omitempty"`
 	Repetitions                                                                   int `json:",omitempty"`
 	Contexts                                                                      int `json:",omitempty"`
@@ -68,7 +70,7 @@ func Validate(ctx context.Context, r io.Reader, spec *catalog.HadithSource, sour
 	if err := decode(scanner.Bytes(), &h); err != nil {
 		return report, err
 	}
-	if h.Format != spec.Format || h.CollectionID != spec.CollectionID || h.EditionID != spec.EditionID || h.Language != spec.Language || h.Version != spec.Version || len(h.Sections) > 5000 {
+	if h.Book != nil || h.Format != spec.Format || h.CollectionID != spec.CollectionID || h.EditionID != spec.EditionID || h.Language != spec.Language || h.Version != spec.Version || len(h.Sections) > 5000 {
 		return report, fmt.Errorf("export edition/header mismatch")
 	}
 	chapterInventory := sha256.New()
@@ -115,6 +117,9 @@ func Validate(ctx context.Context, r io.Reader, spec *catalog.HadithSource, sour
 		var v model.Record
 		if err := decode(scanner.Bytes(), &v); err != nil {
 			return report, err
+		}
+		if v.Location != nil {
+			return report, fmt.Errorf("unexpected book locator")
 		}
 		book, ok := sections[v.Book]
 		validSection := ok && book.Kind == "book"

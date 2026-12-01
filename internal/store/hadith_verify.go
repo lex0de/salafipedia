@@ -16,7 +16,7 @@ import (
 )
 
 func (s *Store) verifyHadith(ctx context.Context) error {
-	rows, err := s.db.QueryContext(ctx, `SELECT id FROM import_runs WHERE parser_version IN('hadith-jsonl-v1','dua-jsonl-v1') AND state='published'`)
+	rows, err := s.db.QueryContext(ctx, `SELECT id FROM import_runs WHERE parser_version IN('hadith-jsonl-v1','dua-jsonl-v1','book-jsonl-v1','openiti-v1') AND state='published'`)
 	if err != nil {
 		return err
 	}
@@ -52,7 +52,11 @@ func (s *Store) verifyHadith(ctx context.Context) error {
 		}
 		var header, hash string
 		recordQuery := query("hadith-published-records")
-		if run.Specification.Dua != nil {
+		if run.Specification.Book != nil {
+			header = run.FrontMatter
+			hash = report.FrontMatterSHA256
+			recordQuery = `SELECT h.original_record,h.sha256,coalesce((SELECT json_group_array(original) FROM (SELECT p.original FROM passages p WHERE p.version_id=h.version_id ORDER BY p.ordinal)),'[]') FROM book_entries h WHERE release_id=? ORDER BY position`
+		} else if run.Specification.Dua != nil {
 			header = run.FrontMatter
 			hash = report.FrontMatterSHA256
 			recordQuery = `SELECT h.original_record,h.sha256,coalesce((SELECT json_group_array(original) FROM (SELECT p.original FROM passages p WHERE p.version_id=h.version_id ORDER BY p.ordinal)),'[]') FROM dua_entries h WHERE release_id=? ORDER BY position`
@@ -102,7 +106,13 @@ func (s *Store) verifyHadith(ctx context.Context) error {
 		if run.Specification.Dua != nil {
 			counts = report.Dua
 		}
-		if counts == nil || count != report.Records || fmt.Sprintf("%x", digest.Sum(nil)) != counts.DatasetSHA256 {
+		var expectedHash string
+		if run.Specification.Book != nil && report.Book != nil {
+			expectedHash = report.Book.DatasetSHA256
+		} else if counts != nil {
+			expectedHash = counts.DatasetSHA256
+		}
+		if count != report.Records || fmt.Sprintf("%x", digest.Sum(nil)) != expectedHash {
 			return ingest.ErrIntegrity
 		}
 	}

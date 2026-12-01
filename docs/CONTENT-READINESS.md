@@ -70,3 +70,9 @@ Darussalam lists a print edition with Arabic, transliteration and English. Islam
 **Hisn publisher or authorized representative**
 
 > We would like to preserve an exact Hisn al-Muslim edition in a noncommercial offline library. Which print issue and digital master can you authorize, and who prepared its English translation and Latin transliteration? Could you provide its chapter and item inventory, references, footnotes, repetition wording and alignment information? Please specify separately permission for obtaining and retaining the original, indexing, displaying, copying/printing attributed quotations and redistributing files, including any differing restrictions on individual components. We can retain your notices, report corrections and review updates against the original.
+
+## 6. First classical work: OpenITI Wasitiyyah
+
+One Arabic artifact is acquired and staged privately under `~/.local/share/salafipedia-m4a-review/`. It is the cleaned OpenITI `0728IbnTaymiyya.CaqidaWasitiyya.JK000359-ara1`, release `v2025.1.9`. Its structural report covers the complete selected digital file, with 50 reading units and 46 digital markers. The old print pagination and any full English edition remain unverified. Attribution, noncommercial use and share-alike apply. Translation and modern print-editor rights still require separate evidence.
+
+**Owner:** assign a qualified reviewer and decide whether to authorize publication of the cleaned digital Arabic edition with digital locators. **Reviewer:** confirm wording, attribution, structural rendering, omissions, edition notice and intended citation basis. **Rights holder:** clear any independently selected modern English translation or modern critical material. Once the review is complete, use the retained run and exact hashes and commands in [BOOKS-VALIDATION.md](BOOKS-VALIDATION.md#retained-review-package). Keep the earlier content queue and QuranEnc safeguard in force.

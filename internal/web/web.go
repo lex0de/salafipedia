@@ -41,6 +41,7 @@ type site struct {
 	synthetic bool
 }
 type page struct {
+	Scholarly                                         *scholarlyView
 	Kind, Title, Query, Mode, Next, Citation, Message string
 	Status, Count                                     int
 	Synthetic                                         bool
@@ -74,7 +75,7 @@ func New(ctx context.Context, cfg config.Config, s *store.Store, registry *catal
 		return nil, err
 	}
 	functions := template.FuncMap{"duaCount": duaCountLabel, "duaModes": func() []string { return []string{"combined", "arabic", "english"} }, "sizeOptions": func() []string { return []string{"small", "medium", "large", "extra"} }, "roleOptions": func() []string { return quranRoles }, "navItems": func() []string {
-		return []string{"Fatawa", "Books", "Scholars", "Topics", "Evidence Finder", "Refutations"}
+		return []string{"Fatawa", "Topics", "Evidence Finder", "Refutations"}
 	}, "known": func(s string) string {
 		if s == "" {
 			return "Not recorded"
@@ -133,7 +134,7 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	}
 	if strings.HasPrefix(r.URL.Path, "/static/") {
 		name := strings.TrimPrefix(r.URL.Path, "/")
-		if name != "static/dua.css" && name != "static/style.css" && name != "static/quran.css" && name != "static/hadith.css" && name != "static/citation.js" {
+		if name != "static/books.css" && name != "static/dua.css" && name != "static/style.css" && name != "static/quran.css" && name != "static/hadith.css" && name != "static/citation.js" {
 			s.error(w, r, 404, "This asset is not available.")
 			return
 		}
@@ -152,6 +153,14 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 				s.log.Debug("asset response interrupted")
 			}
 		}
+		return
+	}
+	if r.URL.Path == "/books" || strings.HasPrefix(r.URL.Path, "/books/") {
+		s.bookRoute(w, r)
+		return
+	}
+	if r.URL.Path == "/scholars" || strings.HasPrefix(r.URL.Path, "/scholars/") {
+		s.scholarRoute(w, r)
 		return
 	}
 	if r.URL.Path == "/duas" || strings.HasPrefix(r.URL.Path, "/duas/") || strings.HasPrefix(r.URL.Path, "/adhkar/") {
@@ -206,7 +215,7 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		}
 		p.Kind, p.Title, p.Query = "search", "Search the library", values.Get("q")
 		p.Corpus, p.Edition = values.Get("corpus"), values.Get("edition")
-		if p.Corpus != "" && p.Corpus != "quran" && p.Corpus != "hadith" && p.Corpus != "dua" || p.Edition != "" && !catalog.ValidID(p.Edition) {
+		if p.Corpus != "" && p.Corpus != "quran" && p.Corpus != "hadith" && p.Corpus != "dua" && p.Corpus != "book" || p.Edition != "" && !catalog.ValidID(p.Edition) {
 			s.error(w, r, 400, "Invalid search filter.")
 			return
 		}
@@ -233,7 +242,22 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		if p.Query != "" {
-			if ref, recognized, refErr := hadith.Resolve(p.Query); recognized && p.Corpus != "quran" && p.Corpus != "dua" {
+			if (p.Corpus == "" || p.Corpus == "book") && values.Get("work") == "" && values.Get("author") == "" {
+				matches, matchErr := s.scholarlyReference(r, p.Query, p.Edition)
+				if matchErr != nil {
+					s.error(w, r, 503, "Scholarly references unavailable.")
+					return
+				}
+				if matches.Resolved {
+					if len(matches.Choices) == 1 {
+						http.Redirect(w, r, matches.Choices[0].Path, 303)
+						return
+					}
+					p.Scholarly = matches
+					break
+				}
+			}
+			if ref, recognized, refErr := hadith.Resolve(p.Query); recognized && p.Corpus != "quran" && p.Corpus != "dua" && p.Corpus != "book" {
 				if refErr != nil {
 					s.error(w, r, 400, refErr.Error())
 					return
@@ -259,7 +283,7 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 				break
 			}
 			ref, recognized, resolveErr := quran.Resolve(p.Query)
-			if recognized && p.Corpus != "hadith" && p.Corpus != "dua" {
+			if recognized && p.Corpus != "hadith" && p.Corpus != "dua" && p.Corpus != "book" {
 				if resolveErr != nil {
 					s.error(w, r, 400, resolveErr.Error())
 					return
@@ -296,7 +320,7 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 				return
 			}
 			var results catalog.Page
-			filters := search.Filters{Context: values.Get("context"), Collection: values.Get("collection"), Book: values.Get("book"), Chapter: values.Get("chapter"), Language: values.Get("language"), Narrator: values.Get("narrator"), Scholar: values.Get("scholar"), Grade: values.Get("grade")}
+			filters := search.Filters{Author: values.Get("author"), Work: values.Get("work"), Subject: values.Get("subject"), Volume: values.Get("volume"), Section: values.Get("section"), Context: values.Get("context"), Collection: values.Get("collection"), Book: values.Get("book"), Chapter: values.Get("chapter"), Language: values.Get("language"), Narrator: values.Get("narrator"), Scholar: values.Get("scholar"), Grade: values.Get("grade")}
 			if validateErr := filters.Validate(); validateErr != nil {
 				s.error(w, r, 400, validateErr.Error())
 				return
@@ -345,6 +369,14 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			if err == nil && p.Document.HadithPath != "" {
 				http.Redirect(w, r, p.Document.HadithPath, 303)
 				return
+			}
+			if err == nil && strings.HasPrefix(p.Document.ID, "book-") {
+				var path string
+				path, err = s.store.BookPath(ctx, p.Document)
+				if err == nil {
+					http.Redirect(w, r, path, 303)
+					return
+				}
 			}
 			p.Title = p.Document.Title
 			p.Citation = citation.Reference(s.cfg.BaseURL, p.Document)

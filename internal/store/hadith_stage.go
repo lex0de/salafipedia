@@ -10,19 +10,22 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"time"
 
 	"github.com/lex0de/salafipedia/internal/catalog"
 	"github.com/lex0de/salafipedia/internal/hadith"
 	"github.com/lex0de/salafipedia/internal/ingest"
+	bookparser "github.com/lex0de/salafipedia/internal/ingest/books"
 	parser "github.com/lex0de/salafipedia/internal/ingest/hadith"
 )
 
 // HadithReport extends shared evidence without changing existing Quran report bytes.
 type HadithReport struct {
 	ingest.Report
-	Dua     *parser.Report `json:",omitempty"`
-	Hadith  *parser.Report `json:",omitempty"`
+	Book    *bookparser.Report `json:",omitempty"`
+	Dua     *parser.Report     `json:",omitempty"`
+	Hadith  *parser.Report     `json:",omitempty"`
 	Changes HadithChanges
 }
 
@@ -80,24 +83,21 @@ func (s *Store) stageHadith(ctx context.Context, registry string, source catalog
 		return run, err
 	}
 	var front string
-	actual, validationErr := parser.Validate(ctx, f, h, source.ID, func(header hadith.Header) error { b, _ := json.Marshal(header); front = string(b); return nil }, func(v hadith.Record) error {
-		b, _ := json.Marshal(v)
-		_, err := tx.ExecContext(ctx, query("hadith-stage-insert"), id, v.ID, v.Position, string(b), parser.Hash(v))
+	actual, validationErr := validateStructured(ctx, f, source, &report, func(header hadith.Header) error { front = mustJSON(header); return nil }, func(v hadith.Record) error {
+		_, err := tx.ExecContext(ctx, query("hadith-stage-insert"), id, v.ID, v.Position, mustJSON(v), parser.Hash(v))
 		return err
 	})
 	if err := f.Close(); err != nil {
 		return run, err
-	}
-	if source.Dua != nil {
-		report.Dua = &actual
-	} else {
-		report.Hadith = &actual
 	}
 	report.Records = actual.Records
 	report.DatasetSHA256 = actual.DatasetSHA256
 	report.FrontMatterSHA256 = ingest.Hash([]byte(front))
 	report.Valid = validationErr == nil
 	report.Warnings = []string{"Structural inventory checks do not certify religious accuracy or hadith authenticity. Explicit exact-report review and publication authorization are required.", "Diff key lists are bounded to the first 100 keys; counts cover the entire artifact."}
+	if source.Book != nil {
+		report.Warnings = []string{"Structural checks apply to this digital artifact. Review exact wording, omissions, citations and rights against identified source evidence before publication."}
+	}
 	if source.Dua != nil {
 		report.Warnings = []string{"Review original text, edition correspondences, references and instructions against the identified edition."}
 	}
@@ -108,6 +108,10 @@ func (s *Store) stageHadith(ctx context.Context, registry string, source catalog
 	if validationErr != nil {
 		state = "validation-failed"
 		report.Error = validationErr.Error()
+	} else if source.Book != nil {
+		if err := compareBook(ctx, tx, id, source, &report); err != nil {
+			return run, err
+		}
 	} else if source.Dua != nil {
 		if err := compareDua(ctx, tx, id, source, &report); err != nil {
 			return run, err
@@ -237,7 +241,8 @@ func (s *Store) validateHadithRun(ctx context.Context, run ImportRun, current ca
 	if err != nil {
 		return err
 	}
-	actual, parseErr := parser.Validate(ctx, f, h, current.ID, func(header hadith.Header) error {
+	var checked HadithReport
+	actual, parseErr := validateStructured(ctx, f, current, &checked, func(header hadith.Header) error {
 		if mustJSON(header) != run.FrontMatter {
 			return ingest.ErrIntegrity
 		}
@@ -250,7 +255,14 @@ func (s *Store) validateHadithRun(ctx context.Context, run ImportRun, current ca
 	if current.Dua != nil {
 		counts = expected.Dua
 	}
-	if counts == nil || actual != *counts || expected.DatasetSHA256 != actual.DatasetSHA256 || expected.FrontMatterSHA256 != ingest.Hash([]byte(run.FrontMatter)) {
+	if current.Book != nil {
+		if expected.Book == nil || checked.Book == nil || mustJSON(expected.Book) != mustJSON(checked.Book) {
+			return ingest.ErrIntegrity
+		}
+	} else if counts == nil || actual != *counts {
+		return ingest.ErrIntegrity
+	}
+	if expected.DatasetSHA256 != actual.DatasetSHA256 || expected.FrontMatterSHA256 != ingest.Hash([]byte(run.FrontMatter)) {
 		return ingest.ErrIntegrity
 	}
 	rows, err := s.db.QueryContext(ctx, query("hadith-stage-read"), run.ID)
@@ -289,4 +301,19 @@ func scanHadith(row scanner) (hadith.Record, string, error) {
 		return v, hash, ingest.ErrIntegrity
 	}
 	return v, hash, nil
+}
+
+func validateStructured(ctx context.Context, f io.Reader, source catalog.Source, report *HadithReport, header func(hadith.Header) error, record func(hadith.Record) error) (parser.Report, error) {
+	if source.Book != nil {
+		b, err := bookparser.Validate(ctx, f, source, header, record)
+		report.Book = &b
+		return parser.Report{Records: b.Records, DatasetSHA256: b.DatasetSHA256}, err
+	}
+	result, err := parser.Validate(ctx, f, source.LocalEdition(), source.ID, header, record)
+	if source.Dua != nil {
+		report.Dua = &result
+	} else {
+		report.Hadith = &result
+	}
+	return result, err
 }

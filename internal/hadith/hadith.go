@@ -9,6 +9,7 @@ import (
 	"regexp"
 	"strings"
 
+	"github.com/lex0de/salafipedia/internal/books"
 	"github.com/lex0de/salafipedia/internal/dua"
 	"github.com/lex0de/salafipedia/internal/rights"
 	"github.com/lex0de/salafipedia/internal/search"
@@ -76,25 +77,27 @@ type Relation struct {
 
 // Record binds explicit numbers and source order to unchanged original passages.
 type Record struct {
-	Attribution string      `json:"attribution_kind,omitempty"`
-	ID          string      `json:"id"`
-	Position    int         `json:"position"`
-	Book        string      `json:"book"`
-	Chapter     string      `json:"chapter"`
-	Numbers     []Number    `json:"numbers"`
-	Passages    []Component `json:"passages"`
-	Relations   []Relation  `json:"relations,omitempty"`
-	URL         string      `json:"url"`
+	Location    *books.Location `json:"book_location,omitempty"`
+	Attribution string          `json:"attribution_kind,omitempty"`
+	ID          string          `json:"id"`
+	Position    int             `json:"position"`
+	Book        string          `json:"book"`
+	Chapter     string          `json:"chapter"`
+	Numbers     []Number        `json:"numbers"`
+	Passages    []Component     `json:"passages"`
+	Relations   []Relation      `json:"relations,omitempty"`
+	URL         string          `json:"url"`
 }
 
 // Header identifies the export edition independently of record positions.
 type Header struct {
-	Format       string    `json:"format"`
-	CollectionID string    `json:"collection_id"`
-	EditionID    string    `json:"edition_id"`
-	Language     string    `json:"language"`
-	Version      string    `json:"version"`
-	Sections     []Section `json:"sections"`
+	Book         *books.Header `json:"book,omitempty"`
+	Format       string        `json:"format"`
+	CollectionID string        `json:"collection_id"`
+	EditionID    string        `json:"edition_id"`
+	Language     string        `json:"language"`
+	Version      string        `json:"version"`
+	Sections     []Section     `json:"sections"`
 }
 
 var number = regexp.MustCompile(`^[0-9]+[a-zA-Z]*(/[0-9]+[a-zA-Z]*)?$`)

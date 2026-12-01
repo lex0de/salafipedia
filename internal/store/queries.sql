@@ -122,6 +122,11 @@ AND (?='' OR EXISTS(SELECT 1 FROM hadith_entries he WHERE he.version_id=v.id AND
 AND (?='' OR EXISTS(SELECT 1 FROM dua_components dc JOIN permitted_passages dp ON dp.id=dc.passage_id WHERE dp.version_id=v.id AND dc.role='context' AND dc.topic=? AND dp.component_index=1))
 AND (?='' OR EXISTS(SELECT 1 FROM permitted_passages np WHERE np.version_id=v.id AND np.role='narrator' AND np.component_index=1 AND np.original=?))
 AND (?='' OR EXISTS(SELECT 1 FROM grade_assertions ga JOIN permitted_passages gp ON gp.id=ga.passage_id WHERE gp.version_id=v.id AND ga.scholar=? AND ga.verification='verified' AND gp.component_index=1 AND (?='' OR gp.original=?)))
+AND (?='' OR EXISTS(SELECT 1 FROM work_contributors wc WHERE wc.work_id=v.work_id AND wc.agent_id='scholar-'||? AND wc.role='author'))
+AND (?='' OR v.work_id=?)
+AND (?='' OR EXISTS(SELECT 1 FROM book_titles bt WHERE bt.work_id=v.work_id AND bt.subject=?))
+AND (?='' OR EXISTS(SELECT 1 FROM book_entries b WHERE b.version_id=v.id AND b.volume=?))
+AND (?='' OR EXISTS(SELECT 1 FROM book_entries b WHERE b.version_id=v.id AND b.section=?))
 GROUP BY v.document_id ORDER BY v.document_id LIMIT ?;
 -- name: search-exact
 SELECT v.document_id,v.id,v.title,v.work_title,v.edition_id,v.edition_title,v.edition_language,v.edition_statement,v.source_id,v.record_locator,v.source_url,v.synthetic,
@@ -139,6 +144,11 @@ AND (?='' OR EXISTS(SELECT 1 FROM hadith_entries he WHERE he.version_id=v.id AND
 AND (?='' OR EXISTS(SELECT 1 FROM dua_components dc JOIN permitted_passages dp ON dp.id=dc.passage_id WHERE dp.version_id=v.id AND dc.role='context' AND dc.topic=? AND dp.component_index=1))
 AND (?='' OR EXISTS(SELECT 1 FROM permitted_passages np WHERE np.version_id=v.id AND np.role='narrator' AND np.component_index=1 AND np.original=?))
 AND (?='' OR EXISTS(SELECT 1 FROM grade_assertions ga JOIN permitted_passages gp ON gp.id=ga.passage_id WHERE gp.version_id=v.id AND ga.scholar=? AND ga.verification='verified' AND gp.component_index=1 AND (?='' OR gp.original=?)))
+AND (?='' OR EXISTS(SELECT 1 FROM work_contributors wc WHERE wc.work_id=v.work_id AND wc.agent_id='scholar-'||? AND wc.role='author'))
+AND (?='' OR v.work_id=?)
+AND (?='' OR EXISTS(SELECT 1 FROM book_titles bt WHERE bt.work_id=v.work_id AND bt.subject=?))
+AND (?='' OR EXISTS(SELECT 1 FROM book_entries b WHERE b.version_id=v.id AND b.volume=?))
+AND (?='' OR EXISTS(SELECT 1 FROM book_entries b WHERE b.version_id=v.id AND b.section=?))
 GROUP BY v.document_id ORDER BY v.document_id LIMIT ?;
 -- name: fixture-source-list
 SELECT public_metadata FROM sources WHERE synthetic=1 ORDER BY id;

@@ -59,8 +59,11 @@ var hadithQueries string
 //go:embed dua.sql
 var duaQueries string
 
+//go:embed books.sql
+var bookQueries string
+
 func query(name string) string {
-	for _, section := range strings.Split(queryFile+"\n"+quranQueries+"\n"+hadithQueries+"\n"+duaQueries, "-- name: ")[1:] {
+	for _, section := range strings.Split(queryFile+"\n"+quranQueries+"\n"+hadithQueries+"\n"+duaQueries+"\n"+bookQueries, "-- name: ")[1:] {
 		key, body, _ := strings.Cut(section, "\n")
 		if strings.TrimSpace(key) == name {
 			return body
@@ -201,6 +204,11 @@ func (s *Store) Migrate(ctx context.Context, registry *catalog.Registry, appVers
 			if _, err := tx.ExecContext(ctx, query("quran-surah-insert"), surah.Number, surah.Count, surah.Arabic, surah.Latin, surah.English, surah.Classification); err != nil {
 				return err
 			}
+		}
+	}
+	if version < 5 {
+		if err := seedScholars(ctx, tx); err != nil {
+			return err
 		}
 	}
 	if _, err := tx.ExecContext(ctx, query("registry-disable")); err != nil {

@@ -15,7 +15,7 @@
 		"unknown_permissions": "deny"
 	},
 	"project_use": "noncommercial",
-	"registry_revision": 4,
+	"registry_revision": 5,
 	"reviewed_at": "2026-12-01",
 	"schema_version": 1,
 	"scope": "M3a hadith engineering; Quran acquisition pins retained; all religious publication requires exact-artifact review",
@@ -1790,7 +1790,8 @@
 				"Version metadata contains bibliographic placeholders",
 				"Print edition, all volumes, page mappings and editorial rights unresolved",
 				"No full-text acquisition or completeness check"
-			]
+			],
+			"book_work_id": "majmu-al-fatawa"
 		},
 		{
 			"source_id": "shamela-official",
@@ -3200,6 +3201,527 @@
 			"blockers": [
 				"Product listing illustrates Arabic, transliteration and English. Exact issue, contributor identities and digital reuse grants unresolved.",
 				"Inventory, references, repetitions and footnotes require comparison to the identified issue."
+			]
+		},
+		{
+			"source_id": "openiti-wasitiyyah-jk000359",
+			"title": "Al-Aqidah al-Wasitiyyah",
+			"kind": "book",
+			"provider": "OpenITI",
+			"original_publisher": null,
+			"authors": [
+				"Ibn Taymiyyah"
+			],
+			"translators": [],
+			"languages": [
+				"ar"
+			],
+			"formats": [
+				"openiti-markdown"
+			],
+			"canonical_url": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0728IbnTaymiyya/0728IbnTaymiyya.CaqidaWasitiyya/0728IbnTaymiyya.CaqidaWasitiyya.JK000359-ara1",
+			"status": "conditional",
+			"enabled": false,
+			"upstream": {
+				"version": "v2025.1.9",
+				"commit": "cfc4157a3cf2054c0888f133970a4eaa3e22e58c",
+				"revision_kind": "git-commit"
+			},
+			"editions": [
+				{
+					"edition_id": "wasitiyyah-openiti-jk000359-ar",
+					"title": "OpenITI JK000359 Arabic",
+					"language": "ar",
+					"edition_statement": "Cleaned digital version from v2025.1.9; print details unverified",
+					"authors": [
+						"Ibn Taymiyyah"
+					],
+					"translators": [],
+					"publisher": null,
+					"numbering_scheme": "OpenITI digital markers",
+					"human_review_status": "awaiting exact artifact review",
+					"upstream_edition": "0728IbnTaymiyya.CaqidaWasitiyya.JK000359-ara1"
+				}
+			],
+			"acquisition": {
+				"method": "pinned-local-file",
+				"network_enabled": false,
+				"artifact_url": null,
+				"artifact_sha256": "dc1e19adcacfcb5561ff01390b840305655edceb4596a899bbe073f343725d6f",
+				"parser_version": "openiti-v1"
+			},
+			"rights": {
+				"license": "CC BY-NC-SA 4.0, OpenITI cleaned artifact",
+				"terms_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+				"evidence_urls": [
+					"https://openiti.org/documentation/#how-can-i-use-openiti-what-license-is-used",
+					"https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0728IbnTaymiyya/0728IbnTaymiyya.CaqidaWasitiyya/0728IbnTaymiyya.CaqidaWasitiyya.JK000359-ara1.yml",
+					"https://creativecommons.org/licenses/by-nc-sa/4.0/"
+				],
+				"permissions": {
+					"fetch": "allow",
+					"store": "allow",
+					"index": "allow",
+					"display": "allow",
+					"export": "allow",
+					"redistribute": "allow"
+				},
+				"conditions": [
+					"Noncommercial use",
+					"Attribute OpenITI, exact URI and commit, JK origin and cleaning credits",
+					"Share adapted corpus text under CC BY-NC-SA 4.0",
+					"Independent exact report review required before publication"
+				],
+				"attribution": "Open Islamicate Texts Initiative, v2025.1.9, 0728IbnTaymiyya.CaqidaWasitiyya.JK000359-ara1, commit cfc4157a3cf2054c0888f133970a4eaa3e22e58c. Digital source: al-Jami al-Kabir JK_000359. Cleaned by HRH and MGR, OpenITI Clean operation 2023. CC BY-NC-SA 4.0: https://creativecommons.org/licenses/by-nc-sa/4.0/. Structural mARkdown annotations rendered as navigation. OpenITI removed paratext. Preserve this notice and the file link in permitted quotations and derivatives."
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-12-01",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "Entire pinned cleaned Arabic digital file; no print completeness claim",
+				"expected_records": 50,
+				"claimed_records": null,
+				"observed_records": 50,
+				"complete": false
+			},
+			"blockers": [
+				"No actual editorial review or publication authorization",
+				"Print correspondence and header editor spelling independently unverified",
+				"OpenITI removed modern introductions, notes and indices; no English translation cleared"
+			],
+			"book_ingestion": {
+				"collection_id": "al-aqidah-al-wasitiyyah",
+				"edition_id": "wasitiyyah-openiti-jk000359-ar",
+				"language": "ar",
+				"version": "v2025.1.9",
+				"format": "openiti-markdown",
+				"sha256": "dc1e19adcacfcb5561ff01390b840305655edceb4596a899bbe073f343725d6f",
+				"bytes": 48960,
+				"max_bytes": 100000,
+				"expected_records": 50,
+				"inventory_sha256": "85a809f5947831bb4ac02134fcb7b059d106449a485d13e73af55632f66f6d06",
+				"expected_chapters": 6,
+				"chapter_inventory_sha256": "363540aa3fd138606487b1e57778ad38a5cf51d3ae4586f998303335d97f59df",
+				"expected_volumes": 1,
+				"corpus_uri": "0728IbnTaymiyya.CaqidaWasitiyya.JK000359-ara1",
+				"inventory_evidence": "Exact Git blob e8e87a898e637f72b5da9d71cdca968c219a7af6 and audited structural inventory",
+				"conventions": "OpenITI cleaned al-Jami al-Kabir JK000359 version. PageV tags are digital ending boundaries. Original print edition metadata from the header remains provisional.",
+				"notice": "Open Islamicate Texts Initiative, v2025.1.9, 0728IbnTaymiyya.CaqidaWasitiyya.JK000359-ara1, commit cfc4157a3cf2054c0888f133970a4eaa3e22e58c. Digital source: al-Jami al-Kabir JK_000359. Cleaned by HRH and MGR, OpenITI Clean operation 2023. CC BY-NC-SA 4.0: https://creativecommons.org/licenses/by-nc-sa/4.0/. Structural mARkdown annotations rendered as navigation. OpenITI removed paratext. Preserve this notice and the file link in permitted quotations and derivatives.",
+				"acquisition_qualified": true,
+				"coverage": "complete"
+			},
+			"book_work_id": "al-aqidah-al-wasitiyyah"
+		},
+		{
+			"source_id": "openiti-wasitiyyah-sham19",
+			"title": "Al-Aqidah al-Wasitiyyah",
+			"kind": "book",
+			"provider": "OpenITI",
+			"original_publisher": null,
+			"authors": [
+				"Ibn Taymiyyah"
+			],
+			"translators": [],
+			"languages": [
+				"ar"
+			],
+			"formats": [
+				"openiti-markdown"
+			],
+			"canonical_url": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0728IbnTaymiyya/0728IbnTaymiyya.CaqidaWasitiyya/0728IbnTaymiyya.CaqidaWasitiyya.Sham19Y0018098-ara1",
+			"status": "conditional",
+			"enabled": false,
+			"upstream": {
+				"version": "v2025.1.9",
+				"commit": "cfc4157a3cf2054c0888f133970a4eaa3e22e58c",
+				"revision_kind": "git-commit"
+			},
+			"editions": [
+				{
+					"edition_id": "openiti-wasitiyyah-sham19-candidate",
+					"title": "Al-Aqidah al-Wasitiyyah",
+					"language": "ar",
+					"edition_statement": null,
+					"authors": [
+						"Ibn Taymiyyah"
+					],
+					"translators": [],
+					"publisher": null,
+					"numbering_scheme": null,
+					"human_review_status": "unreviewed",
+					"upstream_edition": "0728IbnTaymiyya.CaqidaWasitiyya.Sham19Y0018098-ara1"
+				}
+			],
+			"acquisition": {
+				"method": "metadata-only",
+				"network_enabled": false,
+				"artifact_url": null,
+				"artifact_sha256": null,
+				"parser_version": null
+			},
+			"rights": {
+				"license": null,
+				"terms_url": null,
+				"evidence_urls": [
+					"https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0728IbnTaymiyya/0728IbnTaymiyya.CaqidaWasitiyya/0728IbnTaymiyya.CaqidaWasitiyya.Sham19Y0018098-ara1"
+				],
+				"permissions": {
+					"fetch": "unknown",
+					"store": "unknown",
+					"index": "unknown",
+					"display": "unknown",
+					"export": "unknown",
+					"redistribute": "unknown"
+				},
+				"conditions": [],
+				"attribution": null
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-12-01",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "90,700 bytes reported by GitHub inventory",
+				"expected_records": null,
+				"claimed_records": null,
+				"observed_records": null,
+				"complete": false
+			},
+			"blockers": [
+				"Exact editorial-material clearance, base print edition and completeness unverified",
+				"Metadata inspected; no body acquired"
+			],
+			"book_work_id": "al-aqidah-al-wasitiyyah"
+		},
+		{
+			"source_id": "openiti-wasitiyyah-shamela",
+			"title": "Al-Aqidah al-Wasitiyyah",
+			"kind": "book",
+			"provider": "OpenITI",
+			"original_publisher": null,
+			"authors": [
+				"Ibn Taymiyyah"
+			],
+			"translators": [],
+			"languages": [
+				"ar"
+			],
+			"formats": [
+				"openiti-markdown"
+			],
+			"canonical_url": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0728IbnTaymiyya/0728IbnTaymiyya.CaqidaWasitiyya/0728IbnTaymiyya.CaqidaWasitiyya.Shamela0022665-ara1",
+			"status": "conditional",
+			"enabled": false,
+			"upstream": {
+				"version": "v2025.1.9",
+				"commit": "cfc4157a3cf2054c0888f133970a4eaa3e22e58c",
+				"revision_kind": "git-commit"
+			},
+			"editions": [
+				{
+					"edition_id": "openiti-wasitiyyah-shamela-candidate",
+					"title": "Al-Aqidah al-Wasitiyyah",
+					"language": "ar",
+					"edition_statement": null,
+					"authors": [
+						"Ibn Taymiyyah"
+					],
+					"translators": [],
+					"publisher": null,
+					"numbering_scheme": null,
+					"human_review_status": "unreviewed",
+					"upstream_edition": "0728IbnTaymiyya.CaqidaWasitiyya.Shamela0022665-ara1"
+				}
+			],
+			"acquisition": {
+				"method": "metadata-only",
+				"network_enabled": false,
+				"artifact_url": null,
+				"artifact_sha256": null,
+				"parser_version": null
+			},
+			"rights": {
+				"license": null,
+				"terms_url": null,
+				"evidence_urls": [
+					"https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0728IbnTaymiyya/0728IbnTaymiyya.CaqidaWasitiyya/0728IbnTaymiyya.CaqidaWasitiyya.Shamela0022665-ara1"
+				],
+				"permissions": {
+					"fetch": "unknown",
+					"store": "unknown",
+					"index": "unknown",
+					"display": "unknown",
+					"export": "unknown",
+					"redistribute": "unknown"
+				},
+				"conditions": [],
+				"attribution": null
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-12-01",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "69,483 bytes reported by GitHub inventory",
+				"expected_records": null,
+				"claimed_records": null,
+				"observed_records": null,
+				"complete": false
+			},
+			"blockers": [
+				"Exact editorial-material clearance, base print edition and completeness unverified",
+				"Metadata inspected; no body acquired"
+			],
+			"book_work_id": "al-aqidah-al-wasitiyyah"
+		},
+		{
+			"source_id": "openiti-majmu-jk",
+			"title": "Majmu' al-Fatawa",
+			"kind": "book",
+			"provider": "OpenITI",
+			"original_publisher": null,
+			"authors": [
+				"Ibn Taymiyyah"
+			],
+			"translators": [],
+			"languages": [
+				"ar"
+			],
+			"formats": [
+				"openiti-markdown"
+			],
+			"canonical_url": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0728IbnTaymiyya/0728IbnTaymiyya.MajmucFatawa/0728IbnTaymiyya.MajmucFatawa.JK000381-ara1",
+			"status": "conditional",
+			"enabled": false,
+			"upstream": {
+				"version": "v2025.1.9",
+				"commit": "cfc4157a3cf2054c0888f133970a4eaa3e22e58c",
+				"revision_kind": "git-commit"
+			},
+			"editions": [
+				{
+					"edition_id": "openiti-majmu-jk-candidate",
+					"title": "Majmu' al-Fatawa",
+					"language": "ar",
+					"edition_statement": null,
+					"authors": [
+						"Ibn Taymiyyah"
+					],
+					"translators": [],
+					"publisher": null,
+					"numbering_scheme": null,
+					"human_review_status": "unreviewed",
+					"upstream_edition": "0728IbnTaymiyya.MajmucFatawa.JK000381-ara1"
+				}
+			],
+			"acquisition": {
+				"method": "metadata-only",
+				"network_enabled": false,
+				"artifact_url": null,
+				"artifact_sha256": null,
+				"parser_version": null
+			},
+			"rights": {
+				"license": null,
+				"terms_url": null,
+				"evidence_urls": [
+					"https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0728IbnTaymiyya/0728IbnTaymiyya.MajmucFatawa/0728IbnTaymiyya.MajmucFatawa.JK000381-ara1"
+				],
+				"permissions": {
+					"fetch": "unknown",
+					"store": "unknown",
+					"index": "unknown",
+					"display": "unknown",
+					"export": "unknown",
+					"redistribute": "unknown"
+				},
+				"conditions": [],
+				"attribution": null
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-12-01",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "28,662,193 bytes reported by GitHub inventory",
+				"expected_records": null,
+				"claimed_records": null,
+				"observed_records": null,
+				"complete": false
+			},
+			"blockers": [
+				"Exact editorial-material clearance, base print edition and completeness unverified",
+				"Metadata inspected; no body acquired"
+			],
+			"book_work_id": "majmu-al-fatawa"
+		},
+		{
+			"source_id": "islamhouse-wasitiyyah-1880",
+			"title": "Al-Aqidah al-Wasitiyyah, IslamHouse 1880",
+			"kind": "book",
+			"provider": "IslamHouse",
+			"original_publisher": null,
+			"authors": [
+				"Ibn Taymiyyah"
+			],
+			"translators": [],
+			"languages": [
+				"ar"
+			],
+			"formats": [
+				"PDF/DOC"
+			],
+			"canonical_url": "https://islamhouse.com/en/books/1880",
+			"status": "conditional",
+			"enabled": false,
+			"upstream": {
+				"version": null,
+				"commit": null,
+				"revision_kind": "unversioned-item"
+			},
+			"editions": [
+				{
+					"edition_id": "islamhouse-wasitiyyah-1880-candidate",
+					"title": "Al-Aqidah al-Wasitiyyah, IslamHouse 1880",
+					"language": "ar",
+					"edition_statement": null,
+					"authors": [
+						"Ibn Taymiyyah"
+					],
+					"translators": [],
+					"publisher": null,
+					"numbering_scheme": null,
+					"human_review_status": "unreviewed"
+				}
+			],
+			"acquisition": {
+				"method": "metadata-only",
+				"network_enabled": false,
+				"artifact_url": null,
+				"artifact_sha256": null,
+				"parser_version": null
+			},
+			"rights": {
+				"license": null,
+				"terms_url": null,
+				"evidence_urls": [
+					"https://islamhouse.com/en/books/1880"
+				],
+				"permissions": {
+					"fetch": "unknown",
+					"store": "unknown",
+					"index": "unknown",
+					"display": "unknown",
+					"export": "unknown",
+					"redistribute": "unknown"
+				},
+				"conditions": [],
+				"attribution": null
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-12-01",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "Catalogued as Alwi al-Saqqaf reviewed edition",
+				"expected_records": null,
+				"claimed_records": null,
+				"observed_records": null,
+				"complete": false
+			},
+			"blockers": [
+				"Distinct source edition",
+				"Confirm exact item reuse and rights over modern critical notes and attachments"
+			],
+			"book_work_id": "al-aqidah-al-wasitiyyah"
+		},
+		{
+			"source_id": "darussalam-wasitiyyah-9633",
+			"title": "Sharh Al-Aqeedat-il-Wasitiyah, print comparison lead",
+			"kind": "book",
+			"provider": "Darussalam",
+			"original_publisher": null,
+			"authors": [],
+			"translators": [],
+			"languages": [
+				"en"
+			],
+			"formats": [
+				"print"
+			],
+			"canonical_url": "https://darussalamstore.com/products/sharh-al-aqeedat-il-wasitiyah",
+			"status": "conditional",
+			"enabled": false,
+			"upstream": {
+				"version": null,
+				"commit": null,
+				"revision_kind": "unversioned-item"
+			},
+			"editions": [
+				{
+					"edition_id": "darussalam-wasitiyyah-9633-candidate",
+					"title": "Sharh Al-Aqeedat-il-Wasitiyah, print comparison lead",
+					"language": "en",
+					"edition_statement": null,
+					"authors": [],
+					"translators": [],
+					"publisher": null,
+					"numbering_scheme": null,
+					"human_review_status": "unreviewed"
+				}
+			],
+			"acquisition": {
+				"method": "metadata-only",
+				"network_enabled": false,
+				"artifact_url": null,
+				"artifact_sha256": null,
+				"parser_version": null
+			},
+			"rights": {
+				"license": null,
+				"terms_url": null,
+				"evidence_urls": [
+					"https://darussalamstore.com/products/sharh-al-aqeedat-il-wasitiyah"
+				],
+				"permissions": {
+					"fetch": "unknown",
+					"store": "unknown",
+					"index": "unknown",
+					"display": "unknown",
+					"export": "unknown",
+					"redistribute": "unknown"
+				},
+				"conditions": [],
+				"attribution": null
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-12-01",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "ISBN 9789960899633; commentary listing",
+				"expected_records": null,
+				"claimed_records": null,
+				"observed_records": null,
+				"complete": false
+			},
+			"blockers": [
+				"Translator and independent alignment unresolved",
+				"Print listing establishes no digital grant",
+				"Separate commentary work; the product listing does not distinguish base author and commentator consistently"
 			]
 		}
 	]

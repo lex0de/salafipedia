@@ -45,7 +45,7 @@ func publicSources(ctx context.Context, cfg config.Config, r *catalog.Registry) 
 }
 
 func isImportCommand(command string) bool {
-	return command == "dua resolve" || strings.HasPrefix(command, "import") || command == "index rebuild" || command == "sources check"
+	return command == "scholars approve" || command == "dua resolve" || strings.HasPrefix(command, "import") || command == "index rebuild" || command == "sources check"
 }
 
 func validateImportOptions(o options) error {
@@ -70,6 +70,15 @@ func validateImportOptions(o options) error {
 	}
 	if o.command == "import approve" && (o.reportHash == "" || o.reviewer == "" || !o.attest || !o.authorize) {
 		return fmt.Errorf("approval requires --report-sha256, --reviewer, --attest-reviewed and --authorize-publication")
+	}
+	if o.command == "scholars approve" {
+		if o.identity == "" || o.reviewer == "" || !o.attest || o.authorize || o.reportHash != "" || o.recordVersion != "" || o.targetVersion != "" || o.locator != "" || o.evidence != "" || o.ordinal >= 0 {
+			return fmt.Errorf("scholar approval requires --id, --reviewer and --attest-reviewed")
+		}
+		return nil
+	}
+	if o.identity != "" {
+		return fmt.Errorf("--id requires scholars approve")
 	}
 	if o.command == "dua resolve" {
 		if o.recordVersion == "" || o.ordinal < 0 || o.targetVersion == "" || o.locator == "" || o.evidence == "" || o.reviewer == "" || !o.attest || o.reportHash != "" || o.authorize {
@@ -96,6 +105,12 @@ func sourceByID(r *catalog.Registry, id string) (catalog.Source, error) {
 }
 
 func runImportCommand(ctx context.Context, o options, cfg config.Config, s *store.Store, r *catalog.Registry, out io.Writer) (int, error) {
+	if o.command == "scholars approve" {
+		if err := s.ApproveScholar(ctx, o.identity, o.reviewer); err != nil {
+			return 0, err
+		}
+		return output(out, map[string]string{"identity": o.identity, "status": "approved"}), nil
+	}
 	if o.command == "dua resolve" {
 		if err := s.ReviewDuaReference(ctx, o.recordVersion, o.ordinal, o.locator, o.targetVersion, o.evidence, o.reviewer); err != nil {
 			return 0, err

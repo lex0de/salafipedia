@@ -23,7 +23,7 @@ import (
 )
 
 // Version identifies this milestone; release automation may set it with -ldflags.
-var Version = "0.3.0-dev.m3b"
+var Version = "0.4.0-dev.m4a"
 
 const help = `Salafipedia - a local Islamic reference library
 
@@ -36,7 +36,7 @@ Usage: salafipedia [options] COMMAND [options]
   sources verify --source ID      Check candidate metadata and admission state
   verify                         Check schema, hashes, constraints and indexes
   import --source ID (--file PATH | --network) [--dry-run]
-                                 Stage a pinned Quran, hadith or dua edition
+                                 Stage a pinned Quran, hadith, dua or book edition
   import list | import show --run ID | import report --run ID
   import revalidate --run ID      Check retained evidence without approval or rewrite
   import approve --run ID --report-sha256 HASH --reviewer NAME
@@ -44,11 +44,14 @@ Usage: salafipedia [options] COMMAND [options]
   import promote --run ID         Publish only an exact approved validation report
   dua resolve --record-version ID --ordinal N --locator REF --target-version ID
          --evidence TEXT --reviewer NAME --attest-reviewed
+  scholars approve --id ID --reviewer NAME --attest-reviewed
   index rebuild                  Rebuild eligible text indexes transactionally
   sources check --source ID --online
                                  Explicit provider version check; never automatic
   dev fixtures --confirm-synthetic
                                  Publish invented data into an empty library
+  dev book-fixtures --confirm-synthetic
+                                 Add invented multivolume reading cards
   dev dua-fixtures --confirm-synthetic
                                  Add invented Arabic, English and Latin reading cards
   dev hadith-fixtures --confirm-synthetic
@@ -62,6 +65,7 @@ Development fixtures require an explicit --data-dir; never loaded by serve.
 `
 
 type options struct {
+	identity                                        string
 	recordVersion, targetVersion, locator, evidence string
 	ordinal                                         int
 	command                                         string
@@ -81,6 +85,7 @@ func parse(args []string) (options, error) {
 		fs.String(name, "", "")
 	}
 	fs.Bool("json", false, "")
+	fs.StringVar(&o.identity, "id", "", "")
 	fs.StringVar(&o.recordVersion, "record-version", "", "")
 	fs.StringVar(&o.targetVersion, "target-version", "", "")
 	fs.IntVar(&o.ordinal, "ordinal", -1, "")
@@ -121,7 +126,7 @@ func parse(args []string) (options, error) {
 	}
 	fs.Visit(func(f *flag.Flag) {
 		switch f.Name {
-		case "record-version", "target-version", "ordinal", "locator", "evidence", "source", "confirm-synthetic", "help", "version", "file", "run", "report-sha256", "reviewer", "network", "dry-run", "attest-reviewed", "authorize-publication", "online":
+		case "id", "record-version", "target-version", "ordinal", "locator", "evidence", "source", "confirm-synthetic", "help", "version", "file", "run", "report-sha256", "reviewer", "network", "dry-run", "attest-reviewed", "authorize-publication", "online":
 		default:
 			o.flags[f.Name] = f.Value.String()
 		}
@@ -131,7 +136,7 @@ func parse(args []string) (options, error) {
 		return o, nil
 	}
 	switch o.command {
-	case "dua resolve", "serve", "migrate", "sources list", "sources verify", "verify", "dev fixtures", "dev hadith-fixtures", "dev dua-fixtures", "import", "import list", "import show", "import report", "import revalidate", "import approve", "import promote", "index rebuild", "sources check":
+	case "scholars approve", "dua resolve", "serve", "migrate", "sources list", "sources verify", "verify", "dev fixtures", "dev hadith-fixtures", "dev dua-fixtures", "dev book-fixtures", "import", "import list", "import show", "import report", "import revalidate", "import approve", "import promote", "index rebuild", "sources check":
 	default:
 		return o, fmt.Errorf("choose an implemented command; see --help")
 	}
@@ -144,10 +149,10 @@ func parse(args []string) (options, error) {
 	if err := validateImportOptions(o); err != nil {
 		return o, err
 	}
-	if o.confirm && o.command != "dev fixtures" && o.command != "dev hadith-fixtures" && o.command != "dev dua-fixtures" {
+	if o.confirm && o.command != "dev fixtures" && o.command != "dev hadith-fixtures" && o.command != "dev dua-fixtures" && o.command != "dev book-fixtures" {
 		return o, fmt.Errorf("--confirm-synthetic requires dev fixtures")
 	}
-	if (o.command == "dev fixtures" || o.command == "dev hadith-fixtures" || o.command == "dev dua-fixtures") && (o.flags["data-dir"] == "" || !o.confirm) {
+	if (o.command == "dev fixtures" || o.command == "dev hadith-fixtures" || o.command == "dev dua-fixtures" || o.command == "dev book-fixtures") && (o.flags["data-dir"] == "" || !o.confirm) {
 		return o, fmt.Errorf("fixtures require explicit --data-dir and --confirm-synthetic")
 	}
 	return o, nil
@@ -241,6 +246,11 @@ func Run(ctx context.Context, args []string, out, errOut io.Writer, lookup func(
 			err = s.CheckRegistry(workCtx, registry)
 			if err == nil {
 				err = s.SeedDevelopment(workCtx)
+			}
+		case "dev book-fixtures":
+			err = s.CheckRegistry(workCtx, registry)
+			if err == nil {
+				err = s.SeedBookDevelopment(workCtx)
 			}
 		case "dev dua-fixtures":
 			err = s.CheckRegistry(workCtx, registry)

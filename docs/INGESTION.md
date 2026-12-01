@@ -128,3 +128,7 @@ The original `/home/lex0de/.local/share/salafipedia-m2-review-20261130` was not 
 ## M3b local dua editions
 
 The shared local-file path also accepts individually pinned Hisn editions under `dua_ingestion`. Exact source specification, artifact, inventory, section order, unchanged original records, component permissions, review and publication remain separate checks. Only explicit versioned links align independently sourced Arabic, English and Latin. The same staging table stores bounded JSONL rows keyed by their private import run; no existing Quran run is restaged by a registry-only change. The supported contract, sample, commands and post-admission reference reviews are in [DUAS.md](DUAS.md). PDF conversion, if separately cleared, is an offline editorial step. The application has no Hisn network or PDF adapter.
+
+## M4a classical books
+
+`openiti-v1` validates the pinned Arabic mARkdown profile and preserves its raw artifact and original section/page provenance. `book-jsonl-v1` admits separately qualified structured editions with explicit volumes, hierarchy, page basis, original annotations and reviewed references. Both reuse the shared acquisition, staging, review and atomic publication workflow. See [BOOKS.md](BOOKS.md) for the exact contract and [BOOKS-VALIDATION.md](BOOKS-VALIDATION.md) for the real review package.

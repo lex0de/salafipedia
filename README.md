@@ -8,6 +8,8 @@ M3a adds the hadith catalogue, edition/book/chapter navigation, versioned reader
 
 M3b adds the Hisn al-Muslim catalogue, daily adhkar pages, independently attributed editions and versioned supplication readers. Production Hisn coverage is zero. The [dua operator guide](docs/DUAS.md) covers the explicit synthetic demo, import format, search, references and print permissions. The [content admission queue](docs/CONTENT-READINESS.md) identifies the next action for each priority corpus.
 
+M4a adds the scholarly directory and classical books. The first OpenITI Wasitiyyah edition is retained privately for exact-artifact review. See [BOOKS.md](docs/BOOKS.md), [SCHOLARS.md](docs/SCHOLARS.md) and the [content admission queue](docs/CONTENT-READINESS.md).
+
 ## Contents
 
 - [Requirements](#requirements)
@@ -19,6 +21,7 @@ M3b adds the Hisn al-Muslim catalogue, daily adhkar pages, independently attribu
 - [Quran acquisition and review](#quran-acquisition-and-review)
 - [Hadith imports and review](#hadith-imports-and-review)
 - [Duas and daily adhkar](docs/DUAS.md)
+- [Classical books and scholars](docs/BOOKS.md)
 - [Reading and search](#reading-and-search)
 - [Testing](#testing)
 - [Backup and updates](#backup-and-updates)
@@ -98,6 +101,7 @@ Common options may appear before or after command words. `--json` enables machin
 | `verify`                                  | Check schema, original/snapshot hashes, projections and FTS.            |
 | `dev fixtures --confirm-synthetic`        | Publish the embedded invented dataset into an empty library.            |
 | `dev dua-fixtures --confirm-synthetic`    | Publish three invented reading-card editions in development.             |
+| `dev book-fixtures --confirm-synthetic`   | Add two invented multivolume book editions.                             |
 | `dev hadith-fixtures --confirm-synthetic` | Add two isolated six-record invented hadith-shaped editions.            |
 | `import --source ID --file PATH`          | Verify pinned local bytes and stage a private validation run.           |
 | `import --source ID --network`            | Explicitly acquire only a qualified fixed provider export.              |
@@ -107,6 +111,7 @@ Common options may appear before or after command words. `--json` enables machin
 | `import revalidate --run ID`              | Check retained artifacts/report/staging without rewriting or approving. |
 | `import approve`                          | Record a named exact-report review and publication authority.           |
 | `import promote --run ID`                 | Revalidate and atomically activate the approved edition release.        |
+| `scholars approve`                        | Record an explicit identity review without admitting a work.            |
 | `index rebuild`                           | Atomically rebuild eligible local search projections.                   |
 | `sources check --source ID --online`      | Record an explicit official current-version check.                      |
 
@@ -155,7 +160,7 @@ Use `import --source ID --file /private/edition.jsonl --manifest /private/manife
 
 ## Reading and search
 
-Available routes include `/duas`, `/adhkar/{routine}`, collection and chapter readers in [DUAS.md](docs/DUAS.md), `/quran`, `/quran/{surah}`, `/quran/{surah}/{ayah}`, `/hadith`, edition/book/chapter/report routes documented in [HADITH.md](docs/HADITH.md), `/`, `/library`, `/search`, `/sources`, `/sources/{id}`, `/documents/{id}`, `/documents/{id}/versions/{version}`, `/citations/{id}`, `/healthz` and `/readyz`. Quran, hadith and dua routes expose accurate unavailable states before admission. Other corpus sections remain unavailable. Readers have server-rendered modes, version-aware citations, original notes and permission-checked copy/print tools.
+Available routes include `/books`, `/scholars`, `/duas`, `/adhkar/{routine}`, collection and chapter readers in [DUAS.md](docs/DUAS.md), `/quran`, `/quran/{surah}`, `/quran/{surah}/{ayah}`, `/hadith`, edition/book/chapter/report routes documented in [HADITH.md](docs/HADITH.md), `/`, `/library`, `/search`, `/sources`, `/sources/{id}`, `/documents/{id}`, `/documents/{id}/versions/{version}`, `/citations/{id}`, `/healthz` and `/readyz`. Quran, hadith and dua routes expose accurate unavailable states before admission. Other corpus sections remain unavailable. Readers have server-rendered modes, version-aware citations, original notes and permission-checked copy/print tools.
 
 Normalized word search combines literal terms with AND. It folds specified Arabic marks/tatweel, Latin diacritics/apostrophes and Arabic/Persian digits in a separate projection. It preserves hamzah, maddah, waslah, ayn, ta marbutah and alif maqsura distinctions. Exact phrase mode checks the original substring, including case, punctuation, spacing and marks, after FTS candidate selection. Operators supplied by a reader remain literal text. There is no stemming, fuzzy matching or generated answer.
 

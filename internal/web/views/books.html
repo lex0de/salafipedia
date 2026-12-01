@@ -1,0 +1,57 @@
+<!-- Salafipedia - Developed by lex0de (lex0de@tuta.com) -->
+<!-- salafipedia/internal/web/views/books.html -->
+{{define "book-list"}}<ul class="book-list">{{range .}}<li><a href="/books/{{.ID}}">{{.Title}}</a>{{if .Arabic}} · <bdi lang="ar">{{.Arabic}}</bdi>{{end}}<p>{{.Author}} · {{.Subject}} · {{if .Local}}Locally readable{{else}}Catalogue candidate{{end}}</p></li>{{else}}<li>No matching works.</li>{{end}}</ul>{{end}}
+{{define "scholars"}}
+<section class="book-library"><h1>{{.Title}}</h1>
+{{with .Scholarly}}{{if .Scholar}}
+	<p><bdi lang="ar" dir="rtl">{{.Scholar.Arabic}}</bdi> · {{.Scholar.Status}} identity</p>
+	{{if .Scholar.Aliases}}<p>Alternative names · {{join .Scholar.Aliases ", "}}</p>{{end}}
+	{{if .Scholar.Facts}}<dl>{{range .Scholar.Facts}}<dt>{{.Label}}</dt><dd>{{.Value}}{{if safeURL .Source}} · <a href="{{.Source}}" rel="noopener noreferrer">Evidence</a>{{end}}</dd>{{end}}</dl>{{end}}
+	{{if .Relationships}}<h2>Teachers and students</h2><ul>{{range .Relationships}}<li>{{.Kind}} · <a href="/scholars/{{.ID}}">{{.Name}}</a> · {{if safeURL .Evidence}}<a href="{{.Evidence}}" rel="noopener noreferrer">Evidence</a>{{else}}{{.Evidence}}{{end}}</li>{{end}}</ul>{{end}}
+	<h2>Selected works</h2>{{template "book-list" .Books}}
+	{{if .Scholar.Sources}}<h2>Identity sources</h2>{{if safeURL .Scholar.Website}}<p><a href="{{.Scholar.Website}}" rel="noopener noreferrer">Associated website</a></p>{{end}}<ul>{{range .Scholar.Sources}}{{if safeURL .}}<li><a href="{{.}}" rel="noopener noreferrer">{{.}}</a></li>{{end}}{{end}}</ul>{{end}}
+{{else}}
+	<form method="get" class="reader-controls"><label>Name <input name="name" dir="auto"></label><label>Period <select name="period"><option value="">All</option><option value="early">Early</option><option value="classical">Classical</option><option value="later">Later and contemporary</option></select></label>
+	<label>Language <select name="language"><option value="">All</option><option value="ar">Arabic</option></select></label><label>Region <input name="region"></label>
+	<label>Specialization <input name="specialization"></label><label><input type="checkbox" name="local" value="1"> Local works</label><button>Filter</button></form>
+	<ul class="book-list">{{range .Scholars}}<li><a href="/scholars/{{.ID}}">{{.Name}}</a> · <bdi lang="ar">{{.Arabic}}</bdi><p>{{.Status}} identity · {{if .Local}}Local works available{{else}}No local works{{end}}</p></li>{{else}}<li>No matching identities.</li>{{end}}</ul>
+{{end}}{{end}}
+</section>{{end}}
+
+{{define "books"}}
+<section class="book-library {{if and .Scholarly.Reading (not .Scholarly.Export)}}book-no-export{{end}}">
+<nav class="breadcrumb"><a href="/books">Books</a>{{with .Scholarly.Book}} / <a href="/books/{{.ID}}">{{.Title}}</a>{{end}}</nav>
+<h1>{{.Title}}</h1>
+{{with .Scholarly}}{{if .Reading}}
+	<form action="/search" class="reader-controls" method="get">
+		<input type="hidden" name="corpus" value="book"><input type="hidden" name="work" value="{{.Book.ID}}"><input type="hidden" name="edition" value="{{.Edition}}">
+		<label>Search this edition <input type="search" name="q" dir="auto" required></label><button>Search</button>
+		{{if .Export}}<a href="{{.PrintURL}}">Printable selection</a>{{end}}
+	</form>
+	{{if .Sections}}<details class="book-controls"><summary>Contents and page navigation</summary><ul>{{range .Volumes}}<li><a href="/books/{{$.Scholarly.Book.ID}}/{{$.Scholarly.Edition}}/volumes/{{.}}">Volume {{.}}</a></li>{{end}}</ul>
+		<ol>{{range .Sections}}<li class="book-depth-{{.Depth}}"><a href="/books/{{$.Scholarly.Book.ID}}/{{$.Scholarly.Edition}}/sections/{{.ID}}" dir="auto">{{if .Title}}{{.Title}}{{else}}{{.ID}}{{end}}</a></li>{{end}}</ol>
+		<form action="/books/{{.Book.ID}}/{{.Edition}}" class="reader-controls"><label>Printed volume <input name="volume" maxlength="20" required></label><label>Printed page <input name="page" maxlength="20" required></label><button>Go to page</button></form>
+	</details>{{end}}
+	{{range $i,$r:=.Reading}}
+	<article class="book-passage" id="{{.ID}}"><header><h2>{{.Edition}}</h2><p><a href="{{.Path}}">{{.Locator}}</a>{{with .SectionTitle}} · <bdi dir="auto">{{.}}</bdi>{{end}}</p></header>
+		{{range .Parts}}<div class="book-part" lang="{{$r.Language}}" dir="auto">{{if ne .Role "body"}}<small>{{.Role}}</small>{{end}}<p>{{.Original}}</p>{{if .Kind}}<small>{{.Kind}} · {{.State}}{{if .Link}} · <a href="{{.Link}}" rel="noopener noreferrer">Referenced source</a>{{end}}{{with .Evidence}} · {{.}}{{end}}</small>{{end}}</div>{{end}}
+		<p class="source-notice">Revision {{.Revision}}{{if safeURL .URL}} · <a href="{{.URL}}" rel="noopener noreferrer">Original source</a>{{end}}{{if .FirstLine}} · Artifact lines {{.FirstLine}}–{{.LastLine}}{{end}}</p>
+		<p class="source-notice">{{.Source.Book.Notice}}</p>
+		<p class="book-print-citation">{{.Citation}}</p>
+		<details class="book-controls"><summary>Copy citation or passage</summary><label>Scholarly citation <textarea readonly id="book-citation-{{$i}}">{{.Citation}}</textarea></label><button class="copy-field" data-copy="book-citation-{{$i}}" type="button" hidden>Copy reference</button><span role="status"></span>
+		{{if .Copy}}<label>Attributed original <textarea readonly id="book-copy-{{$i}}">{{.Copy}}</textarea></label><button class="copy-field" data-copy="book-copy-{{$i}}" type="button" hidden>Copy passage</button><span role="status"></span>{{end}}</details>
+		{{if .Previous}}<a href="{{.Previous}}">Previous passage</a>{{end}} {{if .Next}}<a href="{{.Next}}">Next passage</a>{{end}}
+		{{if and (not $.Scholarly.Mode) (not $.Scholarly.Sections)}}<a href="{{.Path}}&amp;parallel=1">Check reviewed parallel editions</a>{{end}}
+	</article>{{end}}
+	{{if .Combined}}<details class="book-controls"><summary>Copy attributed parallel passages</summary><textarea id="parallel-book-copy" readonly>{{.Combined}}</textarea><button class="copy-field" data-copy="parallel-book-copy" type="button" hidden>Copy parallel passages</button><span role="status"></span></details>{{end}}
+	{{if .Next}}<a href="{{.Next}}">Next reading page</a>{{end}}
+{{else if .Book}}
+	<p><bdi lang="ar">{{.Book.Arabic}}</bdi> · {{.Book.Author}} · {{.Book.Subject}}</p>
+	<h2>Admitted editions</h2>{{range .Editions}}<p><a href="/books/{{$.Scholarly.Book.ID}}/{{.ID}}">{{.Title}}</a> · {{.Language}} · {{.Volumes}} volume identities · {{.Records}} reading units · {{.Revision}} · {{.Source.Book.Coverage}} digital coverage · <a href="/sources/{{.SourceID}}">Source</a>{{if .Source.Translators}} · Translator {{join .Source.Translators ", "}}{{end}}{{if .Source.Book.Editor}} · Editor {{.Source.Book.Editor}}{{end}}</p>{{else}}<p>No edition is admitted for reading.</p>{{end}}
+	{{if .WorkLinks}}<h2>Related works</h2><ul>{{range .WorkLinks}}<li>{{.Kind}} · <a href="/books/{{.Target}}">{{.Title}}</a> · {{if safeURL .Evidence}}<a href="{{.Evidence}}" rel="noopener noreferrer">Evidence</a>{{else}}{{.Evidence}}{{end}}</li>{{end}}</ul>{{end}}
+ {{if .Candidates}}<h2>Identified source editions</h2>{{range .Candidates}}<p><a href="/sources/{{.ID}}">{{.Provider}} · {{.Version}}</a> · {{.Coverage}}</p>{{end}}{{end}}
+{{else}}
+	<form method="get" class="reader-controls"><label>Title <input name="title" dir="auto"></label><label>Subject <input name="subject"></label><button>Filter</button></form>
+	{{template "book-list" .Books}}
+{{end}}{{end}}
+</section>{{end}}

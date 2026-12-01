@@ -1,0 +1,186 @@
+// Salafipedia - Developed by lex0de (lex0de@tuta.com)
+// salafipedia/internal/ingest/books/openiti.go
+
+package books
+
+import (
+	"bufio"
+	"context"
+	"fmt"
+	"regexp"
+	"strings"
+	"unicode/utf8"
+
+	model "github.com/lex0de/salafipedia/internal/books"
+	"github.com/lex0de/salafipedia/internal/catalog"
+	"github.com/lex0de/salafipedia/internal/hadith"
+)
+
+var (
+	pageTag     = regexp.MustCompile(`\bPageV([0-9]{2})P([0-9]{3})\b`)
+	heading     = regexp.MustCompile(`^#{1,3} (\|+) *(.*)$`)
+	analysisTag = regexp.MustCompile(`@Q[BE]@|\bms[0-9]+\b|@(?:SOC|TOP|PER|SRC|[SPT])[0-9]{2}|\bMilestone[0-9]+\b`)
+)
+
+type fragment struct {
+	id, section, role, text string
+	first, last             int
+}
+
+func openITI(ctx context.Context, scanner *bufio.Scanner, source catalog.Source, head func(hadith.Header) error, emit func(hadith.Record) error) error {
+	spec := source.Book
+	h := hadith.Header{Format: spec.Format, CollectionID: spec.CollectionID, EditionID: spec.EditionID, Language: spec.Language, Version: spec.Version, Book: &model.Header{}}
+	var metadata strings.Builder
+	sections := []string{}
+	section := "body"
+	h.Sections = append(h.Sections, hadith.Section{ID: section, Kind: "section", Position: 1})
+	page := []fragment{}
+	var paragraph fragment
+	var pendingBytes, position, line int
+	var headerEnded, editorial bool
+	seenVolumes := map[string]bool{}
+	volume := "unlabelled"
+	finishParagraph := func() {
+		if paragraph.text != "" {
+			page = append(page, paragraph)
+			paragraph = fragment{}
+		}
+	}
+	finishPage := func(vol, tag string) error {
+		finishParagraph()
+		if !seenVolumes[vol] {
+			h.Book.Volumes = append(h.Book.Volumes, vol)
+			seenVolumes[vol] = true
+		}
+		for _, f := range page {
+			basis := "section"
+			if tag != "" {
+				basis = "digital"
+			}
+			position++
+			c := hadith.Component{Role: f.role, Text: f.text, Language: "ar", SourceID: source.ID, Permissions: copiedPermissions(source.Rights.Permissions)}
+			if err := emit(hadith.Record{ID: f.id, Position: position, Chapter: f.section, Passages: []hadith.Component{c}, Location: &model.Location{Volume: vol, Page: tag, Basis: basis, FirstLine: f.first, LastLine: f.last}}); err != nil {
+				return err
+			}
+		}
+		page = nil
+		pendingBytes = 0
+		return nil
+	}
+	for scanner.Scan() {
+		if err := ctx.Err(); err != nil {
+			return err
+		}
+		line++
+		raw := scanner.Text()
+		if !utf8.ValidString(raw) || strings.ContainsRune(raw, 0) {
+			return fmt.Errorf("invalid OpenITI text on line %d", line)
+		}
+		if line == 1 && raw != "######OpenITI#" {
+			return fmt.Errorf("missing OpenITI signature")
+		}
+		if !headerEnded {
+			if metadata.Len()+len(raw) > 64<<10 {
+				return fmt.Errorf("OpenITI header exceeds 64 KiB")
+			}
+			metadata.WriteString(raw)
+			metadata.WriteByte('\n')
+			headerEnded = raw == "#META#Header#End#"
+			continue
+		}
+		if strings.TrimSpace(raw) == "" {
+			continue
+		}
+		prefix, role, body := false, "body", raw
+		switch {
+		case raw == "### |EDITOR|":
+			finishParagraph()
+			editorial = true
+			continue
+		case heading.MatchString(raw):
+			match := heading.FindStringSubmatch(raw)
+			depth := len(match[1])
+			if depth > len(sections)+1 || len(h.Sections) >= 5000 {
+				return fmt.Errorf("invalid OpenITI heading depth on line %d", line)
+			}
+			finishParagraph()
+			editorial = false
+			sections = sections[:depth-1]
+			var parent string
+			if len(sections) > 0 {
+				parent = sections[len(sections)-1]
+			}
+			section = fmt.Sprintf("section-%d", line)
+			sections = append(sections, section)
+			title := strings.TrimSpace(analysisTag.ReplaceAllString(pageTag.ReplaceAllString(match[2], ""), ""))
+			h.Sections = append(h.Sections, hadith.Section{ID: section, Kind: "section", Parent: parent, Arabic: title, Position: len(h.Sections) + 1})
+			prefix, role, body = true, "heading", match[2]
+		case raw == "#":
+			finishParagraph()
+			continue
+		case strings.HasPrefix(raw, "# "):
+			prefix, body = true, raw[2:]
+		case strings.HasPrefix(raw, "~~"):
+			body = raw[2:]
+		case pageTag.MatchString(raw) && strings.TrimSpace(pageTag.ReplaceAllString(raw, "")) == "":
+		default:
+			return fmt.Errorf("unsupported OpenITI structure on line %d", line)
+		}
+		if editorial && role == "body" {
+			role = "editorial"
+		}
+		if prefix {
+			finishParagraph()
+		}
+		start, piece := 0, 0
+		appendText := func(part string) error {
+			part = strings.TrimSpace(analysisTag.ReplaceAllString(part, ""))
+			if part == "" {
+				return nil
+			}
+			if strings.ContainsAny(part, "@|~") || strings.Contains(part, "PageV") || strings.Contains(part, "%~%") {
+				return fmt.Errorf("unsupported inline annotation on line %d", line)
+			}
+			pendingBytes += len(part) + 1
+			if pendingBytes > 512<<10 || len(paragraph.text)+len(part)+1 > 256<<10 {
+				return fmt.Errorf("OpenITI page or paragraph exceeds bound")
+			}
+			if paragraph.text == "" {
+				paragraph = fragment{id: fmt.Sprintf("line-%d-%d", line, piece), section: section, role: role, first: line, text: part}
+			} else {
+				paragraph.text += " " + part
+			}
+			paragraph.last = line
+			return nil
+		}
+		for _, m := range pageTag.FindAllStringSubmatchIndex(body, -1) {
+			if err := appendText(body[start:m[0]]); err != nil {
+				return err
+			}
+			volume = body[m[2]:m[3]]
+			tag := body[m[0]:m[1]]
+			if err := finishPage(volume, tag); err != nil {
+				return err
+			}
+			start = m[1]
+			piece++
+		}
+		if err := appendText(body[start:]); err != nil {
+			return err
+		}
+	}
+	if err := scanner.Err(); err != nil {
+		return err
+	}
+	if !headerEnded {
+		return fmt.Errorf("truncated OpenITI header")
+	}
+	finishParagraph()
+	if len(page) > 0 {
+		if err := finishPage(volume, ""); err != nil {
+			return err
+		}
+	}
+	h.Book.OriginalHeader = metadata.String()
+	return head(h)
+}

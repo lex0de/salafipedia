@@ -22,6 +22,7 @@ import (
 	"github.com/lex0de/salafipedia/internal/catalog"
 	"github.com/lex0de/salafipedia/internal/citation"
 	"github.com/lex0de/salafipedia/internal/config"
+	"github.com/lex0de/salafipedia/internal/hadith"
 	"github.com/lex0de/salafipedia/internal/quran"
 	"github.com/lex0de/salafipedia/internal/search"
 	"github.com/lex0de/salafipedia/internal/store"
@@ -51,6 +52,8 @@ type page struct {
 	Editions                                          []store.QuranEdition
 	Corpus, Edition                                   string
 	Choices                                           []quran.Surah
+	Hadith                                            *hadithView
+	HadithEditions                                    []store.HadithEdition
 }
 
 // New verifies the explicit schema and permission snapshot before serving.
@@ -69,13 +72,13 @@ func New(ctx context.Context, cfg config.Config, s *store.Store, registry *catal
 		return nil, err
 	}
 	functions := template.FuncMap{"sizeOptions": func() []string { return []string{"small", "medium", "large", "extra"} }, "roleOptions": func() []string { return quranRoles }, "navItems": func() []string {
-		return []string{"Hadith", "Duas & Adhkar", "Fatawa", "Books", "Scholars", "Topics", "Evidence Finder", "Refutations"}
+		return []string{"Duas & Adhkar", "Fatawa", "Books", "Scholars", "Topics", "Evidence Finder", "Refutations"}
 	}, "known": func(s string) string {
 		if s == "" {
 			return "Not recorded"
 		}
 		return s
-	}, "safeURL": catalog.SafeURL, "join": strings.Join, "direction": func(lang string) string {
+	}, "safeURL": catalog.SafeURL, "join": strings.Join, "reportPath": reportPath, "gradeCitation": citation.Grade, "direction": func(lang string) string {
 		if lang == "ar" {
 			return "rtl"
 		}
@@ -128,7 +131,7 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	}
 	if strings.HasPrefix(r.URL.Path, "/static/") {
 		name := strings.TrimPrefix(r.URL.Path, "/")
-		if name != "static/style.css" && name != "static/quran.css" && name != "static/citation.js" {
+		if name != "static/style.css" && name != "static/quran.css" && name != "static/hadith.css" && name != "static/citation.js" {
 			s.error(w, r, 404, "This asset is not available.")
 			return
 		}
@@ -153,6 +156,10 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		s.quranRoute(w, r)
 		return
 	}
+	if r.URL.Path == "/hadith" || strings.HasPrefix(r.URL.Path, "/hadith/") {
+		s.hadithRoute(w, r)
+		return
+	}
 	p := page{Synthetic: s.synthetic, Mode: "normalized"}
 	var err error
 	switch r.URL.Path {
@@ -164,6 +171,9 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		}
 		if err == nil {
 			p.Editions, err = s.store.QuranEditions(ctx)
+		}
+		if err == nil {
+			p.HadithEditions, err = s.store.HadithEditions(ctx)
 		}
 	case "/sources":
 		p.Kind, p.Title = "sources", "Sources & availability"
@@ -190,13 +200,18 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		}
 		p.Kind, p.Title, p.Query = "search", "Search the library", values.Get("q")
 		p.Corpus, p.Edition = values.Get("corpus"), values.Get("edition")
-		if p.Corpus != "" && p.Corpus != "quran" || p.Edition != "" && !catalog.ValidID(p.Edition) {
+		if p.Corpus != "" && p.Corpus != "quran" && p.Corpus != "hadith" || p.Edition != "" && !catalog.ValidID(p.Edition) {
 			s.error(w, r, 400, "Invalid search filter.")
 			return
 		}
 		p.Editions, err = s.store.QuranEditions(ctx)
 		if err != nil {
 			s.error(w, r, 503, "Available editions could not be loaded.")
+			return
+		}
+		p.HadithEditions, err = s.store.HadithEditions(ctx)
+		if err != nil {
+			s.error(w, r, 503, "Available hadith editions could not be loaded.")
 			return
 		}
 		if mode := values.Get("mode"); mode != "" {
@@ -207,8 +222,33 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		if p.Query != "" {
+			if ref, recognized, refErr := hadith.Resolve(p.Query); recognized && p.Corpus != "quran" {
+				if refErr != nil {
+					s.error(w, r, 400, refErr.Error())
+					return
+				}
+				if p.Edition != "" {
+					ref.Edition = p.Edition
+				}
+				choices, resolveErr := s.store.HadithReference(ctx, ref)
+				if resolveErr != nil {
+					s.error(w, r, 400, "Invalid hadith reference.")
+					return
+				}
+				if len(choices) == 1 {
+					d, readErr := s.store.Document(ctx, choices[0].ID, choices[0].Version)
+					if readErr != nil {
+						s.error(w, r, 404, "This reference is unavailable.")
+						return
+					}
+					http.Redirect(w, r, d.HadithPath, 303)
+					return
+				}
+				p.Hadith = &hadithView{Choices: choices}
+				break
+			}
 			ref, recognized, resolveErr := quran.Resolve(p.Query)
-			if recognized {
+			if recognized && p.Corpus != "hadith" {
 				if resolveErr != nil {
 					s.error(w, r, 400, resolveErr.Error())
 					return
@@ -245,10 +285,17 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 				return
 			}
 			var results catalog.Page
-			results, err = s.search.FindFiltered(ctx, p.Query, p.Mode, values.Get("cursor"), p.Edition, p.Corpus)
+			filters := search.Filters{Collection: values.Get("collection"), Book: values.Get("book"), Chapter: values.Get("chapter"), Language: values.Get("language"), Narrator: values.Get("narrator"), Scholar: values.Get("scholar"), Grade: values.Get("grade")}
+			if validateErr := filters.Validate(); validateErr != nil {
+				s.error(w, r, 400, validateErr.Error())
+				return
+			}
+			p.Hadith = &hadithView{Filters: filters}
+			results, err = s.search.FindWithFilters(ctx, p.Query, p.Mode, values.Get("cursor"), p.Edition, p.Corpus, filters)
 			p.Documents = results.Documents
 			if results.Next != "" {
-				p.Next = "/search?" + url.Values{"q": {p.Query}, "mode": {p.Mode}, "cursor": {results.Next}, "edition": {p.Edition}, "corpus": {p.Corpus}}.Encode()
+				values.Set("cursor", results.Next)
+				p.Next = "/search?" + values.Encode()
 			}
 		}
 	default:
@@ -278,6 +325,10 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			p.Document, err = s.store.Document(ctx, parts[1], version)
 			if err == nil && p.Document.QuranPath != "" {
 				http.Redirect(w, r, p.Document.QuranPath, 303)
+				return
+			}
+			if err == nil && p.Document.HadithPath != "" {
+				http.Redirect(w, r, p.Document.HadithPath, 303)
 				return
 			}
 			p.Title = p.Document.Title

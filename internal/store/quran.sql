@@ -6,7 +6,7 @@ INSERT INTO import_runs(id,source_id,edition_id,upstream_version,artifact_hash,a
 -- name: registry-current-snapshot
 SELECT original FROM registry_snapshots WHERE sha256=?;
 -- name: import-find-identity
-SELECT id FROM import_runs WHERE source_id=? AND artifact_hash=? AND parser_version=? AND registry_hash=? AND specification=? AND state IN('awaiting-review','approved','published') ORDER BY created_at LIMIT 1;
+SELECT id FROM import_runs WHERE source_id=? AND artifact_hash=? AND parser_version=? AND specification=? AND state IN('awaiting-review','approved','published') ORDER BY created_at LIMIT 1;
 -- name: import-run
 SELECT id,source_id,edition_id,upstream_version,artifact_hash,artifact_bytes,parser_version,registry_hash,specification,state,created_at,report,report_hash,synthetic,coalesce(release_id,''),front_matter FROM import_runs WHERE id=?;
 -- name: import-list
@@ -86,7 +86,7 @@ CREATE TEMP TABLE rebuild_aliases AS SELECT passage_id,aliases FROM search_proje
 -- name: rebuild-alias-drop
 DROP TABLE temp.rebuild_aliases;
 -- name: rebuild-eligible
-SELECT p.id,p.original,coalesce(sp.aliases,'') FROM passages p JOIN readable_versions v ON v.id=p.version_id LEFT JOIN temp.rebuild_aliases sp ON sp.passage_id=p.id WHERE v.source_index='allow' AND v.edition_index='allow' ORDER BY p.id;
+SELECT p.id,p.original,coalesce(sp.aliases,'') FROM permitted_passages p JOIN readable_versions v ON v.id=p.version_id LEFT JOIN temp.rebuild_aliases sp ON sp.passage_id=p.id WHERE v.source_index='allow' AND v.edition_index='allow' AND p.component_index=1 ORDER BY p.id;
 -- name: quran-active-records
 SELECT q.surah,q.ayah,p.original,coalesce((SELECT group_concat(original,char(0)) FROM (SELECT original FROM passages p2 WHERE p2.version_id=v.id AND p2.ordinal>0 ORDER BY p2.ordinal)),''),coalesce(h.original,'') FROM quran_verses q JOIN document_versions v ON v.id=q.version_id JOIN editions e ON e.active_release_id=v.release_id JOIN passages p ON p.version_id=v.id AND p.ordinal=0 LEFT JOIN quran_headers h ON h.release_id=q.release_id AND h.surah=q.surah AND q.ayah=1 WHERE v.edition_id=? ORDER BY q.surah,q.ayah;
 -- name: quran-editions
@@ -98,9 +98,9 @@ WHERE q.surah=? AND q.ayah BETWEEN ? AND ? AND v.edition_id=? AND v.release_id=?
 -- name: quran-find-release
 SELECT r.id FROM edition_releases r WHERE r.id=? AND r.edition_id=? AND EXISTS(SELECT 1 FROM permitted_versions v WHERE v.release_id=r.id) LIMIT 1;
 -- name: document-passages
-SELECT p.original,p.language,coalesce(pr.role,'verse') FROM passages p JOIN permitted_versions v ON v.id=p.version_id LEFT JOIN passage_roles pr ON pr.passage_id=p.id WHERE v.id=? ORDER BY p.ordinal;
+SELECT p.original,p.language,p.role FROM permitted_passages p JOIN permitted_versions v ON v.id=p.version_id WHERE v.id=? ORDER BY p.ordinal;
 -- name: document-export
-SELECT can_export FROM permitted_versions WHERE id=?;
+SELECT v.can_export AND NOT EXISTS(SELECT 1 FROM permitted_passages p WHERE p.version_id=v.id AND p.component_export=0) FROM permitted_versions v WHERE id=?;
 -- name: document-quran-key
 SELECT q.surah,q.ayah,q.release_id,coalesce((SELECT group_concat(value, ', ') FROM json_each(ir.specification,'$.translators')),'') FROM quran_verses q JOIN import_runs ir ON ir.release_id=q.release_id WHERE q.version_id=?;
 -- name: document-details
@@ -110,7 +110,7 @@ SELECT s.id,s.status,s.enabled,(SELECT count(*) FROM readable_versions v WHERE v
 -- name: backup-artifacts
 SELECT ir.artifact_hash,ir.artifact_bytes,g.store FROM import_runs ir JOIN rights_grants g ON g.source_id=ir.source_id AND g.edition_id IS NULL GROUP BY ir.artifact_hash,ir.artifact_bytes,g.store;
 -- name: quran-verify-releases
-SELECT ir.id,ir.state,ir.artifact_hash,ir.artifact_bytes,ir.report,ir.report_hash,ir.release_id FROM import_runs ir WHERE ir.state='published';
+SELECT ir.id,ir.state,ir.artifact_hash,ir.artifact_bytes,ir.report,ir.report_hash,ir.release_id FROM import_runs ir WHERE ir.state='published' AND ir.parser_version LIKE 'quran-%';
 -- name: quran-verify-records
 SELECT q.surah,q.ayah,p.original,coalesce(h.original,''),coalesce((SELECT json_group_array(original) FROM (SELECT original FROM passages p2 WHERE p2.version_id=q.version_id AND p2.ordinal>0 ORDER BY p2.ordinal)), '[]'),q.upstream_id
 FROM quran_verses q JOIN passages p ON p.version_id=q.version_id AND p.ordinal=0 LEFT JOIN quran_headers h ON h.release_id=q.release_id AND h.surah=q.surah AND q.ayah=1 WHERE q.release_id=? ORDER BY q.surah,q.ayah;

@@ -71,7 +71,7 @@ sha256sum "$quran_review_dir"/artifacts/sha256/*
 ./bin/salafipedia verify --data-dir "$quran_review_dir" --timeout 30s
 ```
 
-Use `umask 077` before exporting private files. For another host, copy these private materials only within the applicable storage rights, or acquire/stage independently using [INGESTION.md](INGESTION.md). New runs get different IDs/report hashes even for identical source bytes; approve the actual newly generated report, never a hash copied from this document. Registry/parser/specification changes invalidate pending approval and require a new run.
+Use `umask 077` before exporting private files. For another host, copy these private materials only within the applicable storage rights, or acquire/stage independently using [INGESTION.md](INGESTION.md). New runs get different IDs/report hashes even for identical source bytes; approve the actual newly generated report, never a hash copied from this document. A changed parser or applicable source specification requires a new run. Unrelated registry updates can revalidate unchanged source evidence without changing these report bytes; see the M3a procedure below.
 
 ## Structural and original-text checks
 
@@ -157,3 +157,33 @@ For engineering overhead only, `CGO_ENABLED=0 go test -v ./internal/store -run '
 HTTP smoke tests used the actual standalone executable on a private unadmitted library: catalogue/readers/empty states, source pages, reference redirects/range errors, search, CSS, liveness and readiness responded correctly, followed by SIGTERM exit 0 and a closed listener. Full synthetic Quran reader/search/rights paths also run through production HTTP-handler integration tests. Browser discovery/troubleshooting found no connected browser, so desktop/mobile layout, keyboard interaction, Quranic shaping and print output remain visually unverified. Local character-set coverage of the acquired Arabic file is not a substitute for that review.
 
 Full native/cross-build/test/security results are recorded in [PROGRESS.md](PROGRESS.md). No FreeBSD host was accessed; native FreeBSD acceptance remains open. No M3a subsystem, unrelated corpus, public deployment, commit or push was performed.
+
+## M3a preservation and revalidation
+
+M2 engineering was approved for M3a development; Quran human approval and transliteration remain open. Migrations 001/002 and parser `quran-v3` are unchanged. Registry revision 3 retains both acquired Quran source specifications exactly. The original directory, reports, artifacts and review states were not modified. Its database SHA-256 remains `d55570bb90792a766cec3877985f5c1e3314a704c23e8433401fb693ef0356eb`; manifest and artifact/report hashes remain those recorded above.
+
+Schema 003 and a registry revision need an explicit stopped-service migration before using the new executable. Preserve the M2 archive and work on a new private copy. The M2 command blocks above are historical; set `quran_review_dir` to the new copied directory when using the M3a binary:
+
+```sh
+umask 077
+quran_original_dir="$HOME/.local/share/salafipedia-m2-review-20261130"
+quran_review_dir="$HOME/.local/share/salafipedia-quran-review-m3a"
+# The destination must not already exist. Choose another new name if needed.
+test ! -e "$quran_review_dir" || exit 1
+cp -Rp "$quran_original_dir" "$quran_review_dir"
+./bin/salafipedia migrate --data-dir "$quran_review_dir" --timeout 30s
+./bin/salafipedia import revalidate --run 55231b4c0e3453769131ec8034d0374e \
+	--data-dir "$quran_review_dir" --timeout 30s
+./bin/salafipedia import revalidate --run d5f281e93c686d0ebe250cd3dc420191 \
+	--data-dir "$quran_review_dir" --timeout 30s
+./bin/salafipedia import report --run 55231b4c0e3453769131ec8034d0374e \
+	--data-dir "$quran_review_dir" > "$quran_review_dir/reports/arabic-revalidated.json"
+./bin/salafipedia import report --run d5f281e93c686d0ebe250cd3dc420191 \
+	--data-dir "$quran_review_dir" > "$quran_review_dir/reports/english-revalidated.json"
+sha256sum "$quran_review_dir"/reports/*revalidated.json
+./bin/salafipedia verify --data-dir "$quran_review_dir" --timeout 30s
+```
+
+Use `sha256` instead of `sha256sum` on FreeBSD. Revalidation must return success and the exported report hashes must remain `9fe4e39686e6761fdb600896937101093349333f3c8b0bab4461a9af0f548d47` and `17e74bb1d60046e71a4668038bf952708820f88e392340365dab1bf8805b59a5`. No review row or publication is created. A real source/parser change must not be forced through this compatibility path; stage the retained artifact against a newly qualified compatible specification and inspect the actual new report. Actual human approval and the unchanged QuranEnc current-version condition are still required before publication.
+
+The provider's retained terms specify latest-version updating without a 24-hour interval. The existing daily expiry remains enforced while the owner reviews the operational proposal in [SOURCES.md](SOURCES.md#m3a-hadith-qualification-and-quranenc-policy-review). No undocumented grace period or offline exemption was introduced.

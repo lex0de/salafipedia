@@ -1,6 +1,6 @@
 # Implemented storage and native acceptance
 
-Date: 2026-11-30. Scope: M1b shared catalogue plus M2 Quran ingestion/publication and readers. This documents the implemented subset of [PLAN.md](PLAN.md), not a replacement final schema. [001_catalog.sql](../internal/store/migrations/001_catalog.sql) is unchanged; [002_quran.sql](../internal/store/migrations/002_quran.sql) adds the Quran domain and scoped admission. All original source text and derived search representations are separate. Actual production artifacts remain awaiting human review.
+Updated: 2026-12-01. Scope: M1b shared catalogue, M2 Quran and M3a hadith ingestion/publication/readers. This documents the implemented subset of [PLAN.md](PLAN.md), not a replacement final schema. [001_catalog.sql](../internal/store/migrations/001_catalog.sql) and [002_quran.sql](../internal/store/migrations/002_quran.sql) remain unchanged; [003_hadith.sql](../internal/store/migrations/003_hadith.sql) adds the hadith domain and extends shared permission views. All original text and derived search representations remain separate. Production Quran artifacts await human review; no real hadith edition is admitted.
 
 ## Package boundaries
 
@@ -157,3 +157,34 @@ wait "$freebsd_pid"
 ```
 
 Record successful process exit, closed listener, original Arabic rendering, English phrase search, synthetic labels, denied paths, copyable version citations, desktop/mobile keyboard behavior and offline operation. On an already provisioned FreeBSD/amd64 development host, run `CGO_ENABLED=1 go test -race -count=1 ./...`; FreeBSD/arm64 race support is not assumed. Record compiler/tool availability and any skipped check. A cross-build or ELF ABI label is not native acceptance.
+
+## M3a implemented schema
+
+Migration 003 extends the same database and numbered migration history. It does not modify 001 or 002. Quran parser/report version `quran-v3` is retained; the local hadith adapter has its own `hadith-jsonl-v1` version. Shared `import_runs`, `import_reviews`, `release_admissions`, provenance, editions, immutable document versions/passages, citations and FTS tables are reused. `front_matter` holds the canonical hadith export header for a hadith run; it is never published as raw private JSON.
+
+| Table                    | Implemented responsibility                                                                                                                 |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `hadith_collections`     | Stable work identity, Arabic/title/compiler navigation metadata and evidence. Six initial catalogue entries imply no imported coverage.    |
+| `hadith_editions`        | Independent edition-to-collection identity and explicit conventions. Composite ownership key.                                              |
+| `staged_hadith`          | Private run/source IDs, supplied position, canonical original record container and SHA-256. Unique keyed/order constraints.                |
+| `hadith_release_details` | Immutable canonical header/hash, complete notice, reviewed partial/complete inventory scope and evidence.                                  |
+| `hadith_sections`        | Release-scoped books/chapters, source numbers, independent Arabic/English titles, parent and source position.                              |
+| `hadith_entries`         | Version/release/collection/edition ownership, original record identity, book/chapter, source order, original container/hash.               |
+| `hadith_numbers`         | Textual numbering scheme/value plus separate normalized lookup. No float or integer-only report identifiers.                               |
+| `hadith_components`      | Passage roles and separate storage/index/display/export decisions intersected with owning source/edition rights.                           |
+| `grade_assertions`       | Actual scholar/work/reference/revision/qualification/verification for an unchanged original grade passage. Multiple assertions per report. |
+| `hadith_relationships`   | Exact version-to-version translation, parallel, related or unresolved relationships, explicit evidence and verification.                   |
+
+The proposed generic relationship subsystem did not exist in M2. A small version-bound hadith relationship table implements the required scope without creating empty dossier/future corpus tables. Its compound key permits one-to-many links. Insert guards require matching collection ownership and different language editions for translations. A target must exist; unresolved relationships do not create inferred bilingual displays. Independent grading datasets are not silently folded into another source's grants.
+
+Ownership uses composite foreign keys and insert guards through edition/release/section/document identities. Original record containers, numbers, headers, section metadata, grades and relationship assertions have immutability guards. Component permission decisions can be reduced independently without rewriting original text or attribution. Historical versions remain subject to current source/edition/component decisions. Adding a new release preserves prior versions and exact citations.
+
+`permitted_versions` retains source/edition storage/display gates, reviewed release admission, synthetic isolation and Quran current-version enforcement; it adds hadith-specific ownership/parser admission. `permitted_passages` filters component storage/display and exposes derived index/export booleans. All generic and dedicated readers, snippets, grade summaries, attribution filters and FTS rebuilds use these gates. Original private record JSON is not a reader DTO. FTS contains only eligible passages. Current read checks suppress revoked content even before the next stopped-service index rebuild.
+
+Book/chapter browse queries select an exact active release and bounded source positions. Their separate fixed parameterized forms use `hadith_book_order`, `hadith_chapter_order` or the release/position unique index. An initial optional-filter form scanned the entry table; `EXPLAIN QUERY PLAN` demonstrated the improvement after splitting it. Shared editorial-review and import-release indexes support the admission predicates. No ORM, migration framework or service was added.
+
+Registry migration now preserves an already admitted production source only when its complete typed source specification equals the previous retained snapshot and it still has an existing reviewed published admission. Changed/removed sources are disabled. Pending runs can be revalidated against an unchanged applicable source under a new registry hash; their original registry provenance and exact report bytes stay unchanged. `import revalidate --run ID` performs full checks without recording a review. See [QURAN-VALIDATION.md](QURAN-VALIDATION.md) for the copied M2 review compatibility procedure.
+
+Automated tests cover fresh schema, existing M1b, reconstructed M2 empty/development schemas, modified/gapped/newer histories, rollback and repeated migration. A copy of the owner's retained actual M2 staged database was migrated and both parser-v3 Quran runs revalidated without changing the original directory. Native FreeBSD hadith commands are in [HADITH.md](HADITH.md#native-freebsd-acceptance); compile-only results do not close that runtime gate.
+
+The optional actual grading-work edition is retained inside the artifact-bound original record container as `grading_edition` and read only for a permitted grade component. It is exposed in the reader and grading citation without inventing a catalogue edition identity or a missing print reference. This does not change existing Quran report formats or the shared citation schema. Repeated number values across distinct source record IDs can remain ambiguous; only duplicate record identities and duplicate number pairs within one report are rejected. The resolver returns choices instead of discarding legitimate reports.

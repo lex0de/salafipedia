@@ -23,7 +23,7 @@ import (
 )
 
 // Version identifies this milestone; release automation may set it with -ldflags.
-var Version = "0.2.0-dev.m2"
+var Version = "0.3.0-dev.m3a"
 
 const help = `Salafipedia - a local Islamic reference library
 
@@ -36,8 +36,9 @@ Usage: salafipedia [options] COMMAND [options]
   sources verify --source ID      Check candidate metadata and admission state
   verify                         Check schema, hashes, constraints and indexes
   import --source ID (--file PATH | --network) [--dry-run]
-                                 Stage a complete pinned Quran edition privately
+                                 Stage a pinned Quran or qualified local hadith edition
   import list | import show --run ID | import report --run ID
+  import revalidate --run ID      Check retained evidence without approval or rewrite
   import approve --run ID --report-sha256 HASH --reviewer NAME
          --attest-reviewed --authorize-publication
   import promote --run ID         Publish only an exact approved validation report
@@ -46,6 +47,8 @@ Usage: salafipedia [options] COMMAND [options]
                                  Explicit provider version check; never automatic
   dev fixtures --confirm-synthetic
                                  Publish invented data into an empty library
+  dev hadith-fixtures --confirm-synthetic
+                                 Add invented hadith-shaped development editions
 
 Options: --data-dir PATH --manifest PATH --listen HOST:PORT --base-url ORIGIN
          --json --timeout DURATION --log-level debug|info|warn|error
@@ -117,7 +120,7 @@ func parse(args []string) (options, error) {
 		return o, nil
 	}
 	switch o.command {
-	case "serve", "migrate", "sources list", "sources verify", "verify", "dev fixtures", "import", "import list", "import show", "import report", "import approve", "import promote", "index rebuild", "sources check":
+	case "serve", "migrate", "sources list", "sources verify", "verify", "dev fixtures", "dev hadith-fixtures", "import", "import list", "import show", "import report", "import revalidate", "import approve", "import promote", "index rebuild", "sources check":
 	default:
 		return o, fmt.Errorf("choose an implemented command; see --help")
 	}
@@ -130,10 +133,10 @@ func parse(args []string) (options, error) {
 	if err := validateImportOptions(o); err != nil {
 		return o, err
 	}
-	if o.confirm && o.command != "dev fixtures" {
+	if o.confirm && o.command != "dev fixtures" && o.command != "dev hadith-fixtures" {
 		return o, fmt.Errorf("--confirm-synthetic requires dev fixtures")
 	}
-	if o.command == "dev fixtures" && (o.flags["data-dir"] == "" || !o.confirm) {
+	if (o.command == "dev fixtures" || o.command == "dev hadith-fixtures") && (o.flags["data-dir"] == "" || !o.confirm) {
 		return o, fmt.Errorf("fixtures require explicit --data-dir and --confirm-synthetic")
 	}
 	return o, nil
@@ -227,6 +230,11 @@ func Run(ctx context.Context, args []string, out, errOut io.Writer, lookup func(
 			err = s.CheckRegistry(workCtx, registry)
 			if err == nil {
 				err = s.SeedDevelopment(workCtx)
+			}
+		case "dev hadith-fixtures":
+			err = s.CheckRegistry(workCtx, registry)
+			if err == nil {
+				err = s.SeedHadithDevelopment(workCtx)
 			}
 		default:
 			err = s.CheckRegistry(workCtx, registry)

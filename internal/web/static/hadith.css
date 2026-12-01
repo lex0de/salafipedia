@@ -1,0 +1,19 @@
+/* Salafipedia - Developed by lex0de (lex0de@tuta.com) */
+/* salafipedia/internal/web/static/hadith.css */
+.hadith-library { max-width: 70rem; margin: 0 auto; }
+.hadith-reader { max-width: 54rem; padding: 2rem 0; border-top: 1px solid var(--line, #d8d5c8); }
+.hadith-passage { margin: 1.5rem 0; }
+.hadith-passage h3 { font-size: .85rem; color: #586458; }
+.hadith-reader [lang="ar"], .hadith-arabic { font-family: "Amiri", "Noto Naskh Arabic", serif; font-size: 1.8rem; line-height: 2.2; }
+.hadith-reader .original { white-space: pre-wrap; overflow-wrap: anywhere; unicode-bidi: isolate; }
+.grade-assertion { border-inline-start: 3px solid #85764b; padding-inline-start: 1rem; }
+.hadith-toc ol { columns: 2 20rem; padding-inline-start: 1.5rem; }
+.hadith-toc li { break-inside: avoid; margin: .75rem 0; }
+.reader-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; margin: 1.5rem 0; }
+.reader-controls label { display: grid; gap: .5rem; }
+.hadith-library textarea { width: 100%; min-height: 7rem; font: inherit; }
+@media (max-width: 40rem) { .hadith-reader { padding: 1rem 0; } .reader-controls label, .reader-controls select { width: 100%; } }
+@media print {
+	.site-header, .primary-nav, .site-footer, .reader-controls, .breadcrumb, .copy-field, .no-print, .citation-panel textarea, .masthead-note { display: none !important; }
+	.hadith-library { max-width: none; } .hadith-reader { max-width: none; } .original { color: #000; } .grade-assertion { break-inside: avoid; }
+}

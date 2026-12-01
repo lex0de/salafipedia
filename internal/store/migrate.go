@@ -17,6 +17,7 @@ import (
 	"unicode/utf8"
 
 	"github.com/lex0de/salafipedia/internal/catalog"
+	"github.com/lex0de/salafipedia/internal/hadith"
 	"github.com/lex0de/salafipedia/internal/ingest"
 	"github.com/lex0de/salafipedia/internal/quran"
 )
@@ -52,8 +53,11 @@ var queryFile string
 //go:embed quran.sql
 var quranQueries string
 
+//go:embed hadith.sql
+var hadithQueries string
+
 func query(name string) string {
-	for _, section := range strings.Split(queryFile+"\n"+quranQueries, "-- name: ")[1:] {
+	for _, section := range strings.Split(queryFile+"\n"+quranQueries+"\n"+hadithQueries, "-- name: ")[1:] {
 		key, body, _ := strings.Cut(section, "\n")
 		if strings.TrimSpace(key) == name {
 			return body
@@ -151,6 +155,10 @@ func (s *Store) Migrate(ctx context.Context, registry *catalog.Registry, appVers
 	if err != nil {
 		return err
 	}
+	preserved, err := s.unchangedAdmissions(ctx, version, registry)
+	if err != nil {
+		return err
+	}
 	if version > 0 {
 		_, _, hash, err := s.State(ctx)
 		if err != nil {
@@ -159,7 +167,7 @@ func (s *Store) Migrate(ctx context.Context, registry *catalog.Registry, appVers
 		if hash == registry.Hash && version == len(sequence) {
 			return nil
 		}
-		if err := s.backup(ctx); err != nil {
+		if err := s.backup(ctx, appVersion); err != nil {
 			return fmt.Errorf("pre-migration backup: %w", err)
 		}
 	}
@@ -207,6 +215,11 @@ func (s *Store) Migrate(ctx context.Context, registry *catalog.Registry, appVers
 		if _, err := tx.ExecContext(ctx, query("grant-upsert"), source.ID, p["fetch"], p["store"], p["index"], p["display"], p["export"], p["redistribute"], "registry-sha256:"+registry.Hash); err != nil {
 			return err
 		}
+		if preserved[source.ID] {
+			if _, err := tx.ExecContext(ctx, `UPDATE sources SET status='approved',enabled=1 WHERE id=? AND synthetic=0`, source.ID); err != nil {
+				return err
+			}
+		}
 		if source.Quran != nil && source.Quran.RequiresCurrent {
 			verified, err := time.Parse(time.RFC3339, source.Quran.VerifiedAt)
 			if err != nil {
@@ -224,6 +237,11 @@ func (s *Store) Migrate(ctx context.Context, registry *catalog.Registry, appVers
 		return err
 	}
 	if len(sequence) >= 2 {
+		for _, c := range hadith.Collections() {
+			if _, err := tx.ExecContext(ctx, query("hadith-collection"), c.ID, c.Arabic, c.Title, c.Compiler, "https://sunnah.com/"); err != nil {
+				return err
+			}
+		}
 		if err := rebuild(ctx, tx); err != nil {
 			return err
 		}
@@ -252,7 +270,7 @@ func (s *Store) CheckRegistry(ctx context.Context, r *catalog.Registry) error {
 	return nil
 }
 
-func (s *Store) backup(ctx context.Context) error {
+func (s *Store) backup(ctx context.Context, appVersion string) error {
 	version, err := s.history(ctx)
 	if err != nil {
 		return err
@@ -360,7 +378,7 @@ func (s *Store) backup(ctx context.Context) error {
 		Format, Application, DatabaseSHA256 string
 		Schema                              []string
 		Artifacts                           []ingest.Artifact
-	}{"salafipedia-stopped-backup-v2", "M2", fmt.Sprintf("%x", hash.Sum(nil)), schema, artifacts}
+	}{"salafipedia-stopped-backup-v2", appVersion, fmt.Sprintf("%x", hash.Sum(nil)), schema, artifacts}
 	b, err := json.MarshalIndent(notice, "", "\t")
 	if err != nil {
 		return err
@@ -455,5 +473,8 @@ func (s *Store) Verify(ctx context.Context) error {
 			}
 		}
 	}
-	return s.verifyQuran(ctx)
+	if err := s.verifyQuran(ctx); err != nil {
+		return err
+	}
+	return s.verifyHadith(ctx)
 }

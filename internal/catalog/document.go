@@ -11,8 +11,10 @@ type Document struct {
 	Passages                                                                         []Passage
 	CanExport                                                                        bool
 	MatchType                                                                        string
+	GradeSummary                                                                     string
 	Notice, FrontMatter, UpstreamVersion                                             string
 	QuranPath                                                                        string
+	HadithPath                                                                       string
 }
 
 // Passage is one unchanged source field, with its original order and role.

@@ -14,6 +14,7 @@ import (
 	"net/url"
 	"os"
 	"regexp"
+	"strconv"
 	"strings"
 	"time"
 	"unicode/utf8"
@@ -43,19 +44,20 @@ type Edition struct {
 
 // Source keeps private qualification evidence separate from its Public view.
 type Source struct {
-	Quran       *QuranSource `json:"quran_ingestion,omitempty"`
-	ID          string       `json:"source_id"`
-	Title       string       `json:"title"`
-	Kind        string       `json:"kind"`
-	Provider    string       `json:"provider"`
-	Publisher   *string      `json:"original_publisher"`
-	Authors     []string     `json:"authors"`
-	Translators []string     `json:"translators"`
-	Languages   []string     `json:"languages"`
-	Formats     []string     `json:"formats"`
-	URL         string       `json:"canonical_url"`
-	Status      string       `json:"status"`
-	Enabled     bool         `json:"enabled"`
+	Quran       *QuranSource  `json:"quran_ingestion,omitempty"`
+	Hadith      *HadithSource `json:"hadith_ingestion,omitempty"`
+	ID          string        `json:"source_id"`
+	Title       string        `json:"title"`
+	Kind        string        `json:"kind"`
+	Provider    string        `json:"provider"`
+	Publisher   *string       `json:"original_publisher"`
+	Authors     []string      `json:"authors"`
+	Translators []string      `json:"translators"`
+	Languages   []string      `json:"languages"`
+	Formats     []string      `json:"formats"`
+	URL         string        `json:"canonical_url"`
+	Status      string        `json:"status"`
+	Enabled     bool          `json:"enabled"`
 	Upstream    struct {
 		Version    *string `json:"version"`
 		Commit     *string `json:"commit"`
@@ -118,6 +120,9 @@ type QuranSource struct {
 
 // CanStage separates verified acquisition/storage from editorial publication.
 func (s Source) CanStage() bool {
+	if s.Hadith != nil {
+		return s.Quran == nil && s.canStageHadith()
+	}
 	q := s.Quran
 	return q != nil && q.Qualified && s.Status != "rejected" && s.Status != "link-only" && s.Rights.Permissions.Allows("fetch", "store") && ValidID(q.EditionID) && len(q.EditionID) <= 108 && q.Version != "" && len(q.SHA256) == 64 && q.Bytes > 0 && q.MaxBytes >= q.Bytes && q.MaxBytes <= 16<<20 && q.Conventions != "" && q.Notice != ""
 }
@@ -280,6 +285,11 @@ func Parse(b []byte) (*Registry, error) {
 				return nil, fmt.Errorf("Quran edition identity missing")
 			}
 		}
+		if s.Hadith != nil {
+			if err := s.validateHadith(); err != nil {
+				return nil, err
+			}
+		}
 		if err := s.Rights.Permissions.Validate(); err != nil {
 			return nil, fmt.Errorf("%s: %w", s.ID, err)
 		}
@@ -322,6 +332,50 @@ func requiredFields(b []byte, keys ...string) error {
 				return fmt.Errorf("manifest field cannot be null: %s", key)
 			}
 		}
+	}
+	return nil
+}
+
+// ValidateJSON rejects duplicate keys, excessive nesting and trailing input.
+func ValidateJSON(b []byte) error {
+	// encoding/json replaces lone UTF-16 surrogate escapes. Reject them so an
+	// importer cannot silently repair an original source string.
+	for i := 0; i < len(b); i++ {
+		if b[i] != '\\' {
+			continue
+		}
+		i++
+		if i >= len(b) || b[i] != 'u' {
+			continue
+		}
+		if i+4 >= len(b) {
+			return fmt.Errorf("incomplete Unicode escape")
+		}
+		v, err := strconv.ParseUint(string(b[i+1:i+5]), 16, 16)
+		if err != nil {
+			return err
+		}
+		i += 4
+		if v >= 0xdc00 && v <= 0xdfff {
+			return fmt.Errorf("unpaired Unicode surrogate")
+		}
+		if v >= 0xd800 && v <= 0xdbff {
+			if i+6 >= len(b) || b[i+1] != '\\' || b[i+2] != 'u' {
+				return fmt.Errorf("unpaired Unicode surrogate")
+			}
+			low, err := strconv.ParseUint(string(b[i+3:i+7]), 16, 16)
+			if err != nil || low < 0xdc00 || low > 0xdfff {
+				return fmt.Errorf("unpaired Unicode surrogate")
+			}
+			i += 6
+		}
+	}
+	d := json.NewDecoder(bytes.NewReader(b))
+	if err := uniqueJSON(d, 0); err != nil {
+		return err
+	}
+	if _, err := d.Token(); err != io.EOF {
+		return fmt.Errorf("trailing JSON data")
 	}
 	return nil
 }

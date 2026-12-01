@@ -61,7 +61,7 @@ func validateImportOptions(o options) error {
 	if o.online && o.command != "sources check" {
 		return fmt.Errorf("--online requires sources check")
 	}
-	needsRun := o.command == "import approve" || o.command == "import promote" || o.command == "import show" || o.command == "import report"
+	needsRun := o.command == "import approve" || o.command == "import promote" || o.command == "import show" || o.command == "import report" || o.command == "import revalidate"
 	if needsRun && o.run == "" {
 		return fmt.Errorf("--run is required")
 	}
@@ -174,6 +174,8 @@ func runImportCommand(ctx context.Context, o options, cfg config.Config, s *stor
 		return 0, err
 	}
 	switch o.command {
+	case "import revalidate":
+		err = s.RevalidateImport(ctx, run.ID, source, r.Hash)
 	case "import approve":
 		err = s.ApproveImport(ctx, run.ID, o.reportHash, o.reviewer, o.attest, o.authorize, source, r.Hash)
 	case "import promote":

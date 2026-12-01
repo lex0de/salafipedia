@@ -4,6 +4,8 @@ Salafipedia is a lightweight, self-hosted Islamic digital library and research p
 
 M2 adds a Quran catalogue, edition-aware readers, direct references, local search and an explicit acquire, validate, review and publish workflow. Complete Tanzil Uthmani Hafs 1.1 and QuranEnc Hilali-Khan 1.1.3 artifacts have been structurally validated privately. **Neither edition has received human publication approval in this session.** A complete independently reviewed and permitted transliteration remains unavailable. Full Quran content acceptance stays open.
 
+M3a adds the hadith catalogue, edition/book/chapter navigation, versioned readers, textual numbering, explicit bilingual relationships, attributed assessments and permission-filtered search. **No real hadith collection is acquired or admitted.** The shared ingestion workflow supports qualified local JSONL exports and isolated synthetic development editions. See [HADITH.md](docs/HADITH.md) and [the qualification record](docs/HADITH-VALIDATION.md).
+
 ## Contents
 
 - [Requirements](#requirements)
@@ -13,6 +15,7 @@ M2 adds a Quran catalogue, edition-aware readers, direct references, local searc
 - [CLI commands](#cli-commands)
 - [Development fixtures](#development-fixtures)
 - [Quran acquisition and review](#quran-acquisition-and-review)
+- [Hadith imports and review](#hadith-imports-and-review)
 - [Reading and search](#reading-and-search)
 - [Testing](#testing)
 - [Backup and updates](#backup-and-updates)
@@ -38,7 +41,7 @@ CGO_ENABLED=0 go build -trimpath -o bin/salafipedia ./cmd/salafipedia
 ./bin/salafipedia --help
 ```
 
-Keep Go 1.27.4 first on PATH. The existing module uses `go 1.27.0` and `toolchain go1.27.4`; M2 adds no dependencies. HTML, CSS, optional citation JavaScript, attributed surah metadata and the default source registry are embedded. The executable can run outside this checkout.
+Keep Go 1.27.4 first on PATH. The existing module uses `go 1.27.0` and `toolchain go1.27.4`; M2/M3a add no dependencies. HTML, CSS, optional citation JavaScript, attributed surah metadata and the default source registry are embedded. The executable can run outside this checkout.
 
 ## Configuration
 
@@ -81,25 +84,27 @@ The base URL must be an HTTP(S) origin without credentials, path, query or fragm
 
 Common options may appear before or after command words. `--json` enables machine-readable reports for maintenance/source commands. Logs and failures go to stderr; reports go to stdout. `serve` logs server lifecycle only and does not log search text.
 
-| Command                              | Behavior                                                         |
-| ------------------------------------ | ---------------------------------------------------------------- |
-| `--help`                             | Show implemented commands and options.                           |
-| `--version`                          | Print application version.                                       |
-| `migrate`                            | Explicitly initialize/update schema and source metadata.         |
-| `serve`                              | Run the read-only local website.                                 |
-| `sources list`                       | List public metadata and local admission when a DB exists.       |
-| `sources verify --source ID`         | Validate local metadata and report the blocked admission state.  |
-| `verify`                             | Check schema, original/snapshot hashes, projections and FTS.     |
-| `dev fixtures --confirm-synthetic`   | Publish the embedded invented dataset into an empty library.     |
-| `import --source ID --file PATH`     | Verify pinned local bytes and stage a private validation run.    |
-| `import --source ID --network`       | Explicitly acquire only a qualified fixed provider export.       |
-| `import list`                        | List at most 100 import runs.                                    |
-| `import show --run ID`               | Inspect run identities, state and report/artifact hashes.        |
-| `import report --run ID`             | Emit the exact hashed validation report bytes.                   |
-| `import approve`                     | Record a named exact-report review and publication authority.    |
-| `import promote --run ID`            | Revalidate and atomically activate the approved edition release. |
-| `index rebuild`                      | Atomically rebuild eligible local search projections.            |
-| `sources check --source ID --online` | Record an explicit official current-version check.               |
+| Command                                   | Behavior                                                                |
+| ----------------------------------------- | ----------------------------------------------------------------------- |
+| `--help`                                  | Show implemented commands and options.                                  |
+| `--version`                               | Print application version.                                              |
+| `migrate`                                 | Explicitly initialize/update schema and source metadata.                |
+| `serve`                                   | Run the read-only local website.                                        |
+| `sources list`                            | List public metadata and local admission when a DB exists.              |
+| `sources verify --source ID`              | Validate local metadata and report the blocked admission state.         |
+| `verify`                                  | Check schema, original/snapshot hashes, projections and FTS.            |
+| `dev fixtures --confirm-synthetic`        | Publish the embedded invented dataset into an empty library.            |
+| `dev hadith-fixtures --confirm-synthetic` | Add two isolated six-record invented hadith-shaped editions.            |
+| `import --source ID --file PATH`          | Verify pinned local bytes and stage a private validation run.           |
+| `import --source ID --network`            | Explicitly acquire only a qualified fixed provider export.              |
+| `import list`                             | List at most 100 import runs.                                           |
+| `import show --run ID`                    | Inspect run identities, state and report/artifact hashes.               |
+| `import report --run ID`                  | Emit the exact hashed validation report bytes.                          |
+| `import revalidate --run ID`              | Check retained artifacts/report/staging without rewriting or approving. |
+| `import approve`                          | Record a named exact-report review and publication authority.           |
+| `import promote --run ID`                 | Revalidate and atomically activate the approved edition release.        |
+| `index rebuild`                           | Atomically rebuild eligible local search projections.                   |
+| `sources check --source ID --online`      | Record an explicit official current-version check.                      |
 
 `sources verify` performs no network check, scholarly review or acquisition. It returns **3** when no local records are currently readable for that source. If a database exists, metadata commands check its schema/registry and current admission; without one they inspect the registry only. Synthetic source metadata is available through the website after fixture publication. All maintenance commands require a stopped service.
 
@@ -117,6 +122,8 @@ Use a separate, explicitly named data directory. This command cannot fetch conte
 ```
 
 The six records comprise four readable Arabic/English/transliteration/mixed-language samples and two stored records whose display/index decisions are denied or unknown. A fourth synthetic source is unavailable and has no documents. Invented authors share an ambiguous search alias; results retain their separate identities. A development database refuses production Quran admission. Automated Quran tests generate clearly synthetic 114-surah structures separately; no invented Quran verses, hadith or scholarly quotations are used.
+
+Add the hadith development demonstration explicitly with `./bin/salafipedia dev hadith-fixtures --data-dir ./data/development --confirm-synthetic --timeout 30s`. It uses the shared staging/review/publication infrastructure with synthetic-only review labels. It refuses a nonempty production library and cannot authorize real content. Equal report numbers deliberately do not establish bilingual correspondence. The first report alone has an explicit synthetic translation mapping, two invented assessments and a denied note. Browse `/hadith` after starting the server.
 
 ## Quran acquisition and review
 
@@ -136,13 +143,21 @@ For a local export use `--file PATH` instead of `--network`; the registry's exac
 
 QuranEnc requires current updates. The application uses an explicit version check valid for 24 hours as a conservative operational policy. It makes no background requests: an expired check or a detected newer version hides that edition until conditions are met. Arabic reading remains offline; Hilali-Khan reading is offline within the recorded freshness window. This limit and historical-version restrictions are documented in [QURAN.md](docs/QURAN.md). Do not treat the application window as a provider-specified 24-hour rule.
 
+## Hadith imports and review
+
+Production hadith candidates remain disabled. No API key, publisher permission or derivative text licence is assumed. The working local export contract, qualification pins, source-specific limits and exact approval commands are in [HADITH-VALIDATION.md](docs/HADITH-VALIDATION.md). Only an individually qualified external manifest can enable local acquisition; dry-run, complete structural validation and exact-report human approval precede publication. No raw derivative dataset or guessed provider network adapter is advertised.
+
+Use `import --source ID --file /private/edition.jsonl --manifest /private/manifest.json --data-dir /private/library --timeout 5m` after qualification. Then inspect `import report`, run `import revalidate`, perform the actual review, record its exact hash with `import approve` and explicitly `import promote`. [INGESTION.md](docs/INGESTION.md) explains the shared workflow. Existing Quran review material can migrate on a private copy without changing the report hashes when the applicable Quran specification is unchanged.
+
 ## Reading and search
 
-Available routes include `/quran`, `/quran/{surah}`, `/quran/{surah}/{ayah}`, `/`, `/library`, `/search`, `/sources`, `/sources/{id}`, `/documents/{id}`, `/documents/{id}/versions/{version}`, `/citations/{id}`, `/healthz` and `/readyz`. Quran routes expose metadata and explicit unavailable states before admission. Other corpus sections remain unavailable. Quran readers have server-rendered reading modes, sizes, independent edition selectors, original notes, jump/navigation controls and permitted print/copy tools.
+Available routes include `/quran`, `/quran/{surah}`, `/quran/{surah}/{ayah}`, `/hadith`, edition/book/chapter/report routes documented in [HADITH.md](docs/HADITH.md), `/`, `/library`, `/search`, `/sources`, `/sources/{id}`, `/documents/{id}`, `/documents/{id}/versions/{version}`, `/citations/{id}`, `/healthz` and `/readyz`. Quran and hadith routes expose accurate unavailable states before admission. Other corpus sections remain unavailable. Readers have server-rendered modes, version-aware citations, original notes and permission-checked copy/print tools.
 
 Normalized word search combines literal terms with AND. It folds specified Arabic marks/tatweel, Latin diacritics/apostrophes and Arabic/Persian digits in a separate projection. It preserves hamzah, maddah, waslah, ayn, ta marbutah and alif maqsura distinctions. Exact phrase mode checks the original substring, including case, punctuation, spacing and marks, after FTS candidate selection. Operators supplied by a reader remain literal text. There is no stemming, fuzzy matching or generated answer.
 
 References such as `2:255`, `٢:٢٥٥`, `۲:۲۵۵`, `Qur'an 2:255`, `Al Baqarah 255`, `البقرة 255`, `112` and `112:1-4` resolve before lexical search. `/search` supports `corpus=quran` and an edition ID. Results use deterministic document-ID order and bounded generation/query/filter cursors, not scholarly ranking. Excerpts are original prefixes; note matches are labelled. Quran citations pin an exact release and never silently replace a cited revision. Current rights and QuranEnc conditions also apply to old releases. Text copy and print controls require export permission; complete original fields and notices accompany copied text. Reading, manual citation copying and navigation work without JavaScript.
+
+Hadith references include `Bukhari 1a`, `البخاري ١`, `Muslim 1907a`, `Bukhari [EDITION_ID;provider] 12/45` and `Bukhari Book 1 Hadith 1`. Multiple edition/numbering matches produce choices. Hadith filters include `corpus=hadith`, collection, edition, book, chapter, language, source narrator field, grading scholar and exact attributed grade. A grade filter requires its named authority; no automatic authenticity verdict is generated. Original matched passages, source context and permitted assessments remain separate.
 
 ## Testing
 
@@ -159,6 +174,8 @@ go test ./internal/search -run '^$' -fuzz FuzzNormalize -fuzztime=5s
 go test ./internal/catalog -run '^$' -fuzz FuzzManifest -fuzztime=5s
 go test ./internal/ingest -run '^$' -fuzz FuzzQuranParsers -fuzztime=10s -parallel=2
 go test ./internal/quran -run '^$' -fuzz FuzzReference -fuzztime=10s -parallel=2
+go test ./internal/hadith -run '^$' -fuzz FuzzReference -fuzztime=5s -parallel=2
+go test ./internal/ingest/hadith -run '^$' -fuzz FuzzLocalParser -fuzztime=5s -parallel=2
 ```
 
 Put the selected Go `bin` directory first on PATH for govulncheck, as explained in [QUALIFICATION.md](docs/QUALIFICATION.md). The original SQLite qualification suite remains independent of production packages. See [PROGRESS.md](docs/PROGRESS.md) for executed results, smoke tests, build sizes and open gates. The GitHub workflow is added but has not been executed on GitHub in this session.
@@ -167,7 +184,7 @@ Put the selected Go `bin` directory first on PATH for govulncheck, as explained 
 
 Readers hold shared advisory maintenance locks for the service lifetime. `migrate`, `verify` and fixture publication acquire an exclusive lock with a timeout. Stop the service before maintenance. Do not run another SQLite writer outside this locking protocol.
 
-Migrations 001 and 002 are embedded, ordered, transactional and SHA-256 tracked. Modified/newer/gapped/unrecognized histories are rejected. Repeating `migrate` with the same schema and registry is a no-op. Before changing an existing schema or registry, the CLI checkpoints WAL, closes SQLite and writes a hash-verified private database backup plus referenced permitted artifacts and metadata. Snapshots include permission/review records and exact registry bytes. Full operator backup/restore/purge commands remain deferred.
+Migrations 001, 002 and 003 are embedded, ordered, transactional and SHA-256 tracked. M3a does not edit 001 or 002. Modified/newer/gapped/unrecognized histories are rejected. Repeating `migrate` with the same schema and registry is a no-op. Before changing an existing schema or registry, the CLI checkpoints WAL, closes SQLite and writes a hash-verified private database backup plus referenced permitted artifacts and metadata. Snapshots include permission/review records and exact registry bytes. Unrelated registry changes retain unchanged source admissions; a changed/removed source still fails closed and requires renewed review. Full operator backup/restore/purge commands remain deferred.
 
 For a manual backup, stop the server, wait for it to exit, run `verify` successfully, then copy the closed `library.sqlite`, any remaining SQLite sidecars, `artifacts/` and the external manifest to a private destination. A lone main-file copy while WAL is live is unsafe. Never delete sidecars to force a checkpoint. Restore into a new 0700 directory, retain matching sidecars if present, supply the matching manifest and run `verify` before serving. Apply current source restrictions before reading. [INGESTION.md](docs/INGESTION.md) explains automatic snapshot restoration and artifact hashes.
 

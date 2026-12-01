@@ -80,7 +80,7 @@ func (s *Store) checkImportSource(ctx context.Context, source catalog.Source, re
 	if err := ingest.CheckSource(source); err != nil {
 		return err
 	}
-	if !source.Quran.Synthetic && (source.Acquisition.Parser == nil || *source.Acquisition.Parser != parser.ParserVersion) {
+	if source.Hadith == nil && !source.Quran.Synthetic && (source.Acquisition.Parser == nil || *source.Acquisition.Parser != parser.ParserVersion) {
 		return fmt.Errorf("%w: registry/parser version mismatch", ingest.ErrIntegrity)
 	}
 	development, _, hash, err := s.State(ctx)
@@ -90,14 +90,14 @@ func (s *Store) checkImportSource(ctx context.Context, source catalog.Source, re
 	if hash != registry {
 		return fmt.Errorf("%w: registry changed", ingest.ErrIntegrity)
 	}
-	if source.Quran.Synthetic {
-		if !development || !strings.HasPrefix(source.ID, "synthetic-quran-") {
+	if source.Synthetic() {
+		if !development || !(strings.HasPrefix(source.ID, "synthetic-quran-") || source.Hadith != nil && strings.HasPrefix(source.ID, "synthetic-hadith-")) {
 			return ingest.ErrPermission
 		}
 	} else if development || strings.HasPrefix(source.ID, "synthetic-") {
 		return ingest.ErrPermission
 	}
-	if !source.Quran.Synthetic {
+	if !source.Synthetic() {
 		var original []byte
 		if err := s.db.QueryRowContext(ctx, query("registry-current-snapshot"), registry).Scan(&original); err != nil {
 			return err
@@ -127,6 +127,9 @@ func (s *Store) checkImportSource(ctx context.Context, source catalog.Source, re
 
 // StageImport retains private validated rows/reports but never publishes them.
 func (s *Store) StageImport(ctx context.Context, registry string, source catalog.Source, artifact ingest.Artifact, dryRun bool) (ImportRun, error) {
+	if source.Hadith != nil {
+		return s.stageHadith(ctx, registry, source, artifact, dryRun)
+	}
 	var run ImportRun
 	if err := s.checkImportSource(ctx, source, registry); err != nil {
 		return run, err
@@ -143,7 +146,7 @@ func (s *Store) StageImport(ctx context.Context, registry string, source catalog
 	}
 	if !dryRun {
 		var id string
-		err := s.db.QueryRowContext(ctx, query("import-find-identity"), source.ID, artifact.SHA256, parser.ParserVersion, registry, string(specification)).Scan(&id)
+		err := s.db.QueryRowContext(ctx, query("import-find-identity"), source.ID, artifact.SHA256, parser.ParserVersion, string(specification)).Scan(&id)
 		if err == nil {
 			return s.ImportRun(ctx, id)
 		}
@@ -313,10 +316,13 @@ func scanStaged(row scanner) (quran.Verse, string, error) {
 }
 
 func (s *Store) validateRun(ctx context.Context, run ImportRun, current catalog.Source, registry string) error {
+	if current.Hadith != nil {
+		return s.validateHadithRun(ctx, run, current, registry)
+	}
 	if err := s.checkImportSource(ctx, current, registry); err != nil {
 		return err
 	}
-	if run.Synthetic != current.Quran.Synthetic || run.SourceID != current.ID || run.EditionID != current.Quran.EditionID || run.RegistrySHA256 != registry || run.ParserVersion != parser.ParserVersion {
+	if run.Synthetic != current.Quran.Synthetic || run.SourceID != current.ID || run.EditionID != current.Quran.EditionID || run.ParserVersion != parser.ParserVersion {
 		return ingest.ErrIntegrity
 	}
 	pinned, _ := json.Marshal(run.Specification)
@@ -401,4 +407,13 @@ func (s *Store) ApproveImport(ctx context.Context, id, reportHash, reviewer stri
 		return err
 	}
 	return tx.Commit()
+}
+
+// RevalidateImport checks retained evidence without changing its report or review.
+func (s *Store) RevalidateImport(ctx context.Context, id string, current catalog.Source, registry string) error {
+	run, err := s.ImportRun(ctx, id)
+	if err != nil {
+		return err
+	}
+	return s.validateRun(ctx, run, current, registry)
 }

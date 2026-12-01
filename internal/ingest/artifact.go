@@ -51,6 +51,18 @@ func CheckSource(s catalog.Source) error {
 	if !s.CanStage() {
 		return ErrPermission
 	}
+	if s.Hadith != nil {
+		if s.Hadith.Synthetic {
+			if !strings.HasPrefix(s.ID, "synthetic-hadith-") {
+				return ErrPermission
+			}
+			return nil
+		}
+		if s.Acquisition.Network || s.Acquisition.Parser == nil || *s.Acquisition.Parser != "hadith-jsonl-v1" || len(s.Rights.Evidence) == 0 {
+			return ErrPermission
+		}
+		return nil
+	}
 	q := s.Quran
 	if _, err := hex.DecodeString(q.SHA256); err != nil {
 		return fmt.Errorf("%w: invalid pinned artifact hash", ErrIntegrity)
@@ -87,6 +99,9 @@ func CheckSource(s catalog.Source) error {
 func ProviderURL(s catalog.Source) (string, error) {
 	if err := CheckSource(s); err != nil {
 		return "", err
+	}
+	if s.Hadith != nil {
+		return "", ErrPermission
 	}
 	q := s.Quran
 	if q.Synthetic || !s.Acquisition.Network {
@@ -222,13 +237,14 @@ func save(ctx context.Context, dataDir string, s catalog.Source, r io.Reader) (A
 	}
 	defer root.Remove(temporary)
 	h := sha256.New()
-	limited := io.LimitReader(&contextReader{ctx: ctx, r: r}, s.Quran.MaxBytes+1)
+	expectedHash, expectedBytes, maxBytes := s.ArtifactPins()
+	limited := io.LimitReader(&contextReader{ctx: ctx, r: r}, maxBytes+1)
 	count, copyErr := io.Copy(io.MultiWriter(f, h), limited)
 	if err := errors.Join(copyErr, f.Sync(), f.Close()); err != nil {
 		return Artifact{}, err
 	}
 	hash := hex.EncodeToString(h.Sum(nil))
-	if count != s.Quran.Bytes || hash != s.Quran.SHA256 || count > s.Quran.MaxBytes {
+	if count != expectedBytes || hash != expectedHash || count > maxBytes {
 		return Artifact{}, fmt.Errorf("%w: artifact bytes/hash differ from pinned edition (observed %d bytes, SHA-256 %s)", ErrIntegrity, count, hash)
 	}
 	path := "artifacts/sha256/" + hash

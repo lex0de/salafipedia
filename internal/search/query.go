@@ -51,7 +51,34 @@ func arabicMark(c rune) bool {
 }
 
 // Query is constructed only by Compile. Expressions contain escaped literals.
-type Query struct{ Expression, Original, Mode, Edition, Corpus string }
+type Query struct {
+	Expression, Original, Mode, Edition, Corpus string
+	Filters
+}
+
+// Filters retains explicit grading authority rather than inventing authenticity.
+type Filters struct{ Collection, Book, Chapter, Language, Narrator, Scholar, Grade string }
+
+// Validate rejects unsupported identities and authority-free grading filters.
+func (f Filters) Validate() error {
+	for _, s := range []string{f.Collection, f.Book, f.Chapter} {
+		if s != "" && (len(s) > 160 || strings.ContainsAny(s, "/\\\x00\r\n")) {
+			return fmt.Errorf("invalid hadith filter")
+		}
+	}
+	if f.Language != "" && f.Language != "ar" && f.Language != "en" && f.Language != "ar-Latn" {
+		return fmt.Errorf("invalid language filter")
+	}
+	for _, s := range []string{f.Narrator, f.Scholar, f.Grade} {
+		if !utf8.ValidString(s) || len(s) > 256 || strings.ContainsAny(s, "\x00\r\n") {
+			return fmt.Errorf("invalid attribution filter")
+		}
+	}
+	if f.Grade != "" && f.Scholar == "" {
+		return fmt.Errorf("grade filtering requires a named grading scholar")
+	}
+	return nil
+}
 
 // Compile supports ANDed words, or a single original literal exact phrase.
 // User operators, column names, prefixes and quotes never become FTS syntax.

@@ -1,6 +1,6 @@
 # Salafipedia content policy
 
-Date: 2026-11-30. Status: **approved by the owner**. Initial project use is noncommercial. This policy defines admission and presentation criteria; it does not itself approve a scholar, dataset or edition. M2 and its specifically required permission-qualified Quran acquisition are authorized using the Linux architecture. Each exact artifact still requires actual editorial review and explicit publication authority. Native FreeBSD acceptance stays open; later milestones need subsequent approval. Read with [PLAN.md](PLAN.md), [SOURCES.md](SOURCES.md), [INGESTION.md](INGESTION.md) and [PROGRESS.md](PROGRESS.md).
+Updated: 2026-12-01. Status: **approved by the owner**. Initial project use is noncommercial. This policy defines admission and presentation criteria; it does not itself approve a scholar, dataset or edition. M2 engineering is approved and M3a hadith development is authorized using the Linux architecture. Each exact artifact still requires individually established rights, actual editorial review and explicit publication authority. Native FreeBSD and Quran content acceptance stay open; M3b and later milestones need subsequent approval. Read with [PLAN.md](PLAN.md), [SOURCES.md](SOURCES.md), [INGESTION.md](INGESTION.md) and [PROGRESS.md](PROGRESS.md).
 
 ## Contents
 
@@ -221,4 +221,4 @@ Before publication, retain affirmative evidence for each applicable item:
 
 The owner approved this policy, the proposed registry criteria and initial noncommercial use. Name actual reviewers, approve exact editions and final topic labels, resolve the Latin transliteration review/rights gap, and decide how the operator will meet provider update obligations. Permission/access requests need separate authorization.
 
-No candidate is admitted by architecture/policy approval. No corpus has been certified complete, and no scholarly or religious authority is claimed by the software or this audit. Stop after M1b; subsequent corpus milestones require approval and their own admission evidence.
+No candidate is admitted by architecture/policy approval. No corpus has been certified complete, and no scholarly or religious authority is claimed by the software or this audit. Stop after M3a; subsequent corpus milestones require approval and their own admission evidence.

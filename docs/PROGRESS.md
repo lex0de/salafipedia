@@ -1,6 +1,16 @@
 # Salafipedia implementation progress
 
-Updated: 2026-11-30. Current milestone: **M2 engineering implemented and validated on Linux, ready for review; Quran content admission and native FreeBSD acceptance remain open**. Reviewed repository baseline: `fde26f2e611e2e0a7bcb718fa57a1057fc868e32` *(`Implement M1b library scaffold and local search`)*. All requested repository files were read in full. This is the persistent implementation handoff. No commit, push or public deployment was performed.
+Updated: 2026-12-01. Current milestone: **M3a engineering implemented and tested on Linux, ready for owner review; full hadith/Quran content admission and native FreeBSD acceptance remain open**. Reviewed repository baseline: `7b25dc0f54a46a2574bc3246fa491404fcfae0d3` *(`Add Quran ingestion, readers and versioned citations`)*. This is the persistent implementation handoff. No commit, push or public deployment was performed.
+
+## M3a authorization and development record
+
+The owner authorized the hadith subsystem and permission-qualified acquisition of editions of the six canonical collections. Supplementary collections, M3b, outreach, credential requests, remote access and deployment remain outside authorization. Dependency pins remain unchanged. The original M2 review directory is retained without modification; migration and compatibility checks use copies.
+
+Migration 003, an explicit local JSONL export contract, bounded validation, independent component rights, source-ordered textual numbering and shared exact-report publication are implemented. The executed checks and remaining limitations are recorded below. Production hadith sources remain disabled; no hadith corpus body has been acquired. Rights and edition identity still require individual qualification. Quran parser `quran-v3` and migrations 001/002 remain unchanged.
+
+QuranEnc's retained official terms require updates to the latest issued version but specify no 24-hour interval. Current enforcement remains unchanged while a documented offline-compatible policy is proposed for owner review. The provider returned HTTP 429 during this session's fresh page check; no retry or bypass was attempted. The retained provider page is the evidence for the interval finding.
+
+Executed development check: `go test ./internal/store ./internal/search -run '^TestMigrations$|^TestUpgradeFromM1b$|^TestCompile$' -count=1` initially found the expected schema-count assertion still required 2 rather than 3; the assertion is being updated for the new numbered migration. This is not a final suite result.
 
 ## M2 authorization and decisions
 
@@ -211,3 +221,88 @@ Outstanding: complete independently reviewed Latin transliteration and rights; e
 The Linux foundation is ready for owner review before M2. M2 remains unauthorized and real-edition admission gates are unmet. Native FreeBSD acceptance remains separately open under the owner's carry-forward decision. Stop after M1b.
 
 Suggested commit message: `Implement M1b library scaffold and local search`
+
+## M3a checkpoint
+
+Engineering is ready for owner review. Full content acceptance is open: **0 real Arabic reports, 0 real English reports, 0 verified real edition mappings and 0 admitted real grading assertions**. All six canonical collections remain accurately unavailable. No supplementary collection, M3b, outreach, credentials, remote host, privileged operation, commit, push or public deployment was performed.
+
+Implemented production packages are `internal/hadith`, `internal/ingest/hadith` and the hadith extensions of the existing catalogue/store/search/citation/web/CLI. The shared database, original qualification suite, Go architecture and pinned dependencies remain. There is no second service/database or unimplemented provider adapter. The local export contract is usable through an external qualified manifest without changing Go source. Authenticated provider acquisition/checkpoints remain deferred until a permitted inspected snapshot contract exists.
+
+Migration 003 adds independent collection/edition/release structure, source-ordered books/chapters/reports, text numbering, original containers/hashes, independent attachment permissions, multiple attributed grades and explicit exact-version relationships. Shared exact-report approval, artifact rehash/reparse, transactional publication/index activation, rollback and idempotence apply. Body originals, notes, narrator fields and grading wording are never normalized for display. Optional grading-work editions remain in the original hashed container and are shown without invented catalogue identities.
+
+The website provides the six-collection catalogue, independent edition counts, books/chapters, bounded report lists, exact-version readers, source metadata, explicit bilingual selection, original passages/notes, separate assessments, previous/next navigation and permitted copy/print views. Global references support curated aliases, digit forms, suffix/slash numbers, named schemes, edition context and book/in-book references. Ambiguity produces choices. Search adds collection/edition/language/book/chapter/narrator/named-scholar/grade filters and permitted assessment summaries; it uses the qualified conservative normalizer/tokenizer. No grade filter produces an application authenticity verdict.
+
+The source registry is revision 3 with 38 candidates. Quran source objects and acquisition pins remain unchanged. Hadith metadata research covers Sunnah.com, Fawaz, AhmedBaset, HadeethEnc, Dorar, IslamHouse and OpenITI. Rights/edition/access gaps prevented real acquisition. Dorar's official terms prohibit the requested bulk/permanent offline use. A software licence and an API key are not treated as content grants. Exact findings, metadata file sizes and owner access instructions are in [HADITH-VALIDATION.md](HADITH-VALIDATION.md).
+
+### Retained review material
+
+The original M2 directory remains untouched at `/home/lex0de/.local/share/salafipedia-m2-review-20261130`. Its DB SHA-256 remains `d55570bb90792a766cec3877985f5c1e3314a704c23e8433401fb693ef0356eb`; original manifest, artifacts and report hashes match the M2 record. A separate copy `/tmp/salafipedia-m3a.eZZzMG/quran-final` migrated to schema 003/registry 3 and both current runs revalidated successfully. Exported DB report hashes remained `9fe4e39686e6761fdb600896937101093349333f3c8b0bab4461a9af0f548d47` and `17e74bb1d60046e71a4668038bf952708820f88e392340365dab1bf8805b59a5`. No Quran review/approval/publication was created. The reproducible owner copy procedure is in [QURAN-VALIDATION.md](QURAN-VALIDATION.md#m3a-preservation-and-revalidation).
+
+The explicit development library is retained separately at `/home/lex0de/.local/share/salafipedia-m3a-development-20261201`, directory 0700, files 0600. It contains the M1 examples plus two six-record hadith-shaped editions, four invented assessments and one explicit synthetic translation relationship. These are not religious reports or scholarly approvals. Its stopped SQLite database is 712,704 bytes.
+
+| Synthetic edition | Run ID                             | Exact validation report SHA-256                                    |
+| ----------------- | ---------------------------------- | ------------------------------------------------------------------ |
+| Arabic            | `4bc1fef3d94b8784e0f87811813d0d92` | `4e6dfb8946a193fdee4139e77fbbefaadbc1a6bc4a3a0542f3af6f0601e4f78c` |
+| English           | `56a1d99fd990e8f2837a5df8de1d781c` | `e811be3933f8758512406168304faa8d73c077769e51f742b91a4832b877cdbb` |
+
+Reports are `reports/arabic-synthetic.json` and `reports/english-synthetic.json`. Artifact paths are `artifacts/sha256/86a3c3f42c78812ec59f2b3c561bd6349c2ccf63a8d6a4f0688da8d688bdabed` *(`5,090` bytes)* and `artifacts/sha256/ceccc65a9fcbbe532ea64031a467699df58f521a5d4bc3110feeff6283854206` *(`5,378` bytes)*. The workflow generated only explicitly synthetic review labels. All real hadith approvals remain absent.
+
+### Executed tests and findings
+
+Native host: Linux `7.0.0-44-generic`, amd64, AMD Ryzen 7 6800HS, Go 1.27.4. `go.mod`/`go.sum` remain unchanged: modernc.org/sqlite v1.63.0, golang.org/x/text v0.44.0 and the previously reviewed transitive graph. No new dependency or redistributed font was added.
+
+| Executed command/check                                                                                    | Actual result                                                                                                                                                                                                                       |
+| --------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `gofmt -l cmd internal sources`                                                                           | No unformatted Go files.                                                                                                                                                                                                            |
+| `CGO_ENABLED=0 go test -count=1 ./...`                                                                    | Passed all packages; final store 23.046 s, web 11.520 s. Includes M1a/M1b/Quran and new hadith suites.                                                                                                                              |
+| `go vet ./...`                                                                                            | Passed.                                                                                                                                                                                                                             |
+| `go mod verify`                                                                                           | All modules verified.                                                                                                                                                                                                               |
+| `go test -race -count=1 -timeout=15m ./...`                                                               | Passed all packages; store 472.743 s, web 215.365 s.                                                                                                                                                                                |
+| Targeted race follow-ups after final metadata/numbering changes                                           | Passed hadith store/web/citation/parser, migration/backup/isolation and component-permission checks. Logs distinguish these follow-ups from the full race run.                                                                      |
+| `govulncheck -test ./...` v1.10.0 with Go 1.27.4 first on PATH                                            | No vulnerabilities found.                                                                                                                                                                                                           |
+| Hadith reference and local-parser fuzzing, 5 s each, two workers                                          | Passed, 13,678 and 76 executions in the recorded initial campaigns.                                                                                                                                                                 |
+| Existing query, normalization, manifest and Quran-reference fuzzing, 5 s each                             | Passed, 35,160 / 14,352 / 9,754 / 9,698 executions in the recorded campaigns.                                                                                                                                                       |
+| `SALAFIPEDIA_QURAN_VALIDATION_DIR=/tmp/salafipedia-m2.lakF0P go test -count=1 -v ./internal/ingest/quran` | All 6,236 explicit-key Tanzil XML/TXT comparisons and 12 QuranEnc CSV/API text-and-note comparisons passed without normalization.                                                                                                   |
+| Actual standalone HTTP smoke test                                                                         | Home/catalogue/chapter/reader/print, Arabic/English search, source/reference routes and Quran regression states passed; health/readiness 200, exact reference 303, denied record 404. SIGTERM exit 0 and listener closure verified. |
+| Browser discovery                                                                                         | No connected browser. Desktop/mobile layout, keyboard, Arabic shaping and print appearance remain unverified visually.                                                                                                              |
+
+Transient failures were corrected before acceptance: schema/source-count assertions still expected 2 migrations/36 sources; a single-writer nested verification query deadlocked and was replaced with a single streaming query; the reconstructed M2 test needed to remove indexes belonging to 003; initial chapter SQL scanned the entry table. A pending-production-import guard now prevents the explicit development command converting a production review database. Rights tests cover unknown/denied decisions, restricted attachments, historical versions, snippets, citations and copy/print. No known unresolved content-exposure finding remains from these checks; this is not an independent security certification.
+
+Logs and measurements were produced under `/tmp/salafipedia-m3a.eZZzMG`. Persistent copied logs are retained with the development library for review. No GitHub Actions run or native FreeBSD run was claimed.
+
+### Measured synthetic performance
+
+Executed a compiled CGO-free benchmark test binary under `/usr/bin/time -v`, excluding compiler memory. `BenchmarkSyntheticHadith`, `-test.benchtime=30x`, uses an invented 1,000-record English-shaped export of 19,562,386 bytes and no real religious text. Source identity sets are bounded; bodies stream one record at a time. Results are means under this development host's load, not cold/p95 guarantees or real-corpus relevance evidence.
+
+| Measurement                                           | Result                                                                             |
+| ----------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Local acquisition/hash/copy                           | 29.43 ms                                                                           |
+| Complete private staging/report                       | 366.00 ms                                                                          |
+| Revalidation, synthetic review and atomic publication | 2.179 s                                                                            |
+| Qualification process peak RSS                        | 36,360 KiB                                                                         |
+| Database bytes                                        | 89,423,872                                                                         |
+| FTS shadow-table bytes                                | 4,415,488                                                                          |
+| Common-term search, first 20 matches                  | 39.36 ms/op                                                                        |
+| Collection edition/count loading                      | 8.16 ms/op                                                                         |
+| Chapter page, first 50 reports                        | 1.00 ms/op                                                                         |
+| Individual report                                     | 5.65 ms/op                                                                         |
+| Concurrent report throughput                          | 2.99 ms/op across the bounded four-connection pool; not individual-request latency |
+
+`EXPLAIN QUERY PLAN` initially showed `SCAN h` and sorting. Separate fixed release-scoped browse queries now use `hadith_chapter_order (release_id,chapter_id,position)` plus existing primary/rights indexes. The measured chapter operation improved from roughly 9.7 ms to roughly 1 ms in these short synthetic campaigns. No architecture/dependency expansion was needed. Real canonical acquisition/import/relevance measurements remain unavailable because no real edition is admitted.
+
+### Builds and remaining gates
+
+Application version is `0.3.0-dev.m3a`. All production builds use `CGO_ENABLED=0 go build -trimpath`:
+
+| Target        | Executable bytes | Runtime qualification                    |
+| ------------- | ---------------- | ---------------------------------------- |
+| linux/amd64   | 22,482,028       | Built and executed natively; static ELF. |
+| linux/arm64   | 21,178,786       | Cross-compilation only.                  |
+| freebsd/amd64 | 21,990,027       | Cross-compilation only.                  |
+| freebsd/arm64 | 20,654,833       | Cross-compilation only.                  |
+
+Use `CGO_ENABLED=0 go build -trimpath -o bin/salafipedia ./cmd/salafipedia`, explicitly `migrate --data-dir PATH --timeout 30s`, then `serve --data-dir PATH`. Default local address is `http://127.0.0.1:8080/`; no smoke-test server was left running. Use a separate development path and `dev hadith-fixtures --confirm-synthetic` for the invented demonstration. [HADITH.md](HADITH.md) and [HADITH-VALIDATION.md](HADITH-VALIDATION.md) document routes, local imports, exact-report approval/promotion and native FreeBSD smoke commands.
+
+Remaining gates: individually qualified Arabic/English editions and permissions for all six collections; reliable edition inventories, grading provenance and human-reviewed correspondences; actual editorial approvals; the unchanged Quran human review/transliteration gap; visual/browser verification; native FreeBSD execution; and owner review of the proposed QuranEnc update policy. The existing application-defined 24-hour expiry remains enforced, with no undocumented grace period. API acquisition/resume, withdrawal/purge automation and a generic cross-corpus relationship framework remain outside this implementation.
+
+Next milestone: **owner M3a engineering review, then M3b only with subsequent authorization**. Full hadith or Quran content acceptance is not claimed. Suggested commit message: `Add versioned hadith library and shared ingestion`.

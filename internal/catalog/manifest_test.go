@@ -17,7 +17,7 @@ func TestRegistry(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(r.Sources) != 36 {
+	if len(r.Sources) != 38 {
 		t.Fatal(len(r.Sources))
 	}
 	for _, s := range r.Sources {
@@ -92,4 +92,17 @@ func FuzzManifest(f *testing.F) {
 			_, _ = Parse(b)
 		}
 	})
+}
+
+func TestExactUnicodeEscapes(t *testing.T) {
+	for _, tc := range []struct {
+		body  string
+		valid bool
+	}{
+		{`"\ud800"`, false}, {`"\udfff"`, false}, {`"\ud800x"`, false}, {`"\ud83d\ude00"`, true}, {`"literal \\ud800"`, true}, {`{"a":1,"a":2}`, false},
+	} {
+		if err := ValidateJSON([]byte(tc.body)); (err == nil) != tc.valid {
+			t.Errorf("%s: %v", tc.body, err)
+		}
+	}
 }

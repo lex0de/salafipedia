@@ -15,15 +15,15 @@
 		"unknown_permissions": "deny"
 	},
 	"project_use": "noncommercial",
-	"registry_revision": 2,
-	"reviewed_at": "2026-11-30",
+	"registry_revision": 3,
+	"reviewed_at": "2026-12-01",
 	"schema_version": 1,
-	"scope": "M2 Quran acquisition qualified; publication requires exact-artifact human review",
+	"scope": "M3a hadith engineering; Quran acquisition pins retained; all religious publication requires exact-artifact review",
 	"sources": [
 		{
 			"acquisition": {
 				"artifact_sha256": "8c5aeae20363a98f6963720d29fce040ca8b56a8e75f8b564c257fce7f6d0417",
-				"artifact_url": "https://tanzil.net/pub/download/index.php?quranType=uthmani\u0026outType=xml\u0026marks=true\u0026sajdah=true\u0026tatweel=true\u0026agree=true",
+				"artifact_url": "https://tanzil.net/pub/download/index.php?quranType=uthmani&outType=xml&marks=true&sajdah=true&tatweel=true&agree=true",
 				"method": "explicit-official-export-or-pinned-local-file; exact-report approval required before publication",
 				"network_enabled": true,
 				"parser_version": "quran-v3"
@@ -79,7 +79,7 @@
 				"requires_current": false,
 				"role": "arabic",
 				"sha256": "8c5aeae20363a98f6963720d29fce040ca8b56a8e75f8b564c257fce7f6d0417",
-				"url": "https://tanzil.net/pub/download/index.php?quranType=uthmani\u0026outType=xml\u0026marks=true\u0026sajdah=true\u0026tatweel=true\u0026agree=true",
+				"url": "https://tanzil.net/pub/download/index.php?quranType=uthmani&outType=xml&marks=true&sajdah=true&tatweel=true&agree=true",
 				"validation_status": "structurally-validated-awaiting-editorial-review",
 				"verified_at": "2026-11-30T18:43:22Z",
 				"version": "1.1"
@@ -864,7 +864,7 @@
 				"attribution": "Retain exact provider, author, translator, publisher, edition and version notices where applicable."
 			},
 			"verification": {
-				"metadata_reviewed_at": "2026-11-30",
+				"metadata_reviewed_at": "2026-12-01",
 				"body_verified": false,
 				"owner_admitted": false,
 				"reviewer": null
@@ -880,7 +880,9 @@
 				"Individual translation and grading reuse rights unresolved",
 				"Several translators/source fields unknown",
 				"Full record counts, omissions and numbering crosswalks unverified",
-				"Named grades require source-work/edition/reference qualification"
+				"Named grades require source-work/edition/reference qualification",
+				"M3a metadata-only tree inspection at pinned commit: all twelve priority Arabic/English JSON files exist, 3,124,797 to 9,770,083 bytes; bodies not acquired and counts not independently validated",
+				"Repository References.md lists heterogeneous websites and grading works; this is not a per-record rights grant or verified edition crosswalk"
 			]
 		},
 		{
@@ -1092,7 +1094,7 @@
 				"attribution": "Retain exact provider, author, translator, publisher, edition and version notices where applicable."
 			},
 			"verification": {
-				"metadata_reviewed_at": "2026-11-30",
+				"metadata_reviewed_at": "2026-12-01",
 				"body_verified": false,
 				"owner_admitted": false,
 				"reviewer": null
@@ -1108,7 +1110,9 @@
 				"No API key requested or available",
 				"Accessible edition inventory/quotas unverified",
 				"Offline dump page still says not available",
-				"Storage/index/display/export grants pending"
+				"Storage/index/display/export grants pending",
+				"Owner must request API access and independently establish permanent offline storage, indexing, display, export and content reuse terms; no request made",
+				"Only documented portion of provider data is API accessible; do not claim six complete collections"
 			]
 		},
 		{
@@ -1162,7 +1166,7 @@
 				"attribution": "Retain exact provider, author, translator, publisher, edition and version notices where applicable."
 			},
 			"verification": {
-				"metadata_reviewed_at": "2026-11-30",
+				"metadata_reviewed_at": "2026-12-01",
 				"body_verified": false,
 				"owner_admitted": false,
 				"reviewer": null
@@ -1177,7 +1181,9 @@
 			"blockers": [
 				"No content reuse grant established",
 				"Documented Musnad Ahmad chapter omissions",
-				"Documented schema lacks sufficient edition/grade provenance"
+				"Documented schema lacks sufficient edition/grade provenance",
+				"README explicitly identifies Sunnah.com scraping; 50,884 is a maintainer claim across 17 works, not six-collection validation",
+				"No body acquisition authorized from unresolved derivative rights; local contract adapter is not an adapter for this repository"
 			]
 		},
 		{
@@ -1246,7 +1252,8 @@
 			"blockers": [
 				"Selected anthology, not complete six collections",
 				"Current endpoint/authentication/quotas not verified",
-				"Confirm policy authority and grade/edition-specific provenance"
+				"Confirm policy authority and grade/edition-specific provenance",
+				"M3a provider page check returned HTTP 429; no retry or access bypass. Selected anthology is not a canonical-collection replacement"
 			]
 		},
 		{
@@ -2979,6 +2986,151 @@
 			"blockers": [
 				"No general full-text or bulk acquisition grant verified",
 				"Canonical authority, exact edition, author/translator and item permissions need individual review"
+			]
+		},
+		{
+			"source_id": "dorar-official-hadith-api",
+			"title": "Dorar official hadith API",
+			"kind": "hadith-grading",
+			"provider": "Al-Durar al-Saniyyah",
+			"original_publisher": "Al-Durar al-Saniyyah",
+			"authors": [],
+			"translators": [],
+			"languages": [
+				"ar"
+			],
+			"formats": [
+				"json"
+			],
+			"canonical_url": "https://dorar.net/index.php/api-services/terms",
+			"status": "conditional",
+			"enabled": false,
+			"upstream": {
+				"version": null,
+				"commit": null,
+				"revision_kind": "unversioned-provider-terms"
+			},
+			"editions": [],
+			"acquisition": {
+				"method": "metadata-discovery-only; authorized product/API token required",
+				"network_enabled": false,
+				"artifact_url": null,
+				"artifact_sha256": null,
+				"parser_version": null
+			},
+			"rights": {
+				"license": "Official API terms prohibit bulk acquisition and permanent complete-database storage",
+				"terms_url": "https://dorar.net/index.php/api-services/terms",
+				"evidence_urls": [
+					"https://dorar.net/index.php/api-services/terms",
+					"https://dorar.net/index.php/api-services/request"
+				],
+				"permissions": {
+					"fetch": "deny",
+					"store": "deny",
+					"index": "unknown",
+					"display": "unknown",
+					"export": "deny",
+					"redistribute": "deny"
+				},
+				"conditions": [
+					"These decisions apply to M3a full-corpus offline ingestion, not hypothetical separately authorized API use",
+					"Product-specific permission and token required; no request made",
+					"API responses permit only performance caching for 24 to 48 hours and require periodic updates and deletion on termination",
+					"Preserve supplied hadith and grading together; do not change or invent assessments; display provider attribution and original clickable URL"
+				],
+				"attribution": "Al-Durar al-Saniyyah; actual grading scholar/work/reference required"
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-12-01",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "Named grading assertions for independently identified reports; not an offline six-collection export",
+				"expected_records": null,
+				"claimed_records": null,
+				"observed_records": null,
+				"complete": false
+			},
+			"blockers": [
+				"Bulk download expressly prohibited by inspected official terms",
+				"Permanent offline corpus incompatible with documented caching limit",
+				"No authenticated schema/snapshot or exact edition inventory inspected",
+				"Not acquired or ingested"
+			]
+		},
+		{
+			"source_id": "openiti-canonical-hadith-candidates",
+			"title": "OpenITI canonical Arabic hadith candidates",
+			"kind": "hadith-arabic",
+			"provider": "OpenITI",
+			"original_publisher": null,
+			"authors": [],
+			"translators": [],
+			"languages": [
+				"ar"
+			],
+			"formats": [
+				"OpenITI-mARkdown",
+				"yaml"
+			],
+			"canonical_url": "https://github.com/OpenITI/RELEASE",
+			"status": "unknown",
+			"enabled": false,
+			"upstream": {
+				"version": null,
+				"commit": null,
+				"revision_kind": "work-specific-revision-not-qualified"
+			},
+			"editions": [],
+			"acquisition": {
+				"method": "metadata-discovery-only; individual edition review required",
+				"network_enabled": false,
+				"artifact_url": null,
+				"artifact_sha256": null,
+				"parser_version": null
+			},
+			"rights": {
+				"license": "Project creative-material licence does not establish rights over every third-party edition",
+				"terms_url": "https://openiti.org/docs/Terms%20of%20Use.html",
+				"evidence_urls": [
+					"https://openiti.org/docs/Terms%20of%20Use.html",
+					"https://openiti.org/documentation/"
+				],
+				"permissions": {
+					"fetch": "unknown",
+					"store": "unknown",
+					"index": "unknown",
+					"display": "unknown",
+					"export": "unknown",
+					"redistribute": "unknown"
+				},
+				"conditions": [
+					"Terms distinguish creative material from third-party material",
+					"Verify exact underlying edition, permissions, removed paratext and numbering per work; no corpus-wide admission"
+				],
+				"attribution": "Exact OpenITI work/release and underlying edition attribution pending"
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-12-01",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "Individual Arabic canonical editions if independently qualified",
+				"expected_records": null,
+				"claimed_records": null,
+				"observed_records": null,
+				"complete": false
+			},
+			"blockers": [
+				"No exact hadith artifact or edition has been qualified",
+				"Text and structural completeness, paratext and crosswalk unverified",
+				"No English translator/edition thereby established",
+				"No body acquired"
 			]
 		}
 	]

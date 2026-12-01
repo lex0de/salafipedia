@@ -19,6 +19,9 @@ import (
 
 // PromoteImport atomically publishes one reviewed complete independent edition.
 func (s *Store) PromoteImport(ctx context.Context, id string, current catalog.Source, registry string) error {
+	if current.Hadith != nil {
+		return s.promoteHadith(ctx, id, current, registry)
+	}
 	run, err := s.ImportRun(ctx, id)
 	if err != nil {
 		return err

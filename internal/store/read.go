@@ -12,6 +12,7 @@ import (
 	"errors"
 	"fmt"
 	"net/url"
+	"strings"
 
 	"github.com/lex0de/salafipedia/internal/catalog"
 	"github.com/lex0de/salafipedia/internal/search"
@@ -75,6 +76,13 @@ func (s *Store) Document(ctx context.Context, id, version string) (catalog.Docum
 			err = keyErr
 		}
 	}
+	if err == nil && strings.HasPrefix(d.ID, "hadith-") {
+		var collection string
+		if keyErr := s.db.QueryRowContext(ctx, `SELECT h.collection_id,coalesce((SELECT group_concat(value,', ') FROM json_each(ir.specification,'$.authors')),''),coalesce((SELECT group_concat(value,', ') FROM json_each(ir.specification,'$.translators')),'') FROM hadith_entries h JOIN import_runs ir ON ir.release_id=h.release_id WHERE h.version_id=?`, d.Version).Scan(&collection, &d.Author, &d.Translator); keyErr != nil {
+			return d, keyErr
+		}
+		d.HadithPath = "/hadith/" + collection + "/" + d.EditionID + "/reports/" + d.ID + "?" + url.Values{"version": {d.Version}}.Encode()
+	}
 	return d, err
 }
 
@@ -123,7 +131,7 @@ func (s *Store) page(ctx context.Context, q search.Query, cursor string) (catalo
 		Generation       int64
 		After, QueryHash string
 	}
-	key := fmt.Sprintf("%x", sha256.Sum256([]byte(q.Mode+"\x00"+q.Original+"\x00"+q.Edition+"\x00"+q.Corpus)))
+	key := fmt.Sprintf("%x", sha256.Sum256([]byte(q.Mode+"\x00"+q.Original+"\x00"+q.Edition+"\x00"+q.Corpus+"\x00"+mustJSON(q.Filters))))
 	p := position{Generation: page.Generation, QueryHash: key}
 	if cursor != "" {
 		if len(cursor) > 1024 {
@@ -137,11 +145,20 @@ func (s *Store) page(ctx context.Context, q search.Query, cursor string) (catalo
 	name, args := "browse", []any{p.After, 21}
 	if q.Mode == "normalized" {
 		name = "search-normalized"
-		args = []any{q.Expression, p.After, q.Edition, q.Edition, q.Corpus, q.Corpus, 21}
+		args = []any{q.Expression, p.After, q.Edition, q.Edition, q.Corpus, q.Corpus}
 	}
 	if q.Mode == "exact" {
 		name = "search-exact"
-		args = []any{q.Expression, q.Original, p.After, q.Edition, q.Edition, q.Corpus, q.Corpus, 21}
+		args = []any{q.Expression, q.Original, p.After, q.Edition, q.Edition, q.Corpus, q.Corpus}
+	}
+	if q.Mode != "" {
+		if err := q.Filters.Validate(); err != nil {
+			return page, err
+		}
+		for _, value := range []string{q.Language, q.Collection, q.Book, q.Chapter, q.Narrator, q.Scholar, q.Grade} {
+			args = append(args, value, value)
+		}
+		args = append(args, 21)
 	}
 	rows, err := tx.QueryContext(ctx, query(name), args...)
 	if err != nil {
@@ -152,10 +169,15 @@ func (s *Store) page(ctx context.Context, q search.Query, cursor string) (catalo
 		var err error
 		if q.Mode != "" {
 			var ordinal int
-			d, err = scanDocumentExtra(rows, &ordinal)
+			var role, grades string
+			d, err = scanDocumentExtra(rows, &ordinal, &role, &grades)
+			d.GradeSummary = grades
 			d.MatchType = "Verse/text"
 			if ordinal > 0 {
 				d.MatchType = "Explanatory note"
+			}
+			if strings.HasPrefix(d.ID, "hadith-") {
+				d.MatchType = "Hadith " + role + " (" + q.Mode + ")"
 			}
 		} else {
 			d, err = scanDocument(rows)

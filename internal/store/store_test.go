@@ -58,7 +58,7 @@ func TestMigrations(t *testing.T) {
 		t.Fatal(err)
 	}
 	var count int
-	if err := s.db.QueryRow("SELECT count(*) FROM schema_migrations").Scan(&count); err != nil || count != 2 {
+	if err := s.db.QueryRow("SELECT count(*) FROM schema_migrations").Scan(&count); err != nil || count != 3 {
 		t.Fatalf("count=%d err=%v", count, err)
 	}
 	if _, err := s.db.Exec("UPDATE schema_migrations SET sha256=?", strings.Repeat("0", 64)); err != nil {
@@ -67,7 +67,7 @@ func TestMigrations(t *testing.T) {
 	if err := s.Migrate(ctx, r, "test"); !errors.Is(err, ErrIntegrity) {
 		t.Fatalf("modified migration accepted: %v", err)
 	}
-	if _, err := s.db.Exec("DELETE FROM schema_migrations WHERE version=2"); err != nil {
+	if _, err := s.db.Exec("DELETE FROM schema_migrations WHERE version>1"); err != nil {
 		t.Fatal(err)
 	}
 	if _, err := s.db.Exec("UPDATE schema_migrations SET sha256=?,version=99", migrationHash()); err != nil {

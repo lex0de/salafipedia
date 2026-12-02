@@ -1,6 +1,6 @@
 # Content admission queue
 
-At the M3b checkpoint, production publication is zero for all three libraries. The two Quran originals already exist. Start with them. Architecture approval, structural checks and synthetic reviews do not constitute approval of a religious edition.
+At the M4b checkpoint, production publication is zero for Quran, hadith and duas. The private classical library has one published Arabic Wasitiyyah edition with 50 readable units. The two Quran originals already exist. Start with them. Architecture approval, structural checks and synthetic reviews do not constitute approval of a religious edition.
 
 ## 1. Tanzil Arabic and 2. Hilali-Khan English
 
@@ -73,6 +73,12 @@ Darussalam lists a print edition with Arabic, transliteration and English. Islam
 
 ## 6. First classical work: OpenITI Wasitiyyah
 
-One Arabic artifact is acquired and staged privately under `~/.local/share/salafipedia-m4a-review/`. It is the cleaned OpenITI `0728IbnTaymiyya.CaqidaWasitiyya.JK000359-ara1`, release `v2025.1.9`. Its structural report covers the complete selected digital file, with 50 reading units and 46 digital markers. The old print pagination and any full English edition remain unverified. Attribution, noncommercial use and share-alike apply. Translation and modern print-editor rights still require separate evidence.
+The cleaned Arabic OpenITI `0728IbnTaymiyya.CaqidaWasitiyya.JK000359-ara1` from release `v2025.1.9` is published in the private `~/.local/share/salafipedia-m4a-review/review-library`. Run `23947350143e0853fa9d19cfb56c6700` has recorded publication authorization and exact report SHA-256 `4f54707efc25de8c6102d3e6122129e1c7e7106e60a22805e82618b6f6045fce`. A private migration copy retained that approval, 50 reading units, the digital locators and 46 digital markers. The exact edition uses OpenITI attribution, noncommercial use and share-alike. The verified admission does not certify printed page equivalence or authorize a modern English translation.
 
-**Owner:** assign a qualified reviewer and decide whether to authorize publication of the cleaned digital Arabic edition with digital locators. **Reviewer:** confirm wording, attribution, structural rendering, omissions, edition notice and intended citation basis. **Rights holder:** clear any independently selected modern English translation or modern critical material. Once the review is complete, use the retained run and exact hashes and commands in [BOOKS-VALIDATION.md](BOOKS-VALIDATION.md#retained-review-package). Keep the earlier content queue and QuranEnc safeguard in force.
+**Owner:** use the published archive as the starting checkpoint when consolidating the production library. Its unchanged admission needs no repeated review. **Rights holder:** clear any separately selected English translation or modern critical edition. [Canonical production procedure](PRODUCTION-LIBRARY.md) · [Retained Wasitiyyah provenance](BOOKS-VALIDATION.md#retained-review-package)
+
+## 7. Contemporary material and institutional fatawa
+
+Ten independently described external destinations are available as metadata. No local article, transcript or fatwa has received approval. The privately acquired English Osoul Center PDF of *The Purity* is one contemporary book candidate. It is credited to Abd Ar-Rahman bin Abd Al-Kareem Ash-Sheha; the 66-page PDF, SHA-256 `ca4ac0e14884d1ccbfd520275cadb7e889b1dd99edc248296c92d1f947e8fff4`, has an explicit unaltered reproduction notice. Its imprint describes 156 print pages. The PDF integrity report and path are recorded in [FATAWA-VALIDATION.md](FATAWA-VALIDATION.md#real-artifact-inspection). It has no approved converted edition.
+
+**Owner:** select an appropriate holder to approach for one versioned Q&A subset and decide whether to pursue the Osoul work. **Publisher:** for the book, confirm the print-to-PDF coverage and contributor credits or supply the authorized structured master. For Q&A, identify the issuing scholar or committee, credited signatories and translation team, and grant the exact local acquisition/storage, indexing/display and quotation/print scope and conditions. **Reviewer:** compare the source file, notes, edition and locator basis, including correspondence where claimed. After validating an independently qualified export, run the shared import, report, approval and promotion commands. No publisher has been contacted. [Source decisions and rights evidence](SOURCES.md#m4b-contemporary-sources) · [Local validation commands](FATAWA-VALIDATION.md#review-and-publication)

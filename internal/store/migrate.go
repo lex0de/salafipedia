@@ -241,6 +241,9 @@ func (s *Store) Migrate(ctx context.Context, registry *catalog.Registry, appVers
 			}
 		}
 	}
+	if err := seedWritingCatalogue(ctx, tx); err != nil {
+		return err
+	}
 	if _, err := tx.ExecContext(ctx, query("registry-update"), registry.Hash); err != nil {
 		return err
 	}

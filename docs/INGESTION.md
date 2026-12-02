@@ -132,3 +132,9 @@ The shared local-file path also accepts individually pinned Hisn editions under 
 ## M4a classical books
 
 `openiti-v1` validates the pinned Arabic mARkdown profile and preserves its raw artifact and original section/page provenance. `book-jsonl-v1` admits separately qualified structured editions with explicit volumes, hierarchy, page basis, original annotations and reviewed references. Both reuse the shared acquisition, staging, review and atomic publication workflow. See [BOOKS.md](BOOKS.md) for the exact contract and [BOOKS-VALIDATION.md](BOOKS-VALIDATION.md) for the real review package.
+
+## M4b contemporary writings
+
+`writing-jsonl-v1` shares the structured streaming adapter and review/promotion path with books. It adds typed Q&A, scholarly works of short form and existing textual lessons, with exact versioned authorship and original questions and answers. It supports independent edition and component permissions, explicit evidence-backed links and bounded record updates. It never fetches linked resources or performs audio transcription. Ordinary books and commentaries still use the prior book import path. External catalogue metadata has no body import or FTS record.
+
+See [FATAWA-VALIDATION.md](FATAWA-VALIDATION.md) for source pins, roles, attribution, report review, commands and the privately acquired Osoul PDF. See [PRODUCTION-LIBRARY.md](PRODUCTION-LIBRARY.md) to retain unchanged approvals when consolidating a library. Unchanged Wasitiyyah admission and both retained Quran reviews survived migration 006 checks on private copies. The 24-hour QuranEnc operator verification safeguard continues to apply.

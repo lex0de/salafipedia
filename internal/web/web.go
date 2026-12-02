@@ -42,6 +42,7 @@ type site struct {
 }
 type page struct {
 	Scholarly                                         *scholarlyView
+	Writings                                          *writingsView
 	Kind, Title, Query, Mode, Next, Citation, Message string
 	Status, Count                                     int
 	Synthetic                                         bool
@@ -75,7 +76,7 @@ func New(ctx context.Context, cfg config.Config, s *store.Store, registry *catal
 		return nil, err
 	}
 	functions := template.FuncMap{"duaCount": duaCountLabel, "duaModes": func() []string { return []string{"combined", "arabic", "english"} }, "sizeOptions": func() []string { return []string{"small", "medium", "large", "extra"} }, "roleOptions": func() []string { return quranRoles }, "navItems": func() []string {
-		return []string{"Fatawa", "Topics", "Evidence Finder", "Refutations"}
+		return []string{"Topics", "Evidence Finder", "Refutations"}
 	}, "known": func(s string) string {
 		if s == "" {
 			return "Not recorded"
@@ -155,6 +156,11 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		}
 		return
 	}
+	if r.URL.Path == "/fatawa" || strings.HasPrefix(r.URL.Path, "/fatawa/") || r.URL.Path == "/articles" || strings.HasPrefix(r.URL.Path, "/articles/") ||
+		strings.HasPrefix(r.URL.Path, "/scholars/") && strings.Count(r.URL.Path, "/") == 3 && (strings.HasSuffix(r.URL.Path, "/articles") || strings.HasSuffix(r.URL.Path, "/fatawa")) {
+		s.writingsRoute(w, r)
+		return
+	}
 	if r.URL.Path == "/books" || strings.HasPrefix(r.URL.Path, "/books/") {
 		s.bookRoute(w, r)
 		return
@@ -215,7 +221,7 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		}
 		p.Kind, p.Title, p.Query = "search", "Search the library", values.Get("q")
 		p.Corpus, p.Edition = values.Get("corpus"), values.Get("edition")
-		if p.Corpus != "" && p.Corpus != "quran" && p.Corpus != "hadith" && p.Corpus != "dua" && p.Corpus != "book" || p.Edition != "" && !catalog.ValidID(p.Edition) {
+		if p.Corpus != "" && p.Corpus != "quran" && p.Corpus != "hadith" && p.Corpus != "dua" && p.Corpus != "book" && p.Corpus != "fatwa" && p.Corpus != "article" || p.Edition != "" && !catalog.ValidID(p.Edition) {
 			s.error(w, r, 400, "Invalid search filter.")
 			return
 		}
@@ -242,6 +248,24 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		if p.Query != "" {
+			if number, direct := fatwaNumber(p.Query); direct && (p.Corpus == "" || p.Corpus == "fatwa") {
+				f := store.WritingFilter{Kind: "fatwa", Number: number, Edition: p.Edition, Source: values.Get("source")}
+				if f.Validate() != nil {
+					s.error(w, r, 400, "Invalid fatwa reference filters.")
+					return
+				}
+				cards, readErr := s.store.Writings(ctx, f)
+				if readErr != nil {
+					s.error(w, r, 503, "Fatwa references unavailable.")
+					return
+				}
+				if len(cards) == 1 {
+					http.Redirect(w, r, cards[0].Path(), 303)
+					return
+				}
+				p.Writings = &writingsView{Cards: cards, ReferenceSearch: true}
+				break
+			}
 			if (p.Corpus == "" || p.Corpus == "book") && values.Get("work") == "" && values.Get("author") == "" {
 				matches, matchErr := s.scholarlyReference(r, p.Query, p.Edition)
 				if matchErr != nil {
@@ -257,7 +281,7 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 					break
 				}
 			}
-			if ref, recognized, refErr := hadith.Resolve(p.Query); recognized && p.Corpus != "quran" && p.Corpus != "dua" && p.Corpus != "book" {
+			if ref, recognized, refErr := hadith.Resolve(p.Query); recognized && p.Corpus != "quran" && p.Corpus != "dua" && p.Corpus != "book" && p.Corpus != "fatwa" && p.Corpus != "article" {
 				if refErr != nil {
 					s.error(w, r, 400, refErr.Error())
 					return
@@ -283,7 +307,7 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 				break
 			}
 			ref, recognized, resolveErr := quran.Resolve(p.Query)
-			if recognized && p.Corpus != "hadith" && p.Corpus != "dua" && p.Corpus != "book" {
+			if recognized && p.Corpus != "hadith" && p.Corpus != "dua" && p.Corpus != "book" && p.Corpus != "fatwa" && p.Corpus != "article" {
 				if resolveErr != nil {
 					s.error(w, r, 400, resolveErr.Error())
 					return
@@ -320,7 +344,7 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 				return
 			}
 			var results catalog.Page
-			filters := search.Filters{Author: values.Get("author"), Work: values.Get("work"), Subject: values.Get("subject"), Volume: values.Get("volume"), Section: values.Get("section"), Context: values.Get("context"), Collection: values.Get("collection"), Book: values.Get("book"), Chapter: values.Get("chapter"), Language: values.Get("language"), Narrator: values.Get("narrator"), Scholar: values.Get("scholar"), Grade: values.Get("grade")}
+			filters := search.Filters{Source: values.Get("source"), Institution: values.Get("institution"), Resource: values.Get("resource"), Field: values.Get("field"), Author: values.Get("author"), Work: values.Get("work"), Subject: values.Get("subject"), Volume: values.Get("volume"), Section: values.Get("section"), Context: values.Get("context"), Collection: values.Get("collection"), Book: values.Get("book"), Chapter: values.Get("chapter"), Language: values.Get("language"), Narrator: values.Get("narrator"), Scholar: values.Get("scholar"), Grade: values.Get("grade")}
 			if validateErr := filters.Validate(); validateErr != nil {
 				s.error(w, r, 400, validateErr.Error())
 				return
@@ -328,6 +352,15 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			p.Hadith = &hadithView{Filters: filters}
 			results, err = s.search.FindWithFilters(ctx, p.Query, p.Mode, values.Get("cursor"), p.Edition, p.Corpus, filters)
 			p.Documents = results.Documents
+			if err == nil && (p.Corpus == "" || p.Corpus == "fatwa" || p.Corpus == "article") && filters.Field == "" && (values.Get("cursor") == "") && filters.Resource == "" && p.Edition == "" {
+				agent := filters.Institution
+				if filters.Author != "" && agent == "" {
+					agent = "scholar-" + filters.Author
+				}
+				var links []store.ExternalResource
+				links, err = s.store.ExternalResources(ctx, store.WritingFilter{Kind: p.Corpus, Agent: agent, Source: filters.Source, Language: filters.Language, Topic: filters.Subject}, p.Query)
+				p.Writings = &writingsView{External: links, Filter: store.WritingFilter{Source: filters.Source}}
+			}
 			if results.Next != "" {
 				values.Set("cursor", results.Next)
 				p.Next = "/search?" + values.Encode()
@@ -375,6 +408,18 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 				path, err = s.store.BookPath(ctx, p.Document)
 				if err == nil {
 					http.Redirect(w, r, path, 303)
+					return
+				}
+			}
+			if err == nil && strings.HasPrefix(p.Document.ID, "writing-") {
+				section := "articles"
+				var kind string
+				kind, err = s.store.WritingKind(ctx, p.Document.Version)
+				if err == nil {
+					if kind == "fatwa" {
+						section = "fatawa"
+					}
+					http.Redirect(w, r, "/"+section+"/"+p.Document.SourceID+"/"+p.Document.ID+"?version="+p.Document.Version, 303)
 					return
 				}
 			}

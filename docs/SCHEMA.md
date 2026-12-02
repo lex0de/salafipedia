@@ -204,3 +204,45 @@ Migration 004 extends the existing permitted-version and passage views for the d
 `book_titles` and `book_work_links` extend existing works and contributors. A release owns separate volume and hierarchical section rows. `book_entries` maps an immutable document version to the exact release, upstream ID, original record hash, location basis and source order. For OpenITI it also records first and last artifact lines. One body and its original notes and references use shared `passages` and are gated by `book_components`. `passage_relationships` stores evidence separately from each cited reference and pins permitted local targets to an exact `document_versions.id`. An absent or revoked target does not change its original textual reference.
 
 The shared permission views require a reviewed book admission and check the primary component before publication. Index eligibility includes the independent component decision. Root lookups use release/volume, release/section and release/page indexes. Reader references and adjacent versions use indexed lookups with fresh visibility checks. Existing migrations, source flag behavior and immutable Quran/hadith/dua snapshots retain their checksums.
+
+## Migration 006 and contemporary writing
+
+The first five SQL migration files are byte-for-byte unchanged. Migration 006 adds the following tables to the existing catalogue.
+
+| Table                   | Purpose |
+| ----------------------- | ------- |
+| `institutions`        | Shared agent roles and attributed factual identity metadata |
+| `writing_topics`      | Bilingual editorial taxonomy |
+| `writing_entries`     | Exact version, edition, release, source order, stable source key, resource type, parsed date and reference keys, original record and digest |
+| `writing_credits`     | Per-version, ordered author, institution, signatory, speaker, translator, editor, compiler, publisher and website operator roles |
+| `writing_subjects`    | Attributed source category or reviewed editorial topic |
+| `writing_components`  | Permission gates for original question, answer, title, text, reference, note and editorial roles |
+| `writing_relationships` | Evidence-backed exact-version links, including grade ordinals and separately resolved external/unresolved references |
+| `external_resources`  | Curated factual metadata and public destination URLs without document versions, bodies, passage rows or FTS projections |
+
+Source, work, edition, release, artifact, publication approval, original text hashes, citation and search projections remain shared. The version and release ownership trigger rejects a row whose writing type or edition differs from its owning catalogue record. Immutable entry rows retain original date labels and transcript metadata within the canonical record. Component roles are immutable separately from their permission decisions. Author and institutional credits remain scoped to the version. External leads are only visible while their source still permits the identified link metadata.
+
+The permission views include a writing only for a matching `writing-jsonl-v1` publication with affirmative source, edition and primary passage storage/display decisions. Non-primary writing components apply those same rights plus their own narrower grant for display, indexing or export. An exact historical relationship requires current permission on the target. A grading reference also checks the exact, still-permitted verified assessment. Routine readers and references use the existing FTS and the same provenance model as earlier corpora.
+
+For the M4b native FreeBSD acceptance check, run the existing [Go/SQLite qualification](QUALIFICATION.md#native-freebsd-instructions) and the native application test on a suitable FreeBSD host. Use the same pinned Go release and an unprivileged account.
+
+```sh
+go version
+CGO_ENABLED=0 go test -count=1 ./...
+CGO_ENABLED=0 go build -trimpath -o bin/salafipedia ./cmd/salafipedia
+demo=$(mktemp -d)
+./bin/salafipedia migrate --data-dir "$demo"
+./bin/salafipedia dev writing-fixtures --data-dir "$demo" --confirm-synthetic
+./bin/salafipedia verify --data-dir "$demo"
+./bin/salafipedia serve --data-dir "$demo" --listen 127.0.0.1:8080 &
+server=$!
+fetch -qo /dev/null http://127.0.0.1:8080/healthz
+fetch -qo /dev/null http://127.0.0.1:8080/fatawa
+fetch -qo /dev/null http://127.0.0.1:8080/articles
+fetch -qo /dev/null 'http://127.0.0.1:8080/search?q=tray&corpus=fatwa&field=answer'
+kill -TERM "$server"
+wait "$server"
+./bin/salafipedia verify --data-dir "$demo"
+```
+
+Wait for the listening message before running the HTTP checks. Cross-built FreeBSD executables do not satisfy this runtime acceptance gate.

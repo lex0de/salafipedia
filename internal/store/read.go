@@ -161,8 +161,11 @@ func (s *Store) page(ctx context.Context, q search.Query, cursor string) (catalo
 				args = append(args, value)
 			}
 		}
-		for _, v := range []string{q.Author, q.Work, q.Subject, q.Volume, q.Section} {
+		for i, v := range []string{q.Author, q.Work, q.Subject, q.Volume, q.Section, q.Source, q.Institution, q.Resource, q.Field} {
 			args = append(args, v, v)
+			if i == 0 || i == 2 {
+				args = append(args, v)
+			}
 		}
 		args = append(args, 21)
 	}
@@ -181,6 +184,9 @@ func (s *Store) page(ctx context.Context, q search.Query, cursor string) (catalo
 			d.MatchType = "Verse/text"
 			if ordinal > 0 {
 				d.MatchType = "Explanatory note"
+			}
+			if strings.HasPrefix(d.ID, "writing-") {
+				d.MatchType = "Writing " + role + " (" + q.Mode + ")"
 			}
 			if strings.HasPrefix(d.ID, "book-") {
 				d.MatchType = "Book " + role + " (" + q.Mode + ")"

@@ -1,0 +1,100 @@
+{{/* Salafipedia - Developed by lex0de (lex0de@tuta.com)
+	salafipedia/internal/web/views/writings.html */}}
+{{define "external-resources"}}
+	{{if .}}<section class="external-resources" aria-labelledby="external-heading">
+		<h2 id="external-heading">External resources</h2>
+		<p>Catalogue metadata only. Opening these links requires internet access.</p>
+		<ul class="book-list">{{range .}}<li>
+			<a href="{{.URL}}" rel="noopener noreferrer">{{.Description}} <span aria-hidden="true">↗</span></a>
+			<p>{{.Attribution}} · {{.Kind}} · {{.Language}} · <a href="/sources/{{.Source}}">Source</a> · Link checked {{.Verified}}</p>
+		</li>{{end}}</ul>
+	</section>{{end}}
+{{end}}
+
+{{define "writing-cards"}}
+	{{range .}}<article class="result">
+		<span class="eyebrow">{{.Type}} · {{.Language}} · {{.Locator}}</span>
+		<h3><a href="{{.Path}}" dir="auto">{{.Title}}</a></h3>
+		<p>{{.Authors}} · {{.Edition}}{{if .Date}} · <time>{{.Date}}</time>{{end}}</p>
+	</article>{{end}}
+{{end}}
+
+{{define "writings"}}
+	{{$v := .Writings}}
+	<div class="page-heading"><h1>{{.Title}}</h1>
+		{{if eq $v.Filter.Kind "fatwa"}}<p>Attributed questions and answers, alongside links to scholarly collections.</p>{{else}}<p>Articles, treatises, letters and existing textual lessons.</p>{{end}}
+	</div>
+	<form class="search-form" action="{{$v.Path}}" method="get" aria-label="Catalogue filters">
+		<label>Language <select name="language"><option value="">Any language</option><option value="ar" {{if eq $v.Filter.Language "ar"}}selected{{end}}>Arabic</option><option value="en" {{if eq $v.Filter.Language "en"}}selected{{end}}>English</option></select></label>
+		<label>Source ID <input name="source" value="{{$v.Filter.Source}}" maxlength="160"></label>
+		<label>Availability <select name="availability"><option value="">All resources</option><option value="local" {{if eq $v.Availability "local"}}selected{{end}}>Local text</option><option value="external" {{if eq $v.Availability "external"}}selected{{end}}>External links</option></select></label>
+		<label>Published from <input type="date" name="from" value="{{$v.Filter.From}}"></label>
+		<label>Published through <input type="date" name="to" value="{{$v.Filter.To}}"></label>
+		<button type="submit">Filter catalogue</button>
+	</form>
+	{{if and (eq $v.Filter.Kind "fatwa") (eq $v.Path "/fatawa")}}<details class="book-controls"><summary>Browse by scholar, institution or topic</summary><ul class="book-list">
+		{{range $v.Options}}<li>
+			<a href="{{if eq .Kind "institution"}}/fatawa/institutions/{{else if eq .Kind "topic"}}/fatawa/topics/{{else}}/fatawa/scholars/{{end}}{{.ID}}">{{.Name}}</a>
+			{{if .Arabic}}<bdi lang="ar">{{.Arabic}}</bdi>{{end}} · {{.Kind}}
+		</li>{{end}}
+	</ul></details>{{end}}
+	{{if ne $v.Availability "external"}}<section aria-labelledby="admitted-writings">
+		<h2 id="admitted-writings">Locally readable</h2>
+		{{if $v.Cards}}<p>{{$v.Count}} admission records match these filters.</p>{{template "writing-cards" $v.Cards}}{{else}}<p>No admitted local records match these filters.</p>{{end}}
+		{{if $v.Next}}<a class="button next" href="{{$v.Next}}">Next page →</a>{{end}}
+	</section>{{end}}
+	{{template "external-resources" $v.External}}
+	{{if and (eq $v.Availability "external") (not $v.External)}}<p>No external resources match these filters.</p>{{end}}
+{{end}}
+
+{{define "writing"}}
+	{{$v := .Writings}}{{$d := $v.Reading}}
+	<article class="reader writing-reader {{if not $v.Print}}writing-screen{{end}}">
+		<div class="breadcrumb"><a href="{{if eq $d.Kind "fatwa"}}/fatawa{{else}}/articles{{end}}">{{if eq $d.Kind "fatwa"}}Fatawa{{else}}Articles and lessons{{end}}</a> / <a href="/sources/{{$d.SourceID}}">Source</a></div>
+		<header><span class="eyebrow">{{if $d.Synthetic}}SYNTHETIC DEVELOPMENT RECORD · {{end}}{{$d.Metadata.Type}}</span>
+			<h1 dir="auto">{{$d.Title}}</h1>
+			<p>{{$d.Author}} · {{$d.Edition}}{{if $d.Metadata.Number}} · <bdi>{{$d.Metadata.Number}}</bdi>{{end}}</p>
+			{{if $d.Metadata.Gregorian}}<time datetime="{{$d.Metadata.Gregorian}}">{{$d.Metadata.Gregorian}}</time>{{end}}
+			{{if $d.Metadata.Hijri}}<span dir="auto">{{$d.Metadata.Hijri}}</span>{{end}}
+			{{if $d.Metadata.DateLabel}}<p dir="auto">{{$d.Metadata.DateLabel}}</p>{{end}}
+		</header>
+		{{if and (eq $d.Kind "fatwa") (not $v.HasQuestion)}}<p>The original question is unavailable.</p>{{end}}
+		{{with $d.Metadata.Transcript}}<dl class="metadata">
+			{{if .Series}}<dt>Series</dt><dd dir="auto">{{.Series}}</dd>{{end}}
+			{{if .Session}}<dt>Session</dt><dd dir="auto">{{.Session}}</dd>{{end}}
+			<dt>Transcript status</dt><dd>{{.Status}} · {{.Revision}}</dd>
+			{{if safeURL .Media}}<dt>Original recording</dt><dd><a href="{{.Media}}" rel="noopener noreferrer">External recording</a>{{if .Timestamp}} · {{.Timestamp}}{{end}}</dd>{{end}}
+		</dl>{{end}}
+		{{range $d.Parts}}{{if and (ne .Role "title") (or (not $v.Print) .CanExport)}}
+			<section id="passage-{{.Ordinal}}">
+				{{if eq .Role "question"}}<h2>Original question</h2>{{else if eq .Role "answer"}}<h2>Original answer</h2>{{else if eq .Role "note"}}<h2>Source note</h2>{{else if eq .Role "reference"}}<h2>Original reference</h2>{{else if eq .Role "editorial"}}<h2>Editorial annotation</h2>{{end}}
+				<div class="original" lang="{{.Language}}" dir="{{direction .Language}}">{{.Original}}</div>
+				{{if and .CanExport (not $v.Print)}}<details class="book-controls"><summary>Copy this quotation</summary>
+					<label>Attributed quotation <textarea readonly id="quotation-{{.Ordinal}}" dir="auto">{{.Original}}
+
+{{$v.Citation}}</textarea></label>
+					<button class="copy-field" data-copy="quotation-{{.Ordinal}}" type="button" hidden>Copy quotation</button><span role="status"></span>
+				</details>{{end}}
+			</section>
+		{{end}}{{end}}
+		{{if $d.Links}}<section><h2>Reviewed references and relationships</h2><ul>{{range $d.Links}}
+			<li><a href="#passage-{{.Ordinal}}">Source component</a> · {{.Kind}} · {{if .URL}}<a href="{{.URL}}" rel="noopener noreferrer">{{if .Label}}{{.Label}} · {{.Language}}{{else}}{{.State}}{{end}}</a>{{else}}{{.State}}{{end}}</li>
+		{{end}}</ul></section>{{end}}
+		{{if $d.Topics}}<p>Subjects {{range $d.Topics}} · {{.Name}} ({{.Kind}}){{end}}</p>{{end}}
+		<section class="citation-panel"><h2>Source and citation</h2>
+			<dl class="metadata">{{range $d.Credits}}<dt>{{.Kind}}</dt><dd>{{.Name}}</dd>{{end}}
+				<dt>Edition</dt><dd>{{$d.Edition}} · {{$d.EditionLanguage}} · {{$d.UpstreamVersion}}</dd>
+				<dt>Source locator</dt><dd><bdi>{{$d.Locator}}</bdi></dd>
+				<dt>Version</dt><dd><a href="{{$d.Path}}"><bdi>{{$d.Version}}</bdi></a></dd>
+			</dl>
+			{{if safeURL $d.SourceURL}}<p><a href="{{$d.SourceURL}}" rel="noopener noreferrer">Original source ↗</a></p>{{end}}
+			{{if $d.Notice}}<p class="source-notice">{{$d.Notice}}</p>{{end}}
+			{{if $v.Print}}<p>{{$v.Citation}}</p>{{else}}
+				<label>Reference only <textarea readonly id="writing-reference">{{$v.Reference}}</textarea></label><button class="copy-field" data-copy="writing-reference" type="button" hidden>Copy reference</button><span role="status"></span>
+				<label>Scholarly citation <textarea readonly id="writing-citation">{{$v.Citation}}</textarea></label><button class="copy-field" data-copy="writing-citation" type="button" hidden>Copy citation</button><span role="status"></span>
+				{{if $v.FullCopy}}<details><summary>Copy the attributed text</summary><textarea readonly id="writing-copy" dir="auto">{{$v.FullCopy}}</textarea><button class="copy-field" data-copy="writing-copy" type="button" hidden>Copy text</button><span role="status"></span></details>{{end}}
+				{{if $v.PrintURL}}<p><a href="{{$v.PrintURL}}">Print view</a></p>{{end}}
+			{{end}}
+		</section>
+	</article>
+{{end}}

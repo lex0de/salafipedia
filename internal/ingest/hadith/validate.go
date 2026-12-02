@@ -118,7 +118,7 @@ func Validate(ctx context.Context, r io.Reader, spec *catalog.HadithSource, sour
 		if err := decode(scanner.Bytes(), &v); err != nil {
 			return report, err
 		}
-		if v.Location != nil {
+		if v.Location != nil || v.Writing != nil {
 			return report, fmt.Errorf("unexpected book locator")
 		}
 		book, ok := sections[v.Book]

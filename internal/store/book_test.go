@@ -134,7 +134,7 @@ func TestScholarApprovalIsIndependent(t *testing.T) {
 	ctx := context.Background()
 	s, _, _ := newLibrary(t, false)
 	profiles, err := s.Scholars(ctx)
-	if err != nil || len(profiles) != 44 {
+	if err != nil || len(profiles) != 46 {
 		t.Fatal(len(profiles), err)
 	}
 	found := 0

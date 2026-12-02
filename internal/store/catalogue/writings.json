@@ -1,0 +1,35 @@
+{
+	"scholars": [
+		{"id":"mustafa-al-adawi","name":"Mustafa al-Adawi","arabic":"مصطفى العدوي","period":"contemporary","language":"ar","status":"candidate","sources":["https://islamhouse.com/ar/author/385562/"]},
+		{"id":"abd-al-salam-al-suhaymi","name":"Abd al-Salam al-Suhaymi","arabic":"عبد السلام بن سالم السحيمي","period":"contemporary","language":"ar","status":"candidate","sources":["https://al-suhaimy.com/"],"website":"https://al-suhaimy.com/"}
+	],
+	"institutions": [
+		["permanent-committee","Permanent Committee for Scholarly Research and Ifta","اللجنة الدائمة للفتوى","committee","https://alifta.gov.sa/ar/fatwa-committee"],
+		["general-presidency-ifta","General Presidency for Scholarly Research and Ifta","الرئاسة العامة للبحوث العلمية والإفتاء","institution","https://alifta.gov.sa/ar/about"],
+		["ibn-baz-foundation","Ibn Baz Charitable Foundation","مؤسسة الشيخ عبدالعزيز بن باز الخيرية","foundation","https://binbazfoundation.sa/"],
+		["ibn-uthaymin-foundation","Ibn Uthaymin Charitable Foundation","مؤسسة الشيخ محمد بن صالح العثيمين الخيرية","foundation","https://foundation.binothaimeen.net/"],
+		["islamhouse","IslamHouse","دار الإسلام","operator","https://islamhouse.com/"]
+	],
+	"topics": [
+		["tawhid","Tawhid","التوحيد"],["aqidah","Aqidah","العقيدة"],["iman","Iman","الإيمان"],
+		["manhaj","Manhaj","المنهج"],["ibadah","Worship","العبادة"],["taharah","Purification","الطهارة"],
+		["salah","Prayer","الصلاة"],["zakah","Zakah","الزكاة"],["sawm","Fasting","الصيام"],
+		["hajj","Hajj","الحج"],["marriage","Marriage","النكاح"],["family","Family matters","شؤون الأسرة"],
+		["transactions","Commercial transactions","المعاملات المالية"],["etiquette","Islamic etiquette","الآداب الإسلامية"],
+		["seeking-knowledge","Seeking knowledge","طلب العلم"],["hadith-sciences","Hadith sciences","علوم الحديث"],
+		["contemporary-issues","Contemporary issues","النوازل"],["comparative-theology","Comparative theology","مقارنة العقائد"],
+		["religious-innovations","Religious innovations","البدع"]
+	],
+	"links": [
+		["binbaz-fatwa","binbaz","scholar-ibn-baz","fatwa","https://binbaz.org.sa/fatwas/kind/1","ar","Ibn Baz’s Arabic question-and-answer catalogue","",""],
+		["binbaz-collection","binbaz","scholar-ibn-baz","book","https://binbaz.org.sa/majmou-fatawa","ar","Volumes of collected fatawa and writings by Ibn Baz","",""],
+		["binbaz-lessons","islamhouse-library","scholar-ibn-baz","book","https://islamhouse.com/ar/books/1871/","ar","Arabic introductory lessons attributed to Ibn Baz","","ibadah"],
+		["uthaymin-library","binothaimeen","scholar-al-uthaymin","catalogue","https://binothaimeen.net/static/","ar","Foundation catalogue of Ibn Uthaymin’s publications","",""],
+		["ifta-committee","alifta","permanent-committee","fatwa","https://alifta.gov.sa/ar/fatwa-committee","ar","Government directory for the Permanent Committee’s fatwa work","",""],
+		["albani-portal","albani","scholar-al-albani","catalogue","https://www.al-albany.com/","ar","Arabic catalogue of al-Albani’s writings, fatawa and recorded lessons","",""],
+		["muqbil-portal","muqbel","scholar-al-wadii","fatwa","https://muqbel.net/","ar","Site with Muqbil al-Wadi’i’s fatawa, books and lessons","",""],
+		["badr-creed","badr","scholar-al-badr","book","https://al-badr.net/ebook/1","ar","Author’s site entry for a treatise on the divine names","","aqidah"],
+		["adawi-author","islamhouse-library","scholar-mustafa-al-adawi","catalogue","https://islamhouse.com/ar/author/385562/","ar","IslamHouse catalogue of works and translations attributed to Mustafa al-Adawi","",""],
+		["suhaymi-portal","suhaymi-official","scholar-abd-al-salam-al-suhaymi","article","https://al-suhaimy.com/","ar","Author’s catalogue of writings and lessons","",""]
+	]
+}

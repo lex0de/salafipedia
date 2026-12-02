@@ -8,7 +8,9 @@ M3a adds the hadith catalogue, edition/book/chapter navigation, versioned reader
 
 M3b adds the Hisn al-Muslim catalogue, daily adhkar pages, independently attributed editions and versioned supplication readers. Production Hisn coverage is zero. The [dua operator guide](docs/DUAS.md) covers the explicit synthetic demo, import format, search, references and print permissions. The [content admission queue](docs/CONTENT-READINESS.md) identifies the next action for each priority corpus.
 
-M4a adds the scholarly directory and classical books. The first OpenITI Wasitiyyah edition is retained privately for exact-artifact review. See [BOOKS.md](docs/BOOKS.md), [SCHOLARS.md](docs/SCHOLARS.md) and the [content admission queue](docs/CONTENT-READINESS.md).
+The classical library includes a published Arabic OpenITI edition of Wasitiyyah in the owner’s private review library. Its existing admission and digital citations survive migration 006. See [BOOKS.md](docs/BOOKS.md), [SCHOLARS.md](docs/SCHOLARS.md) and the [content admission queue](docs/CONTENT-READINESS.md).
+
+M4b adds attributed contemporary articles, textual lessons and collective or individual fatawa, with separate questions, answers and language editions. The public scholarly catalogue contains external links and reports local availability separately. One English publisher PDF is privately retained for edition comparison. No contemporary full text is published. See [FATAWA.md](docs/FATAWA.md), [ARTICLES.md](docs/ARTICLES.md) and [PRODUCTION-LIBRARY.md](docs/PRODUCTION-LIBRARY.md).
 
 ## Contents
 
@@ -22,6 +24,8 @@ M4a adds the scholarly directory and classical books. The first OpenITI Wasitiyy
 - [Hadith imports and review](#hadith-imports-and-review)
 - [Duas and daily adhkar](docs/DUAS.md)
 - [Classical books and scholars](docs/BOOKS.md)
+- [Contemporary fatawa and articles](docs/FATAWA.md)
+- [Canonical production library](docs/PRODUCTION-LIBRARY.md)
 - [Reading and search](#reading-and-search)
 - [Testing](#testing)
 - [Backup and updates](#backup-and-updates)
@@ -47,7 +51,7 @@ CGO_ENABLED=0 go build -trimpath -o bin/salafipedia ./cmd/salafipedia
 ./bin/salafipedia --help
 ```
 
-Keep Go 1.27.4 first on PATH. The existing module uses `go 1.27.0` and `toolchain go1.27.4`; M2/M3a add no dependencies. HTML, CSS, optional citation JavaScript, attributed surah metadata and the default source registry are embedded. The executable can run outside this checkout.
+Keep Go 1.27.4 first on PATH. The existing module uses `go 1.27.0` and `toolchain go1.27.4`; M4b retains the existing dependencies. HTML, CSS, optional citation JavaScript, attributed surah metadata and the default source registry are embedded. The executable can run outside this checkout.
 
 ## Configuration
 
@@ -134,6 +138,8 @@ The six records comprise four readable Arabic/English/transliteration/mixed-lang
 
 Add the hadith development demonstration explicitly with `./bin/salafipedia dev hadith-fixtures --data-dir ./data/development --confirm-synthetic --timeout 30s`. It uses the shared staging/review/publication infrastructure with synthetic-only review labels. It refuses a nonempty production library and cannot authorize real content. Equal report numbers deliberately do not establish bilingual correspondence. The first report alone has an explicit synthetic translation mapping, two invented assessments and a denied note. Browse `/hadith` after starting the server.
 
+To add invented Q&A, articles and transcript records, run `./bin/salafipedia dev writing-fixtures --data-dir ./data/development --confirm-synthetic`. Open /fatawa and /articles after starting the server. See [the complete demo](docs/FATAWA.md#development-demonstration).
+
 ## Quran acquisition and review
 
 Use a production data directory separate from development fixtures. Stop the service before these commands. Acquisition and dry runs do not imply editorial approval:
@@ -160,13 +166,15 @@ Use `import --source ID --file /private/edition.jsonl --manifest /private/manife
 
 ## Reading and search
 
-Available routes include `/books`, `/scholars`, `/duas`, `/adhkar/{routine}`, collection and chapter readers in [DUAS.md](docs/DUAS.md), `/quran`, `/quran/{surah}`, `/quran/{surah}/{ayah}`, `/hadith`, edition/book/chapter/report routes documented in [HADITH.md](docs/HADITH.md), `/`, `/library`, `/search`, `/sources`, `/sources/{id}`, `/documents/{id}`, `/documents/{id}/versions/{version}`, `/citations/{id}`, `/healthz` and `/readyz`. Quran, hadith and dua routes expose accurate unavailable states before admission. Other corpus sections remain unavailable. Readers have server-rendered modes, version-aware citations, original notes and permission-checked copy/print tools.
+Available routes include `/books`, `/scholars`, `/fatawa`, `/articles`, `/duas`, `/adhkar/{routine}`, collection and chapter readers in [DUAS.md](docs/DUAS.md), `/quran`, `/quran/{surah}`, `/quran/{surah}/{ayah}`, `/hadith`, edition/book/chapter/report routes documented in [HADITH.md](docs/HADITH.md), `/`, `/library`, `/search`, `/sources`, `/sources/{id}`, `/documents/{id}`, `/documents/{id}/versions/{version}`, `/citations/{id}`, `/healthz` and `/readyz`. Quran, hadith and dua routes expose accurate unavailable states before admission. Contemporary catalogues separate external sites from locally admitted editions. Readers have server-rendered modes, version-aware citations, original notes and permission-checked copy/print tools.
 
 Normalized word search combines literal terms with AND. It folds specified Arabic marks/tatweel, Latin diacritics/apostrophes and Arabic/Persian digits in a separate projection. It preserves hamzah, maddah, waslah, ayn, ta marbutah and alif maqsura distinctions. Exact phrase mode checks the original substring, including case, punctuation, spacing and marks, after FTS candidate selection. Operators supplied by a reader remain literal text. There is no stemming, fuzzy matching or generated answer.
 
 References such as `2:255`, `٢:٢٥٥`, `۲:۲۵۵`, `Qur'an 2:255`, `Al Baqarah 255`, `البقرة 255`, `112` and `112:1-4` resolve before lexical search. `/search` supports `corpus=quran` and an edition ID. Results use deterministic document-ID order and bounded generation/query/filter cursors, not scholarly ranking. Excerpts are original prefixes; note matches are labelled. Quran citations pin an exact release and never silently replace a cited revision. Current rights and QuranEnc conditions also apply to old releases. Text copy and print controls require export permission; complete original fields and notices accompany copied text. Reading, manual citation copying and navigation work without JavaScript.
 
 Hadith references include `Bukhari 1a`, `البخاري ١`, `Muslim 1907a`, `Bukhari [EDITION_ID;provider] 12/45` and `Bukhari Book 1 Hadith 1`. Multiple edition/numbering matches produce choices. Hadith filters include `corpus=hadith`, collection, edition, book, chapter, language, source narrator field, grading scholar and exact attributed grade. A grade filter requires its named authority; no automatic authenticity verdict is generated. Original matched passages, source context and permitted assessments remain separate.
+
+Contemporary search supports explicit fatwa numbers, author and institution filters, source, editorial subject, resource type and original question or answer fields. Linked-source matches contain only independently written metadata. See [the writing import, review and publication procedure](docs/FATAWA-VALIDATION.md).
 
 ## Testing
 
@@ -193,7 +201,7 @@ Put the selected Go `bin` directory first on PATH for govulncheck, as explained 
 
 Readers hold shared advisory maintenance locks for the service lifetime. `migrate`, `verify` and fixture publication acquire an exclusive lock with a timeout. Stop the service before maintenance. Do not run another SQLite writer outside this locking protocol.
 
-Migrations 001, 002 and 003 are embedded, ordered, transactional and SHA-256 tracked. M3a does not edit 001 or 002. Modified/newer/gapped/unrecognized histories are rejected. Repeating `migrate` with the same schema and registry is a no-op. Before changing an existing schema or registry, the CLI checkpoints WAL, closes SQLite and writes a hash-verified private database backup plus referenced permitted artifacts and metadata. Snapshots include permission/review records and exact registry bytes. Unrelated registry changes retain unchanged source admissions; a changed/removed source still fails closed and requires renewed review. Full operator backup/restore/purge commands remain deferred.
+Migrations 001 through 006 are embedded, ordered, transactional and SHA-256 tracked. The first five migration files remain unchanged. Modified/newer/gapped/unrecognized histories are rejected. Repeating `migrate` with the same schema and registry is a no-op. Before changing an existing schema or registry, the CLI checkpoints WAL, closes SQLite and writes a hash-verified private database backup plus referenced permitted artifacts and metadata. Snapshots include permission/review records and exact registry bytes. Unrelated registry changes retain unchanged source admissions; a changed/removed source still fails closed and requires renewed review. Full operator backup/restore/purge commands remain deferred.
 
 For a manual backup, stop the server, wait for it to exit, run `verify` successfully, then copy the closed `library.sqlite`, any remaining SQLite sidecars, `artifacts/` and the external manifest to a private destination. A lone main-file copy while WAL is live is unsafe. Never delete sidecars to force a checkpoint. Restore into a new 0700 directory, retain matching sidecars if present, supply the matching manifest and run `verify` before serving. Apply current source restrictions before reading. [INGESTION.md](docs/INGESTION.md) explains automatic snapshot restoration and artifact hashes.
 
@@ -209,4 +217,4 @@ See [SOURCES.md](docs/SOURCES.md), [CONTENT_POLICY.md](docs/CONTENT_POLICY.md), 
 
 Linux/amd64 is executed natively. CGO-free Linux/amd64, Linux/arm64, FreeBSD/amd64 and FreeBSD/arm64 executables cross-build. Other architectures have not been executed natively. **Native FreeBSD acceptance remains open.** See [the application smoke-test instructions](docs/SCHEMA.md#native-freebsd-acceptance) and the retained [database qualification procedure](docs/QUALIFICATION.md#native-freebsd-instructions). No SSH, privileged installation or remote runtime test has been performed.
 
-Desktop/mobile browser inspection could not run because no connected browser was available. HTTP behavior and escaped rendered HTML were tested. System Arabic fonts are used; the installed Amiri Quran covers the acquired edition's code points, but browser shaping and vocalization still need visual review. Admitted real-corpus search performance remains unmeasured while publication approval is pending. Physical purge, power-loss certification and public deployment are deferred.
+M4b was checked in headless Firefox at desktop and mobile widths. Native HTTP behavior, permission-gated printing and escaped rendered HTML were tested separately. System Arabic fonts are used; the installed Amiri Quran covers the acquired edition's code points, but browser shaping and vocalization still need visual review. Contemporary performance figures use synthetic records. Readable Wasitiyyah and the retained Quran staging were checked on migrated private copies. Physical purge, power-loss certification and public deployment are deferred.

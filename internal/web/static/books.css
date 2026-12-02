@@ -16,3 +16,10 @@
 	.book-print-citation { display: block; }
 	.book-passage h2 { break-after: avoid; }
 }
+
+.writing-reader .original { white-space: pre-wrap; overflow-wrap: anywhere; }
+.writing-reader section { margin-block: 1.5rem; }
+.external-resources { margin-block: 2rem; }
+@media print {
+	.writing-screen, .writing-reader .breadcrumb, .writing-reader .book-controls { display: none !important; }
+}

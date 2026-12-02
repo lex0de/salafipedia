@@ -24,6 +24,7 @@ import (
 type HadithReport struct {
 	ingest.Report
 	Book    *bookparser.Report `json:",omitempty"`
+	Writing *bookparser.Report `json:",omitempty"`
 	Dua     *parser.Report     `json:",omitempty"`
 	Hadith  *parser.Report     `json:",omitempty"`
 	Changes HadithChanges
@@ -95,7 +96,7 @@ func (s *Store) stageHadith(ctx context.Context, registry string, source catalog
 	report.FrontMatterSHA256 = ingest.Hash([]byte(front))
 	report.Valid = validationErr == nil
 	report.Warnings = []string{"Structural inventory checks do not certify religious accuracy or hadith authenticity. Explicit exact-report review and publication authorization are required.", "Diff key lists are bounded to the first 100 keys; counts cover the entire artifact."}
-	if source.Book != nil {
+	if source.Book != nil || source.Writing != nil {
 		report.Warnings = []string{"Structural checks apply to this digital artifact. Review exact wording, omissions, citations and rights against identified source evidence before publication."}
 	}
 	if source.Dua != nil {
@@ -108,7 +109,7 @@ func (s *Store) stageHadith(ctx context.Context, registry string, source catalog
 	if validationErr != nil {
 		state = "validation-failed"
 		report.Error = validationErr.Error()
-	} else if source.Book != nil {
+	} else if source.Book != nil || source.Writing != nil {
 		if err := compareBook(ctx, tx, id, source, &report); err != nil {
 			return run, err
 		}
@@ -259,6 +260,10 @@ func (s *Store) validateHadithRun(ctx context.Context, run ImportRun, current ca
 		if expected.Book == nil || checked.Book == nil || mustJSON(expected.Book) != mustJSON(checked.Book) {
 			return ingest.ErrIntegrity
 		}
+	} else if current.Writing != nil {
+		if expected.Writing == nil || checked.Writing == nil || mustJSON(expected.Writing) != mustJSON(checked.Writing) {
+			return ingest.ErrIntegrity
+		}
 	} else if counts == nil || actual != *counts {
 		return ingest.ErrIntegrity
 	}
@@ -304,9 +309,13 @@ func scanHadith(row scanner) (hadith.Record, string, error) {
 }
 
 func validateStructured(ctx context.Context, f io.Reader, source catalog.Source, report *HadithReport, header func(hadith.Header) error, record func(hadith.Record) error) (parser.Report, error) {
-	if source.Book != nil {
+	if source.Book != nil || source.Writing != nil {
 		b, err := bookparser.Validate(ctx, f, source, header, record)
-		report.Book = &b
+		if source.Writing != nil {
+			report.Writing = &b
+		} else {
+			report.Book = &b
+		}
 		return parser.Report{Records: b.Records, DatasetSHA256: b.DatasetSHA256}, err
 	}
 	result, err := parser.Validate(ctx, f, source.LocalEdition(), source.ID, header, record)

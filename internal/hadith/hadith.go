@@ -13,6 +13,7 @@ import (
 	"github.com/lex0de/salafipedia/internal/dua"
 	"github.com/lex0de/salafipedia/internal/rights"
 	"github.com/lex0de/salafipedia/internal/search"
+	"github.com/lex0de/salafipedia/internal/writing"
 )
 
 // Collection describes a work, not a universal numbering scheme.
@@ -77,16 +78,17 @@ type Relation struct {
 
 // Record binds explicit numbers and source order to unchanged original passages.
 type Record struct {
-	Location    *books.Location `json:"book_location,omitempty"`
-	Attribution string          `json:"attribution_kind,omitempty"`
-	ID          string          `json:"id"`
-	Position    int             `json:"position"`
-	Book        string          `json:"book"`
-	Chapter     string          `json:"chapter"`
-	Numbers     []Number        `json:"numbers"`
-	Passages    []Component     `json:"passages"`
-	Relations   []Relation      `json:"relations,omitempty"`
-	URL         string          `json:"url"`
+	Writing     *writing.Metadata `json:"writing,omitempty"`
+	Location    *books.Location   `json:"book_location,omitempty"`
+	Attribution string            `json:"attribution_kind,omitempty"`
+	ID          string            `json:"id"`
+	Position    int               `json:"position"`
+	Book        string            `json:"book"`
+	Chapter     string            `json:"chapter"`
+	Numbers     []Number          `json:"numbers"`
+	Passages    []Component       `json:"passages"`
+	Relations   []Relation        `json:"relations,omitempty"`
+	URL         string            `json:"url"`
 }
 
 // Header identifies the export edition independently of record positions.

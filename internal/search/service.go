@@ -33,7 +33,7 @@ func (s *Service) Find(ctx context.Context, input, mode, cursor string) (catalog
 	return s.FindFiltered(ctx, input, mode, cursor, "", "")
 }
 
-// FindFiltered accepts only an explicit edition identity and the Quran corpus.
+// FindFiltered accepts only an explicit edition identity and corpus identity.
 func (s *Service) FindFiltered(ctx context.Context, input, mode, cursor, edition, corpus string) (catalog.Page, error) {
 	return s.FindWithFilters(ctx, input, mode, cursor, edition, corpus, Filters{})
 }
@@ -44,7 +44,7 @@ func (s *Service) FindWithFilters(ctx context.Context, input, mode, cursor, edit
 	if err != nil {
 		return catalog.Page{}, err
 	}
-	if (edition != "" && !catalog.ValidID(edition)) || (corpus != "" && corpus != "quran" && corpus != "hadith" && corpus != "dua" && corpus != "book") {
+	if (edition != "" && !catalog.ValidID(edition)) || (corpus != "" && corpus != "quran" && corpus != "hadith" && corpus != "dua" && corpus != "book" && corpus != "fatwa" && corpus != "article") {
 		return catalog.Page{}, fmt.Errorf("invalid edition or corpus filter")
 	}
 	q.Edition, q.Corpus = edition, corpus

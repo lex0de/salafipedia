@@ -7,6 +7,7 @@
 	<p><bdi lang="ar" dir="rtl">{{.Scholar.Arabic}}</bdi> · {{.Scholar.Status}} identity</p>
 	{{if .Scholar.Aliases}}<p>Alternative names · {{join .Scholar.Aliases ", "}}</p>{{end}}
 	{{if .Scholar.Facts}}<dl>{{range .Scholar.Facts}}<dt>{{.Label}}</dt><dd>{{.Value}}{{if safeURL .Source}} · <a href="{{.Source}}" rel="noopener noreferrer">Evidence</a>{{end}}</dd>{{end}}</dl>{{end}}
+	<p><a href="/scholars/{{.Scholar.ID}}/fatawa">Fatawa</a> · <a href="/scholars/{{.Scholar.ID}}/articles">Articles and lessons</a></p>
 	{{if .Relationships}}<h2>Teachers and students</h2><ul>{{range .Relationships}}<li>{{.Kind}} · <a href="/scholars/{{.ID}}">{{.Name}}</a> · {{if safeURL .Evidence}}<a href="{{.Evidence}}" rel="noopener noreferrer">Evidence</a>{{else}}{{.Evidence}}{{end}}</li>{{end}}</ul>{{end}}
 	<h2>Selected works</h2>{{template "book-list" .Books}}
 	{{if .Scholar.Sources}}<h2>Identity sources</h2>{{if safeURL .Scholar.Website}}<p><a href="{{.Scholar.Website}}" rel="noopener noreferrer">Associated website</a></p>{{end}}<ul>{{range .Scholar.Sources}}{{if safeURL .}}<li><a href="{{.}}" rel="noopener noreferrer">{{.}}</a></li>{{end}}{{end}}</ul>{{end}}

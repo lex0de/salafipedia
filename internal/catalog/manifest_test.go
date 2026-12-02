@@ -17,7 +17,7 @@ func TestRegistry(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(r.Sources) != 45 {
+	if len(r.Sources) != 47 {
 		t.Fatal(len(r.Sources))
 	}
 	for _, s := range r.Sources {

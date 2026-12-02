@@ -12,32 +12,33 @@ import (
 // LocalSource pins a single independently qualified edition and its inventory.
 // JSONL is an explicit local export contract, not a claim to a provider API.
 type LocalSource struct {
-	AuthorID          string     `json:"author_id,omitempty"`
-	Subject           string     `json:"subject,omitempty"`
-	WorkLinks         []BookLink `json:"work_links,omitempty"`
-	CorpusURI         string     `json:"corpus_uri,omitempty"`
-	Volumes           int        `json:"expected_volumes,omitempty"`
-	Editor            string     `json:"editor,omitempty"`
-	Publication       string     `json:"publication_date,omitempty"`
-	CollectionID      string     `json:"collection_id"`
-	EditionID         string     `json:"edition_id"`
-	Language          string     `json:"language"`
-	Version           string     `json:"version"`
-	Format            string     `json:"format"`
-	SHA256            string     `json:"sha256"`
-	Bytes             int64      `json:"bytes"`
-	MaxBytes          int64      `json:"max_bytes"`
-	ExpectedRecords   int        `json:"expected_records"`
-	InventorySHA256   string     `json:"inventory_sha256"`
-	Transliterator    string     `json:"transliteration_credit,omitempty"`
-	ChapterInventory  string     `json:"chapter_inventory_sha256,omitempty"`
-	ExpectedChapters  int        `json:"expected_chapters,omitempty"`
-	InventoryEvidence string     `json:"inventory_evidence"`
-	Conventions       string     `json:"conventions"`
-	Notice            string     `json:"notice"`
-	Qualified         bool       `json:"acquisition_qualified"`
-	Synthetic         bool       `json:"synthetic,omitempty"`
-	Coverage          string     `json:"coverage"`
+	WritingContributors []WritingContributor `json:"writing_contributors,omitempty"`
+	AuthorID            string               `json:"author_id,omitempty"`
+	Subject             string               `json:"subject,omitempty"`
+	WorkLinks           []BookLink           `json:"work_links,omitempty"`
+	CorpusURI           string               `json:"corpus_uri,omitempty"`
+	Volumes             int                  `json:"expected_volumes,omitempty"`
+	Editor              string               `json:"editor,omitempty"`
+	Publication         string               `json:"publication_date,omitempty"`
+	CollectionID        string               `json:"collection_id"`
+	EditionID           string               `json:"edition_id"`
+	Language            string               `json:"language"`
+	Version             string               `json:"version"`
+	Format              string               `json:"format"`
+	SHA256              string               `json:"sha256"`
+	Bytes               int64                `json:"bytes"`
+	MaxBytes            int64                `json:"max_bytes"`
+	ExpectedRecords     int                  `json:"expected_records"`
+	InventorySHA256     string               `json:"inventory_sha256"`
+	Transliterator      string               `json:"transliteration_credit,omitempty"`
+	ChapterInventory    string               `json:"chapter_inventory_sha256,omitempty"`
+	ExpectedChapters    int                  `json:"expected_chapters,omitempty"`
+	InventoryEvidence   string               `json:"inventory_evidence"`
+	Conventions         string               `json:"conventions"`
+	Notice              string               `json:"notice"`
+	Qualified           bool                 `json:"acquisition_qualified"`
+	Synthetic           bool                 `json:"synthetic,omitempty"`
+	Coverage            string               `json:"coverage"`
 }
 
 // HadithSource retains the original API for hadith qualification callers.
@@ -50,6 +51,9 @@ func validHash(s string) bool {
 
 // LocalEdition returns the independently pinned local JSONL edition.
 func (s Source) LocalEdition() *LocalSource {
+	if s.Writing != nil {
+		return s.Writing
+	}
 	if s.Book != nil {
 		return s.Book
 	}
@@ -61,6 +65,9 @@ func (s Source) LocalEdition() *LocalSource {
 
 // LocalParser identifies the typed schema used by the shared JSONL workflow.
 func (s Source) LocalParser() string {
+	if s.Writing != nil {
+		return "writing-jsonl-v1"
+	}
 	if s.Book != nil {
 		if s.Book.Format == "openiti-markdown" {
 			return "openiti-v1"
@@ -78,6 +85,9 @@ func (s Source) canStageLocal() bool {
 }
 func (s Source) validateLocal() error {
 	h := s.LocalEdition()
+	if err := s.validateWriting(); err != nil {
+		return err
+	}
 	if s.Book != nil {
 		if err := s.validateBook(); err != nil {
 			return err
@@ -98,7 +108,7 @@ func (s Source) validateLocal() error {
 		return fmt.Errorf("edition language missing from source metadata")
 	}
 	for _, e := range s.Editions {
-		if e.ID == h.EditionID && e.Language == h.Language && (h.Language != "en" || len(e.Translators) > 0) {
+		if e.ID == h.EditionID && e.Language == h.Language && (h.Language != "en" || len(e.Translators) > 0 || s.Writing != nil) {
 			return nil
 		}
 	}

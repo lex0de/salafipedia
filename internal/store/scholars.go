@@ -97,7 +97,7 @@ func seedScholars(ctx context.Context, tx *sql.Tx) error {
 
 // Scholars returns approved and visibly marked candidate identities.
 func (s *Store) Scholars(ctx context.Context) ([]Scholar, error) {
-	rows, err := s.db.QueryContext(ctx, `SELECT sc.metadata,sc.status,EXISTS(SELECT 1 FROM work_contributors wc JOIN readable_versions v ON v.work_id=wc.work_id WHERE wc.agent_id=sc.agent_id AND wc.role='author' AND v.kind='book') FROM scholars sc JOIN agents a ON a.id=sc.agent_id ORDER BY a.name`)
+	rows, err := s.db.QueryContext(ctx, `SELECT sc.metadata,sc.status,EXISTS(SELECT 1 FROM work_contributors wc JOIN readable_versions v ON v.work_id=wc.work_id WHERE wc.agent_id=sc.agent_id AND wc.role='author' AND v.kind='book') OR EXISTS(SELECT 1 FROM writing_credits wc JOIN readable_versions v ON v.id=wc.version_id WHERE wc.agent_id=sc.agent_id AND wc.role IN('author','speaker')) FROM scholars sc JOIN agents a ON a.id=sc.agent_id ORDER BY a.name`)
 	if err != nil {
 		return nil, err
 	}

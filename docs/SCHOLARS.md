@@ -1,6 +1,6 @@
 # Scholar registry
 
-The directory at `/scholars` presents Arabic and English identity labels for the 44 requested candidates. All start as candidates. None has received owner approval. A candidate ID identifies the person under review and does not express approval of the person's positions, verify an attributed text or grant rights to a work.
+The directory at `/scholars` presents Arabic and English identity labels for 46 candidate profiles, including the 44 M4a identities and added profiles for Mustafa al-Adawi and Abd al-Salam al-Suhaymi. All start as candidates. No approved scholar identity was found in the local publication archive reviewed for M4b. A candidate ID identifies the person under review and does not express approval of the person's positions, verify an attributed text or grant rights to a work.
 
 The editable seed is [scholars.json](../internal/store/catalogue/scholars.json). Historical evidence includes pinned OpenITI author records, which vary in detail and sometimes retain placeholders. Publisher title pages, institutional catalogues and official scholarly sites supply further identity leads. Candidate labels and links are factual metadata. Where evidence only identifies a name or bibliographic record, dates and other biography fields remain empty.
 
@@ -15,4 +15,6 @@ After reviewing the exact identity, the owner or authorized reviewer can record 
 	--reviewer "$REVIEWER" --attest-reviewed --data-dir "$LIBRARY"
 ```
 
-Identity approval changes the local status only. A specific book edition still needs an exact artifact review and explicit publication authority. A new installation takes the current embedded seed when applying migration 005. Future catalogue changes need a versioned update to preserve locally recorded approval and avoid silently replacing an already-reviewed identity.
+Identity approval changes the local status only. A specific book edition still needs an exact artifact review and explicit publication authority. Migration 005 seeds the original identities. Migration 006 adds contemporary metadata without updating an existing scholar’s approval or replacing reviewed profile evidence. Future catalogue changes need a versioned update to preserve locally recorded approval and avoid silently replacing an already-reviewed identity.
+
+The local contemporary seed is [writings.json](../internal/store/catalogue/writings.json). For a qualified edition, the registry can also identify additional source-scoped publication credits with exact evidence. An edition-specific contributor does not become an approved scholar identity simply by appearing in credits. The [local validation contract](FATAWA-VALIDATION.md) explains the evidence boundary.

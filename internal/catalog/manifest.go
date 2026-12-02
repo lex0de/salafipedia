@@ -45,6 +45,7 @@ type Edition struct {
 // Source keeps private qualification evidence separate from its Public view.
 type Source struct {
 	BookWork    string        `json:"book_work_id,omitempty"`
+	Writing     *LocalSource  `json:"writing_ingestion,omitempty"`
 	Book        *LocalSource  `json:"book_ingestion,omitempty"`
 	Dua         *LocalSource  `json:"dua_ingestion,omitempty"`
 	Quran       *QuranSource  `json:"quran_ingestion,omitempty"`
@@ -69,11 +70,13 @@ type Source struct {
 	} `json:"upstream"`
 	Editions    []Edition `json:"editions"`
 	Acquisition struct {
-		Method  string  `json:"method"`
-		Network bool    `json:"network_enabled"`
-		URL     *string `json:"artifact_url"`
-		Hash    *string `json:"artifact_sha256"`
-		Parser  *string `json:"parser_version"`
+		Method     string  `json:"method"`
+		Network    bool    `json:"network_enabled"`
+		URL        *string `json:"artifact_url"`
+		Hash       *string `json:"artifact_sha256"`
+		Parser     *string `json:"parser_version"`
+		Bytes      int64   `json:"artifact_bytes,omitempty"`
+		AcquiredAt string  `json:"acquired_at,omitempty"`
 	} `json:"acquisition"`
 	Rights struct {
 		License     *string            `json:"license"`
@@ -124,7 +127,13 @@ type QuranSource struct {
 // CanStage separates verified acquisition/storage from editorial publication.
 func (s Source) CanStage() bool {
 	if s.LocalEdition() != nil {
-		return s.Quran == nil && !(s.Dua != nil && s.Hadith != nil || s.Book != nil && (s.Hadith != nil || s.Dua != nil)) && s.canStageLocal()
+		count := 0
+		for _, spec := range []*LocalSource{s.Book, s.Dua, s.Hadith, s.Writing} {
+			if spec != nil {
+				count++
+			}
+		}
+		return s.Quran == nil && count == 1 && s.canStageLocal()
 	}
 	q := s.Quran
 	return q != nil && q.Qualified && s.Status != "rejected" && s.Status != "link-only" && s.Rights.Permissions.Allows("fetch", "store") && ValidID(q.EditionID) && len(q.EditionID) <= 108 && q.Version != "" && len(q.SHA256) == 64 && q.Bytes > 0 && q.MaxBytes >= q.Bytes && q.MaxBytes <= 16<<20 && q.Conventions != "" && q.Notice != ""
@@ -255,6 +264,12 @@ func Parse(b []byte) (*Registry, error) {
 		// Enabling a future corpus needs its own reviewed importer/admission milestone.
 		if s.Enabled || (s.Acquisition.Network && (!s.CanStage() || !r.Policy.Network)) {
 			return nil, fmt.Errorf("manifest cannot directly admit production content: %s", s.ID)
+		}
+		if s.Acquisition.Bytes != 0 || s.Acquisition.AcquiredAt != "" {
+			_, dateErr := time.Parse(time.RFC3339, s.Acquisition.AcquiredAt)
+			if s.Acquisition.Bytes <= 0 || s.Acquisition.Hash == nil || !validHash(*s.Acquisition.Hash) || dateErr != nil || !s.Rights.Permissions.Allows("fetch", "store") {
+				return nil, fmt.Errorf("invalid acquired artifact provenance: %s", s.ID)
+			}
 		}
 		if s.Quran != nil {
 			if s.Quran.Synthetic || !s.CanStage() || !SafeURL(s.Quran.URL) {

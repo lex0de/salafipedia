@@ -23,7 +23,7 @@ import (
 )
 
 // Version identifies this milestone; release automation may set it with -ldflags.
-var Version = "0.4.0-dev.m4a"
+var Version = "0.4.0-dev.m4b"
 
 const help = `Salafipedia - a local Islamic reference library
 
@@ -50,6 +50,8 @@ Usage: salafipedia [options] COMMAND [options]
                                  Explicit provider version check; never automatic
   dev fixtures --confirm-synthetic
                                  Publish invented data into an empty library
+  dev writing-fixtures --confirm-synthetic
+                                 Add invented catalogue maintenance records
   dev book-fixtures --confirm-synthetic
                                  Add invented multivolume reading cards
   dev dua-fixtures --confirm-synthetic
@@ -136,7 +138,7 @@ func parse(args []string) (options, error) {
 		return o, nil
 	}
 	switch o.command {
-	case "scholars approve", "dua resolve", "serve", "migrate", "sources list", "sources verify", "verify", "dev fixtures", "dev hadith-fixtures", "dev dua-fixtures", "dev book-fixtures", "import", "import list", "import show", "import report", "import revalidate", "import approve", "import promote", "index rebuild", "sources check":
+	case "scholars approve", "dua resolve", "serve", "migrate", "sources list", "sources verify", "verify", "dev fixtures", "dev hadith-fixtures", "dev dua-fixtures", "dev book-fixtures", "dev writing-fixtures", "import", "import list", "import show", "import report", "import revalidate", "import approve", "import promote", "index rebuild", "sources check":
 	default:
 		return o, fmt.Errorf("choose an implemented command; see --help")
 	}
@@ -149,10 +151,10 @@ func parse(args []string) (options, error) {
 	if err := validateImportOptions(o); err != nil {
 		return o, err
 	}
-	if o.confirm && o.command != "dev fixtures" && o.command != "dev hadith-fixtures" && o.command != "dev dua-fixtures" && o.command != "dev book-fixtures" {
+	if o.confirm && o.command != "dev fixtures" && o.command != "dev hadith-fixtures" && o.command != "dev dua-fixtures" && o.command != "dev book-fixtures" && o.command != "dev writing-fixtures" {
 		return o, fmt.Errorf("--confirm-synthetic requires dev fixtures")
 	}
-	if (o.command == "dev fixtures" || o.command == "dev hadith-fixtures" || o.command == "dev dua-fixtures" || o.command == "dev book-fixtures") && (o.flags["data-dir"] == "" || !o.confirm) {
+	if (o.command == "dev fixtures" || o.command == "dev hadith-fixtures" || o.command == "dev dua-fixtures" || o.command == "dev book-fixtures" || o.command == "dev writing-fixtures") && (o.flags["data-dir"] == "" || !o.confirm) {
 		return o, fmt.Errorf("fixtures require explicit --data-dir and --confirm-synthetic")
 	}
 	return o, nil
@@ -246,6 +248,11 @@ func Run(ctx context.Context, args []string, out, errOut io.Writer, lookup func(
 			err = s.CheckRegistry(workCtx, registry)
 			if err == nil {
 				err = s.SeedDevelopment(workCtx)
+			}
+		case "dev writing-fixtures":
+			err = s.CheckRegistry(workCtx, registry)
+			if err == nil {
+				err = s.SeedWritingDevelopment(workCtx)
 			}
 		case "dev book-fixtures":
 			err = s.CheckRegistry(workCtx, registry)

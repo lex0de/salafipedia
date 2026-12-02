@@ -22,9 +22,10 @@ type Location struct {
 
 // Reference retains its source wording as a permission-checked passage ordinal.
 type Reference struct {
-	Ordinal  int    `json:"ordinal"`
-	Kind     string `json:"kind"`
-	State    string `json:"state"`
-	Target   string `json:"target,omitempty"`
-	Evidence string `json:"evidence,omitempty"`
+	Ordinal       int    `json:"ordinal"`
+	TargetOrdinal *int   `json:"target_ordinal,omitempty"`
+	Kind          string `json:"kind"`
+	State         string `json:"state"`
+	Target        string `json:"target,omitempty"`
+	Evidence      string `json:"evidence,omitempty"`
 }

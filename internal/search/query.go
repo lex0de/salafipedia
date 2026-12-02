@@ -60,11 +60,20 @@ type Query struct {
 type Filters struct {
 	Collection, Book, Chapter, Language, Narrator, Scholar, Grade, Context string
 	Author, Work, Subject, Volume, Section                                 string
+	Source, Institution, Resource, Field                                   string
 }
 
 // Validate rejects unsupported identities and authority-free grading filters.
 func (f Filters) Validate() error {
-	for _, s := range []string{f.Collection, f.Book, f.Chapter, f.Context, f.Author, f.Work, f.Subject, f.Volume, f.Section} {
+	switch f.Resource {
+	case "", "article", "transcript", "lesson-notes", "letter", "treatise", "research", "fatwa":
+	default:
+		return fmt.Errorf("invalid resource type")
+	}
+	if f.Field != "" && f.Field != "question" && f.Field != "answer" {
+		return fmt.Errorf("invalid writing field")
+	}
+	for _, s := range []string{f.Collection, f.Book, f.Chapter, f.Context, f.Author, f.Work, f.Subject, f.Volume, f.Section, f.Source, f.Institution} {
 		if s != "" && (len(s) > 160 || strings.ContainsAny(s, "/\\\x00\r\n")) {
 			return fmt.Errorf("invalid hadith filter")
 		}

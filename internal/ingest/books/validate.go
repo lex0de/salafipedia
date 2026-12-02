@@ -29,7 +29,8 @@ type Report struct {
 
 // Validate parses either a pinned OpenITI artifact or a local structured edition.
 func Validate(ctx context.Context, r io.Reader, s catalog.Source, head func(hadith.Header) error, emit func(hadith.Record) error) (Report, error) {
-	spec := s.Book
+	spec := s.LocalEdition()
+	isWriting := s.Writing != nil
 	var result Report
 	if spec == nil || spec.MaxBytes < 1 || spec.MaxBytes > 256<<20 {
 		return result, fmt.Errorf("missing or invalid book artifact bounds")
@@ -109,15 +110,22 @@ func Validate(ctx context.Context, r io.Reader, s catalog.Source, head func(hadi
 		default:
 			return fmt.Errorf("unknown pagination basis")
 		}
+		if isWriting {
+			if err := validateWriting(s, v); err != nil {
+				return err
+			}
+		} else if v.Writing != nil {
+			return fmt.Errorf("writing metadata outside a writing edition")
+		}
 		for i, p := range v.Passages {
 			if p.Text == "" || len(p.Text) > 256<<10 || p.SourceID != s.ID || p.Language != spec.Language || p.Detail != nil || p.Permissions.Validate() != nil || !p.Permissions.Allows("fetch", "store") {
 				return fmt.Errorf("invalid original component")
 			}
-			if i == 0 {
+			if !isWriting && i == 0 {
 				if p.Role != "body" && p.Role != "heading" && p.Role != "editorial" || !p.Permissions.Allows("display") {
 					return fmt.Errorf("invalid primary passage")
 				}
-			} else if p.Role != "note" && p.Role != "reference" {
+			} else if !isWriting && p.Role != "note" && p.Role != "reference" {
 				return fmt.Errorf("invalid annotation")
 			}
 			if p.Role == "note" {
@@ -129,14 +137,14 @@ func Validate(ctx context.Context, r io.Reader, s catalog.Source, head func(hadi
 			if ref.Ordinal < 1 || ref.Ordinal >= len(v.Passages) || refOrdinals[ref.Ordinal] || v.Passages[ref.Ordinal].Role != "reference" {
 				return fmt.Errorf("missing reference original")
 			}
-			if err := validateReference(ref); err != nil {
+			if err := validateReference(ref, isWriting); err != nil {
 				return err
 			}
 			refOrdinals[ref.Ordinal] = true
 			result.References++
 		}
 		for _, rel := range v.Relations {
-			if rel.Kind != "translation" || !rel.Verified || !catalog.ValidID(rel.TargetVersion) || rel.Evidence == "" {
+			if (rel.Kind != "translation" && (!isWriting || !writingRelationship(rel.Kind))) || !rel.Verified || !catalog.ValidID(rel.TargetVersion) || rel.Evidence == "" {
 				return fmt.Errorf("unverified passage alignment")
 			}
 		}
@@ -187,11 +195,19 @@ func Validate(ctx context.Context, r io.Reader, s catalog.Source, head func(hadi
 	return result, ctx.Err()
 }
 
-func validateReference(r model.Reference) error {
+func validateReference(r model.Reference, writing bool) error {
 	switch r.Kind {
 	case "quran", "hadith", "dua", "book", "source":
+	case "fatwa", "article", "hadith-grade":
+		if !writing {
+			return fmt.Errorf("unknown reference corpus")
+		}
 	default:
 		return fmt.Errorf("unknown reference corpus")
+	}
+	if r.TargetOrdinal != nil && (r.Kind != "hadith-grade" || r.State != "verified-local" || *r.TargetOrdinal < 0 || *r.TargetOrdinal > 63) ||
+		r.Kind == "hadith-grade" && r.State == "verified-local" && r.TargetOrdinal == nil {
+		return fmt.Errorf("a local grading reference requires an exact assessment ordinal")
 	}
 	valid := false
 	switch r.State {

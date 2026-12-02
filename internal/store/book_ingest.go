@@ -19,14 +19,18 @@ func bookDocument(edition, id string) string {
 }
 
 func compareBook(ctx context.Context, tx *sql.Tx, id string, source catalog.Source, report *HadithReport) error {
-	edition := source.Book.EditionID
+	edition := source.LocalEdition().EditionID
+	table := "book_entries"
+	if source.Writing != nil {
+		table = "writing_entries"
+	}
 	var previous string
 	err := tx.QueryRowContext(ctx, query("import-active-specification"), edition).Scan(&previous)
 	if err != nil && !errors.Is(err, sql.ErrNoRows) {
 		return err
 	}
 	report.Diff.MetadataChanged = previous != "" && previous != mustJSON(source)
-	rows, err := tx.QueryContext(ctx, `SELECT s.upstream_id,b.sha256,s.sha256 FROM staged_hadith s LEFT JOIN editions e ON e.id=? LEFT JOIN book_entries b ON b.release_id=e.active_release_id AND b.upstream_id=s.upstream_id WHERE s.run_id=? ORDER BY s.position`, edition, id)
+	rows, err := tx.QueryContext(ctx, `SELECT s.upstream_id,b.sha256,s.sha256 FROM staged_hadith s LEFT JOIN editions e ON e.id=? LEFT JOIN `+table+` b ON b.release_id=e.active_release_id AND b.upstream_id=s.upstream_id WHERE s.run_id=? ORDER BY s.position`, edition, id)
 	if err != nil {
 		return err
 	}
@@ -52,7 +56,7 @@ func compareBook(ctx context.Context, tx *sql.Tx, id string, source catalog.Sour
 	if err := errors.Join(rows.Err(), rows.Close()); err != nil {
 		return err
 	}
-	return tx.QueryRowContext(ctx, `SELECT count(*) FROM book_entries b JOIN editions e ON e.active_release_id=b.release_id WHERE e.id=? AND NOT EXISTS(SELECT 1 FROM staged_hadith s WHERE s.run_id=? AND s.upstream_id=b.upstream_id)`, edition, id).Scan(&report.Diff.Removed)
+	return tx.QueryRowContext(ctx, `SELECT count(*) FROM `+table+` b JOIN editions e ON e.active_release_id=b.release_id WHERE e.id=? AND NOT EXISTS(SELECT 1 FROM staged_hadith s WHERE s.run_id=? AND s.upstream_id=b.upstream_id)`, edition, id).Scan(&report.Diff.Removed)
 }
 
 func insertBookHeader(ctx context.Context, tx *sql.Tx, release string, h hadith.Header) error {

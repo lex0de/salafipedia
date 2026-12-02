@@ -15,7 +15,7 @@
 		"unknown_permissions": "deny"
 	},
 	"project_use": "noncommercial",
-	"registry_revision": 5,
+	"registry_revision": 6,
 	"reviewed_at": "2026-12-01",
 	"schema_version": 1,
 	"scope": "M3a hadith engineering; Quran acquisition pins retained; all religious publication requires exact-artifact review",
@@ -2445,8 +2445,10 @@
 			},
 			"rights": {
 				"license": null,
-				"terms_url": null,
-				"evidence_urls": [],
+				"terms_url": "https://binbazfoundation.sa/",
+				"evidence_urls": [
+					"https://binbazfoundation.sa/archiv-news/"
+				],
 				"permissions": {
 					"fetch": "unknown",
 					"store": "unknown",
@@ -2459,7 +2461,7 @@
 				"attribution": null
 			},
 			"verification": {
-				"metadata_reviewed_at": "2026-11-30",
+				"metadata_reviewed_at": "2026-12-01",
 				"body_verified": false,
 				"owner_admitted": false,
 				"reviewer": null
@@ -2473,7 +2475,8 @@
 			},
 			"blockers": [
 				"No general full-text or bulk acquisition grant verified",
-				"Canonical authority, exact edition, author/translator and item permissions need individual review"
+				"Canonical authority, exact edition, author/translator and item permissions need individual review",
+				"The author’s foundation asserts the heirs’ rights. Edition-specific written authority or a compatible grant is required."
 			]
 		},
 		{
@@ -2492,7 +2495,7 @@
 				"pdf"
 			],
 			"canonical_url": "https://binothaimeen.net/",
-			"status": "unknown",
+			"status": "link-only",
 			"enabled": false,
 			"upstream": {
 				"version": null,
@@ -2509,8 +2512,10 @@
 			},
 			"rights": {
 				"license": null,
-				"terms_url": null,
-				"evidence_urls": [],
+				"terms_url": "https://binothaimeen.net/static/",
+				"evidence_urls": [
+					"https://binothaimeen.net/static/"
+				],
 				"permissions": {
 					"fetch": "unknown",
 					"store": "unknown",
@@ -2520,10 +2525,11 @@
 					"redistribute": "unknown"
 				},
 				"conditions": [],
-				"attribution": null
+				"attribution": null,
+				"metadata_scope": "Independently described identity and official destination URL only; no source text."
 			},
 			"verification": {
-				"metadata_reviewed_at": "2026-11-30",
+				"metadata_reviewed_at": "2026-12-01",
 				"body_verified": false,
 				"owner_admitted": false,
 				"reviewer": null
@@ -2537,7 +2543,8 @@
 			},
 			"blockers": [
 				"No general full-text or bulk acquisition grant verified",
-				"Canonical authority, exact edition, author/translator and item permissions need individual review"
+				"Canonical authority, exact edition, author/translator and item permissions need individual review",
+				"The official foundation catalogue reserves rights. No structured export with a reuse grant was verified."
 			]
 		},
 		{
@@ -2556,7 +2563,7 @@
 				"pdf"
 			],
 			"canonical_url": "https://alifta.gov.sa/ar/home",
-			"status": "unknown",
+			"status": "link-only",
 			"enabled": false,
 			"upstream": {
 				"version": null,
@@ -2574,7 +2581,9 @@
 			"rights": {
 				"license": null,
 				"terms_url": null,
-				"evidence_urls": [],
+				"evidence_urls": [
+					"https://alifta.gov.sa/ar/fatwa-committee"
+				],
 				"permissions": {
 					"fetch": "unknown",
 					"store": "unknown",
@@ -2584,10 +2593,11 @@
 					"redistribute": "unknown"
 				},
 				"conditions": [],
-				"attribution": null
+				"attribution": null,
+				"metadata_scope": "Independently described identity and official destination URL only; no source text."
 			},
 			"verification": {
-				"metadata_reviewed_at": "2026-11-30",
+				"metadata_reviewed_at": "2026-12-01",
 				"body_verified": false,
 				"owner_admitted": false,
 				"reviewer": null
@@ -2601,7 +2611,8 @@
 			},
 			"blockers": [
 				"No general full-text or bulk acquisition grant verified",
-				"Canonical authority, exact edition, author/translator and item permissions need individual review"
+				"Canonical authority, exact edition, author/translator and item permissions need individual review",
+				"The institution and committee are documented. No versioned Q&A export with body permissions was verified."
 			]
 		},
 		{
@@ -2894,7 +2905,9 @@
 			"rights": {
 				"license": null,
 				"terms_url": null,
-				"evidence_urls": [],
+				"evidence_urls": [
+					"https://www.al-badr.net/muqolat/7815"
+				],
 				"permissions": {
 					"fetch": "unknown",
 					"store": "unknown",
@@ -2907,7 +2920,7 @@
 				"attribution": null
 			},
 			"verification": {
-				"metadata_reviewed_at": "2026-11-30",
+				"metadata_reviewed_at": "2026-12-01",
 				"body_verified": false,
 				"owner_admitted": false,
 				"reviewer": null
@@ -2922,7 +2935,8 @@
 			"blockers": [
 				"No general full-text or bulk acquisition grant verified",
 				"Canonical authority, exact edition, author/translator and item permissions need individual review",
-				"Respect site warning against unauthorized conversion of audio lessons into books"
+				"Respect site warning against unauthorized conversion of audio lessons into books",
+				"The author prohibits converting recorded lessons into printed books. This cannot authorize acquisition or republication of third-party transcriptions."
 			]
 		},
 		{
@@ -3722,6 +3736,161 @@
 				"Translator and independent alignment unresolved",
 				"Print listing establishes no digital grant",
 				"Separate commentary work; the product listing does not distinguish base author and commentator consistently"
+			]
+		},
+		{
+			"source_id": "suhaymi-official",
+			"title": "Abd al-Salam al-Suhaymi",
+			"kind": "scholarly-website",
+			"provider": "Official site of Abd al-Salam al-Suhaymi",
+			"original_publisher": null,
+			"authors": [
+				"Abd al-Salam al-Suhaymi"
+			],
+			"translators": [],
+			"languages": [
+				"ar"
+			],
+			"formats": [
+				"html",
+				"pdf"
+			],
+			"canonical_url": "https://al-suhaimy.com/",
+			"status": "link-only",
+			"enabled": false,
+			"upstream": {
+				"version": null,
+				"commit": null,
+				"revision_kind": "unversioned"
+			},
+			"editions": [],
+			"acquisition": {
+				"method": "discovery-only",
+				"network_enabled": false,
+				"artifact_url": null,
+				"artifact_sha256": null,
+				"parser_version": null
+			},
+			"rights": {
+				"license": null,
+				"terms_url": null,
+				"evidence_urls": [
+					"https://al-suhaimy.com/",
+					"https://islamhouse.com/ar/books/76198/"
+				],
+				"permissions": {
+					"fetch": "unknown",
+					"store": "unknown",
+					"index": "unknown",
+					"display": "unknown",
+					"export": "unknown",
+					"redistribute": "unknown"
+				},
+				"conditions": [],
+				"attribution": null
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-12-01",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": null,
+				"expected_records": null,
+				"claimed_records": null,
+				"observed_records": null,
+				"complete": false
+			},
+			"blockers": [
+				"No general full-text or bulk acquisition grant verified",
+				"Canonical authority, exact edition, author/translator and item permissions need individual review"
+			]
+		},
+		{
+			"source_id": "osoul-purity-en-pdf",
+			"title": "The Purity",
+			"kind": "book",
+			"provider": "IslamHouse (publisher PDF)",
+			"original_publisher": "Osoul Center",
+			"authors": [
+				"Abd Ar-Rahman bin Abd Al-Kareem Ash-Sheha"
+			],
+			"translators": [],
+			"languages": [
+				"en"
+			],
+			"formats": [
+				"pdf"
+			],
+			"canonical_url": "https://d1.islamhouse.com/data/en/ih_books/single3/en-the-purity.pdf",
+			"status": "conditional",
+			"enabled": false,
+			"upstream": {
+				"version": "English Osoul PDF, ISBN 9786039093664, 66-page artifact",
+				"commit": null,
+				"revision_kind": "artifact-hash"
+			},
+			"editions": [
+				{
+					"edition_id": "purity-osoul-en-pdf",
+					"title": "The Purity, Osoul Center English PDF",
+					"language": "en",
+					"edition_statement": "ISBN 9786039093664; 66 PDF pages; stated Rabwah copyright 1438H; catalogue states 156 print pages",
+					"authors": [
+						"Abd Ar-Rahman bin Abd Al-Kareem Ash-Sheha"
+					],
+					"translators": [],
+					"publisher": "Osoul Center",
+					"numbering_scheme": "PDF page ordinals distinct from printed labels",
+					"human_review_status": "not-reviewed"
+				}
+			],
+			"acquisition": {
+				"method": "Verified publisher PDF retained privately; no reviewed text export",
+				"network_enabled": false,
+				"artifact_url": "https://d1.islamhouse.com/data/en/ih_books/single3/en-the-purity.pdf",
+				"artifact_sha256": "ca4ac0e14884d1ccbfd520275cadb7e889b1dd99edc248296c92d1f947e8fff4",
+				"parser_version": null,
+				"artifact_bytes": 7418218,
+				"acquired_at": "2026-12-01T19:43:46Z"
+			},
+			"rights": {
+				"license": "Edition-specific Osoul Center free, unchanged reproduction notice",
+				"terms_url": "https://d1.islamhouse.com/data/en/ih_books/single3/en-the-purity.pdf#page=7",
+				"evidence_urls": [
+					"https://d1.islamhouse.com/data/en/ih_books/single3/en-the-purity.pdf#page=7"
+				],
+				"permissions": {
+					"fetch": "allow",
+					"store": "allow",
+					"index": "unknown",
+					"display": "unknown",
+					"export": "unknown",
+					"redistribute": "unknown"
+				},
+				"conditions": [
+					"Reproduction for free; retain clear Osoul Center acknowledgement and required notice.",
+					"Text must be unaltered; reviewed logical reading order, credits and page mapping required for a derivative textual edition."
+				],
+				"attribution": "Abd Ar-Rahman bin Abd Al-Kareem Ash-Sheha; Osoul Center edition distributed by IslamHouse"
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-12-01",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "Publisher PDF (66 file pages); independent text QA and inventory pending",
+				"expected_records": null,
+				"claimed_records": null,
+				"observed_records": null,
+				"complete": false
+			},
+			"blockers": [
+				"Publisher PDF acquired. Text display, export and indexing stay disabled pending complete, unaltered conversion and exact edition review.",
+				"Translator attribution, printed page mapping, rights conditions and apparent embedded reference material require a reviewer check."
 			]
 		}
 	]

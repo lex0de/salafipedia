@@ -14,6 +14,7 @@ import (
 
 	"github.com/lex0de/salafipedia/internal/catalog"
 	"github.com/lex0de/salafipedia/internal/citation"
+	"github.com/lex0de/salafipedia/internal/dossiers"
 	"github.com/lex0de/salafipedia/internal/search"
 	"github.com/lex0de/salafipedia/internal/store"
 )
@@ -48,27 +49,12 @@ type externalEvidence struct {
 	Tier  int
 }
 
-type researchTopic struct{ ID, Title, Arabic string }
+type researchTopic = dossiers.Topic
 
-var researchTopics = []researchTopic{
-	{"tawhid", "Tawhid", "التوحيد"},
-	{"aqidah", "Aqidah", "العقيدة"},
-	{"iman", "Iman", "الإيمان"},
-	{"sunnah", "Sunnah", "السنة"},
-	{"manhaj", "Manhaj", "المنهج"},
-	{"fiqh", "Fiqh", "الفقه"},
-	{"usul-al-fiqh", "Usul al-Fiqh", "أصول الفقه"},
-	{"hadith-sciences", "Hadith sciences", "علوم الحديث"},
-	{"ibadah", "Worship", "العبادة"},
-	{"religious-innovations", "Religious innovations", "البدع"},
-	{"seeking-knowledge", "Seeking knowledge", "طلب العلم"},
-	{"adab", "Adab", "الأدب"},
-	{"tazkiyah", "Tazkiyah", "التزكية"},
-	{"comparative-theology", "Comparative theology", "مقارنة العقائد"},
-}
+var researchTopics = dossiers.Topics()
 
 var corpusOptions = []struct{ ID, Label string }{
-	{"quran", "Quran"}, {"hadith", "Hadith"}, {"dua", "Duas and adhkar"}, {"book", "Books"}, {"article", "Articles and lessons"}, {"fatwa", "Fatawa"}, {"scholar", "Scholar profiles"}, {"synthetic", "Development records"},
+	{"quran", "Quran"}, {"hadith", "Hadith"}, {"dua", "Duas and adhkar"}, {"book", "Books"}, {"article", "Articles and lessons"}, {"fatwa", "Fatawa"}, {"scholar", "Scholar profiles"}, {"dossier", "Research dossiers"}, {"synthetic", "Development records"},
 }
 
 func allowsCorpus(q search.Query, kind string) bool {
@@ -217,6 +203,19 @@ func (s *site) loadEvidence(r *http.Request, values url.Values, links []store.Ex
 	cursor := values.Get("cursor")
 	v.Attempted = q.Original != "" || q.Mode == "topic"
 	if !v.Attempted {
+		if cursor != "" {
+			return store.ErrCursor
+		}
+		return nil
+	}
+	if cursor == "" && p.Availability != "external" && allowsCorpus(q, "dossier") {
+		var err error
+		p.Dossiers, err = s.dossierMatches(r, q)
+		if err != nil {
+			return err
+		}
+	}
+	if len(q.Corpora) == 1 && q.Corpora[0] == "dossier" {
 		if cursor != "" {
 			return store.ErrCursor
 		}

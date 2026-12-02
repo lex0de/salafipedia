@@ -43,6 +43,8 @@ type site struct {
 }
 type page struct {
 	Evidence                                          *evidenceView
+	Dossier                                           *dossierView
+	Dossiers                                          []store.DossierCard
 	Scholarly                                         *scholarlyView
 	Writings                                          *writingsView
 	IslamQA                                           *islamqaView
@@ -79,21 +81,32 @@ func New(ctx context.Context, cfg config.Config, s *store.Store, registry *catal
 	if err != nil {
 		return nil, err
 	}
-	functions := template.FuncMap{"evidenceCorpora": func() any { return corpusOptions }, "evidenceTopics": func() []researchTopic { return researchTopics }, "knownResearchTopic": func(id string) bool {
-		return slices.ContainsFunc(researchTopics, func(t researchTopic) bool { return t.ID == id })
-	}, "selectedCorpus": func(q search.Query, id string) bool { return slices.Contains(q.Corpora, id) }, "corpusLabel": corpusLabel, "duaCount": duaCountLabel, "duaModes": func() []string { return []string{"combined", "arabic", "english"} }, "sizeOptions": func() []string { return []string{"small", "medium", "large", "extra"} }, "roleOptions": func() []string { return quranRoles }, "navItems": func() []string {
-		return []string{"Refutations"}
-	}, "known": func(s string) string {
-		if s == "" {
-			return "Not recorded"
-		}
-		return s
-	}, "safeURL": catalog.SafeURL, "join": strings.Join, "reportPath": reportPath, "gradeCitation": citation.Grade, "direction": func(lang string) string {
-		if lang == "ar" {
-			return "rtl"
-		}
-		return "auto"
-	}}
+	functions := template.FuncMap{"dossierPath": dossierPath, "topicLabel": topicLabel, "addOne": func(n int) int { return n + 1 },
+		"dossierEvidenceCitation": func(e store.DossierEvidence) string {
+			result := citation.Reference(cfg.BaseURL, e.Document)
+			if e.Editor != "" {
+				result += ". Source editor: " + e.Editor
+			}
+			if e.Grade != "" {
+				result += ". Attributed grading: " + e.Grade
+			}
+			if e.Document.Notice != "" {
+				result += "\n" + e.Document.Notice
+			}
+			return result
+		}, "evidenceCorpora": func() any { return corpusOptions }, "evidenceTopics": func() []researchTopic { return researchTopics }, "knownResearchTopic": func(id string) bool {
+			return slices.ContainsFunc(researchTopics, func(t researchTopic) bool { return t.ID == id })
+		}, "selectedCorpus": func(q search.Query, id string) bool { return slices.Contains(q.Corpora, id) }, "corpusLabel": corpusLabel, "duaCount": duaCountLabel, "duaModes": func() []string { return []string{"combined", "arabic", "english"} }, "sizeOptions": func() []string { return []string{"small", "medium", "large", "extra"} }, "roleOptions": func() []string { return quranRoles }, "known": func(s string) string {
+			if s == "" {
+				return "Not recorded"
+			}
+			return s
+		}, "safeURL": catalog.SafeURL, "join": strings.Join, "reportPath": reportPath, "gradeCitation": citation.Grade, "direction": func(lang string) string {
+			if lang == "ar" {
+				return "rtl"
+			}
+			return "auto"
+		}}
 	t, err := template.New("library").Funcs(functions).ParseFS(assets, "views/*.html")
 	if err != nil {
 		return nil, err
@@ -141,7 +154,7 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	}
 	if strings.HasPrefix(r.URL.Path, "/static/") {
 		name := strings.TrimPrefix(r.URL.Path, "/")
-		if name != "static/evidence.css" && name != "static/books.css" && name != "static/dua.css" && name != "static/style.css" && name != "static/quran.css" && name != "static/hadith.css" && name != "static/citation.js" {
+		if name != "static/dossiers.css" && name != "static/evidence.css" && name != "static/books.css" && name != "static/dua.css" && name != "static/style.css" && name != "static/quran.css" && name != "static/hadith.css" && name != "static/citation.js" {
 			s.error(w, r, 404, "This asset is not available.")
 			return
 		}
@@ -160,6 +173,10 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 				s.log.Debug("asset response interrupted")
 			}
 		}
+		return
+	}
+	if r.URL.Path == "/refutations" || strings.HasPrefix(r.URL.Path, "/refutations/") {
+		s.dossierRoute(w, r)
 		return
 	}
 	if r.URL.Path == "/evidence" || r.URL.Path == "/topics" || strings.HasPrefix(r.URL.Path, "/topics/") {
@@ -240,7 +257,7 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			s.error(w, r, 400, "Choose local or external availability.")
 			return
 		}
-		if p.Corpus != "" && p.Corpus != "quran" && p.Corpus != "hadith" && p.Corpus != "dua" && p.Corpus != "book" && p.Corpus != "fatwa" && p.Corpus != "article" || p.Edition != "" && !catalog.ValidID(p.Edition) {
+		if p.Corpus != "" && p.Corpus != "quran" && p.Corpus != "hadith" && p.Corpus != "dua" && p.Corpus != "book" && p.Corpus != "fatwa" && p.Corpus != "article" && p.Corpus != "dossier" || p.Edition != "" && !catalog.ValidID(p.Edition) {
 			s.error(w, r, 400, "Invalid search filter.")
 			return
 		}
@@ -267,6 +284,28 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		if p.Query != "" {
+			if p.Availability != "external" && (p.Corpus == "" || p.Corpus == "dossier") && values.Get("cursor") == "" {
+				q, availability, parseErr := evidenceRequest(values)
+				if parseErr == nil && availability != "external" {
+					p.Dossiers, err = s.dossierMatches(r, q)
+					if err != nil {
+						break
+					}
+					if p.Corpus == "dossier" {
+						break
+					}
+					if len(p.Dossiers) > 0 {
+						_, quranReference, _ := quran.Resolve(q.Original)
+						_, hadithReference, _ := hadith.Resolve(q.Original)
+						_, externalReference, _ := catalog.ParseIslamQAReference(search.Normalize(q.Original))
+						_, fatwaReference := fatwaNumber(q.Original)
+						if quranReference || hadithReference || externalReference || fatwaReference {
+							http.Redirect(w, r, "/evidence?"+values.Encode(), 303)
+							return
+						}
+					}
+				}
+			}
 			if ref, exact, refErr := catalog.ParseIslamQAReference(search.Normalize(p.Query)); exact && p.Availability != "local" && (p.Corpus == "" || p.Corpus == "fatwa") && (values.Get("source") == "" || values.Get("source") == catalog.IslamQALinks) {
 				if refErr != nil {
 					s.error(w, r, 400, refErr.Error())
@@ -313,7 +352,7 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 					return
 				}
 				if matches.Resolved {
-					if len(matches.Choices) == 1 {
+					if len(matches.Choices) == 1 && len(p.Dossiers) == 0 {
 						http.Redirect(w, r, matches.Choices[0].Path, 303)
 						return
 					}

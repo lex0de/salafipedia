@@ -61,3 +61,15 @@ Ten independently described external destinations are available as metadata. No 
 ## 8. IslamQA.info
 
 Twelve factual link entries cover eight answer numbers. Each original remains with the provider. All six protected body capabilities are denied. A future authorized corpus requires separate rights for the exact source export, item attribution, multilingual edition evidence and a corrections/withdrawal procedure. The permission draft is unsent. [Rights, coverage and draft](ISLAMQA-VALIDATION.md)
+
+## Dossier expansion order
+
+The first exact-source demonstration is private and awaiting qualified review on a verification copy. The owner library has no dossier publication. The admitted Arabic Quran, Hilali-Khan and Arabic OpenITI Wasitiyyah provide a small research base. Their inventory alone cannot support broad dossiers or all material counterpositions. Prioritize work-by-work edition and permission evidence in this order:
+
+1. *Kitab al-Tawhid*, *Al-Usul al-Thalathah* and *Al-Qawa'id al-Arba'*. Verify the precise Arabic base text, editor, rights and genuine locators. Keep exposition or commentary separate from the base edition.
+2. *Lum'at al-I'tiqad* and *Sharh al-Sunnah*. Identify the exact author-attributed editions and their source context. Keep source notes and editor additions distinct.
+3. *Al-Hamawiyyah* and *Al-Tadmuriyyah*. Qualify exact sourced Arabic editions and editorial material. Compare scope and referenced primary passages before dossier inclusion.
+4. *Majmu' al-Fatawa*. Qualify one exact volume/page series. Previously identified OpenITI versions have distinct provenance and print equivalence remains a separate check.
+5. *Tafsir Ibn Kathir* and *Tafsir al-Sa'di*. Identify exact Arabic editions, verse alignment and original notes. Label abridgements and translations independently.
+
+Admitting a permission-cleared canonical hadith edition would allow exact report context, separately attributed grading, edition numbering and verified parallels. Versioned contemporary fatwa collections would add identifiable questions, original circumstances, response scope and verifiable counterpositions. Preserve current candidate constraints while gathering new evidence from appropriate editions. [Existing source qualifications](SOURCES.md#b4-priority-work-qualification-queue)

@@ -1,6 +1,6 @@
 # Salafipedia development plan
 
-Updated 2026-12-02. **M4c engineering approved. M5a authorized.** Evidence Finder uses the existing rights-aware SQLite indexes and versioned readers. The owner approved proportionate digital-fidelity review for eligible official editions. M5b and deployment are separate milestones.
+Updated 2026-12-02. **M5a engineering approved. M5b authorized.** The Refutation Library is a curated, immutable dossier workflow using existing source permissions, editions and versioned readers. Development and verification use private copies. Deployment and operations remain a subsequent milestone.
 
 ## Contents
 
@@ -561,8 +561,8 @@ The owner has approved the roadmap and authorized M0, M1a and subsequently M1b o
 | M4a: scholars and classical books | Reviewable scholar identities, independent book editions, OpenITI and local JSONL imports. | Versioned readers and correct print/digital citations. At least one qualified and reviewed classical work for content acceptance. | Engineering approved. Wasitiyyah admission verified. |
 | M4b: contemporary works and fatawa | Edition-specific permission for contemporary writing, commentary and Q&A. | Source-backed texts with preserved question, answer, author, date and references. | Engineering approved. |
 | M4c: IslamQA.info and content administration | Factual linked records and terminal review, exact approval, publication and production transfer. | Link-only unless the applicable permissions are established. Preserve prior reviews and published content. | Engineering approved. |
-| M5a: Unified Evidence Finder | Admitted corpus packs and shared verified references. | Multilingual retrieval, traceable citations and permission-sensitive cross-corpus evidence. | Current authorized milestone. |
-| M5b: Refutation Library | Reviewed claims and source-backed dossiers. | Attributed arguments, counterpositions and context, without generated religious conclusions. | Separate approval. |
+| M5a: Unified Evidence Finder | Admitted corpus packs and shared verified references. | Multilingual retrieval, traceable citations and permission-sensitive cross-corpus evidence. | Engineering approved. |
+| M5b: Refutation Library | Reviewed claims and source-backed dossiers. | Attributed arguments, counterpositions and context, without generated religious conclusions. | Current authorized milestone. |
 | M6: production and final qualification | Approved deployment, operational checks and performance tuning. | Authorized deployment, tested backup/restore, native support and final security/qualification record. | Separate approval. |
 
 Corpus clearance can proceed independently after M0, but each implementation milestone has its own review checkpoint. A blocked source does not justify broadening scope or rewriting the architecture. The owner may approve completing infrastructure with synthetic fixtures while external permissions are pending; that does not close a corpus milestone. Release notes must list actual enabled content, missing editions and untested platforms.
@@ -579,3 +579,5 @@ Approval record: the owner accepted the architecture, database model, content po
 M4c uses the shared local fatwa contract for any future permission-qualified IslamQA edition. The current release stores curated metadata only. Guided approvals and publication reuse the existing exact report and release model. The [operator guide](QUICK-START.md) describes the current production recovery path. A unified Evidence Finder and Refutation Library remain separate milestones.
 
 M5a uses the [documented retrieval tiers](SEARCH.md), permission-scoped context links and reviewed topic classification. The [approved editorial policy](EDITORIAL-REVIEW.md) preserves the same approval and release schema. No new migration is required.
+
+M5b establishes [dossier authoring and qualified review](DOSSIER-AUTHORING.md), the [Refutation Library](REFUTATIONS.md) and [migration 007](SCHEMA.md#m5b-dossier-revisions-and-publication). The existing 300 ms concurrent search p95 remains an operational objective. Evidence projection rechecks and no source body duplication are required before optimizing read paths.

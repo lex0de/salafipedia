@@ -1,0 +1,23 @@
+/* Salafipedia - Developed by lex0de (lex0de@tuta.com) */
+/* salafipedia/internal/web/static/dossiers.css */
+
+.dossier-list, .dossier-reader { overflow-wrap: anywhere; }
+.dossier-reader { max-width: 56rem; }
+.dossier-filters { display: flex; flex-wrap: wrap; gap: 1rem; margin-block: .8rem; }
+.dossier-filters label { display: grid; gap: .3rem; min-width: 0; }
+.dossier-filters select { max-width: 100%; }
+.dossier-topics { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; list-style: none; padding: 0; }
+.dossier-editorial { border-inline-start: .2rem solid #9d8c60; padding-inline-start: .8rem; }
+.dossier-section { border-top: 1px solid #d6cbb2; margin-block: 2rem; }
+.dossier-source { margin-block: 1.6rem; }
+.dossier-source > h3 { text-transform: capitalize; }
+.dossier-quote { border-inline-start: .2rem solid #b6a36d; margin-inline: 0; padding-inline-start: 1rem; }
+.dossier-quote, .dossier-editorial p { white-space: pre-wrap; }
+.dossier-quote[lang=ar] { font-size: 1.45rem; line-height: 2; }
+.dossier-warning { color: #693715; }
+.dossier-reader textarea { display: block; width: 100%; }
+.dossier-print-message { color: #693715; }
+@media print {
+	.dossier-reader.dossier-screen-only { display: none !important; }
+	.dossier-print-message { display: block; }
+}

@@ -4,7 +4,7 @@ Salafipedia is a lightweight, self-hosted Islamic digital library and research p
 
 The canonical production library contains published Tanzil Uthmani Hafs and Hilali-Khan Quran editions. The Arabic OpenITI Wasitiyyah is published in production and in its private review archive. Hadith, supplication and contemporary writing catalogues support edition-aware reading and search as content is admitted. See the [content admission queue](docs/CONTENT-READINESS.md).
 
-Evidence Finder searches local originals and curated external metadata. Its results identify the edition, exact reference and available context. Use the [operator quick start](docs/QUICK-START.md) to select and serve the production library.
+Evidence Finder searches local originals and curated external metadata. The Refutation Library publishes manually reviewed research dossiers with exact evidence and counterpositions. Its results identify the edition, exact reference and available context. Use the [operator quick start](docs/QUICK-START.md) to select and serve the production library.
 
 ## Contents
 
@@ -23,6 +23,8 @@ Evidence Finder searches local originals and curated external metadata. Its resu
 - [Contemporary fatawa and articles](docs/FATAWA.md)
 - [Canonical production library](docs/PRODUCTION-LIBRARY.md)
 - [Evidence Finder and topics](docs/EVIDENCE.md)
+- [Refutation Library](docs/REFUTATIONS.md)
+- [Dossier authoring](docs/DOSSIER-AUTHORING.md)
 - [Editorial review](docs/EDITORIAL-REVIEW.md)
 - [Reading and search](#reading-and-search)
 - [Testing](#testing)
@@ -122,6 +124,8 @@ Common options may appear before or after command words. `--json` enables machin
 
 Exit codes: 0 success/no-op; 1 operational failure; 2 usage/configuration; 3 blocked source admission; 4 manifest/schema/integrity failure; 130 interrupted CLI work. Graceful cancellation of the server returns 0. JSON failures include `code`, `error` and `exit`; no body text, secret evidence or query is emitted.
 
+Dossier administration is CLI-only. Create or revise a private JSON draft, attach an exact source citation, submit for qualified review and explicitly authorize publication. [Commands and format](docs/DOSSIER-AUTHORING.md) · [Review and publication](docs/DOSSIER-REVIEW.md)
+
 ## Development fixtures
 
 Use a separate, explicitly named data directory. This command cannot fetch content, name a real source or grant permissions to any religious dataset. It refuses an existing content collection and is never invoked by startup.
@@ -165,7 +169,7 @@ Use `import --source ID --file /private/edition.jsonl --manifest /private/manife
 
 ## Reading and search
 
-Available routes include `/evidence`, `/topics`, `/topics/{slug}`, `/books`, `/scholars`, `/fatawa`, `/articles`, `/duas`, `/adhkar/{routine}`, collection and chapter readers in [DUAS.md](docs/DUAS.md), `/quran`, `/quran/{surah}`, `/quran/{surah}/{ayah}`, `/hadith`, edition/book/chapter/report routes documented in [HADITH.md](docs/HADITH.md), `/`, `/library`, `/search`, `/sources`, `/sources/{id}`, `/documents/{id}`, `/documents/{id}/versions/{version}`, `/citations/{id}`, `/healthz` and `/readyz`. Quran, hadith and dua routes expose accurate unavailable states before admission. Contemporary catalogues separate external sites from locally admitted editions. Readers have server-rendered modes, version-aware citations, original notes and permission-checked copy/print tools.
+Available routes include `/refutations`, `/refutations/{slug}`, `/evidence`, `/topics`, `/topics/{slug}`, `/books`, `/scholars`, `/fatawa`, `/articles`, `/duas`, `/adhkar/{routine}`, collection and chapter readers in [DUAS.md](docs/DUAS.md), `/quran`, `/quran/{surah}`, `/quran/{surah}/{ayah}`, `/hadith`, edition/book/chapter/report routes documented in [HADITH.md](docs/HADITH.md), `/`, `/library`, `/search`, `/sources`, `/sources/{id}`, `/documents/{id}`, `/documents/{id}/versions/{version}`, `/citations/{id}`, `/healthz` and `/readyz`. Quran, hadith and dua routes expose accurate unavailable states before admission. Contemporary catalogues separate external sites from locally admitted editions. Readers have server-rendered modes, version-aware citations, original notes and permission-checked copy/print tools.
 
 Normalized word search combines literal terms with AND. It folds specified Arabic marks/tatweel, Latin diacritics/apostrophes and Arabic/Persian digits in a separate projection. It preserves hamzah, maddah, waslah, ayn, ta marbutah and alif maqsura distinctions. Exact phrase mode checks the original substring, including case, punctuation, spacing and marks, after FTS candidate selection. Operators supplied by a reader remain literal text. There is no stemming, fuzzy matching or generated answer.
 

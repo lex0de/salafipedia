@@ -10,7 +10,7 @@ export SALAFIPEDIA_DATA_DIR="$HOME/.local/share/salafipedia-production"
 ./bin/salafipedia library status --timeout 30s
 ```
 
-The first line of each human-readable administration command identifies the selected library. The application still uses its existing default path if neither this environment variable nor `--data-dir` is supplied. Keep the existing production directory. Stop its server before migration, import, preview, approval, transfer or publication. M5a uses schema 006 and registry revision 7. If status reports a schema or registry mismatch, run the following commands while stopped.
+The first line of each human-readable administration command identifies the selected library. The application still uses its existing default path if neither this environment variable nor `--data-dir` is supplied. Keep the existing production directory. Stop its server before migration, import, preview, approval, transfer or publication. M5b uses schema 007 and registry revision 7. Run the additive migration while the server is stopped when upgrading from M5a.
 
 ```sh
 ./bin/salafipedia migrate --timeout 2m
@@ -68,3 +68,7 @@ Run the QuranEnc check before the recorded expiry or when status reports that a 
 ```
 
 Open [Evidence Finder](http://127.0.0.1:8080/evidence). Try `2:255`, `Al-Aqidah al-Wasitiyyah` or `IslamQA 49030`. The provider check is an explicit request. A changed version blocks the old release under the safeguard. To update the edition, qualify the new exact version and artifact under its terms, install the reviewed registry with `migrate`, stage the new artifact and complete review and publication again. See the [version update and local-file procedures](INGESTION.md). No step asks for a manually copied report hash in ordinary operation.
+
+## Research dossiers
+
+Open [the Refutation Library](http://127.0.0.1:8080/refutations) after verification. A new library shows an empty catalogue until it has actual authorized dossiers. Use the [private-copy authoring walkthrough](DOSSIER-AUTHORING.md#create-a-private-working-copy) and the [qualified review procedure](DOSSIER-REVIEW.md) to prepare a dossier. Existing source approvals do not need renewal for this migration.

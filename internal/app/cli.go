@@ -23,7 +23,7 @@ import (
 )
 
 // Version identifies this milestone; release automation may set it with -ldflags.
-var Version = "0.4.0-dev.m4c"
+var Version = "0.5.0-dev.m5b"
 
 const help = `Salafipedia - a local Islamic reference library
 
@@ -39,6 +39,12 @@ Usage: salafipedia [options] COMMAND [options]
   review                         Select an import and a review action
   review list | review show | review inspect | review approve | review approve-fidelity | review publish
                                  Select with --source ID or --run ID
+  dossiers list | dossiers show --id SLUG [--revision N] | dossiers export --id SLUG
+  dossiers template --id TEMPLATE | dossiers create --file PATH | dossiers revise --file PATH
+  dossiers pick --record REF [--source ID] [--edition ID] [--json]
+  dossiers add-evidence --id SLUG --record REF [--source ID] [--edition ID]
+  dossiers validate | dossiers submit | dossiers review | dossiers publish | dossiers withdraw
+                                 Select a dossier with --id SLUG
   sources status | sources pending | sources inspect --source ID
   sources refresh --source ID --online
                                  Refresh a provider version explicitly
@@ -79,7 +85,8 @@ Development fixtures require an explicit --data-dir; never loaded by serve.
 `
 
 type options struct {
-	identity                                        string
+	identity, edition                               string
+	revision                                        int
 	from, record                                    string
 	position                                        int
 	recordVersion, targetVersion, locator, evidence string
@@ -102,6 +109,8 @@ func parse(args []string) (options, error) {
 	}
 	fs.Bool("json", false, "")
 	fs.StringVar(&o.identity, "id", "", "")
+	fs.StringVar(&o.edition, "edition", "", "")
+	fs.IntVar(&o.revision, "revision", 0, "")
 	fs.StringVar(&o.from, "from", "", "")
 	fs.StringVar(&o.record, "record", "", "")
 	fs.IntVar(&o.position, "position", 1, "")
@@ -145,7 +154,7 @@ func parse(args []string) (options, error) {
 	}
 	fs.Visit(func(f *flag.Flag) {
 		switch f.Name {
-		case "from", "record", "position", "id", "record-version", "target-version", "ordinal", "locator", "evidence", "source", "confirm-synthetic", "help", "version", "file", "run", "report-sha256", "reviewer", "network", "dry-run", "attest-reviewed", "authorize-publication", "online":
+		case "edition", "revision", "from", "record", "position", "id", "record-version", "target-version", "ordinal", "locator", "evidence", "source", "confirm-synthetic", "help", "version", "file", "run", "report-sha256", "reviewer", "network", "dry-run", "attest-reviewed", "authorize-publication", "online":
 		default:
 			o.flags[f.Name] = f.Value.String()
 		}
@@ -157,6 +166,12 @@ func parse(args []string) (options, error) {
 
 	if o.help || o.version {
 		return o, nil
+	}
+	if isDossierCommand(o.command) {
+		return o, validateDossierOptions(o)
+	}
+	if o.edition != "" || o.revision != 0 {
+		return o, fmt.Errorf("edition and revision options require a dossier command")
 	}
 	switch o.command {
 	case "status", "library status", "library inspect", "library init", "library import-artifact", "library transfer-review", "review", "review list", "review show", "review inspect", "review approve", "review approve-fidelity", "review publish", "sources status", "sources pending", "sources inspect":
@@ -212,6 +227,13 @@ func run(ctx context.Context, args []string, in io.Reader, out, errOut io.Writer
 	registry, err := catalog.Load(cfg.Manifest)
 	if err != nil {
 		return failure(errOut, cfg.JSON, 4, "manifest_invalid", err)
+	}
+	if isDossierCommand(o.command) {
+		code, err := runDossiers(ctx, o, cfg, registry, in, out)
+		if err != nil {
+			return operationFailure(errOut, cfg.JSON, err)
+		}
+		return code
 	}
 	if isAdmin(o.command) {
 		code, err := runAdmin(ctx, o, cfg, registry, in, out)

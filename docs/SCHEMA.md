@@ -280,3 +280,11 @@ wait "$server"
 Schema 006 and registry revision 7 are unchanged. The ranked evidence query reads the original and normalized FTS indexes through active `readable_versions` and `permitted_passages`. Candidates group by version and sort deterministically. Cursor binding includes search inputs, library generation and provider freshness. Topic navigation reads existing book, writing and dua assignments with their source or editorial origin. Facets count the permission-filtered page.
 
 Digital-fidelity approvals use the existing immutable `import_reviews.attestation` column. New attestations state the category and technical basis in their text. Prior reviews, report digests, citations and admissions retain their original values.
+
+## M5b dossier revisions and publication
+
+Migration 007 adds one dossier identity table and six typed structures for immutable revisions, section order, topics, evidence and append-only review/publication events. The canonical authoring JSON holds controlled editorial fields. Relational bindings identify the exact passage ID, ordinal via the version and citation, and the edition's active release at bind time. An external binding holds catalogue ID, canonical URL and the exact factual metadata fingerprint. A curator can remove an external catalogue row during a rights update without losing historical evidence bindings. The dossier digest binds both authoring and the ordered resolved references.
+
+Review and publication events have a composite foreign key binding revision and digest. The public views allow only published revisions and suppress all prior publications after withdrawal. Save, revise and attach create sealed revisions. Publication records a named qualified review binding and explicit operator authorization, then updates the editorial FTS5 index in the same transaction. This index contains only current published editorial text. Typed lookup uses current permission views and secondary hadith source grants for cited evidence. Quotation bodies stay in source passages.
+
+Migration 001–006 files, registry revision 7, digital-fidelity review and corpus release identities are unchanged. Backup, migration, verification and existing maintenance locks remain shared infrastructure.

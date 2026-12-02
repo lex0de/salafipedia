@@ -1,6 +1,6 @@
 # Salafipedia content policy
 
-Updated 2026-12-02. **Owner-approved through M5a**, including the proportionate review policy below. Initial use is noncommercial. Each exact edition needs documented rights, an applicable review category and explicit publication authorization. Policy approval grants no new source rights or edition approvals. [Editorial review procedure](EDITORIAL-REVIEW.md) · [Source evidence](SOURCES.md)
+Updated 2026-12-02. **Owner-approved through M5b**, including the proportionate review policy below. Initial use is noncommercial. Each exact edition needs documented rights, an applicable review category and explicit publication authorization. Policy approval grants no new source rights or edition approvals. [Editorial review procedure](EDITORIAL-REVIEW.md) · [Source evidence](SOURCES.md)
 
 ## Contents
 
@@ -142,7 +142,7 @@ Every published dossier needs:
 
 - A clear claim/question, its provenance where quoted, topic and scope.
 - Original evidence passages or approved external citations, each with exact author/work/edition/locator/version and source link.
-- An explicit relationship for each passage: `supports`, `responds`, `context` or `related`.
+- An explicit relationship for each passage. `supports`, `responds`, `context`, `related`, `counterposition`, `qualification` and `explanation` record the editor's purpose.
 - Enough surrounding context to preserve conditions, qualifications and the argument's actual target.
 - Separate editorial explanation, attributed to the project/editor rather than to a scholar.
 - Relevant counterpositions or a statement that the current curation is partial, with disputed interpretations labelled.
@@ -153,6 +153,8 @@ Relationships express an editor's reason for including a passage; they do not au
 Quotations must be rendered from the currently permitted cited version rather than an uncontrolled duplicated body. If the source changes or is withdrawn, mark the dossier for review and suppress blocked text immediately. External-only evidence remains a link with permitted factual citation information, not a reconstructed answer. No invented citations, page numbers, scholar endorsements or declarations of consensus.
 
 New editorial commentary can explain navigation, terminology and the relationship between cited items. It cannot issue a new religious ruling or publish a generated refutation in a scholar's name. If no admitted evidence exists, say that the library currently has no matching admitted evidence. Absence from this library is not proof that no evidence exists.
+
+Publication binds an immutable dossier digest to actual qualified findings and a separate authorization. Digital fidelity remains specific to eligible provider editions. Dossier editorial fields stay independently authored. Dependent quotations are rendered from current permissions and exact bindings. Temporary unavailability and materially changed dependencies are visible during reading and prevent printing. Public search indexes the current published editorial text and checks current permissions before matching source metadata. [Review procedure](DOSSIER-REVIEW.md)
 
 ## Rights and permitted use
 

@@ -1,6 +1,15 @@
 # Salafipedia implementation progress
 
-Updated 2026-12-02. **M5a engineering ready for owner review on Linux/amd64.** Baseline `b77ff94` implements M4c. Native FreeBSD, hosted CI and further content admission remain separate gates.
+Updated 2026-12-02. **M5b engineering ready for owner review on Linux/amd64.** Baseline `dfbb68e` implements M5a. Real dossier publication, native FreeBSD, hosted CI and M6 operations are separate gates.
+
+## M5b implementation record
+
+- Migration 007 adds sealed editorial revisions, ordered evidence bindings, topics, named qualified review and independent publication or withdrawal. The existing rights model and digital-fidelity workflow remain in use. [Schema](SCHEMA.md#m5b-dossier-revisions-and-publication)
+- The Refutation Library shows published dossiers with exact context, distinct editorial notes, versioned citations and permission-checked printing. Evidence Finder, global search and topics carry a separate editorial result class. Dependency changes suppress restricted evidence and warn the reader without substituting new text. [Public routes](REFUTATIONS.md)
+- Production remains byte-identical. On a verified copy, one private al-Ikhlas reference draft is awaiting review with ten exact selections. No real dossier is published. One separate synthetic dossier exercised publication and printing. Original source releases, approvals, reports, artifacts and citations were preserved. [Preservation and examples](DOSSIER-VALIDATION.md)
+- The synthetic reader measured 4.86 ms p95. Four workers on the production-only comparison measured 309.78 ms p95, above the 300 ms objective. [Measured qualification](DOSSIER-VALIDATION.md#measured-performance)
+- The full native and race suites, final targeted race checks, formatting, vet, module verification, fuzzing, vulnerability scan and local smoke tests passed. All four CGO-free targets built. Firefox desktop and mobile verification passed. [Checks and platform results](DOSSIER-VALIDATION.md#executed-checks)
+- Next owner action is the normal stopped-library upgrade when ready. For real dossier publication, follow the actual review and separate authorization workflow. Additional foundational texts, canonical hadith and scoped contemporary collections need their own edition and rights evidence. [Quick start](QUICK-START.md) · [Content admission](CONTENT-READINESS.md#dossier-expansion-order)
 
 ## M5a implementation record
 

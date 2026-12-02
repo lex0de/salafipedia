@@ -44,7 +44,7 @@
 		<h2>Reference results</h2>
 		{{if $v.References.Choices}}<ul>{{range $v.References.Choices}}<li><a href="{{.Path}}"><bdi>{{.Label}}</bdi></a></li>{{end}}</ul>{{end}}
 		{{if $v.References.External}}{{template "islamqa-links" $v.References.External}}{{end}}
-		{{if not (or $v.References.Choices $v.References.External)}}<p>No verified, currently available reference matches this locator and the current filters. Check the spelling, numbering or edition.</p>{{end}}
+		{{if not (or $v.References.Choices $v.References.External .Dossiers)}}<p>No verified, currently available reference matches this locator and the current filters. Check the spelling, numbering or edition.</p>{{end}}
 	</section>
 	{{else}}
 	{{if $v.Facets}}<details class="evidence-facets"><summary>Refine these results</summary><p>Counts cover results on this page.</p><dl>{{range $v.Facets}}<dt>{{.Label}}</dt><dd>{{range .Options}}{{if .Path}}<a href="{{.Path}}"><bdi>{{.Label}}</bdi> · {{.Count}}</a>{{else}}<span><bdi>{{.Label}}</bdi> · {{.Count}}</span>{{end}}{{end}}</dd>{{end}}</dl></details>{{end}}
@@ -67,10 +67,11 @@
 			<p>{{.Attribution}} · {{.Source}} · Verified {{.Verified}}{{if .TopicEnglish}} · Editorial topic: {{.TopicEnglish}}{{end}}</p>
 			<a href="{{.URL}}" rel="noopener noreferrer">Open original resource</a>{{if .RelatedPath}} · <a href="{{.RelatedPath}}">Provider-linked language entry</a>{{end}}
 		</article>{{end}}</section>{{end}}
-	{{if not (or $v.Results $v.External)}}<section class="empty-state"><h2>No available matches</h2><p>The requested material may be outside this library’s current coverage. Try another wording or browse the source catalogue.</p></section>{{end}}
+	{{if not (or $v.Results $v.External .Dossiers)}}<section class="empty-state"><h2>No available matches</h2><p>The requested material may be outside this library’s current coverage. Try another wording or browse the source catalogue.</p></section>{{end}}
 	{{if .Next}}<p><a class="button next" href="{{.Next}}">Next results</a></p>{{end}}
 	{{end}}
 {{end}}
+{{template "dossier-cards" .Dossiers}}
 <section class="evidence-coverage" aria-labelledby="evidence-coverage">
 	<h2 id="evidence-coverage">Search coverage</h2>
 	{{if $v.Coverage.Editions}}<ul>{{range $v.Coverage.Editions}}<li><bdi>{{.Title}}</bdi> · {{.Count}} searchable local records · <a href="/sources/{{.Source}}">Source</a></li>{{end}}</ul>{{else}}<p>No local editions are searchable.</p>{{end}}

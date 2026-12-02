@@ -1,0 +1,119 @@
+{{/* Salafipedia - Developed by lex0de (lex0de@tuta.com)
+	salafipedia/internal/web/views/dossiers.html */}}
+{{define "dossier-date"}}<time datetime="{{.}}">{{if ge (len .) 10}}{{slice . 0 10}}{{else}}{{.}}{{end}}</time>{{end}}
+{{define "dossier-cards"}}
+{{if .}}
+<section class="dossier-list" aria-label="Editorial research dossiers">
+	<h2>Editorial research dossiers</h2>
+	{{range .}}
+	<article class="result">
+		<p class="eyebrow">{{if .Synthetic}}Synthetic demonstration · {{end}}Revision {{.Number}} · {{.Language}}</p>
+		<h3><a href="{{dossierPath .Slug .Number}}"><bdi>{{.Title}}</bdi></a>{{if .Arabic}} <bdi lang="ar" dir="rtl">{{.Arabic}}</bdi>{{end}}</h3>
+		<p dir="auto">{{.Question}}</p>
+		<p>Editorial author <bdi>{{.Author}}</bdi> · Qualified review {{template "dossier-date" .ReviewedAt}}</p>
+		<p>{{.Local}} local evidence selections · {{.External}} external citations{{if .ReviewRequired}} · <strong>Review required</strong>{{end}}</p>
+		<ul class="dossier-topics">{{range .Topics}}<li><a href="/topics/{{.}}">{{topicLabel .}}</a></li>{{end}}</ul>
+	</article>
+	{{end}}
+</section>
+{{end}}
+{{end}}
+
+{{define "dossiers"}}
+{{with .Dossier}}
+{{if not .Read}}
+<header class="page-heading"><h1>Refutation Library</h1><p>Reviewed research dossiers organize existing evidence, scholarly responses and documented counterpositions.</p></header>
+<form action="/refutations" method="get" class="search-form" role="search" aria-label="Search dossiers">
+	<label for="dossier-query">Title, research question or cited source</label>
+	<div class="search-box"><input id="dossier-query" name="q" value="{{.Filter.Term}}" dir="auto" maxlength="256" type="search"><button>Find dossiers</button></div>
+	<div class="dossier-filters">
+		<label>Topic <select name="topic"><option value="">All topics</option>{{range evidenceTopics}}<option value="{{.ID}}" {{if eq $.Dossier.Filter.Topic .ID}}selected{{end}}>{{.Title}} · {{.Arabic}}</option>{{end}}</select></label>
+		<label>Language <select name="language"><option value="">All languages</option><option value="en" {{if eq .Filter.Language "en"}}selected{{end}}>English</option><option value="ar" {{if eq .Filter.Language "ar"}}selected{{end}}>Arabic</option><option value="mul" {{if eq .Filter.Language "mul"}}selected{{end}}>Mixed</option></select></label>
+		<label>Order <select name="sort"><option value="recent">Recently published</option><option value="title" {{if eq .Filter.Sort "title"}}selected{{end}}>Title</option></select></label>
+	</div>
+</form>
+{{template "dossier-cards" .Cards}}
+{{if not .Cards}}<section class="empty-state"><h2>No published dossiers match</h2><p>Explore cited sources directly in <a href="/evidence">Evidence Finder</a>.</p></section>{{end}}
+{{if $.Next}}<a class="button" href="{{$.Next}}">Next dossiers</a>{{end}}
+{{else}}
+{{$v:=.}}{{$d:=.Read}}
+{{if not $d.CanPrint}}<p class="dossier-print-message">Printing this dossier requires currently available evidence and affirmative quotation export rights.</p>{{end}}
+<article class="dossier-reader {{if not $d.CanPrint}}dossier-screen-only{{end}}" aria-labelledby="dossier-title">
+	<nav class="breadcrumb" aria-label="Dossier navigation"><a href="/refutations">Refutation Library</a> / Research dossier</nav>
+	<header class="page-heading">
+		<p class="eyebrow">Editorial research · Revision {{$d.Number}}{{if $d.Synthetic}} · Synthetic demonstration{{end}}</p>
+		<h1 id="dossier-title" dir="auto">{{$d.Input.Title}}</h1>
+		{{if $d.Input.Arabic}}<p lang="ar" dir="rtl">{{$d.Input.Arabic}}</p>{{end}}
+		<p>Editorial author <bdi>{{$d.Input.Author}}</bdi> · Reviewed by <bdi>{{$d.Reviewer}}</bdi> on {{template "dossier-date" $d.ReviewedAt}}</p>
+		{{if $d.ReviewRequired}}<p class="dossier-warning"><strong>Review required.</strong> One or more dependencies changed or became unavailable.</p>{{end}}
+		{{if eq $d.State "superseded"}}<p>Historical revision. <a href="{{dossierPath $d.Input.Slug 0}}">Current dossier</a></p>{{end}}
+		{{if and $d.CanPrint (not .Print)}}<a href="{{.Path}}?print=1">Printable dossier</a>{{end}}
+	</header>
+	<section aria-labelledby="dossier-question">
+		<h2 id="dossier-question">{{if eq $d.Input.Kind "attributed-claim"}}Attributed claim{{else}}Research question{{end}}</h2>
+		<p dir="auto">{{$d.Input.Question}}</p>
+		{{if $d.Input.Contested}}<p>Contested question · See the counterpositions section.</p>{{end}}
+		{{if $d.Input.Attribution}}<p dir="auto">Claim attribution · {{$d.Input.Attribution}}</p>{{end}}
+		<h3>Scope</h3><p dir="auto">{{$d.Input.Scope}}</p>
+		<h3>Coverage limitations</h3><p dir="auto">{{$d.Input.Limitations}}</p>
+		<ul class="dossier-topics">{{range $d.Input.Topics}}<li><a href="/topics/{{.}}">{{topicLabel .}}</a></li>{{end}}</ul>
+	</section>
+	<nav aria-label="Contents"><h2>Contents</h2><ol>{{range $d.Input.Sections}}<li><a href="#section-{{.ID}}" dir="auto">{{.Title}}</a></li>{{end}}<li><a href="#dossier-bibliography">Bibliography</a></li></ol></nav>
+	{{range $i,$section:=$d.Input.Sections}}
+	<section id="section-{{$section.ID}}" class="dossier-section">
+		<h2 dir="auto">{{$section.Title}}</h2>
+		{{if eq $section.Kind "counterpositions"}}<p class="eyebrow">Counterpositions and documented disagreement</p>{{end}}
+		{{if $section.Editorial}}<div class="dossier-editorial"><h3>Salafipedia editorial commentary</h3><p dir="auto">{{$section.Editorial}}</p></div>{{end}}
+		{{range $j,$e:=index $d.Sections $i}}
+		<div class="dossier-source" id="evidence-{{$i}}-{{$j}}">
+			<h3>{{.Relation}}</h3>
+			{{if .Status}}<p class="dossier-warning">{{.Status}}</p>{{end}}
+			{{if .Available}}
+				<p dir="auto"><strong>Editorial reason</strong> · {{.Reason}}</p>
+				<p dir="auto"><strong>Context recorded by the editor</strong> · {{.Context}}</p>
+				{{if .Link.ID}}
+					<p class="eyebrow">External catalogue metadata · {{.Link.Language}}</p>
+					<p lang="{{.Link.Language}}" dir="{{direction .Link.Language}}">{{.Link.Description}}</p>
+					<p>{{.Link.Attribution}} · {{.Link.Source}} · Checked <time datetime="{{.Link.Verified}}">{{.Link.Verified}}</time></p>
+					<p><a href="{{.Link.URL}}" rel="noopener noreferrer">Consult the original source</a></p>
+				{{else}}
+					<p class="eyebrow">{{.Document.Kind}} · {{.Document.Field}} · {{.Document.Language}}{{if .Excerpt}} · Contiguous excerpt{{end}}</p>
+					<blockquote class="dossier-quote" lang="{{.Document.Language}}" dir="{{direction .Document.Language}}">{{.Quote}}</blockquote>
+					{{if .Grade}}<p>Attributed grading · <bdi>{{.Grade}}</bdi></p>{{end}}
+					<p>{{if .Document.Author}}<bdi>{{.Document.Author}}</bdi> · {{end}}<bdi>{{.Document.Work}}</bdi> · <bdi>{{.Document.Edition}}</bdi> · <bdi>{{.Document.Locator}}</bdi> · Revision <bdi>{{.Document.UpstreamVersion}}</bdi></p>
+					{{if .Document.Translator}}<p>Translator <bdi>{{.Document.Translator}}</bdi></p>{{end}}
+					{{if .Editor}}<p>Source editor <bdi>{{.Editor}}</bdi></p>{{end}}
+					<p><a href="/documents/{{.Document.ID}}/versions/{{.Document.Version}}">Complete source context</a>{{if safeURL .Document.SourceURL}} · <a href="{{.Document.SourceURL}}" rel="noopener noreferrer">Original provider</a>{{end}}</p>
+					{{if .Document.Notice}}<p class="source-notice">{{.Document.Notice}}</p>{{end}}
+				{{end}}
+			{{else if .Metadata}}
+				<p><bdi>{{.Document.Work}}</bdi> · <bdi>{{.Document.Edition}}</bdi> · <bdi>{{.Document.Locator}}</bdi> · Revision <bdi>{{.Document.UpstreamVersion}}</bdi></p>
+			{{end}}
+		</div>
+		{{end}}
+	</section>
+	{{end}}
+	<section id="dossier-bibliography">
+		<h2>Bibliography and citation</h2>
+		<ol>{{range $i,$set:=$d.Sections}}{{range $j,$e:=$set}}<li>
+			<a href="#evidence-{{$i}}-{{$j}}">Evidence {{addOne $i}}.{{addOne $j}}</a> ·
+			{{if .Link.ID}}<a href="{{.Link.URL}}" rel="noopener noreferrer">{{.Link.Source}}</a>
+			{{else if .Available}}<a href="/citations/{{.Document.CitationID}}"><bdi>{{.Document.Work}} · {{.Document.Locator}}</bdi></a>
+			{{else if .Metadata}}<bdi>{{.Document.Work}} · {{.Document.Locator}}</bdi>{{else}}Unavailable{{end}}
+			{{if and .Available (not $v.Print)}}
+			<details><summary>Copy evidence citation</summary>
+				<label for="source-copy-{{$i}}-{{$j}}">Evidence citation</label>
+				<textarea readonly id="source-copy-{{$i}}-{{$j}}" rows="3" dir="auto">{{if .Link.ID}}{{.Link.Source}}. {{.Link.Attribution}}. {{.Link.URL}}. Checked {{.Link.Verified}}.{{else}}{{dossierEvidenceCitation .}}{{end}}</textarea>
+				<button type="button" class="copy-field" data-copy="source-copy-{{$i}}-{{$j}}" hidden>Copy evidence citation</button><span role="status" aria-live="polite"></span>
+			</details>{{end}}
+		</li>{{end}}{{end}}</ol>
+		<p><a href="{{.Path}}">Permanent dossier revision</a></p>
+		{{if .Print}}<p>{{.Citation}}</p>{{else}}
+		<label for="dossier-reference">Dossier reference</label>
+		<textarea readonly id="dossier-reference" rows="3" dir="auto">{{.Citation}}</textarea>
+		<button type="button" class="copy-field" data-copy="dossier-reference" hidden>Copy dossier reference</button><span role="status" aria-live="polite"></span>
+		{{end}}
+	</section>
+</article>
+{{end}}{{end}}
+{{end}}

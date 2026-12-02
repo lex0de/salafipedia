@@ -28,3 +28,9 @@ Publication checks the exact approval, current source, applicable edition owners
 Use `review approve-fidelity` for a pinned official artifact when the application identifies an eligible fidelity basis. It revalidates the exact artifact and staging records. Read the report, enter your name, type `acknowledge` if you inspected the evidence and warnings, and type `authorize` if you authorize the edition's publication. This category is interactive. Existing approvals need no new attestation.
 
 Use `review approve` for qualified editorial review, including unclear attribution, substantive transformations, OCR, doubtful correspondence or interpretation. The reviewer confirms `reviewed` and `authorize` after doing the applicable work. Both commands bind the exact report and require the same applicable rights. Activation remains a distinct `review publish` decision. [Evidence, eligibility and review boundaries](EDITORIAL-REVIEW.md)
+
+## Research dossiers
+
+Use `dossiers template`, `dossiers create` and `dossiers revise` to prepare private revisions. Use `dossiers pick` or interactive `dossiers add-evidence` to choose exact local or external sources. `dossiers list` distinguishes the latest working revision from the active publication. For a selected slug, `dossiers show`, `dossiers export` and `dossiers validate` inspect the revision, produce portable metadata and check dependencies.
+
+`dossiers submit` records a review request. `dossiers review` records a named qualified decision and substantive findings. `dossiers publish` and `dossiers withdraw` require separate named operator confirmation. Stop serving for dossier writes. The workflow retains all previous records. [Portable format](DOSSIER-AUTHORING.md) · [Review decisions](DOSSIER-REVIEW.md)

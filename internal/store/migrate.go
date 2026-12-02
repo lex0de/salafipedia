@@ -62,9 +62,12 @@ var duaQueries string
 //go:embed books.sql
 var bookQueries string
 
+//go:embed dossiers.sql
+var dossierQueries string
+
 var namedQueries = func() map[string]string {
 	result := make(map[string]string)
-	for _, file := range []string{queryFile, quranQueries, hadithQueries, duaQueries, bookQueries} {
+	for _, file := range []string{queryFile, quranQueries, hadithQueries, duaQueries, bookQueries, dossierQueries} {
 		for _, section := range strings.Split(file, "-- name: ")[1:] {
 			key, body, _ := strings.Cut(section, "\n")
 			result[strings.TrimSpace(key)] = body
@@ -496,5 +499,8 @@ func (s *Store) Verify(ctx context.Context) error {
 	if err := s.verifyQuran(ctx); err != nil {
 		return err
 	}
-	return s.verifyHadith(ctx)
+	if err := s.verifyHadith(ctx); err != nil {
+		return err
+	}
+	return s.verifyDossiers(ctx)
 }

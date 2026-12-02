@@ -10,6 +10,7 @@ import (
 	"testing"
 
 	"github.com/lex0de/salafipedia/internal/catalog"
+	"github.com/lex0de/salafipedia/internal/dossiers"
 	"github.com/lex0de/salafipedia/internal/ingest/ingesttest"
 	"github.com/lex0de/salafipedia/internal/search"
 )
@@ -83,6 +84,18 @@ func TestRankedCursorExpiresAlongsideProviderGrant(t *testing.T) {
 			t.Fatal("duplicate across pages", d.Version)
 		}
 	}
+	ordinal := 0
+	edition := first.Documents[0]
+	input := syntheticDossier(dossiers.Target{Citation: edition.CitationID, Version: edition.Version, Ordinal: &ordinal})
+	revision, err := s.SaveDossier(ctx, input, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	publishSyntheticDossier(t, s, revision)
+	published, err := s.Dossier(ctx, input.Slug, 0, true)
+	if err != nil || published.ReviewRequired || !published.CanPrint {
+		t.Fatal("current dossier unavailable", err)
+	}
 	if _, err := s.db.Exec("UPDATE source_checks SET valid_until='2000-01-01T00:00:00Z' WHERE source_id=?", d.Source.ID); err != nil {
 		t.Fatal(err)
 	}
@@ -92,6 +105,14 @@ func TestRankedCursorExpiresAlongsideProviderGrant(t *testing.T) {
 	page, err := s.Search(ctx, q, "")
 	if err != nil || len(page.Documents) > 0 {
 		t.Fatal("expired evidence leaked", err)
+	}
+	blocked, err := s.Dossier(ctx, input.Slug, revision.Number, true)
+	if err != nil || !blocked.ReviewRequired || blocked.CanPrint || blocked.Sections[1][0].Quote != "" {
+		t.Fatal("expired dossier quote or export leak", err)
+	}
+	cards, _, err := s.DossierCatalogue(ctx, DossierFilter{Citation: edition.CitationID})
+	if err != nil || len(cards) != 0 {
+		t.Fatal("stale dependency link visible in search", err)
 	}
 	if _, err := s.Citation(ctx, first.Documents[0].CitationID); err == nil {
 		t.Fatal("expired citation resolved")

@@ -17,3 +17,7 @@ Open **Full source context** to reach the same version-specific rights-aware rea
 Use [Research topics on localhost](http://127.0.0.1:8080/topics) to browse the bilingual navigation. Topic pages select existing source classifications and editorial tags and label their origin. A text match does not add a classification or assert a relationship. Some topics have only external resources or no eligible material.
 
 All search and reading queries stay local. The external lane displays factual metadata and verified URLs, including IslamQA answer locators. Opening an original or the provider's own search is a deliberate external navigation. Current coverage and any QuranEnc freshness warning appear on every page. [Search details](SEARCH.md) · [Content admission queue](CONTENT-READINESS.md)
+
+## Attach evidence to a dossier
+
+Copy the stable citation ID or its `/citations/` path from Evidence Finder. Use `dossiers pick` to identify the exact version and passage ordinal, or `dossiers add-evidence` for a guided single attachment to a named dossier section. Review the source context and supply your own rationale and relationship. Published dossiers appear as a distinct editorial result class on Evidence Finder, global search and topic pages. [Authoring commands](DOSSIER-AUTHORING.md)

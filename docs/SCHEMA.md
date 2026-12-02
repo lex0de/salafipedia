@@ -246,3 +246,31 @@ wait "$server"
 ```
 
 Wait for the listening message before running the HTTP checks. Cross-built FreeBSD executables do not satisfy this runtime acceptance gate.
+
+## M4c registry revision 7
+
+Migrations 001–006 retain their exact bytes. The existing versioned registry update installs twelve IslamQA.info link rows in `external_resources` and one additional editorial topic. No new database schema is needed. The provider identifier and language are checked against the literal official answer URL. The approved curated input contains only ids, languages, independent descriptions, editorial topic ids and explicitly verified provider language links. The links have no `document_versions`, `passages`, FTS projections or local body citations.
+
+Guided review uses `import_runs`, `import_reviews`, exact stage rows and `release_admissions`. Approval checks the exact displayed bytes and digest in the same transaction that creates the append-only review. Verified reuse retains both run identities and the original evidence in the destination review's structured attestation field. The new attestation distinguishes the original reviewer from the operator who authorizes using that review in this destination. Source and edition policy still gate current release visibility.
+
+For the M4c native FreeBSD smoke check, build with pinned Go and use a newly chosen private directory. Keep production data separate.
+
+```sh
+CGO_ENABLED=0 go test -count=1 ./...
+CGO_ENABLED=0 go build -trimpath -o bin/salafipedia ./cmd/salafipedia
+demo=$(mktemp -d)
+./bin/salafipedia migrate --data-dir "$demo"
+./bin/salafipedia library status --data-dir "$demo"
+./bin/salafipedia verify --data-dir "$demo"
+./bin/salafipedia serve --data-dir "$demo" &
+server=$!
+```
+
+Wait for the listening message, then run:
+
+```sh
+fetch -qo /dev/null http://127.0.0.1:8080/readyz
+fetch -qo /dev/null http://127.0.0.1:8080/fatawa/islamqa/en/49030
+kill -TERM "$server"
+wait "$server"
+```

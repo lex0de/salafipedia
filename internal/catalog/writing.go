@@ -27,7 +27,7 @@ func (s Source) validateWriting() error {
 		return fmt.Errorf("invalid contemporary edition inventory")
 	}
 	switch s.ID {
-	case "scholars", "institutions", "topics":
+	case "scholars", "institutions", "topics", "islamqa":
 		return fmt.Errorf("writing source identity conflicts with a catalogue route")
 	}
 	ids := map[string]bool{}

@@ -1,0 +1,14 @@
+[
+	{"language":"en","number":"49030","topic":"tawhid","description":"An introduction to divine oneness and the terminology used to discuss it.","related":"ar"},
+	{"language":"ar","number":"49030","topic":"tawhid","description":"مدخل لمصطلحات مباحث التوحيد.","related":"en"},
+	{"language":"en","number":"11497","topic":"taharah","description":"Preparation for worship, with a discussion of the sequence and requirements of ablution.","related":"ar"},
+	{"language":"ar","number":"11497","topic":"taharah","description":"مادة في ترتيب الوضوء ومتطلباته قبل العبادة.","related":"en"},
+	{"language":"en","number":"230969","topic":"seeking-knowledge","description":"A reading and study sequence for someone beginning formal Islamic studies."},
+	{"language":"ar","number":"230969","topic":"seeking-knowledge","description":"مادة عن ترتيب القراءة والدراسة في المراحل الأولى من التعلم."},
+	{"language":"en","number":"107701","topic":"salah","description":"Preparations and prerequisites for performing prayer."},
+	{"language":"en","number":"174660","topic":"religious-innovations","description":"Terminology used to distinguish established religious practice from later additions."},
+	{"language":"ar","number":"640416","topic":"hadith-sciences","description":"مناقشة رواية ثوبان في شأن المحافظة على الوضوء ومصادرها."},
+	{"language":"en","number":"148793","topic":"aqidah","description":"Usage of the terms Islam and iman in discussions of creed."},
+	{"language":"en","number":"21420","topic":"fiqh","description":"Discussion of the legal schools and their role for readers seeking a ruling."},
+	{"language":"ar","number":"21420","topic":"fiqh","description":"مادة في دور المذاهب الفقهية في الاستفتاء والتعلم."}
+]

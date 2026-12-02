@@ -138,3 +138,11 @@ The shared local-file path also accepts individually pinned Hisn editions under 
 `writing-jsonl-v1` shares the structured streaming adapter and review/promotion path with books. It adds typed Q&A, scholarly works of short form and existing textual lessons, with exact versioned authorship and original questions and answers. It supports independent edition and component permissions, explicit evidence-backed links and bounded record updates. It never fetches linked resources or performs audio transcription. Ordinary books and commentaries still use the prior book import path. External catalogue metadata has no body import or FTS record.
 
 See [FATAWA-VALIDATION.md](FATAWA-VALIDATION.md) for source pins, roles, attribution, report review, commands and the privately acquired Osoul PDF. See [PRODUCTION-LIBRARY.md](PRODUCTION-LIBRARY.md) to retain unchanged approvals when consolidating a library. Unchanged Wasitiyyah admission and both retained Quran reviews survived migration 006 checks on private copies. The 24-hour QuranEnc operator verification safeguard continues to apply.
+
+## M4c guided review and retained artifacts
+
+See [QUICK-START.md](QUICK-START.md) for the actual canonical production library and exact commands. Use `review` to inspect a run or review and activate it. These operations call the same exclusive maintenance, structural checks, approval, artifact hashing and atomic promotion as the commands above. The approval binds the exact displayed report. EOF or a declined confirmation does not advance review state.
+
+`library import-artifact` uses the pinned file from a stopped private archive. It stages an artifact or returns the exact existing run without contacting its provider. `library transfer-review` can verify compatible existing review evidence and add a distinct, explicitly authorized destination approval. It never rewrites the archived review and never copies arbitrary SQL rows. [Review and transfer evidence](ADMINISTRATION.md) · [Production workflow](PRODUCTION-LIBRARY.md)
+
+IslamQA.info remains link-only. A future permission-qualified full-text edition must use the existing writing JSONL contract and its own separately qualified source specification. [Proposed provider contract](ISLAMQA-VALIDATION.md#conditions-for-future-full-text)

@@ -1,46 +1,41 @@
 # Canonical production library
 
-Use one private unprivileged data directory for production, such as `${XDG_DATA_HOME:-$HOME/.local/share}/salafipedia-production`. Keep review archives and all synthetic directories separate. Production rights, review states, IDs, article and fatwa records, books, Quran, hadith and supplications use one database. A development database cannot become a production catalogue by copying rows.
+Use one private data directory for production at `${XDG_DATA_HOME:-$HOME/.local/share}/salafipedia-production`. This installation already has `$HOME/.local/share/salafipedia-production`. Existing default directory selection stays in effect when no path is supplied. Keep the original review archives and separate development libraries.
 
-## Start from the published classical library
+## Existing production state
 
-The strongest retained checkpoint is `~/.local/share/salafipedia-m4a-review/review-library`. It contains the Wasitiyyah edition and its recorded approval and publication, including the exact artifact. An empty earlier default directory at `~/.local/share/salafipedia` does not contain this edition. Preserve both. The following commands create a new production directory. Stop all services that might be using the archive or chosen destination. The checked archive had no outstanding WAL changes. For a different starting library, obtain a stopped verified backup under the normal application lock.
+A read-only inventory on 2026-12-02 verified schema 006, registry revision 6 and two active Quran releases with 6,236 records each. The actual QuranEnc check for 1.1.3 was recorded at 13:30:31 UTC on December 2 and had an expiry of 13:30:31 UTC on December 3. Consult `library status` for current readability. The application-defined 24-hour check remains separate from the publication state.
 
-```sh
-set -eu
-umask 077
-archive="$HOME/.local/share/salafipedia-m4a-review/review-library"
-production="${XDG_DATA_HOME:-$HOME/.local/share}/salafipedia-production"
-test ! -e "$production"
-test ! -s "$archive/library.sqlite-wal"
-cp -Rp "$archive" "$production"
-CGO_ENABLED=0 go build -trimpath -o bin/salafipedia ./cmd/salafipedia
-./bin/salafipedia migrate --data-dir "$production" --timeout 2m
-./bin/salafipedia verify --data-dir "$production" --timeout 2m
-./bin/salafipedia import show --run 23947350143e0853fa9d19cfb56c6700 --data-dir "$production"
-./bin/salafipedia import report --run 23947350143e0853fa9d19cfb56c6700 --data-dir "$production" | sha256sum
-```
+| Production edition | Exact run | Exact retained report SHA-256 | Observed state |
+| ------------------ | --------- | ---------------------------- | -------------- |
+| Tanzil Uthmani Hafs 1.1 | `b878dcf9cd8c47df09b2e210e7795d36` | `63619af2a45b5e5d36a82587faea8d0820bf6d4fb68469f8c00972ae93be2db0` | Published |
+| Hilali-Khan meanings 1.1.3 | `4580c4670e94c87de7d18450931e77ea` | `b71607547e5a54d048c70c1e54591d19369369737e80a3dfe56ffaeb6ade1cf2` | Published |
+| OpenITI Wasitiyyah | `176321cc28a0ecb8c4bc6fc8be3a9a6d` | `0da2ef788454d92cc371209d979233c5b6c8d4a91effc72b7638d32cee3880f2` | Awaiting review |
 
-The run should be published with report digest `4f54707efc25de8c6102d3e6122129e1c7e7106e60a22805e82618b6f6045fce`. Verify the 50 readable units, author, source attribution and digital locators on the local reader after starting the service. This procedure has been tested using a private copy. The archive's database SHA-256 remained `1063b99a0101ee467b3bbd27f2e504c3924c76a5a81392b0debdd05a86f96235`. The raw OpenITI SHA-256 remains `dc1e19adcacfcb5561ff01390b840305655edceb4596a899bbe073f343725d6f`. No new approval or acquisition is needed for this unchanged admission. The checked runtime source status and the stored approval govern admission. The unchanged manifest retains the edition’s review label from its original qualification snapshot.
+The original Wasitiyyah is still published in `$HOME/.local/share/salafipedia-m4a-review/review-library`, with 50 passages, its archived run `23947350143e0853fa9d19cfb56c6700`, report SHA-256 `4f54707efc25de8c6102d3e6122129e1c7e7106e60a22805e82618b6f6045fce` and artifact SHA-256 `dc1e19adcacfcb5561ff01390b840305655edceb4596a899bbe073f343725d6f`. The production stage already uses that artifact. Keep both runs.
 
-If adding custom candidates, start from the current embedded registry as represented by `sources/manifest.json`, and use one cumulative reviewed manifest across maintenance and serve. Preserve exact applicable source objects for releases that should stay admitted. Applying a changed registry rebuilds the eligible indexes and backs up the previous state. Supply the same `--manifest "$MANIFEST"` with all subsequent commands whenever a custom registry is used. Do not edit a prior registry snapshot or approval record.
+## Consolidate the reviewed edition in place
 
-## Bring retained artifacts into the canonical library
-
-The separate M2 archive and its original Quran reports remain intact. Both current runs remain awaiting review. Alternately, a library whose recorded approvals already include several corpora can be the starting checkpoint. The application has no supported operation for merging arbitrary databases or copying review rows across databases. The run ID participates in the exact report. A new destination run may compare against a different active release and will have different report bytes.
-
-To reuse an artifact in a different library, import the closed archive's exact original hash-addressed file with `--file`. Keep the previous report and retained source specification alongside the new report. A reviewer who already assessed the original can reuse that work by verifying the same artifact, parsed content, inventory, parser version, edition and applicable rights plus the destination's release comparison. The destination requires a fresh attestation against the actual destination report. Never transplant approval from different content or an unapproved run. Starting from the complete stopped database is the supported way to preserve an existing approval and all IDs without another attestation.
+Stop both libraries. Use the new application to install the updated registry in the existing production directory, then run the guided transfer.
 
 ```sh
-archive="$HOME/.local/share/salafipedia-m2-review-20261130"
-./bin/salafipedia import --source tanzil-uthmani-hafs --file "$archive/artifacts/sha256/$TANZIL_SHA" --data-dir "$production" --timeout 2m --json
-./bin/salafipedia import --source quranenc-hilali-khan --file "$archive/artifacts/sha256/$HILALI_KHAN_SHA" --data-dir "$production" --timeout 2m --json
+export SALAFIPEDIA_DATA_DIR="$HOME/.local/share/salafipedia-production"
+./bin/salafipedia migrate --timeout 2m
+./bin/salafipedia library transfer-review \
+	--from "$HOME/.local/share/salafipedia-m4a-review/review-library" \
+	--source openiti-wasitiyyah-jk000359 --timeout 2m
+./bin/salafipedia review publish --source openiti-wasitiyyah-jk000359 --timeout 2m
+./bin/salafipedia verify --timeout 2m
 ```
 
-Set the two artifact hashes from [QURAN-VALIDATION.md](QURAN-VALIDATION.md). Use each new run ID with `import revalidate`, `import report`, and the exact review commands in [INGESTION.md](INGESTION.md). Stop for the applicable editorial and publication decision. Hilali-Khan still requires an explicit current-version check and the 24-hour safeguard applies after admission. Artifacts of later qualified collections can use the same workflow.
+Transfer checks the archived source snapshot, matching committed approval and release provenance, current applicable source specification, parser, edition, exact original bytes, staged record hashes and both report digests. The parsed dataset and front matter must match. The local operator sees the prior review and the exact destination report. Enter the actual person authorizing reuse and type `reuse` only if the prior review can be relied on and the shown destination edition is authorized. The destination record preserves the original reviewer's evidence separately from the operator's confirmation. It creates no claim that the operator reread the exact source. Publication requires the separate `publish` confirmation.
 
-## Verify, back up and recover
+This procedure does not merge SQLite databases. A transfer stages or reuses the same artifact through the ordinary importer. The destination run has its own report, release and citation version. The original archive retains its publication, digital locators and original citation versions. Differences in the applicable source, parser or parsed content require review rather than transfer.
 
-Run `verify` on the stopped canonical database, retain the current registry and track admission state with `import list` and `sources verify`. Start with `serve --data-dir "$production"` on the default loopback address, and use `--base-url` if changing the citation origin. Maintenance requires the server to be stopped.
+## New library or recovery
 
-The migration snapshots preserve the closed database, exact hash and permitted artifacts. A stopped full-file copy with its matching manifest and hash inventory is an additional private backup. Restore into a new 0700 directory, verify the stored hashes and artifact permissions, migrate with the current approved registry, then run `verify` again before serving. Keep the previous directory until the restored library has been independently checked. The [backup and restoration procedure](INGESTION.md#backup-restoration-and-limits) gives the exact directory layout.
+For a **new** destination only, `library init` can initialize a fresh production database or clone a complete stopped production archive using `--from`. The archive lock must exist and the WAL must be empty. The command reads the archive without changing it, copies private files under the required grants, verifies hashes and migrates and verifies the clone. A development archive is rejected. A destination collision is reported explicitly. If a failure leaves a new private partial destination, inspect it before choosing another unused path. Apply this workflow only to licensed storage under the same operator's control.
+
+Pre-migration backups use the existing stopped database, exact digests, snapshots and permitted artifacts. Restore into a new private directory and apply the current registry before serving. If a custom reviewed registry is used, supply the same manifest on every command. Keep existing approved source objects exact unless their evidence changes. [Backup and restoration detail](INGESTION.md#backup-restoration-and-limits)
+
+The [operator quick start](QUICK-START.md) provides concrete commands for inspecting both published Quran editions, reusing retained artifacts, refreshing QuranEnc and serving. The separate M2 staging archive and Osoul Center PDF review material remain in their original directories.

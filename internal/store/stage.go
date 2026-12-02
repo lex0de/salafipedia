@@ -316,13 +316,17 @@ func scanStaged(row scanner) (quran.Verse, string, error) {
 }
 
 func (s *Store) validateRun(ctx context.Context, run ImportRun, current catalog.Source, registry string) error {
-	if current.LocalEdition() != nil {
-		return s.validateHadithRun(ctx, run, current, registry)
-	}
 	if err := s.checkImportSource(ctx, current, registry); err != nil {
 		return err
 	}
-	if run.Synthetic != current.Quran.Synthetic || run.SourceID != current.ID || run.EditionID != current.Quran.EditionID || run.ParserVersion != parser.ParserVersion {
+	return s.validateEvidence(ctx, run, current)
+}
+
+func (s *Store) validateEvidence(ctx context.Context, run ImportRun, current catalog.Source) error {
+	if current.LocalEdition() != nil {
+		return s.validateHadithEvidence(ctx, run, current)
+	}
+	if run.Synthetic != current.Quran.Synthetic || run.SourceID != current.ID || run.EditionID != current.Quran.EditionID || run.ParserVersion != parser.ParserVersion || run.Version != current.Quran.Version || run.ArtifactSHA256 != current.Quran.SHA256 || run.ArtifactBytes != current.Quran.Bytes {
 		return ingest.ErrIntegrity
 	}
 	pinned, _ := json.Marshal(run.Specification)
@@ -334,7 +338,7 @@ func (s *Store) validateRun(ctx context.Context, run ImportRun, current catalog.
 	if err := json.Unmarshal([]byte(run.Report), &expected); err != nil {
 		return err
 	}
-	if !expected.Valid || expected.RunID != run.ID || expected.ArtifactSHA256 != run.ArtifactSHA256 {
+	if !expected.Valid || expected.RunID != run.ID || expected.SourceID != run.SourceID || expected.EditionID != run.EditionID || expected.Version != run.Version || expected.ParserVersion != run.ParserVersion || expected.RegistrySHA256 != run.RegistrySHA256 || expected.ArtifactSHA256 != run.ArtifactSHA256 || expected.ArtifactBytes != run.ArtifactBytes {
 		return ingest.ErrIntegrity
 	}
 	artifact := ingest.Artifact{SHA256: run.ArtifactSHA256, Bytes: run.ArtifactBytes, Path: "artifacts/sha256/" + run.ArtifactSHA256}
@@ -395,15 +399,24 @@ func (s *Store) ApproveImport(ctx context.Context, id, reportHash, reviewer stri
 	if err := s.validateRun(ctx, run, current, registry); err != nil {
 		return err
 	}
+	return s.recordReview(ctx, run, reviewer, "Operator attests exact text, notes, conventions, attributions and source conditions were reviewed and authorizes publication")
+}
+
+func (s *Store) recordReview(ctx context.Context, run ImportRun, reviewer, attestation string) error {
 	tx, err := s.db.BeginTx(ctx, nil)
 	if err != nil {
 		return err
 	}
 	defer tx.Rollback()
-	if _, err := tx.ExecContext(ctx, query("import-review"), id, reportHash, reviewer, time.Now().UTC().Format(time.RFC3339), run.Synthetic, "Operator attests exact text, notes, conventions, attributions and source conditions were reviewed and authorizes publication"); err != nil {
+	var approved string
+	err = tx.QueryRowContext(ctx, `UPDATE import_runs SET state='approved' WHERE id=? AND state='awaiting-review' AND report_hash=? AND report=? RETURNING id`, run.ID, run.ReportSHA256, run.Report).Scan(&approved)
+	if errors.Is(err, sql.ErrNoRows) {
+		return fmt.Errorf("%w: the report or review state changed", ingest.ErrIntegrity)
+	}
+	if err != nil {
 		return err
 	}
-	if _, err := tx.ExecContext(ctx, query("import-approve"), id); err != nil {
+	if _, err := tx.ExecContext(ctx, query("import-review"), run.ID, run.ReportSHA256, reviewer, time.Now().UTC().Format(time.RFC3339), run.Synthetic, attestation); err != nil {
 		return err
 	}
 	return tx.Commit()

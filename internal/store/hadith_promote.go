@@ -26,7 +26,7 @@ func (s *Store) promoteHadith(ctx context.Context, id string, current catalog.So
 	if err != nil {
 		return err
 	}
-	if err := s.validateHadithRun(ctx, run, current, registry); err != nil {
+	if err := s.validateRun(ctx, run, current, registry); err != nil {
 		return err
 	}
 	if !current.Rights.Permissions.Allows("store", "index", "display") {

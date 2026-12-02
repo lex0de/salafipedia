@@ -43,6 +43,8 @@ type site struct {
 type page struct {
 	Scholarly                                         *scholarlyView
 	Writings                                          *writingsView
+	IslamQA                                           *islamqaView
+	Availability                                      string
 	Kind, Title, Query, Mode, Next, Citation, Message string
 	Status, Count                                     int
 	Synthetic                                         bool
@@ -156,6 +158,10 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		}
 		return
 	}
+	if r.URL.Path == "/fatawa/islamqa" || strings.HasPrefix(r.URL.Path, "/fatawa/islamqa/") {
+		s.islamqaRoute(w, r)
+		return
+	}
 	if r.URL.Path == "/fatawa" || strings.HasPrefix(r.URL.Path, "/fatawa/") || r.URL.Path == "/articles" || strings.HasPrefix(r.URL.Path, "/articles/") ||
 		strings.HasPrefix(r.URL.Path, "/scholars/") && strings.Count(r.URL.Path, "/") == 3 && (strings.HasSuffix(r.URL.Path, "/articles") || strings.HasSuffix(r.URL.Path, "/fatawa")) {
 		s.writingsRoute(w, r)
@@ -221,6 +227,11 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		}
 		p.Kind, p.Title, p.Query = "search", "Search the library", values.Get("q")
 		p.Corpus, p.Edition = values.Get("corpus"), values.Get("edition")
+		p.Availability = values.Get("availability")
+		if p.Availability != "" && p.Availability != "external" && p.Availability != "local" {
+			s.error(w, r, 400, "Choose local or external availability.")
+			return
+		}
 		if p.Corpus != "" && p.Corpus != "quran" && p.Corpus != "hadith" && p.Corpus != "dua" && p.Corpus != "book" && p.Corpus != "fatwa" && p.Corpus != "article" || p.Edition != "" && !catalog.ValidID(p.Edition) {
 			s.error(w, r, 400, "Invalid search filter.")
 			return
@@ -248,7 +259,28 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		if p.Query != "" {
-			if number, direct := fatwaNumber(p.Query); direct && (p.Corpus == "" || p.Corpus == "fatwa") {
+			if ref, exact, refErr := catalog.ParseIslamQAReference(search.Normalize(p.Query)); exact && p.Availability != "local" && (p.Corpus == "" || p.Corpus == "fatwa") && (values.Get("source") == "" || values.Get("source") == catalog.IslamQALinks) {
+				if refErr != nil {
+					s.error(w, r, 400, refErr.Error())
+					return
+				}
+				language := values.Get("language")
+				if (language == "ar" || language == "en") && ref.Language == "" {
+					ref.Language = language
+				}
+				if language != "" && language != ref.Language {
+					s.error(w, r, 400, "The language filter conflicts with the provider reference.")
+					return
+				}
+				links, err := s.store.IslamQAResults(ctx, ref, values.Get("subject"))
+				if err != nil {
+					s.error(w, r, 503, "IslamQA metadata is temporarily unavailable.")
+					return
+				}
+				p.IslamQA = &islamqaView{Links: links, Reference: true}
+				break
+			}
+			if number, direct := fatwaNumber(p.Query); p.Availability != "external" && direct && (p.Corpus == "" || p.Corpus == "fatwa") {
 				f := store.WritingFilter{Kind: "fatwa", Number: number, Edition: p.Edition, Source: values.Get("source")}
 				if f.Validate() != nil {
 					s.error(w, r, 400, "Invalid fatwa reference filters.")
@@ -266,7 +298,7 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 				p.Writings = &writingsView{Cards: cards, ReferenceSearch: true}
 				break
 			}
-			if (p.Corpus == "" || p.Corpus == "book") && values.Get("work") == "" && values.Get("author") == "" {
+			if p.Availability != "external" && (p.Corpus == "" || p.Corpus == "book") && values.Get("work") == "" && values.Get("author") == "" {
 				matches, matchErr := s.scholarlyReference(r, p.Query, p.Edition)
 				if matchErr != nil {
 					s.error(w, r, 503, "Scholarly references unavailable.")
@@ -281,7 +313,7 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 					break
 				}
 			}
-			if ref, recognized, refErr := hadith.Resolve(p.Query); recognized && p.Corpus != "quran" && p.Corpus != "dua" && p.Corpus != "book" && p.Corpus != "fatwa" && p.Corpus != "article" {
+			if ref, recognized, refErr := hadith.Resolve(p.Query); recognized && p.Availability != "external" && p.Corpus != "quran" && p.Corpus != "dua" && p.Corpus != "book" && p.Corpus != "fatwa" && p.Corpus != "article" {
 				if refErr != nil {
 					s.error(w, r, 400, refErr.Error())
 					return
@@ -307,7 +339,7 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 				break
 			}
 			ref, recognized, resolveErr := quran.Resolve(p.Query)
-			if recognized && p.Corpus != "hadith" && p.Corpus != "dua" && p.Corpus != "book" && p.Corpus != "fatwa" && p.Corpus != "article" {
+			if recognized && p.Availability != "external" && p.Corpus != "hadith" && p.Corpus != "dua" && p.Corpus != "book" && p.Corpus != "fatwa" && p.Corpus != "article" {
 				if resolveErr != nil {
 					s.error(w, r, 400, resolveErr.Error())
 					return
@@ -350,9 +382,11 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 				return
 			}
 			p.Hadith = &hadithView{Filters: filters}
-			results, err = s.search.FindWithFilters(ctx, p.Query, p.Mode, values.Get("cursor"), p.Edition, p.Corpus, filters)
+			if p.Availability != "external" {
+				results, err = s.search.FindWithFilters(ctx, p.Query, p.Mode, values.Get("cursor"), p.Edition, p.Corpus, filters)
+			}
 			p.Documents = results.Documents
-			if err == nil && (p.Corpus == "" || p.Corpus == "fatwa" || p.Corpus == "article") && filters.Field == "" && (values.Get("cursor") == "") && filters.Resource == "" && p.Edition == "" {
+			if err == nil && p.Availability != "local" && (p.Corpus == "" || p.Corpus == "fatwa" || p.Corpus == "article") && filters.Field == "" && (values.Get("cursor") == "") && filters.Resource == "" && p.Edition == "" {
 				agent := filters.Institution
 				if filters.Author != "" && agent == "" {
 					agent = "scholar-" + filters.Author

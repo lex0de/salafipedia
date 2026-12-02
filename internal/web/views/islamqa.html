@@ -1,0 +1,29 @@
+{{/* Salafipedia - Developed by lex0de (lex0de@tuta.com)
+	salafipedia/internal/web/views/islamqa.html */}}
+{{define "islamqa-links"}}
+	{{range .}}<article class="result">
+		<h3><a href="{{.Reference.Path}}">IslamQA.info <bdi>{{.Reference.Number}}</bdi> · {{.Language}}</a></h3>
+		<p lang="{{.Language}}" dir="{{direction .Language}}">{{.Description}}</p>
+		<p>Editorial topic <a href="/fatawa/islamqa?topic={{.Topic}}">{{.TopicEnglish}}</a>{{if .TopicArabic}} · <bdi lang="ar">{{.TopicArabic}}</bdi>{{end}}</p>
+		<p>External only · Link verified {{.Verified}}</p>
+		<a href="{{.URL}}" rel="noopener noreferrer">Open the provider answer ↗</a>
+		{{if .RelatedPath}} · <a href="{{.RelatedPath}}">Provider-linked language entry</a>{{end}}
+	</article>{{else}}<p>No verified links match this selection.</p>{{end}}
+{{end}}
+
+{{define "islamqa"}}
+	<div class="breadcrumb"><a href="/fatawa">Fatawa</a> / <a href="/fatawa/islamqa">IslamQA.info</a></div>
+	<div class="page-heading">
+		<h1>{{.Title}}</h1>
+		<p>Curated external references. Complete questions and answers are held by the provider. Opening an original requires internet access.</p>
+	</div>
+	{{if .IslamQA.Catalogue}}
+	<nav aria-label="IslamQA languages">
+		<a href="/fatawa/islamqa">All</a> · <a href="/fatawa/islamqa/ar" lang="ar">العربية</a> · <a href="/fatawa/islamqa/en">English</a>
+	</nav>
+	<p>{{len .IslamQA.Links}} verified language records in this selection.</p>
+	{{end}}
+	{{template "islamqa-links" .IslamQA.Links}}
+	<p>IslamQA.info is the publisher. Individual authorship and translation fidelity are recorded only when separately established. The topic labels are Salafipedia editorial navigation.</p>
+	<p><a href="https://islamqa.info/en/search" rel="noopener noreferrer">Search on IslamQA.info ↗</a> · <a href="/sources/islamqa-info-links">Source and permissions</a></p>
+{{end}}

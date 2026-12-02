@@ -15,8 +15,8 @@
 		"unknown_permissions": "deny"
 	},
 	"project_use": "noncommercial",
-	"registry_revision": 6,
-	"reviewed_at": "2026-12-01",
+	"registry_revision": 7,
+	"reviewed_at": "2026-12-02",
 	"schema_version": 1,
 	"scope": "M3a hadith engineering; Quran acquisition pins retained; all religious publication requires exact-artifact review",
 	"sources": [
@@ -2048,22 +2048,22 @@
 				"metadata_scope": "Only separately reviewed owner-authored factual descriptions, verified source identity, locators and links; no bulk scraped titles."
 			},
 			"verification": {
-				"metadata_reviewed_at": "2026-11-30",
+				"metadata_reviewed_at": "2026-12-02",
 				"body_verified": false,
 				"owner_admitted": false,
 				"reviewer": null
 			},
 			"coverage": {
-				"target": null,
+				"target": "Twelve manually verified language records for eight answer locators. Factual links and original topic descriptions only.",
 				"expected_records": null,
 				"claimed_records": null,
 				"observed_records": null,
 				"complete": false
 			},
 			"blockers": [
-				"Full-text permission absent",
-				"Actual credited author/institution must be verified per record",
-				"No web/CLI catalogue implementation exists in M1a"
+				"Prior holder consent required for republication and repurposing; six body operations denied.",
+				"No public licensed developer API or versioned offline export with reuse rights verified.",
+				"Retain separate edition attribution, translation-release evidence and correction/withdrawal rules for any future qualified import."
 			]
 		},
 		{

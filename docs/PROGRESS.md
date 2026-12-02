@@ -1,6 +1,16 @@
 # Salafipedia implementation progress
 
-Updated 2026-12-01. **M4b engineering is ready for review on Linux/amd64.** Contemporary content admission is open. The owner approved M4a engineering. Baseline commit `dde7ecd` already includes the classical library. M4c still requires separate authorization.
+Updated 2026-12-02. **M4c engineering ready for owner review on Linux/amd64.** Baseline `92b24c5` implements M4b. Native FreeBSD, hosted CI, later content admissions and M5a remain separate.
+
+## M4c implementation record
+
+- Added the IslamQA.info factual-link catalogue and local Arabic and English metadata search. It contains 12 language entries for 8 answer identifiers and two independently verified site language relationships. The six body denials continue to apply. No licensed developer export was established. The provider has a deliberate external search link and an unsent permission request. [Verified source evidence](ISLAMQA-VALIDATION.md)
+- Added guided terminal status, source permissions, inspection, approval, publication, initialization, retained artifact staging and exact review reuse. These use existing SQLite schema 006 and append-only approval evidence. The embedded registry is revision 7. Go 1.27.4, modernc.org/sqlite v1.63.0 and golang.org/x/text v0.44.0 remain pinned. [Administration](ADMINISTRATION.md) · [Quick start](QUICK-START.md)
+- Read-only inspection found both Quran editions published in the canonical production library, with 6,236 records each. The original reports and approval records remained valid on a private migration copy. Production Wasitiyyah is already staged and its separate archive retains the authorized publication and 50 passages. Private copies verified identical artifact and parsed content for transfer. The actual transfer exercise declined confirmation. The approval and activation paths were tested on invented records. The archive clone preserved the original published run and review. [Exact production state](PRODUCTION-LIBRARY.md)
+- The private terminal preview checked the 112-opening Arabic inventory, including 95:1 and 97:1, and the 719-note-field English inventory with a note preview at 1:2. Both retained Quran originals returned their exact existing runs. The application-defined QuranEnc expiry stays at 24 hours. Production and review database digests and the acquired Osoul PDF digest matched before and after the run.
+- Remaining owner action is explicit Wasitiyyah review reuse and activation in the existing production directory. Verify and refresh QuranEnc as indicated by the recorded check. Full IslamQA text, complete Quran transliteration, canonical hadith editions, Hisn al-Muslim and qualified contemporary editions retain their separate outstanding requirements. [Content readiness](CONTENT-READINESS.md)
+
+- Native terminal and HTTP smoke tests, the full CGO-free regression suite, the full race suite with targeted reruns for the final changes, vet, formatting, module verification, fuzzing and vulnerability scanning passed. All four CGO-free targets built. The Linux/amd64 executable is 23,409,424 bytes and the verified migrated copy is 39,800,832 bytes. [Executed checks and sizes](ISLAMQA-VALIDATION.md#executed-qualification)
 
 ## M4b implementation record
 

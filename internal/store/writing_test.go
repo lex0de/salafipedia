@@ -9,6 +9,7 @@ import (
 	"database/sql"
 	"encoding/json"
 	"errors"
+	"path/filepath"
 	"strings"
 	"testing"
 
@@ -118,7 +119,7 @@ func TestWritingReviewAndRollback(t *testing.T) {
 
 func TestQualifiedWritingEdition(t *testing.T) {
 	ctx := context.Background()
-	s, registry, _ := newLibrary(t, false)
+	s, registry, archiveDir := newLibrary(t, false)
 	src, raw := books.WritingDevelopment("article", "en", "", 1)
 	id := "test-authorized-writing"
 	raw = bytes.ReplaceAll(raw, []byte(src.ID), []byte(id))
@@ -180,4 +181,58 @@ func TestQualifiedWritingEdition(t *testing.T) {
 	if err := s.SeedWritingDevelopment(ctx); err == nil {
 		t.Fatal("development fixtures accepted into populated production library")
 	}
+	if err := s.Close(); err != nil {
+		t.Fatal(err)
+	}
+	archive, err := OpenStoppedArchive(ctx, archiveDir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer archive.Close()
+	dest, _, _ := newLibrary(t, false)
+	if err := dest.Migrate(ctx, withEdition, "test"); err != nil {
+		t.Fatal(err)
+	}
+	plan, err := dest.PrepareReviewTransfer(ctx, archive, run.ID, src, withEdition.Hash)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if plan.Destination.ID == run.ID || plan.Destination.ReportSHA256 == run.ReportSHA256 || plan.Reviewer != "Test-only reviewer" {
+		t.Fatal("prior and destination review evidence must remain independent")
+	}
+	if err := dest.AcceptReviewTransfer(ctx, archive, plan, "Test-only operator", false, src, withEdition.Hash); !errors.Is(err, ingest.ErrPermission) {
+		t.Fatal("transfer without explicit authorization", err)
+	}
+	inexact := plan
+	inexact.Destination.ReportSHA256 = strings.Repeat("0", 64)
+	if err := dest.AcceptReviewTransfer(ctx, archive, inexact, "Test-only operator", true, src, withEdition.Hash); !errors.Is(err, ingest.ErrIntegrity) {
+		t.Fatal("changed destination report accepted", err)
+	}
+	if err := dest.AcceptReviewTransfer(ctx, archive, plan, "Test-only operator", true, src, withEdition.Hash); err != nil {
+		t.Fatal(err)
+	}
+	if err := dest.PromoteImport(ctx, plan.Destination.ID, src, withEdition.Hash); err != nil {
+		t.Fatal(err)
+	}
+	if err := dest.Verify(ctx); err != nil {
+		t.Fatal(err)
+	}
+	clone := filepath.Join(t.TempDir(), "clone")
+	if err := CloneProduction(ctx, archive, clone, withEdition, "test"); err != nil {
+		t.Fatal(err)
+	}
+	duplicate := CloneProduction(ctx, archive, clone, withEdition, "test")
+	if duplicate == nil || !strings.Contains(duplicate.Error(), "already exists") {
+		t.Fatal(duplicate)
+	}
+	copied, err := Open(ctx, clone, false, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer copied.Close()
+	preserved, err := copied.ImportRun(ctx, run.ID)
+	if err != nil || preserved.ReportSHA256 != run.ReportSHA256 || preserved.State != "published" {
+		t.Fatal("clone failed to retain original approval", err)
+	}
+
 }

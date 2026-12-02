@@ -23,13 +23,25 @@ import (
 )
 
 // Version identifies this milestone; release automation may set it with -ldflags.
-var Version = "0.4.0-dev.m4b"
+var Version = "0.4.0-dev.m4c"
 
 const help = `Salafipedia - a local Islamic reference library
 
 Usage: salafipedia [options] COMMAND [options]
   --help                         Show this help
   --version                      Show application version
+  status | library status        Inspect the active library and its review queue
+  library init [--from ARCHIVE]  Initialize an unused production path
+  library import-artifact --from ARCHIVE --source ID
+                                 Stage or reuse an exact retained artifact
+  library transfer-review --from ARCHIVE --source ID
+                                 Verify and reuse existing review evidence
+  review                         Select an import and a review action
+  review list | review show | review inspect | review approve | review publish
+                                 Select with --source ID or --run ID
+  sources status | sources pending | sources inspect --source ID
+  sources refresh --source ID --online
+                                 Refresh a provider version explicitly
   serve                          Start the read-only website
   migrate                        Initialize/update schema and registry explicitly
   sources list                   List public candidate metadata (offline)
@@ -68,6 +80,8 @@ Development fixtures require an explicit --data-dir; never loaded by serve.
 
 type options struct {
 	identity                                        string
+	from, record                                    string
+	position                                        int
 	recordVersion, targetVersion, locator, evidence string
 	ordinal                                         int
 	command                                         string
@@ -88,6 +102,9 @@ func parse(args []string) (options, error) {
 	}
 	fs.Bool("json", false, "")
 	fs.StringVar(&o.identity, "id", "", "")
+	fs.StringVar(&o.from, "from", "", "")
+	fs.StringVar(&o.record, "record", "", "")
+	fs.IntVar(&o.position, "position", 1, "")
 	fs.StringVar(&o.recordVersion, "record-version", "", "")
 	fs.StringVar(&o.targetVersion, "target-version", "", "")
 	fs.IntVar(&o.ordinal, "ordinal", -1, "")
@@ -128,19 +145,28 @@ func parse(args []string) (options, error) {
 	}
 	fs.Visit(func(f *flag.Flag) {
 		switch f.Name {
-		case "id", "record-version", "target-version", "ordinal", "locator", "evidence", "source", "confirm-synthetic", "help", "version", "file", "run", "report-sha256", "reviewer", "network", "dry-run", "attest-reviewed", "authorize-publication", "online":
+		case "from", "record", "position", "id", "record-version", "target-version", "ordinal", "locator", "evidence", "source", "confirm-synthetic", "help", "version", "file", "run", "report-sha256", "reviewer", "network", "dry-run", "attest-reviewed", "authorize-publication", "online":
 		default:
 			o.flags[f.Name] = f.Value.String()
 		}
 	})
 	o.command = strings.Join(words, " ")
+	if o.command == "sources refresh" {
+		o.command = "sources check"
+	}
+
 	if o.help || o.version {
 		return o, nil
 	}
 	switch o.command {
+	case "status", "library status", "library inspect", "library init", "library import-artifact", "library transfer-review", "review", "review list", "review show", "review inspect", "review approve", "review publish", "sources status", "sources pending", "sources inspect":
+		return o, validateAdminOptions(o)
 	case "scholars approve", "dua resolve", "serve", "migrate", "sources list", "sources verify", "verify", "dev fixtures", "dev hadith-fixtures", "dev dua-fixtures", "dev book-fixtures", "dev writing-fixtures", "import", "import list", "import show", "import report", "import revalidate", "import approve", "import promote", "index rebuild", "sources check":
 	default:
 		return o, fmt.Errorf("choose an implemented command; see --help")
+	}
+	if o.from != "" || o.record != "" || o.position != 1 {
+		return o, fmt.Errorf("archive and preview options require library or review commands")
 	}
 	if o.source != "" && o.command != "sources verify" && o.command != "sources check" && o.command != "import" {
 		return o, fmt.Errorf("--source requires sources verify")
@@ -162,6 +188,10 @@ func parse(args []string) (options, error) {
 
 // Run is testable without process exits or global flag/environment mutation.
 func Run(ctx context.Context, args []string, out, errOut io.Writer, lookup func(string) (string, bool)) int {
+	return run(ctx, args, strings.NewReader(""), out, errOut, lookup)
+}
+
+func run(ctx context.Context, args []string, in io.Reader, out, errOut io.Writer, lookup func(string) (string, bool)) int {
 	o, err := parse(args)
 	if err != nil {
 		fmt.Fprintln(errOut, err)
@@ -182,6 +212,13 @@ func Run(ctx context.Context, args []string, out, errOut io.Writer, lookup func(
 	registry, err := catalog.Load(cfg.Manifest)
 	if err != nil {
 		return failure(errOut, cfg.JSON, 4, "manifest_invalid", err)
+	}
+	if isAdmin(o.command) {
+		code, err := runAdmin(ctx, o, cfg, registry, in, out)
+		if err != nil {
+			return operationFailure(errOut, cfg.JSON, err)
+		}
+		return code
 	}
 	if o.command == "sources list" {
 		public, err := publicSources(ctx, cfg, registry)
@@ -324,5 +361,5 @@ func operationFailure(out io.Writer, jsonOutput bool, err error) int {
 
 // Main uses only the environment supplied by the invoking operator.
 func Main(ctx context.Context, args []string) int {
-	return Run(ctx, args, os.Stdout, os.Stderr, os.LookupEnv)
+	return run(ctx, args, os.Stdin, os.Stdout, os.Stderr, os.LookupEnv)
 }

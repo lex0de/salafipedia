@@ -2,18 +2,14 @@
 
 Salafipedia is a lightweight, self-hosted Islamic digital library and research platform grounded in the Quran, Sunnah, Athari aqidah and the manhaj of the Salaf al-Salih. It prioritizes preserved original text, traceable editions, direct reading and local Arabic and English search. It retrieves existing texts; it does not generate religious rulings or scholarly refutations.
 
-M2 adds a Quran catalogue, edition-aware readers, direct references, local search and an explicit acquire, validate, review and publish workflow. Complete Tanzil Uthmani Hafs 1.1 and QuranEnc Hilali-Khan 1.1.3 artifacts have been structurally validated privately. **Neither edition has received human publication approval in this session.** A complete independently reviewed and permitted transliteration remains unavailable. Full Quran content acceptance stays open.
+The canonical production library contains published Tanzil Uthmani Hafs and Hilali-Khan Quran editions. The OpenITI Wasitiyyah remains published in its private archive and staged in production. Hadith, supplication and contemporary writing catalogues support edition-aware reading and search as content is admitted. See the [content admission queue](docs/CONTENT-READINESS.md).
 
-M3a adds the hadith catalogue, edition/book/chapter navigation, versioned readers, textual numbering, explicit bilingual relationships, attributed assessments and permission-filtered search. **No real hadith collection is acquired or admitted.** The shared ingestion workflow supports qualified local JSONL exports and isolated synthetic development editions. See [HADITH.md](docs/HADITH.md) and [the qualification record](docs/HADITH-VALIDATION.md).
-
-M3b adds the Hisn al-Muslim catalogue, daily adhkar pages, independently attributed editions and versioned supplication readers. Production Hisn coverage is zero. The [dua operator guide](docs/DUAS.md) covers the explicit synthetic demo, import format, search, references and print permissions. The [content admission queue](docs/CONTENT-READINESS.md) identifies the next action for each priority corpus.
-
-The classical library includes a published Arabic OpenITI edition of Wasitiyyah in the owner’s private review library. Its existing admission and digital citations survive migration 006. See [BOOKS.md](docs/BOOKS.md), [SCHOLARS.md](docs/SCHOLARS.md) and the [content admission queue](docs/CONTENT-READINESS.md).
-
-M4b adds attributed contemporary articles, textual lessons and collective or individual fatawa, with separate questions, answers and language editions. The public scholarly catalogue contains external links and reports local availability separately. One English publisher PDF is privately retained for edition comparison. No contemporary full text is published. See [FATAWA.md](docs/FATAWA.md), [ARTICLES.md](docs/ARTICLES.md) and [PRODUCTION-LIBRARY.md](docs/PRODUCTION-LIBRARY.md).
+M4c includes the IslamQA.info factual link catalogue and guided terminal administration. Use the [operator quick start](docs/QUICK-START.md) for the existing production library, exact review reuse and publication. [IslamQA.info guide](docs/ISLAMQA.md)
 
 ## Contents
 
+- [Operator quick start](docs/QUICK-START.md)
+- [Content administration](docs/ADMINISTRATION.md)
 - [Requirements](#requirements)
 - [Native compilation](#native-compilation)
 - [Configuration](#configuration)
@@ -209,7 +205,7 @@ For a manual backup, stop the server, wait for it to exit, run `verify` successf
 
 Application code and original artificial fixtures use [ISC](LICENSE). Third-party datasets and dependencies retain their own licences; the application licence grants no rights over religious texts. Dependency notices must accompany distributed binaries as applicable; [QUALIFICATION.md](docs/QUALIFICATION.md#dependency-and-vulnerability-review) identifies the reviewed notices.
 
-Acquisition (`fetch`), storage, indexing, display, export and redistribution are distinct decisions. Unknown fails closed. No software licence, architecture approval or noncommercial intent admits a corpus. IslamQA.info remains factual link metadata only, with all body capabilities denied. Its questions, answers, title catalogue and snippets are not acquired or indexed.
+Acquisition (`fetch`), storage, indexing, display, export and redistribution are distinct decisions. Unknown fails closed. No software licence, architecture approval or noncommercial intent admits a corpus. IslamQA.info remains factual link metadata only, with all body capabilities denied. Its questions, answers, title catalogue and snippets are not acquired or indexed. The 12 verified local language records store only factual metadata and external links. See the [permission evidence](docs/ISLAMQA-VALIDATION.md).
 
 See [SOURCES.md](docs/SOURCES.md), [CONTENT_POLICY.md](docs/CONTENT_POLICY.md), [SCHEMA.md](docs/SCHEMA.md) and [PLAN.md](docs/PLAN.md). Quran text retains Tanzil's notice/link; translations retain QuranEnc credits, version, original transcript information and all supplied explanatory material. Tanzil surah metadata v1.0 is marked CC BY, copyright 2008-2009 Tanzil.info. No font is redistributed. Human Quran edition approval, transliteration rights/review and later corpus qualifications remain open.
 

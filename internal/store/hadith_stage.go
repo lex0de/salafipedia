@@ -218,10 +218,7 @@ func compareHadith(ctx context.Context, tx *sql.Tx, id string, source catalog.So
 	return tx.QueryRowContext(ctx, `SELECT count(*) FROM hadith_entries h JOIN editions e ON e.active_release_id=h.release_id WHERE e.id=? AND NOT EXISTS(SELECT 1 FROM staged_hadith s WHERE s.run_id=? AND s.upstream_id=h.upstream_id)`, source.LocalEdition().EditionID, id).Scan(&report.Diff.Removed)
 }
 
-func (s *Store) validateHadithRun(ctx context.Context, run ImportRun, current catalog.Source, registry string) error {
-	if err := s.checkImportSource(ctx, current, registry); err != nil {
-		return err
-	}
+func (s *Store) validateHadithEvidence(ctx context.Context, run ImportRun, current catalog.Source) error {
 	h := current.LocalEdition()
 	a, b := mustJSON(run.Specification), mustJSON(current)
 	if a != b || run.SourceID != current.ID || run.Synthetic != h.Synthetic || run.EditionID != h.EditionID || run.Version != h.Version || run.ArtifactSHA256 != h.SHA256 || run.ArtifactBytes != h.Bytes || run.ParserVersion != current.LocalParser() || ingest.Hash([]byte(run.Report)) != run.ReportSHA256 {

@@ -135,7 +135,7 @@ func reviewCommand(ctx context.Context, t terminal, s *store.Store, r *catalog.R
 	op, cancel := context.WithTimeout(ctx, cfg.Timeout)
 	defer cancel()
 	states := []string(nil)
-	if o.command == "review approve" {
+	if o.command == "review approve" || o.command == "review approve-fidelity" {
 		states = []string{"awaiting-review"}
 	}
 	if o.command == "review publish" {
@@ -204,7 +204,11 @@ func reviewCommand(ctx context.Context, t terminal, s *store.Store, r *catalog.R
 		if err := showReview(t.out, cfg.DataDir, run, source); err != nil {
 			return 0, err
 		}
-		action, err := t.ask("Choose inspect, approve, publish or exit: ")
+		prompt := "Choose inspect, approve, publish or exit: "
+		if store.FidelityBasis(run, source) != "" && run.State == "awaiting-review" {
+			prompt = "Choose inspect, approve-fidelity, approve, publish or exit: "
+		}
+		action, err := t.ask(prompt)
 		if err != nil {
 			return 0, err
 		}
@@ -223,12 +227,12 @@ func reviewCommand(ctx context.Context, t terminal, s *store.Store, r *catalog.R
 		return 0, showReview(t.out, cfg.DataDir, run, source)
 	case "review inspect":
 		return inspectReview(ctx, t, s, r, cfg, o, run, source)
-	case "review approve":
+	case "review approve", "review approve-fidelity":
 		return approveReview(ctx, t, s, r, cfg, o, run, source)
 	case "review publish":
 		return publishReview(ctx, t, s, r, cfg, o, run, source)
 	default:
-		return 0, fmt.Errorf("choose inspect, approve, publish or exit")
+		return 0, fmt.Errorf("choose inspect, approve, approve-fidelity, publish or exit")
 	}
 }
 
@@ -279,6 +283,10 @@ func showReview(w io.Writer, dir string, run store.ImportRun, s catalog.Source) 
 			fmt.Fprintln(w, "Edition notice:", terminalText(edition.Notice))
 		}
 	}
+	if basis := store.FidelityBasis(run, s); basis != "" {
+		fmt.Fprintf(w, "Digital fidelity basis: %s\n", terminalText(basis))
+	}
+
 	return nil
 }
 
@@ -353,11 +361,25 @@ func approveReview(ctx context.Context, t terminal, s *store.Store, r *catalog.R
 			return 0, err
 		}
 	}
+	fidelity := o.command == "review approve-fidelity"
+	if fidelity {
+		basis := store.FidelityBasis(run, source)
+		if basis == "" {
+			return 0, fmt.Errorf("this exact provider artifact needs qualified editorial review")
+		}
+		if cfg.JSON || o.reviewer != "" {
+			return 0, fmt.Errorf("fidelity approval requires interactive inspection and explicit acknowledgement")
+		}
+		fmt.Fprintln(t.out, "Digital fidelity evidence:", basis)
+		fmt.Fprintln(t.out, "Confirm that you inspected the exact findings and acknowledge the warnings and source conditions.")
+	}
 	if o.reviewer == "" {
 		if cfg.JSON {
 			return 0, fmt.Errorf("JSON approval requires reviewer and both explicit review flags")
 		}
-		fmt.Fprintln(t.out, "Attest only if you actually checked the exact edition, original text, notes, conventions, attribution and rights.")
+		if !fidelity {
+			fmt.Fprintln(t.out, "Use qualified editorial review for unresolved attribution, transformations, OCR, uncertain correspondence and substantive discrepancies. Attest only to checks actually performed.")
+		}
 		o.reviewer, err = t.ask("Actual reviewer's name: ")
 		if err != nil {
 			return 0, err
@@ -365,7 +387,11 @@ func approveReview(ctx context.Context, t terminal, s *store.Store, r *catalog.R
 		if o.reviewer == "" {
 			return 0, fmt.Errorf("reviewer name is required")
 		}
-		if err = t.confirm("Have you completed the editorial review?", "reviewed"); err != nil {
+		prompt, token := "Have you completed the qualified editorial review?", "reviewed"
+		if fidelity {
+			prompt, token = "Have you inspected the findings and acknowledged the warnings?", "acknowledge"
+		}
+		if err = t.confirm(prompt, token); err != nil {
 			return 0, err
 		}
 		if err = t.confirm("Do you authorize this edition for publication?", "authorize"); err != nil {
@@ -375,7 +401,11 @@ func approveReview(ctx context.Context, t terminal, s *store.Store, r *catalog.R
 	}
 	op, cancel = context.WithTimeout(ctx, cfg.Timeout)
 	defer cancel()
-	err = s.ApproveImport(op, run.ID, run.ReportSHA256, o.reviewer, o.attest, o.authorize, source, r.Hash)
+	if fidelity {
+		err = s.ApproveFidelity(op, run.ID, run.ReportSHA256, o.reviewer, o.attest, o.authorize, source, r.Hash)
+	} else {
+		err = s.ApproveImport(op, run.ID, run.ReportSHA256, o.reviewer, o.attest, o.authorize, source, r.Hash)
+	}
 	if err != nil {
 		return 0, err
 	}

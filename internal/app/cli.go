@@ -37,7 +37,7 @@ Usage: salafipedia [options] COMMAND [options]
   library transfer-review --from ARCHIVE --source ID
                                  Verify and reuse existing review evidence
   review                         Select an import and a review action
-  review list | review show | review inspect | review approve | review publish
+  review list | review show | review inspect | review approve | review approve-fidelity | review publish
                                  Select with --source ID or --run ID
   sources status | sources pending | sources inspect --source ID
   sources refresh --source ID --online
@@ -159,7 +159,7 @@ func parse(args []string) (options, error) {
 		return o, nil
 	}
 	switch o.command {
-	case "status", "library status", "library inspect", "library init", "library import-artifact", "library transfer-review", "review", "review list", "review show", "review inspect", "review approve", "review publish", "sources status", "sources pending", "sources inspect":
+	case "status", "library status", "library inspect", "library init", "library import-artifact", "library transfer-review", "review", "review list", "review show", "review inspect", "review approve", "review approve-fidelity", "review publish", "sources status", "sources pending", "sources inspect":
 		return o, validateAdminOptions(o)
 	case "scholars approve", "dua resolve", "serve", "migrate", "sources list", "sources verify", "verify", "dev fixtures", "dev hadith-fixtures", "dev dua-fixtures", "dev book-fixtures", "dev writing-fixtures", "import", "import list", "import show", "import report", "import revalidate", "import approve", "import promote", "index rebuild", "sources check":
 	default:

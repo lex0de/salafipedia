@@ -1,6 +1,6 @@
 # Salafipedia content policy
 
-Updated: 2026-12-01. Status: **approved by the owner**. Initial project use is noncommercial. This policy defines admission and presentation criteria; it does not itself approve a scholar, dataset or edition. M3a engineering is approved and M3b dua development is authorized using the Linux architecture. Each exact artifact still requires individually established rights, actual editorial review and explicit publication authority. Native FreeBSD and Quran content acceptance stay open; M4 and later milestones need subsequent approval. Read with [PLAN.md](PLAN.md), [SOURCES.md](SOURCES.md), [INGESTION.md](INGESTION.md) and [PROGRESS.md](PROGRESS.md).
+Updated 2026-12-02. **Owner-approved through M5a**, including the proportionate review policy below. Initial use is noncommercial. Each exact edition needs documented rights, an applicable review category and explicit publication authorization. Policy approval grants no new source rights or edition approvals. [Editorial review procedure](EDITORIAL-REVIEW.md) · [Source evidence](SOURCES.md)
 
 ## Contents
 
@@ -36,13 +36,19 @@ The editorial focus guides selection and navigation. It does not justify altered
 | Source reviewer  | Checks provenance, terms, edition identity, translators/publishers and specific permission evidence.                                                               |
 | Text reviewer    | Compares the imported edition with an authoritative source, including notes, boundaries, numbering and omissions. Qualifications must fit the language and corpus. |
 | Dossier reviewer | Reviews the claim framing, cited passages, context, counterpositions, source relationships and editorial notes.                                                    |
-| Operator         | Executes approved imports, updates, backups and withdrawals, retaining reproducible reports. Cannot replace editorial review with a successful command.            |
+| Operator         | Executes approved imports, updates, backups and withdrawals, retaining reproducible reports. Inspects reproducible fidelity evidence where eligible and records only the checks actually performed.            |
 
 One person may hold several roles, but the review record must identify which checks were performed and by whom. Qualified second review is preferred for Quran alignment/transliteration, disputed attribution and doctrinal dossiers. If such review is unavailable, leave the relevant item unverified or unpublished rather than implying approval. Do not invent reviewer names, credentials or dates.
 
 Automation may verify structural invariants, compute hashes, find discrepancies and propose catalogue matches. It may not approve scholarly reliability, decide authenticity, silently correct original text or sign a human review. Every publication decision identifies an actual owner/reviewer and the exact artifact/version accepted.
 
-The owner authorized M0/M1a and subsequently M1b infrastructure with explicitly synthetic fixtures. This does not authorize outreach, API-key requests, bulk corpus acquisition, M2, deployment, commits or pushes. Later source approval must distinguish rights-holder permission from the owner's editorial decision.
+### Review categories
+
+**Digital fidelity.** This category verifies faithful reproduction of an established official digital edition. It requires an identified official provider, pinned edition/version and artifact, affirmative applicable rights, complete expected records, unchanged originals and notes, documented conventions, successful independent official-format comparisons where available and no unexplained substantive discrepancy. The operator inspects the evidence, acknowledges the warnings and source conditions, and explicitly authorizes publication. This attestation concerns the digital reproduction. [Exact eligible evidence and procedure](EDITORIAL-REVIEW.md)
+
+**Qualified editorial review.** Obtain review by someone qualified for the source, language and question when textual ambiguity, unverified attribution, a substantial transformation, OCR, uncertain edition correspondence, an unverified translation or transliteration, unexplained discrepancies, unverified grading attribution or interpretive claims remain. Record the exact scope, uncertainty and supporting evidence. Keep uncertain portions unpublished where appropriate.
+
+Both categories preserve all six independent rights decisions, edition provenance, immutable artifacts and exact reports, and separate activation. Previously recorded approvals retain their original language, reviewer, digest and scope.
 
 ## Scholar and source registry
 
@@ -221,4 +227,4 @@ Before publication, retain affirmative evidence for each applicable item:
 
 The owner approved this policy, the proposed registry criteria and initial noncommercial use. Name actual reviewers, approve exact editions and final topic labels, resolve the Latin transliteration review/rights gap, and decide how the operator will meet provider update obligations. Permission/access requests need separate authorization.
 
-No candidate is admitted by architecture/policy approval. No corpus has been certified complete, and no scholarly or religious authority is claimed by the software or this audit. Stop after M3a; subsequent corpus milestones require approval and their own admission evidence.
+The [content admission queue](CONTENT-READINESS.md) records actual publications and unresolved prerequisites. Subsequent milestones require separate approval.

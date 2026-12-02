@@ -282,7 +282,11 @@ func (s *site) scholarlyReference(r *http.Request, q, edition string) (*scholarl
 			if ref.Edition != "" {
 				path += "/" + url.PathEscape(ref.Edition)
 			}
-			v.Choices = append(v.Choices, scholarlyChoice{b.Title, path})
+			label := b.Title
+			if !b.Local {
+				label += " · Catalogue only"
+			}
+			v.Choices = append(v.Choices, scholarlyChoice{label, path})
 			continue
 		}
 		eds, err := s.store.LocateBook(ctx, b.ID, ref.Edition, ref.Volume, ref.Page, ref.Section)

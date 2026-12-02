@@ -5,16 +5,18 @@ package catalog
 
 // Document is a currently readable immutable version with actual locators.
 type Document struct {
-	ID, Version, Title, Work, EditionID, Edition, EditionLanguage, EditionStatement  string
-	SourceID, Locator, SourceURL, Author, Translator, Original, Language, CitationID string
-	Synthetic                                                                        bool
-	Passages                                                                         []Passage
-	CanExport                                                                        bool
-	MatchType                                                                        string
-	GradeSummary                                                                     string
-	Notice, FrontMatter, UpstreamVersion                                             string
-	QuranPath                                                                        string
-	HadithPath                                                                       string
+	ID, Version, Title, Work, EditionID, Edition, EditionLanguage, EditionStatement        string
+	SourceID, Locator, SourceURL, Author, Translator, Original, Language, CitationID       string
+	Synthetic                                                                              bool
+	Passages                                                                               []Passage
+	CanExport                                                                              bool
+	MatchType, Field, Kind, WorkID, CollectionID, Institutions, Classifications, AuthorIDs string
+	GradingFacets                                                                          string
+	MatchTier                                                                              int
+	GradeSummary                                                                           string
+	Notice, FrontMatter, UpstreamVersion                                                   string
+	QuranPath                                                                              string
+	HadithPath                                                                             string
 }
 
 // Passage is one unchanged source field, with its original order and role.

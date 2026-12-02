@@ -2,9 +2,9 @@
 
 Salafipedia is a lightweight, self-hosted Islamic digital library and research platform grounded in the Quran, Sunnah, Athari aqidah and the manhaj of the Salaf al-Salih. It prioritizes preserved original text, traceable editions, direct reading and local Arabic and English search. It retrieves existing texts; it does not generate religious rulings or scholarly refutations.
 
-The canonical production library contains published Tanzil Uthmani Hafs and Hilali-Khan Quran editions. The OpenITI Wasitiyyah remains published in its private archive and staged in production. Hadith, supplication and contemporary writing catalogues support edition-aware reading and search as content is admitted. See the [content admission queue](docs/CONTENT-READINESS.md).
+The canonical production library contains published Tanzil Uthmani Hafs and Hilali-Khan Quran editions. The Arabic OpenITI Wasitiyyah is published in production and in its private review archive. Hadith, supplication and contemporary writing catalogues support edition-aware reading and search as content is admitted. See the [content admission queue](docs/CONTENT-READINESS.md).
 
-M4c includes the IslamQA.info factual link catalogue and guided terminal administration. Use the [operator quick start](docs/QUICK-START.md) for the existing production library, exact review reuse and publication. [IslamQA.info guide](docs/ISLAMQA.md)
+Evidence Finder searches local originals and curated external metadata. Its results identify the edition, exact reference and available context. Use the [operator quick start](docs/QUICK-START.md) to select and serve the production library.
 
 ## Contents
 
@@ -22,6 +22,8 @@ M4c includes the IslamQA.info factual link catalogue and guided terminal adminis
 - [Classical books and scholars](docs/BOOKS.md)
 - [Contemporary fatawa and articles](docs/FATAWA.md)
 - [Canonical production library](docs/PRODUCTION-LIBRARY.md)
+- [Evidence Finder and topics](docs/EVIDENCE.md)
+- [Editorial review](docs/EDITORIAL-REVIEW.md)
 - [Reading and search](#reading-and-search)
 - [Testing](#testing)
 - [Backup and updates](#backup-and-updates)
@@ -32,7 +34,7 @@ M4c includes the IslamQA.info factual link catalogue and guided terminal adminis
 
 Build with [Go 1.27.4](https://go.dev/dl/). Pinned direct libraries are [modernc.org/sqlite v1.63.0](https://pkg.go.dev/modernc.org/sqlite@v1.63.0) and [golang.org/x/text v0.44.0](https://pkg.go.dev/golang.org/x/text@v0.44.0). SQLite reports 3.54.1 in the qualified driver. See [the dependency/licence review](docs/QUALIFICATION.md#dependency-and-vulnerability-review).
 
-The production executable needs no C compiler, SQLite CLI, Docker, Node.js, Python, external search server, cloud account or network connection. Initial module/tool downloads and vulnerability scans need network access; native builds/tests can run offline once their dependencies are cached. Race tests additionally need a supported native C toolchain. No RAM, disk-capacity or real-corpus performance recommendation has yet been measured.
+The production executable needs no C compiler, SQLite CLI, Docker, Node.js, Python, external search server, cloud account or network connection. Initial module/tool downloads and vulnerability scans need network access; native builds/tests can run offline once their dependencies are cached. Race tests additionally need a supported native C toolchain. See [native search measurements](docs/SEARCH-VALIDATION.md) for the tested corpus and hardware.
 
 ## Native compilation
 
@@ -98,6 +100,7 @@ Common options may appear before or after command words. `--json` enables machin
 | `serve`                                   | Run the read-only local website.                                        |
 | `sources list`                            | List public metadata and local admission when a DB exists.              |
 | `sources verify --source ID`              | Validate local metadata and report the blocked admission state.         |
+| `review approve-fidelity`                 | Inspect and authorize an eligible pinned official edition.              |
 | `verify`                                  | Check schema, original/snapshot hashes, projections and FTS.            |
 | `dev fixtures --confirm-synthetic`        | Publish the embedded invented dataset into an empty library.            |
 | `dev dua-fixtures --confirm-synthetic`    | Publish three invented reading-card editions in development.             |
@@ -162,11 +165,11 @@ Use `import --source ID --file /private/edition.jsonl --manifest /private/manife
 
 ## Reading and search
 
-Available routes include `/books`, `/scholars`, `/fatawa`, `/articles`, `/duas`, `/adhkar/{routine}`, collection and chapter readers in [DUAS.md](docs/DUAS.md), `/quran`, `/quran/{surah}`, `/quran/{surah}/{ayah}`, `/hadith`, edition/book/chapter/report routes documented in [HADITH.md](docs/HADITH.md), `/`, `/library`, `/search`, `/sources`, `/sources/{id}`, `/documents/{id}`, `/documents/{id}/versions/{version}`, `/citations/{id}`, `/healthz` and `/readyz`. Quran, hadith and dua routes expose accurate unavailable states before admission. Contemporary catalogues separate external sites from locally admitted editions. Readers have server-rendered modes, version-aware citations, original notes and permission-checked copy/print tools.
+Available routes include `/evidence`, `/topics`, `/topics/{slug}`, `/books`, `/scholars`, `/fatawa`, `/articles`, `/duas`, `/adhkar/{routine}`, collection and chapter readers in [DUAS.md](docs/DUAS.md), `/quran`, `/quran/{surah}`, `/quran/{surah}/{ayah}`, `/hadith`, edition/book/chapter/report routes documented in [HADITH.md](docs/HADITH.md), `/`, `/library`, `/search`, `/sources`, `/sources/{id}`, `/documents/{id}`, `/documents/{id}/versions/{version}`, `/citations/{id}`, `/healthz` and `/readyz`. Quran, hadith and dua routes expose accurate unavailable states before admission. Contemporary catalogues separate external sites from locally admitted editions. Readers have server-rendered modes, version-aware citations, original notes and permission-checked copy/print tools.
 
 Normalized word search combines literal terms with AND. It folds specified Arabic marks/tatweel, Latin diacritics/apostrophes and Arabic/Persian digits in a separate projection. It preserves hamzah, maddah, waslah, ayn, ta marbutah and alif maqsura distinctions. Exact phrase mode checks the original substring, including case, punctuation, spacing and marks, after FTS candidate selection. Operators supplied by a reader remain literal text. There is no stemming, fuzzy matching or generated answer.
 
-References such as `2:255`, `٢:٢٥٥`, `۲:۲۵۵`, `Qur'an 2:255`, `Al Baqarah 255`, `البقرة 255`, `112` and `112:1-4` resolve before lexical search. `/search` supports `corpus=quran` and an edition ID. Results use deterministic document-ID order and bounded generation/query/filter cursors, not scholarly ranking. Excerpts are original prefixes; note matches are labelled. Quran citations pin an exact release and never silently replace a cited revision. Current rights and QuranEnc conditions also apply to old releases. Text copy and print controls require export permission; complete original fields and notices accompany copied text. Reading, manual citation copying and navigation work without JavaScript.
+References such as `2:255`, `٢:٢٥٥`, `۲:۲۵۵`, `Qur'an 2:255`, `Al Baqarah 255`, `البقرة 255`, `112` and `112:1-4` resolve before lexical search. `/search` supports `corpus=quran` and an edition ID. Results use deterministic tiers for exact wording, normalized phrases, all terms and explicit curated aliases. Evidence Finder highlights contiguous original excerpts, labels the matched field and separates local texts from external metadata. See [search modes and ranking](docs/SEARCH.md). Quran citations pin an exact release and never silently replace a cited revision. Current rights and QuranEnc conditions also apply to old releases. Text copy and print controls require export permission; complete original fields and notices accompany copied text. Reading, manual citation copying and navigation work without JavaScript.
 
 Hadith references include `Bukhari 1a`, `البخاري ١`, `Muslim 1907a`, `Bukhari [EDITION_ID;provider] 12/45` and `Bukhari Book 1 Hadith 1`. Multiple edition/numbering matches produce choices. Hadith filters include `corpus=hadith`, collection, edition, book, chapter, language, source narrator field, grading scholar and exact attributed grade. A grade filter requires its named authority; no automatic authenticity verdict is generated. Original matched passages, source context and permitted assessments remain separate.
 
@@ -213,4 +216,4 @@ See [SOURCES.md](docs/SOURCES.md), [CONTENT_POLICY.md](docs/CONTENT_POLICY.md), 
 
 Linux/amd64 is executed natively. CGO-free Linux/amd64, Linux/arm64, FreeBSD/amd64 and FreeBSD/arm64 executables cross-build. Other architectures have not been executed natively. **Native FreeBSD acceptance remains open.** See [the application smoke-test instructions](docs/SCHEMA.md#native-freebsd-acceptance) and the retained [database qualification procedure](docs/QUALIFICATION.md#native-freebsd-instructions). No SSH, privileged installation or remote runtime test has been performed.
 
-M4b was checked in headless Firefox at desktop and mobile widths. Native HTTP behavior, permission-gated printing and escaped rendered HTML were tested separately. System Arabic fonts are used; the installed Amiri Quran covers the acquired edition's code points, but browser shaping and vocalization still need visual review. Contemporary performance figures use synthetic records. Readable Wasitiyyah and the retained Quran staging were checked on migrated private copies. Physical purge, power-loss certification and public deployment are deferred.
+M5a was inspected in native Firefox at desktop and mobile widths. Native HTTP and automated permissions checks were run separately. The verified production copy contains both Quran editions and the Arabic OpenITI Wasitiyyah. Contemporary performance figures use synthetic records. See [validation and remaining gates](docs/SEARCH-VALIDATION.md).

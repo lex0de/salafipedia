@@ -1,0 +1,194 @@
+// Salafipedia - Developed by lex0de (lex0de@tuta.com)
+// salafipedia/internal/web/evidence_reference.go
+
+package web
+
+import (
+	"fmt"
+	"net/http"
+	"net/url"
+	"regexp"
+	"strings"
+
+	"github.com/lex0de/salafipedia/internal/catalog"
+	"github.com/lex0de/salafipedia/internal/hadith"
+	"github.com/lex0de/salafipedia/internal/quran"
+	"github.com/lex0de/salafipedia/internal/search"
+	"github.com/lex0de/salafipedia/internal/store"
+)
+
+var duaLocator = regexp.MustCompile(`^(?:hisn al-muslim|hisn al muslim|حصن المسلم|dua) +([a-z0-9][a-z0-9._-]{0,79})$`)
+
+type evidenceReference struct {
+	Recognized bool
+	Choices    []scholarlyChoice
+	External   []store.IslamQALink
+}
+
+func versionPath(id, version string) string {
+	return "/documents/" + url.PathEscape(id) + "/versions/" + url.PathEscape(version)
+}
+
+func (s *site) evidenceReferences(r *http.Request, q search.Query, available string, editions []store.EvidenceEdition) (evidenceReference, error) {
+	ctx := r.Context()
+	var result evidenceReference
+	if ref, ok, err := catalog.ParseIslamQAReference(search.Normalize(q.Original)); ok {
+		result.Recognized = true
+		if err != nil || available == "local" || !allowsCorpus(q, "fatwa") || !externalEligible(q) || q.Source != "" && q.Source != catalog.IslamQALinks {
+			return result, nil
+		}
+		if q.Language != "" {
+			if ref.Language != "" && ref.Language != q.Language || q.Language == "ar-Latn" {
+				return result, nil
+			}
+			ref.Language = q.Language
+		}
+		result.External, err = s.store.IslamQAResults(ctx, ref, q.Subject)
+		return result, err
+	}
+	if ref, ok, err := quran.Resolve(q.Original); ok {
+		result.Recognized = true
+		if err != nil || available == "external" || !allowsCorpus(q, "quran") || !simpleReference(q) || q.Author != "" || q.Work != "" || q.Collection != "" {
+			return result, nil
+		}
+		keys := []int{ref.Surah}
+		if len(ref.Choices) > 0 {
+			keys = keys[:0]
+			for _, v := range ref.Choices {
+				keys = append(keys, v.Number)
+			}
+		}
+		for _, key := range keys {
+			scoped := ref
+			scoped.Surah = key
+			for _, e := range editions {
+				if e.Kind != "quran" || !matchesIdentity(q, e.ID, e.Language, e.Source) || len(result.Choices) >= 40 {
+					continue
+				}
+				locator := fmt.Sprint(key)
+				if ref.First != 0 {
+					locator = fmt.Sprintf("%d:%d", key, ref.First)
+					if ref.First != ref.Last {
+						locator += fmt.Sprintf("–%d", ref.Last)
+					}
+				}
+				path, _ := url.Parse(scoped.Path())
+				values := path.Query()
+				values.Set("edition", e.ID)
+				values.Set("release", e.Release)
+				path.RawQuery = values.Encode()
+				result.Choices = append(result.Choices, scholarlyChoice{locator + " · " + e.Title, path.String()})
+			}
+		}
+		return result, nil
+	}
+	if ref, ok, err := hadith.Resolve(q.Original); ok {
+		result.Recognized = true
+		if err != nil || available == "external" || !allowsCorpus(q, "hadith") || !simpleReference(q) || q.Collection != "" && q.Collection != ref.Collection || q.Work != "" || q.Author != "" {
+			return result, nil
+		}
+		if q.Edition != "" {
+			if ref.Edition != "" && ref.Edition != q.Edition {
+				return result, nil
+			}
+			ref.Edition = q.Edition
+		}
+		matches, err := s.store.HadithReference(ctx, ref)
+		if err != nil {
+			return result, err
+		}
+		for _, m := range matches {
+			for _, e := range editions {
+				if e.ID == m.Edition && matchesIdentity(q, e.ID, e.Language, e.Source) {
+					result.Choices = append(result.Choices, scholarlyChoice{m.Title + " · " + m.Scheme + " " + m.Number + " · " + e.Title, versionPath(m.ID, m.Version)})
+					break
+				}
+			}
+		}
+		return result, nil
+	}
+	if match := duaLocator.FindStringSubmatch(search.Normalize(q.Original)); match != nil {
+		result.Recognized = true
+		if available == "external" || !allowsCorpus(q, "dua") || !simpleReference(q) || q.Collection != "" && q.Collection != "hisn-al-muslim" || q.Work != "" || q.Author != "" {
+			return result, nil
+		}
+		matches, err := s.store.DuaReference(ctx, match[1])
+		if err != nil {
+			return result, err
+		}
+		for _, m := range matches {
+			if matchesIdentity(q, m.Edition, m.Language, m.Source) {
+				result.Choices = append(result.Choices, scholarlyChoice{m.Title + " · " + m.Locator + " · " + m.Edition, versionPath(m.ID, m.Version)})
+			}
+		}
+		return result, nil
+	}
+	if number, ok := fatwaNumber(q.Original); ok {
+		result.Recognized = true
+		if available == "external" || !allowsCorpus(q, "fatwa") || !simpleReference(q) || q.Work != "" || q.Collection != "" {
+			return result, nil
+		}
+		f := store.WritingFilter{Kind: "fatwa", Number: number, Edition: q.Edition, Source: q.Source, Language: q.Language}
+		if q.Author != "" {
+			f.Agent = q.Author
+			if !strings.HasPrefix(f.Agent, "scholar-") {
+				f.Agent = "scholar-" + f.Agent
+			}
+		}
+		if f.Validate() != nil {
+			return result, nil
+		}
+		matches, err := s.store.Writings(ctx, f)
+		if err != nil {
+			return result, err
+		}
+		for _, m := range matches {
+			result.Choices = append(result.Choices, scholarlyChoice{m.Title + " · " + m.Locator + " · " + m.Edition, m.Path()})
+		}
+		return result, nil
+	}
+	ref, err := s.scholarlyReference(r, q.Original, q.Edition)
+	if err != nil {
+		return result, err
+	}
+	if !ref.Resolved {
+		return result, nil
+	}
+	result.Recognized = true
+	for _, choice := range ref.Choices {
+		if strings.HasPrefix(choice.Path, "/scholars/") {
+			if available != "local" && (allowsCorpus(q, "scholar")) && simpleReference(q) && q.Edition == "" && (q.Author == "" || choice.Path == "/scholars/"+q.Author) {
+				result.Choices = append(result.Choices, choice)
+			}
+		} else if available != "external" && allowsCorpus(q, "book") && simpleReference(q) {
+			// The existing bibliographic resolver may return a catalogue entry for an unadmitted named work.
+			parts := strings.Split(strings.TrimPrefix(choice.Path, "/books/"), "/")
+			if q.Work != "" && parts[0] != q.Work {
+				continue
+			}
+			if q.Edition != "" || q.Language != "" || q.Source != "" {
+				if len(parts) < 2 {
+					continue
+				}
+				eligible := false
+				for _, e := range editions {
+					eligible = eligible || parts[1] == e.ID && matchesIdentity(q, e.ID, e.Language, e.Source)
+				}
+				if !eligible {
+					continue
+				}
+			}
+			result.Choices = append(result.Choices, choice)
+		}
+	}
+	return result, nil
+}
+
+func matchesIdentity(q search.Query, edition, language, source string) bool {
+	return (q.Edition == "" || q.Edition == edition) && (q.Language == "" || q.Language == language) && (q.Source == "" || q.Source == source)
+}
+
+func simpleReference(q search.Query) bool {
+	return q.Book == "" && q.Chapter == "" && q.Context == "" && q.Narrator == "" && q.Scholar == "" && q.Grade == "" &&
+		q.Subject == "" && q.Volume == "" && q.Section == "" && q.Institution == "" && q.Resource == "" && q.Field == ""
+}

@@ -18,7 +18,7 @@
 		{{end}}
 		<p class="source-notice">{{.Notice}}</p>
 		{{if safeURL .Document.SourceURL}}<p><a href="{{.Document.SourceURL}}" rel="noreferrer noopener">Original source</a></p>{{end}}
-		<section class="citation-panel"><h3>Version-specific citation</h3><label for="hadith-citation-{{$i}}">Full attributed citation</label><textarea readonly id="hadith-citation-{{$i}}">{{.Citation}}</textarea><button type="button" class="copy-field" data-copy="hadith-citation-{{$i}}" hidden>Copy full citation</button><span role="status" aria-live="polite"></span>
+		<section class="citation-panel" {{if eq $i 0}}id="quotation-tools"{{end}}><h3>Version-specific citation</h3><label for="hadith-citation-{{$i}}">Full attributed citation</label><textarea readonly id="hadith-citation-{{$i}}">{{.Citation}}</textarea><button type="button" class="copy-field" data-copy="hadith-citation-{{$i}}" hidden>Copy full citation</button><span role="status" aria-live="polite"></span>
 		{{if .Copy}}<label for="hadith-copy-{{$i}}">{{.Document.Language}} quotation and attribution</label><textarea readonly id="hadith-copy-{{$i}}">{{.Copy}}</textarea><button type="button" class="copy-field" data-copy="hadith-copy-{{$i}}" hidden>Copy {{.Document.Language}} text and citation</button><span role="status" aria-live="polite"></span>{{else}}<p>Quotation copying and printing are unavailable under this edition's current export permissions.</p>{{end}}</section>
 		</article>
 		{{else}}<p class="empty-state">The requested language has no admitted, explicitly corresponding edition for this report.</p>{{end}}

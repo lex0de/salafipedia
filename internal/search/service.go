@@ -52,6 +52,11 @@ func (s *Service) FindWithFilters(ctx context.Context, input, mode, cursor, edit
 		return catalog.Page{}, err
 	}
 	q.Filters = filters
+	return s.Retrieve(ctx, q, cursor)
+}
+
+// Retrieve applies the same concurrency and timeout limits to prepared research queries.
+func (s *Service) Retrieve(ctx context.Context, q Query, cursor string) (catalog.Page, error) {
 	ctx, cancel := context.WithTimeout(ctx, s.timeout)
 	defer cancel()
 	select {

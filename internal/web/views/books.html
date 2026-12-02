@@ -39,7 +39,7 @@
 		<p class="source-notice">Revision {{.Revision}}{{if safeURL .URL}} · <a href="{{.URL}}" rel="noopener noreferrer">Original source</a>{{end}}{{if .FirstLine}} · Artifact lines {{.FirstLine}}–{{.LastLine}}{{end}}</p>
 		<p class="source-notice">{{.Source.Book.Notice}}</p>
 		<p class="book-print-citation">{{.Citation}}</p>
-		<details class="book-controls"><summary>Copy citation or passage</summary><label>Scholarly citation <textarea readonly id="book-citation-{{$i}}">{{.Citation}}</textarea></label><button class="copy-field" data-copy="book-citation-{{$i}}" type="button" hidden>Copy reference</button><span role="status"></span>
+		<details class="book-controls" {{if eq $i 0}}id="quotation-tools"{{end}}><summary>Copy citation or passage</summary><label>Scholarly citation <textarea readonly id="book-citation-{{$i}}">{{.Citation}}</textarea></label><button class="copy-field" data-copy="book-citation-{{$i}}" type="button" hidden>Copy reference</button><span role="status"></span>
 		{{if .Copy}}<label>Attributed original <textarea readonly id="book-copy-{{$i}}">{{.Copy}}</textarea></label><button class="copy-field" data-copy="book-copy-{{$i}}" type="button" hidden>Copy passage</button><span role="status"></span>{{end}}</details>
 		{{if .Previous}}<a href="{{.Previous}}">Previous passage</a>{{end}} {{if .Next}}<a href="{{.Next}}">Next passage</a>{{end}}
 		{{if and (not $.Scholarly.Mode) (not $.Scholarly.Sections)}}<a href="{{.Path}}&amp;parallel=1">Check reviewed parallel editions</a>{{end}}

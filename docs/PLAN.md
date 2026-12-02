@@ -1,6 +1,6 @@
 # Salafipedia development plan
 
-Updated 2026-12-02. **M4b engineering approved. M4c authorized.** Use the shared writing catalogue for verified IslamQA.info links and the existing ingestion and review models for guided local administration. Preserve the established production library and exact approvals. M5a, M5b and deployment remain separate milestones.
+Updated 2026-12-02. **M4c engineering approved. M5a authorized.** Evidence Finder uses the existing rights-aware SQLite indexes and versioned readers. The owner approved proportionate digital-fidelity review for eligible official editions. M5b and deployment are separate milestones.
 
 ## Contents
 
@@ -559,9 +559,9 @@ The owner has approved the roadmap and authorized M0, M1a and subsequently M1b o
 | M3a: hadith                    | M1 foundation; after M2 implementation review, cleared collection fixtures and permission-backed API/files. Hadith adapter/models/readers/grades/crosswalks. | Six Arabic/English collection editions qualified individually, authentic locators and separate grades, known references and failure cases tested. Extension coverage separately labelled.                      | Larger source-specific work.                      |
 | M3b: Hisn                      | M3 review checkpoint; cleared Hisn edition, dua adapter/reader/context/count tests.                                                                          | Arabic/English/sourced transliteration, genuine references and attested counts; complete-edition evidence. Null derivative fields never invented.                                                              | Moderate, rights/edition dependent.               |
 | M4a: scholars and classical books | Reviewable scholar identities, independent book editions, OpenITI and local JSONL imports. | Versioned readers and correct print/digital citations. At least one qualified and reviewed classical work for content acceptance. | Engineering approved. Wasitiyyah admission verified. |
-| M4b: contemporary works and fatawa | Edition-specific permission for contemporary writing, commentary and Q&A. | Source-backed texts with preserved question, answer, author, date and references. | Current authorized milestone. |
-| M4c: IslamQA.info and content administration | Factual linked records and terminal review, exact approval, publication and production transfer. | Link-only unless the applicable permissions are established. Preserve prior reviews and published content. | Current authorized milestone. |
-| M5a: Unified Evidence Finder | Admitted corpus packs and shared verified references. | Multilingual retrieval, traceable citations and permission-sensitive cross-corpus evidence. | Separate approval. |
+| M4b: contemporary works and fatawa | Edition-specific permission for contemporary writing, commentary and Q&A. | Source-backed texts with preserved question, answer, author, date and references. | Engineering approved. |
+| M4c: IslamQA.info and content administration | Factual linked records and terminal review, exact approval, publication and production transfer. | Link-only unless the applicable permissions are established. Preserve prior reviews and published content. | Engineering approved. |
+| M5a: Unified Evidence Finder | Admitted corpus packs and shared verified references. | Multilingual retrieval, traceable citations and permission-sensitive cross-corpus evidence. | Current authorized milestone. |
 | M5b: Refutation Library | Reviewed claims and source-backed dossiers. | Attributed arguments, counterpositions and context, without generated religious conclusions. | Separate approval. |
 | M6: production and final qualification | Approved deployment, operational checks and performance tuning. | Authorized deployment, tested backup/restore, native support and final security/qualification record. | Separate approval. |
 
@@ -577,3 +577,5 @@ Approval record: the owner accepted the architecture, database model, content po
 4. Decide whether to pursue Sunnah.com access and any IslamQA full-text permission. Outreach, credentials and full-text acquisition require separate authorization.
 
 M4c uses the shared local fatwa contract for any future permission-qualified IslamQA edition. The current release stores curated metadata only. Guided approvals and publication reuse the existing exact report and release model. The [operator guide](QUICK-START.md) describes the current production recovery path. A unified Evidence Finder and Refutation Library remain separate milestones.
+
+M5a uses the [documented retrieval tiers](SEARCH.md), permission-scoped context links and reviewed topic classification. The [approved editorial policy](EDITORIAL-REVIEW.md) preserves the same approval and release schema. No new migration is required.

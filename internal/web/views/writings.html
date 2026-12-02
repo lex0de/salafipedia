@@ -65,6 +65,7 @@
 			<dt>Transcript status</dt><dd>{{.Status}} · {{.Revision}}</dd>
 			{{if safeURL .Media}}<dt>Original recording</dt><dd><a href="{{.Media}}" rel="noopener noreferrer">External recording</a>{{if .Timestamp}} · {{.Timestamp}}{{end}}</dd>{{end}}
 		</dl>{{end}}
+		<span id="quotation-tools"></span>
 		{{range $d.Parts}}{{if and (ne .Role "title") (or (not $v.Print) .CanExport)}}
 			<section id="passage-{{.Ordinal}}">
 				{{if eq .Role "question"}}<h2>Original question</h2>{{else if eq .Role "answer"}}<h2>Original answer</h2>{{else if eq .Role "note"}}<h2>Source note</h2>{{else if eq .Role "reference"}}<h2>Original reference</h2>{{else if eq .Role "editorial"}}<h2>Editorial annotation</h2>{{end}}

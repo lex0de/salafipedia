@@ -399,7 +399,7 @@ func (s *Store) ApproveImport(ctx context.Context, id, reportHash, reviewer stri
 	if err := s.validateRun(ctx, run, current, registry); err != nil {
 		return err
 	}
-	return s.recordReview(ctx, run, reviewer, "Operator attests exact text, notes, conventions, attributions and source conditions were reviewed and authorizes publication")
+	return s.recordReview(ctx, run, reviewer, "Qualified editorial review. Operator attests exact text, notes, conventions, attributions and source conditions were reviewed and authorizes publication")
 }
 
 func (s *Store) recordReview(ctx context.Context, run ImportRun, reviewer, attestation string) error {

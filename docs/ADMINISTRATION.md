@@ -12,6 +12,7 @@ The commands operate on the configured data directory and registry. Set `SALAFIP
 | `review list`, `review show` | Queue state, exact report, edition metadata, locator and checks |
 | `review inspect`             | Page through privately authorized records, or select one with `--record` or `--position` |
 | `review approve`             | Revalidate, collect actual review and publication attestations, bind the displayed report |
+| `review approve-fidelity`   | Inspect and acknowledge the pinned digital fidelity evidence for an eligible official artifact |
 | `review publish`             | Verify eligibility and require confirmation before using atomic promotion |
 | `sources status`, `sources pending`, `sources inspect` | Inspect the six independent manifest permissions, evidence and blockers |
 | `sources refresh`           | Operator-initiated provider check with `--source` and `--online` |
@@ -22,17 +23,8 @@ An unanswered prompt, EOF or a declined confirmation records no approval or publ
 
 Publication checks the exact approval, current source, applicable edition ownership, artifact identity, parser output and provider check. It reports the committed release and verification outcome. If the post-publication verification fails, consult `library status` before any retry. A committed release is still a committed release.
 
-## Proposed refinement for official editions
+## Choose the review category
 
-The existing editorial policy continues to govern the project. This proposal needs an explicit owner policy decision before changing required review.
+Use `review approve-fidelity` for a pinned official artifact when the application identifies an eligible fidelity basis. It revalidates the exact artifact and staging records. Read the report, enter your name, type `acknowledge` if you inspected the evidence and warnings, and type `authorize` if you authorize the edition's publication. This category is interactive. Existing approvals need no new attestation.
 
-| Check | Suitable evidence |
-| ----- | ----------------- |
-| Underlying religious authority | Identify the recognized source and what the edition claims. The operator does not independently authenticate scripture or create a translation. |
-| Edition provenance and rights | Official publisher identifier, version, direct export, notice and affirmative use decisions. An operator checks publisher and licence scope. |
-| Acquisition and fidelity | Reproducible artifact and report hashes, exact UTF-8 bytes, stable verse keys, inventory, openings, notes and official-export comparison can establish technical fidelity. |
-| Structured output | Automated counts and key matching distinguish integrity from content decisions. The operator checks warnings and signs for what was actually checked. |
-| Ambiguity | A qualified reviewer resolves unexplained wording changes, editorial insertions, mismatched attribution, altered layout affecting meaning and unverified translations or transliterations. |
-| Publication | The owner affirmatively authorizes the exact edition in the destination, including its use conditions and applicable expiry. |
-
-For a pinned, unchanged Tanzil or QuranEnc official export, a proposed proportionate review would rely on reproducible technical comparisons for unchanged material, confirm provenance and notices, and require scholarly review only for unresolved ambiguity or substantive transformation. The owner still decides whether to activate the edition. Structural validation alone does not constitute an editorial attestation. Recorded approvals remain evidence specific to their exact reports. The application currently continues to require the existing actual-review and authorization gates.
+Use `review approve` for qualified editorial review, including unclear attribution, substantive transformations, OCR, doubtful correspondence or interpretation. The reviewer confirms `reviewed` and `authorize` after doing the applicable work. Both commands bind the exact report and require the same applicable rights. Activation remains a distinct `review publish` decision. [Evidence, eligibility and review boundaries](EDITORIAL-REVIEW.md)

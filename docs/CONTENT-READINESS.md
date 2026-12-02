@@ -1,6 +1,17 @@
 # Content admission queue
 
-The canonical production library now has two published Quran editions. Hadith and duas have zero production publications. The separate classical library has one published Arabic Wasitiyyah edition with 50 readable units and production already has the same artifact staged. The two Quran originals already exist. Start with them. Architecture approval, structural checks and synthetic reviews do not constitute approval of a religious edition.
+Production has Tanzil Arabic, Hilali-Khan English and the Arabic OpenITI Wasitiyyah. The separate review archives retain their reports and approval history. No Quran transliteration, hadith, dua or contemporary writing is published locally. The external catalogue contains 22 entries, including 12 IslamQA language entries.
+
+## Next expansion priorities
+
+1. Qualify a second classical Arabic foundation text with exact print or stable digital locators and applicable permissions. Start with the previously identified candidates for Kitab al-Tawhid and Al-Usul al-Thalathah. [Classical source queue](SOURCES.md#b4-priority-work-qualification-queue)
+2. Qualify one complete, independently reviewed Quran transliteration against all 6,236 keys.
+3. Establish Bukhari Arabic and English edition, storage, indexing, display and bilingual correspondence rights.
+4. Do the same for Muslim, including suffix references and parallel reports.
+5. Qualify Abu Dawud, Tirmidhi, Nasa'i and Ibn Majah individually.
+6. Obtain the exact Hisn al-Muslim structured editions and attest references and repetitions.
+7. Pursue the retained Osoul PDF and one authorized, versioned contemporary Q&A subset.
+8. Seek permission for an official IslamQA export only if the owner authorizes outreach. Until then, use the existing factual link catalogue.
 
 ## 1. Tanzil Arabic and 2. Hilali-Khan English
 
@@ -38,7 +49,7 @@ Darussalam lists a print edition with Arabic, transliteration and English. Islam
 
 The cleaned Arabic OpenITI `0728IbnTaymiyya.CaqidaWasitiyya.JK000359-ara1` from release `v2025.1.9` is published in the private `~/.local/share/salafipedia-m4a-review/review-library`. Run `23947350143e0853fa9d19cfb56c6700` has recorded publication authorization and exact report SHA-256 `4f54707efc25de8c6102d3e6122129e1c7e7106e60a22805e82618b6f6045fce`. A private migration copy retained that approval, 50 reading units, the digital locators and 46 digital markers. The exact edition uses OpenITI attribution, noncommercial use and share-alike. The verified admission does not certify printed page equivalence or authorize a modern English translation.
 
-**Owner:** reuse the prior review of the exact production stage using the guided transfer. The production library already exists and must be kept. Review the verified equivalence, explicitly authorize reuse, then publish from the existing production directory. **Rights holder:** clear any separately selected English translation or modern critical edition. [Exact commands](QUICK-START.md#bring-the-already-reviewed-wasitiyyah-into-production) · [Retained Wasitiyyah provenance](BOOKS-VALIDATION.md#retained-review-package)
+Production also published the same artifact under its exact report and destination authorization. No additional approval is needed for either existing run. **Rights holder:** clear any separately selected English translation or modern critical edition. [Production inventory](PRODUCTION-LIBRARY.md#existing-production-state) · [Retained Wasitiyyah provenance](BOOKS-VALIDATION.md#retained-review-package)
 
 ## 7. Contemporary material and institutional fatawa
 

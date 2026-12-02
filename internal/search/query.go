@@ -52,7 +52,10 @@ func arabicMark(c rune) bool {
 
 // Query is constructed only by Compile. Expressions contain escaped literals.
 type Query struct {
-	Expression, Original, Mode, Edition, Corpus string
+	Expression, Phrase, Expansion, Original, Mode, Edition, Corpus string
+	Corpora                                                        []string
+	Tier                                                           int
+	Strict                                                         bool
 	Filters
 }
 
@@ -78,7 +81,7 @@ func (f Filters) Validate() error {
 			return fmt.Errorf("invalid hadith filter")
 		}
 	}
-	if f.Language != "" && f.Language != "ar" && f.Language != "en" && f.Language != "ar-Latn" {
+	if f.Language != "" && f.Language != "ar" && f.Language != "en" && f.Language != "ar-Latn" && f.Language != "mul" {
 		return fmt.Errorf("invalid language filter")
 	}
 	for _, s := range []string{f.Narrator, f.Scholar, f.Grade} {
@@ -96,7 +99,7 @@ func (f Filters) Validate() error {
 // User operators, column names, prefixes and quotes never become FTS syntax.
 func Compile(input, mode string) (Query, error) {
 	q := Query{Original: strings.TrimSpace(input), Mode: mode}
-	if mode != "normalized" && mode != "exact" {
+	if mode != "normalized" && mode != "exact" && mode != "expanded" {
 		return q, fmt.Errorf("unknown search mode")
 	}
 	if !utf8.ValidString(input) || utf8.RuneCountInString(input) > 256 {
@@ -136,6 +139,32 @@ func Compile(input, mode string) (Query, error) {
 	if len(parts) == 0 {
 		return q, fmt.Errorf("enter a searchable term")
 	}
-	q.Expression = strings.Join(parts, " AND ")
+	q.Expression = "normalized : (" + strings.Join(parts, " AND ") + ")"
+	q.Phrase = "normalized : " + quote(Normalize(q.Original))
+	q.Expansion = "aliases : " + quote(Normalize(q.Original))
+	if mode == "expanded" {
+		var alternatives []string
+		for _, alias := range Aliases(q.Original) {
+			alternatives = append(alternatives, "normalized : "+quote(Normalize(alias)))
+		}
+		alternatives = append(alternatives, "aliases : "+quote(Normalize(q.Original)))
+		q.Expansion = strings.Join(alternatives, " OR ")
+	}
 	return q, nil
+}
+
+// TierLabel distinguishes retrieval relevance from the matched field.
+func TierLabel(tier int) string {
+	switch tier {
+	case 1:
+		return "Exact original phrase"
+	case 2:
+		return "Normalized phrase"
+	case 3:
+		return "All terms"
+	case 4:
+		return "Curated alias"
+	default:
+		return "Classification"
+	}
 }

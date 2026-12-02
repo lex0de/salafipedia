@@ -23,7 +23,7 @@
 		{{if or (not $.Dua.Selection.Daily) (eq $.Dua.Selection.Topic .Topic)}}<div class="dua-counter" hidden><button type="button" data-increment>Count one</button> <output aria-live="polite">0</output> <button type="button" data-reset>Reset</button></div>{{end}}{{end}}{{end}}
 		{{if .Link}}<a href="{{.Link}}" rel="noopener noreferrer">Referenced source</a>{{end}}</section>{{end}}
 		<p class="print-attribution">{{.Citation}}</p><p>{{.Notice}}</p><p>Source · <a href="/sources/{{.Source}}">{{.Provider}}</a>{{if safeURL .URL}} · <a href="{{.URL}}" rel="noopener noreferrer">Original record</a>{{end}}</p>
-		<details><summary>Citation and copying</summary><label>Versioned citation<textarea id="dua-cite-{{$i}}" readonly>{{.Citation}}</textarea></label><button class="copy-field" data-copy="dua-cite-{{$i}}" type="button" hidden>Copy citation</button><span role="status"></span>
+		<details {{if eq $i 0}}id="quotation-tools"{{end}}><summary>Citation and copying</summary><label>Versioned citation<textarea id="dua-cite-{{$i}}" readonly>{{.Citation}}</textarea></label><button class="copy-field" data-copy="dua-cite-{{$i}}" type="button" hidden>Copy citation</button><span role="status"></span>
 		{{if .Copy}}<label>Attributed {{.Language}} text<textarea id="dua-text-{{$i}}" readonly>{{.Copy}}</textarea></label><button class="copy-field" data-copy="dua-text-{{$i}}" type="button" hidden>Copy edition text</button><span role="status"></span>{{end}}</details>
 		{{if .Previous}}<a href="{{.Previous}}">Previous record</a>{{end}} {{if .Next}}<a href="{{.Next}}">Next record</a>{{end}}
 	</article>{{else}}<p class="empty-state">No admitted text is available for this selection.</p>{{end}}

@@ -39,7 +39,7 @@ func runAdmin(ctx context.Context, o options, cfg config.Config, r *catalog.Regi
 	if _, err := os.Lstat(filepath.Join(cfg.DataDir, "library.sqlite")); errors.Is(err, os.ErrNotExist) {
 		return 0, fmt.Errorf("library has no database at %s; select an existing library or run library init", cfg.DataDir)
 	}
-	write := o.command == "review" || o.command == "review inspect" || o.command == "review approve" || o.command == "review publish" || (o.command == "library transfer-review" || o.command == "library import-artifact")
+	write := o.command == "review" || o.command == "review inspect" || o.command == "review approve" || o.command == "review approve-fidelity" || o.command == "review publish" || (o.command == "library transfer-review" || o.command == "library import-artifact")
 	s, err := store.Open(deadline, cfg.DataDir, write, false)
 	if err != nil {
 		return 0, err

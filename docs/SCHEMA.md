@@ -274,3 +274,9 @@ fetch -qo /dev/null http://127.0.0.1:8080/fatawa/islamqa/en/49030
 kill -TERM "$server"
 wait "$server"
 ```
+
+## M5a Evidence Finder and review categories
+
+Schema 006 and registry revision 7 are unchanged. The ranked evidence query reads the original and normalized FTS indexes through active `readable_versions` and `permitted_passages`. Candidates group by version and sort deterministically. Cursor binding includes search inputs, library generation and provider freshness. Topic navigation reads existing book, writing and dua assignments with their source or editorial origin. Facets count the permission-filtered page.
+
+Digital-fidelity approvals use the existing immutable `import_reviews.attestation` column. New attestations state the category and technical basis in their text. Prior reviews, report digests, citations and admissions retain their original values.

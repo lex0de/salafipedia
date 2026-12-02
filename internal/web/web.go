@@ -16,6 +16,7 @@ import (
 	"net"
 	"net/http"
 	"net/url"
+	"slices"
 	"strings"
 	"time"
 
@@ -41,6 +42,7 @@ type site struct {
 	synthetic bool
 }
 type page struct {
+	Evidence                                          *evidenceView
 	Scholarly                                         *scholarlyView
 	Writings                                          *writingsView
 	IslamQA                                           *islamqaView
@@ -77,8 +79,10 @@ func New(ctx context.Context, cfg config.Config, s *store.Store, registry *catal
 	if err != nil {
 		return nil, err
 	}
-	functions := template.FuncMap{"duaCount": duaCountLabel, "duaModes": func() []string { return []string{"combined", "arabic", "english"} }, "sizeOptions": func() []string { return []string{"small", "medium", "large", "extra"} }, "roleOptions": func() []string { return quranRoles }, "navItems": func() []string {
-		return []string{"Topics", "Evidence Finder", "Refutations"}
+	functions := template.FuncMap{"evidenceCorpora": func() any { return corpusOptions }, "evidenceTopics": func() []researchTopic { return researchTopics }, "knownResearchTopic": func(id string) bool {
+		return slices.ContainsFunc(researchTopics, func(t researchTopic) bool { return t.ID == id })
+	}, "selectedCorpus": func(q search.Query, id string) bool { return slices.Contains(q.Corpora, id) }, "corpusLabel": corpusLabel, "duaCount": duaCountLabel, "duaModes": func() []string { return []string{"combined", "arabic", "english"} }, "sizeOptions": func() []string { return []string{"small", "medium", "large", "extra"} }, "roleOptions": func() []string { return quranRoles }, "navItems": func() []string {
+		return []string{"Refutations"}
 	}, "known": func(s string) string {
 		if s == "" {
 			return "Not recorded"
@@ -137,7 +141,7 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	}
 	if strings.HasPrefix(r.URL.Path, "/static/") {
 		name := strings.TrimPrefix(r.URL.Path, "/")
-		if name != "static/books.css" && name != "static/dua.css" && name != "static/style.css" && name != "static/quran.css" && name != "static/hadith.css" && name != "static/citation.js" {
+		if name != "static/evidence.css" && name != "static/books.css" && name != "static/dua.css" && name != "static/style.css" && name != "static/quran.css" && name != "static/hadith.css" && name != "static/citation.js" {
 			s.error(w, r, 404, "This asset is not available.")
 			return
 		}
@@ -156,6 +160,10 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 				s.log.Debug("asset response interrupted")
 			}
 		}
+		return
+	}
+	if r.URL.Path == "/evidence" || r.URL.Path == "/topics" || strings.HasPrefix(r.URL.Path, "/topics/") {
+		s.evidenceRoute(w, r)
 		return
 	}
 	if r.URL.Path == "/fatawa/islamqa" || strings.HasPrefix(r.URL.Path, "/fatawa/islamqa/") {

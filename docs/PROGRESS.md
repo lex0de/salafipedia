@@ -1,6 +1,15 @@
 # Salafipedia implementation progress
 
-Updated 2026-12-02. **M4c engineering ready for owner review on Linux/amd64.** Baseline `92b24c5` implements M4b. Native FreeBSD, hosted CI, later content admissions and M5a remain separate.
+Updated 2026-12-02. **M5a engineering ready for owner review on Linux/amd64.** Baseline `b77ff94` implements M4c. Native FreeBSD, hosted CI and further content admission remain separate gates.
+
+## M5a implementation record
+
+- Evidence Finder provides reference-first retrieval, ranked original excerpts and separate curated external metadata. Research topics use established bilingual labels and identify classification origins. The existing versioned readers enforce rights for context, verse translations, related records, copy and print. Page facets count eligible matches only. [Evidence Finder](EVIDENCE.md) · [Search ranking](SEARCH.md)
+- The approved review policy distinguishes pinned official digital fidelity from qualified editorial review. Guided commands preserve existing approval evidence and require actual acknowledgement and publication authorization. No new approval was recorded for a production edition. [Editorial review](EDITORIAL-REVIEW.md)
+- The owner had already published Wasitiyyah in production. A verified private copy contained 6,236 Tanzil records, 6,236 Hilali-Khan records and 50 OpenITI Wasitiyyah records. The 22 external entries include 12 IslamQA language records. Both current Quran approvals and Wasitiyyah's exact production and archive evidence were preserved. No original review file or production database was modified. [Production inventory](PRODUCTION-LIBRARY.md)
+- Benchmarking used that private copy and the prior mixed library shape with 10,000 invented book/article units. The documented selective Arabic p95 was 112.30 ms, and the concurrent four-worker mixed p95 was 345.07 ms. Native Firefox tested the narrow layout, focus, original Arabic highlighting and zoom. [Validation and measurements](SEARCH-VALIDATION.md)
+- Go 1.27.4, modernc.org/sqlite v1.63.0 and golang.org/x/text v0.44.0 remain pinned. Schema 006 and registry revision 7 remain in use. There is no migration 007. M5b remains subject to separate approval. [Next admission priorities](CONTENT-READINESS.md#next-expansion-priorities)
+- The full native regression and race suites passed, including targeted rechecks for final changes. Vet, formatting, module verification, fuzzing and advisory scanning passed. All four CGO-free targets built. The native Linux executable is 23,651,917 bytes. [Executed checks and platform sizes](SEARCH-VALIDATION.md#executed-checks)
 
 ## M4c implementation record
 

@@ -62,15 +62,18 @@ var duaQueries string
 //go:embed books.sql
 var bookQueries string
 
-func query(name string) string {
-	for _, section := range strings.Split(queryFile+"\n"+quranQueries+"\n"+hadithQueries+"\n"+duaQueries+"\n"+bookQueries, "-- name: ")[1:] {
-		key, body, _ := strings.Cut(section, "\n")
-		if strings.TrimSpace(key) == name {
-			return body
+var namedQueries = func() map[string]string {
+	result := make(map[string]string)
+	for _, file := range []string{queryFile, quranQueries, hadithQueries, duaQueries, bookQueries} {
+		for _, section := range strings.Split(file, "-- name: ")[1:] {
+			key, body, _ := strings.Cut(section, "\n")
+			result[strings.TrimSpace(key)] = body
 		}
 	}
-	return ""
-}
+	return result
+}()
+
+func query(name string) string { return namedQueries[name] }
 
 func migrationHash() string { return fmt.Sprintf("%x", sha256.Sum256([]byte(migration))) }
 

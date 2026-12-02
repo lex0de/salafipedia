@@ -112,7 +112,7 @@ func (s *Store) Browse(ctx context.Context, cursor string) (catalog.Page, error)
 
 // Search executes a compiled literal query with bound parameters.
 func (s *Store) Search(ctx context.Context, q search.Query, cursor string) (catalog.Page, error) {
-	return s.page(ctx, q, cursor)
+	return s.rankedSearch(ctx, q, cursor)
 }
 
 func (s *Store) page(ctx context.Context, q search.Query, cursor string) (catalog.Page, error) {
@@ -142,64 +142,12 @@ func (s *Store) page(ctx context.Context, q search.Query, cursor string) (catalo
 			return page, ErrCursor
 		}
 	}
-	name, args := "browse", []any{p.After, 21}
-	if q.Mode == "normalized" {
-		name = "search-normalized"
-		args = []any{q.Expression, p.After, q.Edition, q.Edition, q.Corpus, q.Corpus}
-	}
-	if q.Mode == "exact" {
-		name = "search-exact"
-		args = []any{q.Expression, q.Original, p.After, q.Edition, q.Edition, q.Corpus, q.Corpus}
-	}
-	if q.Mode != "" {
-		if err := q.Filters.Validate(); err != nil {
-			return page, err
-		}
-		for i, value := range []string{q.Language, q.Collection, q.Book, q.Chapter, q.Context, q.Narrator, q.Scholar, q.Grade} {
-			args = append(args, value, value)
-			if i == 1 || i == 3 {
-				args = append(args, value)
-			}
-		}
-		for i, v := range []string{q.Author, q.Work, q.Subject, q.Volume, q.Section, q.Source, q.Institution, q.Resource, q.Field} {
-			args = append(args, v, v)
-			if i == 0 || i == 2 {
-				args = append(args, v)
-			}
-		}
-		args = append(args, 21)
-	}
-	rows, err := tx.QueryContext(ctx, query(name), args...)
+	rows, err := tx.QueryContext(ctx, query("browse"), p.After, 21)
 	if err != nil {
 		return page, err
 	}
 	for rows.Next() {
-		var d catalog.Document
-		var err error
-		if q.Mode != "" {
-			var ordinal int
-			var role, grades string
-			d, err = scanDocumentExtra(rows, &ordinal, &role, &grades)
-			d.GradeSummary = grades
-			d.MatchType = "Verse/text"
-			if ordinal > 0 {
-				d.MatchType = "Explanatory note"
-			}
-			if strings.HasPrefix(d.ID, "writing-") {
-				d.MatchType = "Writing " + role + " (" + q.Mode + ")"
-			}
-			if strings.HasPrefix(d.ID, "book-") {
-				d.MatchType = "Book " + role + " (" + q.Mode + ")"
-			}
-			if strings.HasPrefix(d.ID, "dua-") {
-				d.MatchType = "Dua " + role + " (" + q.Mode + ")"
-			}
-			if strings.HasPrefix(d.ID, "hadith-") {
-				d.MatchType = "Hadith " + role + " (" + q.Mode + ")"
-			}
-		} else {
-			d, err = scanDocument(rows)
-		}
+		d, err := scanDocument(rows)
 		if err != nil {
 			return page, errors.Join(err, rows.Close())
 		}

@@ -10,7 +10,7 @@ export SALAFIPEDIA_DATA_DIR="$HOME/.local/share/salafipedia-production"
 ./bin/salafipedia library status --timeout 30s
 ```
 
-The first line of each human-readable administration command identifies the selected library. The application still uses its existing default path if neither this environment variable nor `--data-dir` is supplied. Keep the existing production directory. Stop its server before migration, import, preview, approval, transfer or publication. From this version, the installed schema remains 006 and the embedded registry is revision 7.
+The first line of each human-readable administration command identifies the selected library. The application still uses its existing default path if neither this environment variable nor `--data-dir` is supplied. Keep the existing production directory. Stop its server before migration, import, preview, approval, transfer or publication. M5a uses schema 006 and registry revision 7. If status reports a schema or registry mismatch, run the following commands while stopped.
 
 ```sh
 ./bin/salafipedia migrate --timeout 2m
@@ -25,22 +25,13 @@ Only for a brand-new production installation, use `./bin/salafipedia library ini
 ./bin/salafipedia review --timeout 2m
 ```
 
-Choose the number or source ID shown by the queue. Choose `inspect` to read a record or `approve` to see the edition evidence and warnings. Approval requires the actual reviewer's name, `reviewed` to attest that the editorial review was done and `authorize` to authorize the edition for publication. If you did not perform the required review, exit or decline. The application binds the displayed report itself.
+Choose the number or source ID shown by the queue. Choose `inspect` to read a record or `approve` to see the edition evidence and warnings. Approval requires the actual reviewer's name, `reviewed` to attest that the editorial review was done and `authorize` to authorize the edition for publication. If you did not perform the required review, exit or decline. The application binds the displayed report itself. For eligible official artifacts the menu also offers `approve-fidelity`. Inspect the technical findings and warnings, enter your actual name, then type `acknowledge` and `authorize` when those decisions are yours. [Review categories](EDITORIAL-REVIEW.md)
 
 Once an approval exists, `./bin/salafipedia review publish --timeout 2m` lists approved runs. Select the edition and review its planned activation and prerequisites. Type `publish` only when it should become the active edition. Approval and activation are separate actions.
 
-## Bring the already reviewed Wasitiyyah into production
+## Existing publications
 
-The production copy already has the exact artifact staged. The archived publication supplies the original review. With both libraries stopped, run:
-
-```sh
-./bin/salafipedia library transfer-review \
-	--from "$HOME/.local/share/salafipedia-m4a-review/review-library" \
-	--source openiti-wasitiyyah-jk000359 --timeout 2m
-./bin/salafipedia review publish --source openiti-wasitiyyah-jk000359 --timeout 2m
-```
-
-Verify that the command reports matching content and shows the destination report. If you choose to rely on the verified prior review, enter your name as the operator authorizing reuse and type `reuse`. The original reviewer remains credited in the private evidence. Type `publish` in the second command when ready to activate the edition in production. See [production preservation and recovery](PRODUCTION-LIBRARY.md).
+The canonical library already contains both Quran editions and the Arabic OpenITI Wasitiyyah. The review archives hold the previous reports and evidence. Verify and serve the established library using the commands below. [Production inventory and recovery](PRODUCTION-LIBRARY.md)
 
 ## Inspect or import a retained Quran artifact
 
@@ -76,4 +67,4 @@ Run the QuranEnc check before the recorded expiry or when status reports that a 
 ./bin/salafipedia serve
 ```
 
-Open [Salafipedia on localhost](http://127.0.0.1:8080/). The provider check is an explicit request. A changed version blocks the old release under the safeguard. To update the edition, qualify the new exact version and artifact under its terms, install the reviewed registry with `migrate`, stage the new artifact and complete review and publication again. See the [version update and local-file procedures](INGESTION.md). No step asks for a manually copied report hash in ordinary operation.
+Open [Evidence Finder](http://127.0.0.1:8080/evidence). Try `2:255`, `Al-Aqidah al-Wasitiyyah` or `IslamQA 49030`. The provider check is an explicit request. A changed version blocks the old release under the safeguard. To update the edition, qualify the new exact version and artifact under its terms, install the reviewed registry with `migrate`, stage the new artifact and complete review and publication again. See the [version update and local-file procedures](INGESTION.md). No step asks for a manually copied report hash in ordinary operation.

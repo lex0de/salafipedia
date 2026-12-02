@@ -1,0 +1,38 @@
+/* Salafipedia - Developed by lex0de (lex0de@tuta.com) */
+/* salafipedia/internal/web/static/evidence.css */
+
+.research-filters,
+.research-corpora,
+.topic-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
+	gap: .85rem 1.2rem;
+}
+.research-form label { display: block; }
+.research-filters { margin-block: .8rem; }
+.research-form select { padding: .48rem; background: #fffdf8; color: #23312a; border: 1px solid #9b9a89; }
+.research-form select, .research-form input:not([type=checkbox]) { width: 100%; min-width: 0; }
+.research-form fieldset { margin-block: 1rem; }
+.research-form summary, .evidence-facets summary { cursor: pointer; }
+.evidence-card, .evidence-attribution, .evidence-coverage { overflow-wrap: anywhere; }
+.evidence-card h3 { margin-block: .35rem .75rem; }
+.evidence-excerpt {
+	margin: 1rem 0;
+	padding-inline-start: 1rem;
+	border-inline-start: .2rem solid #a18c57;
+	white-space: pre-wrap;
+	line-height: 1.75;
+}
+.evidence-excerpt[lang=ar] { font-size: 1.32rem; line-height: 2.1; }
+.evidence-excerpt mark { background: #eed9a3; color: #28201b; }
+.truncation { color: #635a4c; margin-inline: .15em; }
+.evidence-actions, .evidence-facets dd { display: flex; flex-wrap: wrap; gap: .55rem 1.2rem; }
+.evidence-card details { margin-top: .8rem; }
+.evidence-card textarea { width: 100%; }
+.evidence-facets, .evidence-coverage { padding-block: 1rem; border-top: 1px solid #d6cbb2; }
+.evidence-facets dd { margin: .3rem 0 .8rem; }
+.topic-grid { list-style: none; padding: 0; }
+.topic-grid a { display: grid; padding: .8rem; border: 1px solid #d6cbb2; }
+@media print {
+	.evidence-card .no-export, .research-form, .evidence-facets { display: none; }
+}

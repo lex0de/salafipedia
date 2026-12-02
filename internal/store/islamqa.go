@@ -74,8 +74,7 @@ func seedIslamQA(ctx context.Context, tx *sql.Tx, registry *catalog.Registry) er
 // IslamQALink binds one verified external record to optional provider-linked languages.
 type IslamQALink struct {
 	ExternalResource
-	Reference   catalog.IslamQAReference
-	RelatedPath string
+	Reference catalog.IslamQAReference
 }
 
 // IslamQAResults selects reviewed link-only metadata by exact language and number.
@@ -85,24 +84,15 @@ func (s *Store) IslamQAResults(ctx context.Context, ref catalog.IslamQAReference
 	if err != nil {
 		return nil, err
 	}
-	seeds, err := islamqaEntries()
-	if err != nil {
-		return nil, err
-	}
 	var result []IslamQALink
 	for _, row := range rows {
-		for _, seed := range seeds {
-			if row.URL != seed.URL() || row.Language != seed.Language || ref.Number != "" && ref.Number != seed.Number {
-				continue
-			}
-			link := IslamQALink{ExternalResource: row, Reference: seed.IslamQAReference}
-			if seed.Related != "" {
-				peer := catalog.IslamQAReference{Language: seed.Related, Number: seed.Number}
-				// Backend permissions are rechecked by the destination route.
-				link.RelatedPath = peer.Path()
-			}
-			result = append(result, link)
+		if ref.Number != "" && ref.Number != row.AnswerNumber {
+			continue
 		}
+		result = append(result, IslamQALink{
+			ExternalResource: row,
+			Reference:        catalog.IslamQAReference{Language: row.Language, Number: row.AnswerNumber},
+		})
 	}
 	return result, nil
 }

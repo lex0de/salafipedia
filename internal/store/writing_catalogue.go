@@ -80,7 +80,7 @@ func seedWritingCatalogue(ctx context.Context, tx *sql.Tx) error {
 // ExternalResource contains independently authored catalogue metadata and a source URL.
 type ExternalResource struct {
 	ID, Source, Agent, Kind, URL, Language, Date, Description, Verified, Topic, Attribution, Arabic string
-	TopicEnglish, TopicArabic, Path                                                                 string
+	TopicEnglish, TopicArabic, Path, AnswerNumber, RelatedPath                                      string
 }
 
 // ExternalResources exposes catalogue leads independently of full-text search.
@@ -101,6 +101,7 @@ func (s *Store) ExternalResources(ctx context.Context, f WritingFilter, term str
 	}
 	defer all.Close()
 	var out []ExternalResource
+	var qa []islamqaSeed
 	words := strings.Fields(search.Normalize(term))
 	for all.Next() {
 		var r ExternalResource
@@ -112,7 +113,20 @@ func (s *Store) ExternalResources(ctx context.Context, f WritingFilter, term str
 			if !ref.Valid() || ref.URL() != r.URL {
 				continue
 			}
-			r.Path, r.Attribution, r.Arabic = ref.Path(), "IslamQA.info (publisher)", "الإسلام سؤال وجواب"
+			if qa == nil {
+				qa, err = islamqaEntries()
+				if err != nil {
+					return nil, err
+				}
+			}
+			index := slices.IndexFunc(qa, func(seed islamqaSeed) bool { return seed.IslamQAReference == ref })
+			if index < 0 {
+				continue
+			}
+			r.Path, r.AnswerNumber, r.Attribution, r.Arabic = ref.Path(), ref.Number, "IslamQA.info (publisher)", "الإسلام سؤال وجواب"
+			if peer := qa[index].Related; peer != "" {
+				r.RelatedPath = (catalog.IslamQAReference{Language: peer, Number: ref.Number}).Path()
+			}
 		}
 		text := search.Normalize(strings.Join([]string{r.Description, r.Attribution, r.Arabic, r.Topic, r.TopicEnglish, r.TopicArabic, r.Source}, " "))
 		if catalog.SafeURL(r.URL) && !slices.ContainsFunc(words, func(word string) bool { return !strings.Contains(text, word) }) {

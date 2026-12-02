@@ -1,0 +1,83 @@
+<!-- Salafipedia - Developed by lex0de (lex0de@tuta.com) -->
+<!-- salafipedia/internal/web/views/evidence.html -->
+{{define "evidence"}}
+{{$v := .Evidence}}{{$q := $v.Search}}
+<header class="page-heading">
+	<h1>{{.Title}}{{with $v.Topic}} <bdi lang="ar" dir="rtl">{{.Arabic}}</bdi>{{end}}</h1>
+	{{if eq .Kind "topics"}}<p>Browse published material by source classifications and editorial tags.</p>
+	{{else if $v.Topic}}<p>Records carrying this source classification or editorial tag.</p>
+	{{else}}<p>Locate original passages, exact references and scholarly resources across the library.</p>{{end}}
+</header>
+{{if eq .Kind "topics"}}
+	<ul class="topic-grid">{{range $v.Topics}}<li><a href="/topics/{{.ID}}"><span>{{.Title}}</span><bdi lang="ar" dir="rtl">{{.Arabic}}</bdi></a></li>{{end}}</ul>
+{{else if not $v.Topic}}
+<form class="search-form research-form" action="/evidence" method="get" role="search" aria-label="Evidence Finder">
+	<label for="evidence-query">Text or reference</label>
+	<div class="search-box"><input id="evidence-query" name="q" type="search" value="{{.Query}}" dir="auto" maxlength="256" placeholder="2:255, التوحيد, IslamQA 49030"><button>Find evidence</button></div>
+	<div class="research-filters">
+		<label>Search mode<select name="mode"><option value="normalized" {{if eq $q.Mode "normalized"}}selected{{end}}>Normalized</option><option value="exact" {{if eq $q.Mode "exact"}}selected{{end}}>Exact original wording</option><option value="expanded" {{if eq $q.Mode "expanded"}}selected{{end}}>Expanded with curated aliases</option><option value="reference" {{if eq $q.Mode "reference"}}selected{{end}}>Reference only</option></select></label>
+		<label>Availability<select name="availability"><option value="">All resources</option><option value="local" {{if eq .Availability "local"}}selected{{end}}>Local text</option><option value="external" {{if eq .Availability "external"}}selected{{end}}>External metadata</option></select></label>
+		<label>Language<select name="language"><option value="">All languages</option><option value="ar" {{if eq $q.Language "ar"}}selected{{end}}>Arabic</option><option value="en" {{if eq $q.Language "en"}}selected{{end}}>English</option><option value="ar-Latn" {{if eq $q.Language "ar-Latn"}}selected{{end}}>Transliteration</option><option value="mul" {{if eq $q.Language "mul"}}selected{{end}}>Mixed language</option></select></label>
+		<label>Topic<select name="subject"><option value="">All topics</option>{{if and $q.Subject (not (knownResearchTopic $q.Subject))}}<option value="{{$q.Subject}}" selected>{{$q.Subject}}</option>{{end}}{{range evidenceTopics}}<option value="{{.ID}}" {{if eq $q.Subject .ID}}selected{{end}}>{{.Title}} · {{.Arabic}}</option>{{end}}</select></label>
+	</div>
+	<details {{if or $q.Corpora $q.Edition $q.Author $q.Work $q.Collection $q.Institution $q.Source $q.Grade $q.Scholar}}open{{end}}>
+		<summary>Corpus and attribution filters</summary>
+		<fieldset><legend>Corpora</legend><div class="research-corpora">{{range evidenceCorpora}}{{if or (ne .ID "synthetic") $.Synthetic}}<label><input type="checkbox" name="corpus" value="{{.ID}}" {{if selectedCorpus $q .ID}}checked{{end}}> {{.Label}}</label>{{end}}{{end}}</div></fieldset>
+		<div class="research-filters">
+			<label>Edition<select name="edition"><option value="">All editions</option>{{range $v.Coverage.Editions}}<option value="{{.ID}}" {{if eq $q.Edition .ID}}selected{{end}}>{{.Title}}</option>{{end}}</select></label>
+			<label>Scholar ID<input name="author" value="{{$q.Author}}"></label>
+			<label>Institution ID<input name="institution" value="{{$q.Institution}}"></label>
+			<label>Work ID<input name="work" value="{{$q.Work}}"></label>
+			<label>Collection ID<input name="collection" value="{{$q.Collection}}"></label>
+			<label>Source ID<input name="source" value="{{$q.Source}}"></label>
+			<label>Grading scholar<input name="scholar" value="{{$q.Scholar}}"></label>
+			<label>Attributed grade<input name="grade" value="{{$q.Grade}}"></label>
+			<label>Writing field<select name="field"><option value="">All fields</option><option value="question" {{if eq $q.Field "question"}}selected{{end}}>Question</option><option value="answer" {{if eq $q.Field "answer"}}selected{{end}}>Answer</option></select></label>
+		</div>
+	</details>
+	<p><a href="/topics">Browse research topics</a></p>
+</form>
+{{end}}
+{{if $v.Attempted}}
+	{{if or $v.References.Recognized (eq $q.Mode "reference")}}
+	<section aria-label="Reference results">
+		<h2>Reference results</h2>
+		{{if $v.References.Choices}}<ul>{{range $v.References.Choices}}<li><a href="{{.Path}}"><bdi>{{.Label}}</bdi></a></li>{{end}}</ul>{{end}}
+		{{if $v.References.External}}{{template "islamqa-links" $v.References.External}}{{end}}
+		{{if not (or $v.References.Choices $v.References.External)}}<p>No verified, currently available reference matches this locator and the current filters. Check the spelling, numbering or edition.</p>{{end}}
+	</section>
+	{{else}}
+	{{if $v.Facets}}<details class="evidence-facets"><summary>Refine these results</summary><p>Counts cover results on this page.</p><dl>{{range $v.Facets}}<dt>{{.Label}}</dt><dd>{{range .Options}}{{if .Path}}<a href="{{.Path}}"><bdi>{{.Label}}</bdi> · {{.Count}}</a>{{else}}<span><bdi>{{.Label}}</bdi> · {{.Count}}</span>{{end}}{{end}}</dd>{{end}}</dl></details>{{end}}
+	{{if $v.Results}}<section aria-label="Local evidence results"><h2>Local evidence</h2><p class="search-note">Order reflects textual relevance. Each result links to its cited edition and complete context.</p>
+		{{range $i,$card := $v.Results}}<article class="result evidence-card">
+			<p class="eyebrow">{{corpusLabel .Kind}} · {{.MatchType}} · <bdi>{{.Language}}</bdi></p>
+			<h3><a href="{{.Path}}"><bdi>{{.Title}}</bdi></a></h3>
+			{{if .Original}}<blockquote class="evidence-excerpt{{if not .CanExport}} no-export{{end}}" lang="{{.Language}}" dir="{{direction .Language}}">{{if .OmittedBefore}}<span class="truncation" aria-label="Earlier text omitted">…</span>{{end}}{{.Before}}{{if .Match}}<mark>{{.Match}}</mark>{{end}}{{.After}}{{if .OmittedAfter}}<span class="truncation" aria-label="Later text omitted">…</span>{{end}}</blockquote>{{end}}
+			{{if .GradeSummary}}<p class="grade-summary no-export"><bdi>{{.GradeSummary}}</bdi></p>{{end}}
+			<p class="result-citation">{{if .Author}}<bdi>{{.Author}}</bdi> · {{end}}<bdi>{{.Work}}</bdi> · <bdi>{{.Edition}}</bdi> · <bdi>{{.Locator}}</bdi> · Revision <bdi>{{.UpstreamVersion}}</bdi>{{if .Translator}} · Translation: <bdi>{{.Translator}}</bdi>{{end}}</p>
+			{{if .Tags}}<p>Classifications: {{join .Tags ", "}}</p>{{end}}
+			<div class="evidence-actions"><a href="{{.Path}}">Full source context</a>{{if .CanExport}}<a href="{{.Path}}#quotation-tools">Copy permitted quotations in reader</a>{{end}}<a href="/citations/{{.CitationID}}">Permanent reference</a>{{if safeURL .SourceURL}}<a href="{{.SourceURL}}" rel="noopener noreferrer">Original source</a>{{end}}</div>
+			<details><summary>Copy bibliographic citation</summary><label for="evidence-cite-{{$i}}">Version-specific citation</label><textarea readonly rows="3" id="evidence-cite-{{$i}}" dir="auto">{{.Citation}}</textarea><button type="button" class="copy-field" data-copy="evidence-cite-{{$i}}" hidden>Copy citation</button><span role="status" aria-live="polite"></span></details>
+		</article>{{end}}
+		{{if $v.Notices}}<aside class="evidence-attribution" aria-label="Source attribution"><h3>Source attribution</h3><ul>{{range $v.Notices}}<li><a href="/sources/{{.ID}}">{{.ID}}</a> · {{.Text}}</li>{{end}}</ul></aside>{{end}}
+	</section>{{end}}
+	{{if $v.External}}<section aria-label="External evidence resources"><h2>External resources</h2><p>Only factual catalogue metadata was searched. Opening original resources requires internet access.</p>
+		{{range $v.External}}<article class="result evidence-card"><p class="eyebrow">Metadata · {{.Match}} · {{.Language}}{{if .AnswerNumber}} · IslamQA.info <bdi>{{.AnswerNumber}}</bdi>{{end}}</p>
+			<h3>{{if .Path}}<a href="{{.Path}}" dir="auto">{{.Description}}</a>{{else}}<span dir="auto">{{.Description}}</span>{{end}}</h3>
+			<p>{{.Attribution}} · {{.Source}} · Verified {{.Verified}}{{if .TopicEnglish}} · Editorial topic: {{.TopicEnglish}}{{end}}</p>
+			<a href="{{.URL}}" rel="noopener noreferrer">Open original resource</a>{{if .RelatedPath}} · <a href="{{.RelatedPath}}">Provider-linked language entry</a>{{end}}
+		</article>{{end}}</section>{{end}}
+	{{if not (or $v.Results $v.External)}}<section class="empty-state"><h2>No available matches</h2><p>The requested material may be outside this library’s current coverage. Try another wording or browse the source catalogue.</p></section>{{end}}
+	{{if .Next}}<p><a class="button next" href="{{.Next}}">Next results</a></p>{{end}}
+	{{end}}
+{{end}}
+<section class="evidence-coverage" aria-labelledby="evidence-coverage">
+	<h2 id="evidence-coverage">Search coverage</h2>
+	{{if $v.Coverage.Editions}}<ul>{{range $v.Coverage.Editions}}<li><bdi>{{.Title}}</bdi> · {{.Count}} searchable local records · <a href="/sources/{{.Source}}">Source</a></li>{{end}}</ul>{{else}}<p>No local editions are searchable.</p>{{end}}
+	{{range $v.Coverage.Unsearchable}}<p><bdi>{{.Title}}</bdi> remains published. Its text is currently unavailable for search.</p>{{end}}
+	{{if $v.Missing}}<p>Unavailable for local full-text search: {{join $v.Missing ", "}}.</p>{{end}}
+	{{if $v.Coverage.Pending}}<p>{{$v.Coverage.Pending}} acquired editions await review or publication.</p>{{end}}
+	{{with $v.Coverage.Provider}}{{if .State}}<p>QuranEnc version check: <strong>{{.State}}</strong>{{if .ValidUntil}} · <time datetime="{{.ValidUntil}}">{{.ValidUntil}}</time>{{end}}</p>{{end}}{{end}}
+	<p>{{$v.ExternalCount}} external catalogue entries available as metadata. <a href="/sources">Browse sources and permissions</a>. <a href="/fatawa/islamqa">Browse the IslamQA.info link catalogue</a>.</p>
+</section>
+{{end}}

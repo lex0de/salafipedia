@@ -24,6 +24,12 @@ func Reference(baseURL string, d catalog.Document) string {
 		fields = append(fields, "translator: "+d.Translator)
 	}
 	fields = append(fields, "source: "+d.SourceID, "locator: "+d.Locator, "document: "+d.ID, "version: "+d.Version)
+	if d.UpstreamVersion != "" {
+		fields = append(fields, "revision: "+d.UpstreamVersion)
+	}
+	if catalog.SafeURL(d.SourceURL) {
+		fields = append(fields, "original: "+d.SourceURL)
+	}
 	fields = append(fields, strings.TrimSuffix(baseURL, "/")+"/documents/"+url.PathEscape(d.ID)+"/versions/"+url.PathEscape(d.Version))
 	return strings.Join(fields, ". ")
 }

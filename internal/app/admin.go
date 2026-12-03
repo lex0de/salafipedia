@@ -71,14 +71,7 @@ func initLibrary(ctx context.Context, o options, cfg config.Config, r *catalog.R
 		return err
 	}
 	if o.from != "" {
-		archive, err := store.OpenStoppedArchive(ctx, o.from)
-		if err != nil {
-			return err
-		}
-		defer archive.Close()
-		if err := store.CloneProduction(ctx, archive, cfg.DataDir, r, Version); err != nil {
-			return err
-		}
+		return fmt.Errorf("archive cloning has been replaced by verified backup and restore with the current trusted withdrawal ledger")
 	} else {
 		if err := os.MkdirAll(filepath.Dir(cfg.DataDir), 0700); err != nil {
 			return err
@@ -158,14 +151,23 @@ func showStatus(ctx context.Context, s *store.Store, cfg config.Config, r *catal
 	if err != nil {
 		return 0, err
 	}
+	operations, err := s.MaintenanceStatus(ctx, r)
+	if err != nil {
+		return 0, err
+	}
 	if cfg.JSON {
-		return output(w, v), nil
+		return output(w, struct {
+			store.LibraryStatus
+			Application string
+			Operations  store.MaintenanceStatus
+		}{v, Version, operations}), nil
 	}
 	mode := "production"
 	if v.Development {
 		mode = "synthetic development"
 	}
 	fmt.Fprintf(w, "%s · schema %03d · installed registry revision %d\n", mode, v.Schema, v.InstalledRevision)
+	printMaintenance(w, operations)
 	if !v.RegistryMatches {
 		fmt.Fprintf(w, "Registry revision %d is available. Stop the server and run migrate for this data directory.\n", v.RegistryRevision)
 	}

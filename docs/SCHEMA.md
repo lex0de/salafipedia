@@ -288,3 +288,9 @@ Migration 007 adds one dossier identity table and six typed structures for immut
 Review and publication events have a composite foreign key binding revision and digest. The public views allow only published revisions and suppress all prior publications after withdrawal. Save, revise and attach create sealed revisions. Publication records a named qualified review binding and explicit operator authorization, then updates the editorial FTS5 index in the same transaction. This index contains only current published editorial text. Typed lookup uses current permission views and secondary hadith source grants for cited evidence. Quotation bodies stay in source passages.
 
 Migration 001–006 files, registry revision 7, digital-fidelity review and corpus release identities are unchanged. Backup, migration, verification and existing maintenance locks remain shared infrastructure.
+
+## M6a operational administration
+
+Migration 008 adds `operation_state`, an explicit binding to an authorized data directory, independent ledger identity and minimum sequence/digest. `withdrawal_entries` retains the applied append-only restriction suffix. Persistent guards prevent registry synchronization or publication from reactivating a withdrawn source or release. The shared-artifact view identifies retention conflicts across scope boundaries. Source bodies, report bytes and existing releases retain their identities.
+
+`release_activations` appends an operator's exact release rollback without changing prior review history. `restore_provider_rechecks` suspends readability of restored current-version editions while preserving the original verification record. Ordinary version checks clear this marker and rebuild eligibility in one transaction. Ledger inventory and the trusted current checkpoint live outside replaceable SQLite snapshots. Migrations 001–007 stay immutable. [Operational recovery](RECOVERY.md)

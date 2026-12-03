@@ -52,7 +52,8 @@ func (s *Store) PromoteImport(ctx context.Context, id string, current catalog.So
 	}
 	if q.RequiresCurrent {
 		version, _, until, err := s.SourceCheck(ctx, current.ID)
-		if err != nil || version != q.Version || until <= time.Now().UTC().Format(time.RFC3339) {
+		pending, pendingErr := s.restoreProviderPending(ctx, current.ID)
+		if err != nil || pendingErr != nil || pending || version != q.Version || until <= time.Now().UTC().Format(time.RFC3339) {
 			return fmt.Errorf("%w: current provider version check required", ingest.ErrPermission)
 		}
 	}
@@ -209,6 +210,9 @@ func (s *Store) RebuildIndex(ctx context.Context) error {
 	if err := rebuild(ctx, tx); err != nil {
 		return err
 	}
+	if err := rebuildDossierIndex(ctx, tx); err != nil {
+		return err
+	}
 	return tx.Commit()
 }
 
@@ -283,8 +287,21 @@ func (s *Store) RecordSourceCheck(ctx context.Context, id, version string) error
 	if _, err := tx.ExecContext(ctx, query("source-check"), id, version, now.Format(time.RFC3339), now.Add(24*time.Hour).Format(time.RFC3339)); err != nil {
 		return err
 	}
+	if _, err := tx.ExecContext(ctx, "DELETE FROM restore_provider_rechecks WHERE source_id=?", id); err != nil {
+		return err
+	}
 	if err := rebuild(ctx, tx); err != nil {
 		return err
 	}
 	return tx.Commit()
+}
+
+func (s *Store) restoreProviderPending(ctx context.Context, source string) (bool, error) {
+	var exists bool
+	err := s.db.QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM sqlite_schema WHERE name='restore_provider_rechecks')").Scan(&exists)
+	if err != nil || !exists {
+		return false, err
+	}
+	err = s.db.QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM restore_provider_rechecks WHERE source_id=?)", source).Scan(&exists)
+	return exists, err
 }

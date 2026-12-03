@@ -240,3 +240,35 @@ func (s *Store) verifyDossiers(ctx context.Context) error {
 	}
 	return tx.Commit()
 }
+
+func rebuildDossierIndex(ctx context.Context, tx *sql.Tx) error {
+	if _, err := tx.ExecContext(ctx, "DELETE FROM dossier_fts"); err != nil {
+		return err
+	}
+	rows, err := tx.QueryContext(ctx, `SELECT p.id,r.authoring
+	FROM dossier_current p JOIN dossier_revisions r ON r.slug=p.slug AND r.number=p.revision`)
+	if err != nil {
+		return err
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var id int64
+		var raw string
+		var d dossiers.Input
+		if err := rows.Scan(&id, &raw); err != nil {
+			return err
+		}
+		if err := json.Unmarshal([]byte(raw), &d); err != nil {
+			return err
+		}
+		original := dossierEditorial(d)
+		if _, err := tx.ExecContext(ctx, "INSERT INTO dossier_fts(rowid,original,normalized) VALUES(?,?,?)", id, original, search.Normalize(original)); err != nil {
+			return err
+		}
+	}
+	if err := errors.Join(rows.Err(), rows.Close()); err != nil {
+		return err
+	}
+	_, err = tx.ExecContext(ctx, "INSERT INTO dossier_fts(dossier_fts) VALUES('integrity-check')")
+	return err
+}

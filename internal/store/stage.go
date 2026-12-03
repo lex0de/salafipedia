@@ -80,6 +80,9 @@ func (s *Store) checkImportSource(ctx context.Context, source catalog.Source, re
 	if err := ingest.CheckSource(source); err != nil {
 		return err
 	}
+	if err := s.CheckImportWithdrawal(ctx, source); err != nil {
+		return err
+	}
 	if source.LocalEdition() == nil && !source.Quran.Synthetic && (source.Acquisition.Parser == nil || *source.Acquisition.Parser != parser.ParserVersion) {
 		return fmt.Errorf("%w: registry/parser version mismatch", ingest.ErrIntegrity)
 	}

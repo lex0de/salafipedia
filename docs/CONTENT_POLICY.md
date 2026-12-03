@@ -197,6 +197,8 @@ Withdrawal takes effect before physical purge: suppress the source/edition from 
 
 Purge must account for artifacts, staging, database pages/WAL, FTS copies, caches, owned exports and backups, as specified in [PLAN.md](PLAN.md#withdrawal-and-purge). Verify cleanup rather than assuming SQL deletion removes all bytes. Restore applies the current withdrawal ledger before serving. Previously distributed copies cannot be remotely recalled by the application; record distribution obligations and operator action separately.
 
+M6a binds restore to the independently controlled current withdrawal ledger and head. A storage decision is separate from public withdrawal. Unknown or denied retention blocks another full copy. Review exact scope, permissions, artifact sharing and affected backups before recording a restriction. Publication approvals remain evidence and cannot override current rights. Physical deletion is outside the available purge operation. [Withdrawal and retention](WITHDRAWAL.md)
+
 Changed numbering needs a reviewed mapping with the original locator preserved. A dead source URL does not invalidate a well-preserved permitted citation, but its current availability must be shown honestly. A new domain or similar title is not automatically the same source. Recovery/rollback cannot revive content whose rights have been withdrawn.
 
 ## Search and reader presentation

@@ -5,7 +5,7 @@ The commands operate on the configured data directory and registry. Set `SALAFIP
 | Command                       | Purpose |
 | ----------------------------- | ------- |
 | `status`, `library status`   | Show the schema, installed registry, mode, readable and published counts, retained import artifacts, pending and failed runs, source restrictions and recorded provider checks |
-| `library init`               | Initialize an unused destination, optionally from a stopped production archive with `--from` |
+| `library init`               | Initialize an unused destination. Recover whole libraries with verified `restore`.                          |
 | `library import-artifact`    | Select a retained pinned artifact by source ID from a stopped archive |
 | `library transfer-review`    | Verify and record reuse of a prior authorized review after explicit destination authorization |
 | `review`                     | Choose a run and an action by number, source or exact run ID |
@@ -34,3 +34,8 @@ Use `review approve` for qualified editorial review, including unclear attributi
 Use `dossiers template`, `dossiers create` and `dossiers revise` to prepare private revisions. Use `dossiers pick` or interactive `dossiers add-evidence` to choose exact local or external sources. `dossiers list` distinguishes the latest working revision from the active publication. For a selected slug, `dossiers show`, `dossiers export` and `dossiers validate` inspect the revision, produce portable metadata and check dependencies.
 
 `dossiers submit` records a review request. `dossiers review` records a named qualified decision and substantive findings. `dossiers publish` and `dossiers withdraw` require separate named operator confirmation. Stop serving for dossier writes. The workflow retains all previous records. [Portable format](DOSSIER-AUTHORING.md) · [Review decisions](DOSSIER-REVIEW.md)
+
+
+## Operational actions
+
+`library status` includes a fresh database quick check, active edition readability, provider freshness, index status, backup inventory and ledger diagnostics. If an unresolved withdrawal prevents opening, use `maintenance status` or inspect the trusted ledger directly. Use the stopped-library workflow for [backup and restore](BACKUP.md), [withdrawal and retention](WITHDRAWAL.md) and [index and release maintenance](MAINTENANCE.md). Operational authorization records the actual operator and requires an exact confirmation independently of source and dossier reviews.

@@ -134,6 +134,14 @@ func (s *Store) providerStatus(ctx context.Context, src catalog.Source) (Provide
 	if err != nil {
 		return p, err
 	}
+	pending, err := s.restoreProviderPending(ctx, src.ID)
+	if err != nil {
+		return p, err
+	}
+	if pending {
+		p.State = "operator refresh required after restore"
+		return p, nil
+	}
 	until, err := time.Parse(time.RFC3339, p.ValidUntil)
 	if err != nil {
 		return p, fmt.Errorf("%w: invalid expiry for %s", ErrIntegrity, src.ID)

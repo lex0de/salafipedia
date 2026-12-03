@@ -23,15 +23,25 @@ var ErrIntegrity = errors.New("library integrity check failed")
 
 // Store holds a shared lifetime reader lock or exclusive maintenance lock.
 type Store struct {
-	db    *sql.DB
-	root  *os.Root
-	lock  *os.File
-	dir   string
-	write bool
+	db     *sql.DB
+	root   *os.Root
+	lock   *os.File
+	dir    string
+	write  bool
+	ledger *ledgerHandle
 }
 
 // Open never creates or migrates a database unless create is explicit.
 func Open(ctx context.Context, dir string, write, create bool) (*Store, error) {
+	return openStore(ctx, dir, write, create, false)
+}
+
+// OpenForOperations takes the exclusive lock while allowing pending withdrawal recovery.
+func OpenForOperations(ctx context.Context, dir string) (*Store, error) {
+	return openStore(ctx, dir, true, false, true)
+}
+
+func openStore(ctx context.Context, dir string, write, create, recovery bool) (*Store, error) {
 	if create && !write {
 		return nil, fmt.Errorf("creation requires maintenance mode")
 	}
@@ -53,6 +63,9 @@ func Open(ctx context.Context, dir string, write, create bool) (*Store, error) {
 	}
 	s := &Store{root: root, dir: dir, write: write}
 	fail := func(err error) (*Store, error) { return nil, errors.Join(err, s.Close()) }
+	if err := rejectBackupRoot(root); err != nil {
+		return fail(err)
+	}
 	s.lock, err = root.OpenFile("maintenance.lock", os.O_CREATE|os.O_RDWR|syscall.O_NOFOLLOW, 0600)
 	if err != nil {
 		return fail(err)
@@ -111,7 +124,23 @@ func Open(ctx context.Context, dir string, write, create bool) (*Store, error) {
 	if err != nil {
 		return fail(err)
 	}
+	if !recovery {
+		if err := s.bindExistingLedger(ctx); err != nil {
+			return fail(err)
+		}
+	}
 	return s, nil
+}
+
+func rejectBackupRoot(root *os.Root) error {
+	for _, name := range []string{"checksums.sha256", "evidence/withdrawal-ledger.json"} {
+		if _, err := root.Lstat(name); err == nil {
+			return fmt.Errorf("%w: backup package is not an active library; use backup verify and restore", ErrIntegrity)
+		} else if !errors.Is(err, os.ErrNotExist) {
+			return err
+		}
+	}
+	return nil
 }
 
 func openDB(ctx context.Context, path string, write bool) (*sql.DB, error) {
@@ -158,6 +187,10 @@ func (s *Store) Close() error {
 	if s.db != nil {
 		errs = append(errs, s.db.Close())
 		s.db = nil
+	}
+	if s.ledger != nil {
+		errs = append(errs, s.ledger.close())
+		s.ledger = nil
 	}
 	if s.lock != nil {
 		errs = append(errs, s.lock.Close())

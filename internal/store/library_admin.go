@@ -35,6 +35,9 @@ func OpenStoppedArchive(ctx context.Context, dir string) (*Store, error) {
 	}
 	s := &Store{root: root, dir: dir}
 	fail := func(err error) (*Store, error) { return nil, errors.Join(err, s.Close()) }
+	if err := rejectBackupRoot(root); err != nil {
+		return fail(err)
+	}
 	s.lock, err = root.OpenFile("maintenance.lock", os.O_RDONLY|syscall.O_NOFOLLOW, 0)
 	if err != nil {
 		return fail(fmt.Errorf("open the existing archive lock: %w", err))
@@ -72,11 +75,17 @@ func OpenStoppedArchive(ctx context.Context, dir string) (*Store, error) {
 	if version < 2 {
 		return fail(fmt.Errorf("archive lacks an import and approval history"))
 	}
+	if err := s.bindExistingLedger(ctx); err != nil {
+		return fail(err)
+	}
 	return s, nil
 }
 
 // CloneProduction initializes an unused path from a stopped, verified production archive.
 func CloneProduction(ctx context.Context, from *Store, dest string, registry *catalog.Registry, appVersion string) error {
+	if from.ledger != nil {
+		return fmt.Errorf("%w: a ledger-bound archive requires verified backup and restore", ingest.ErrPermission)
+	}
 	development, _, hash, err := from.State(ctx)
 	if err != nil {
 		return err
@@ -202,6 +211,11 @@ type ReviewTransfer struct {
 
 func (s *Store) archivedReview(ctx context.Context, id string, current catalog.Source) (ReviewTransfer, error) {
 	var p ReviewTransfer
+	if s.ledger != nil {
+		if err := s.CheckImportWithdrawal(ctx, current); err != nil {
+			return p, err
+		}
+	}
 	run, err := s.ImportRun(ctx, id)
 	if err != nil {
 		return p, err
@@ -342,6 +356,11 @@ func (s *Store) AcceptReviewTransfer(ctx context.Context, from *Store, p ReviewT
 func (s *Store) ImportRetained(ctx context.Context, from *Store, source catalog.Source, registry string) (ImportRun, error) {
 	if err := s.checkImportSource(ctx, source, registry); err != nil {
 		return ImportRun{}, err
+	}
+	if from.ledger != nil {
+		if err := from.CheckImportWithdrawal(ctx, source); err != nil {
+			return ImportRun{}, err
+		}
 	}
 	development, _, _, err := from.State(ctx)
 	if err != nil {

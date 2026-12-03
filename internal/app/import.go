@@ -117,12 +117,6 @@ func runImportCommand(ctx context.Context, o options, cfg config.Config, s *stor
 		}
 		return output(out, map[string]string{"status": "reference review recorded"}), nil
 	}
-	if o.command == "index rebuild" {
-		if err := s.RebuildIndex(ctx); err != nil {
-			return 0, err
-		}
-		return output(out, map[string]string{"status": "ok", "command": o.command}), nil
-	}
 	if o.command == "import list" {
 		runs, err := s.ImportRuns(ctx)
 		if err != nil {
@@ -147,6 +141,9 @@ func runImportCommand(ctx context.Context, o options, cfg config.Config, s *stor
 	if o.command == "import" {
 		source, err := sourceByID(r, o.source)
 		if err != nil {
+			return 0, err
+		}
+		if err := s.CheckImportWithdrawal(ctx, source); err != nil {
 			return 0, err
 		}
 		if o.network {

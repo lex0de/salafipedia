@@ -105,7 +105,7 @@ Common options may appear before or after command words. `--json` enables machin
 | `review approve-fidelity`                 | Inspect and authorize an eligible pinned official edition.              |
 | `verify`                                  | Check schema, original/snapshot hashes, projections and FTS.            |
 | `dev fixtures --confirm-synthetic`        | Publish the embedded invented dataset into an empty library.            |
-| `dev dua-fixtures --confirm-synthetic`    | Publish three invented reading-card editions in development.             |
+| `dev dua-fixtures --confirm-synthetic`    | Publish three invented reading-card editions in development.            |
 | `dev book-fixtures --confirm-synthetic`   | Add two invented multivolume book editions.                             |
 | `dev hadith-fixtures --confirm-synthetic` | Add two isolated six-record invented hadith-shaped editions.            |
 | `import --source ID --file PATH`          | Verify pinned local bytes and stage a private validation run.           |
@@ -117,7 +117,13 @@ Common options may appear before or after command words. `--json` enables machin
 | `import approve`                          | Record a named exact-report review and publication authority.           |
 | `import promote --run ID`                 | Revalidate and atomically activate the approved edition release.        |
 | `scholars approve`                        | Record an explicit identity review without admitting a work.            |
-| `index rebuild`                           | Atomically rebuild eligible local search projections.                   |
+| `index status\|verify\|rebuild`           | Inspect, verify or rebuild currently eligible indexes.                  |
+| `backup --output PATH`                    | Create and register a verified stopped-library backup.                  |
+| `backup inspect\|verify\|list`            | Check a package or inspect the registered backup inventory.             |
+| `restore --file PATH --data-dir NEW_PATH` | Restore with the trusted current withdrawal ledger and head.            |
+| `maintenance status\|adopt\|recover`      | Inspect the library or administer its trusted ledger.                   |
+| `sources withdrawals\|withdrawal-status`  | Inspect current withdrawals and affected content and backups.           |
+| `releases list\|show\|rollback`           | Inspect or activate a permitted historical release.                     |
 | `sources check --source ID --online`      | Record an explicit official current-version check.                      |
 
 `sources verify` performs no network check, scholarly review or acquisition. It returns **3** when no local records are currently readable for that source. If a database exists, metadata commands check its schema/registry and current admission; without one they inspect the registry only. Synthetic source metadata is available through the website after fixture publication. All maintenance commands require a stopped service.
@@ -202,11 +208,9 @@ Put the selected Go `bin` directory first on PATH for govulncheck, as explained 
 
 ## Backup and updates
 
-Readers hold shared advisory maintenance locks for the service lifetime. `migrate`, `verify` and fixture publication acquire an exclusive lock with a timeout. Stop the service before maintenance. Do not run another SQLite writer outside this locking protocol.
+Stop the service for database writes, backup, restore preparation and withdrawal. Keep the canonical production directory. On the first M6a upgrade, use `maintenance adopt` on the verified current predecessor to create its independent withdrawal ledger and apply migration 008. Migrations 001–007 are unchanged. A populated legacy database cannot be opened for service until it has a trusted lineage.
 
-Migrations 001 through 006 are embedded, ordered, transactional and SHA-256 tracked. The first five migration files remain unchanged. Modified/newer/gapped/unrecognized histories are rejected. Repeating `migrate` with the same schema and registry is a no-op. Before changing an existing schema or registry, the CLI checkpoints WAL, closes SQLite and writes a hash-verified private database backup plus referenced permitted artifacts and metadata. Snapshots include permission/review records and exact registry bytes. Unrelated registry changes retain unchanged source admissions; a changed/removed source still fails closed and requires renewed review. Full operator backup/restore/purge commands remain deferred.
-
-For a manual backup, stop the server, wait for it to exit, run `verify` successfully, then copy the closed `library.sqlite`, any remaining SQLite sidecars, `artifacts/` and the external manifest to a private destination. A lone main-file copy while WAL is live is unsafe. Never delete sidecars to force a checkpoint. Restore into a new 0700 directory, retain matching sidecars if present, supply the matching manifest and run `verify` before serving. Apply current source restrictions before reading. [INGESTION.md](docs/INGESTION.md) explains automatic snapshot restoration and artifact hashes.
+Use `backup --output` to create a new verified package. Keep the current ledger and its latest trusted head separately. Restore with `restore` to a new directory and review the restored inventory on loopback first. Full backup and restoration honor current storage permissions, including retention decisions for withdrawn sources. Physical purge remains open. Routine startup is offline. [Backup](docs/BACKUP.md) · [Recovery drill](docs/RESTORE.md) · [Withdrawal](docs/WITHDRAWAL.md) · [Maintenance](docs/MAINTENANCE.md)
 
 ## Permissions and attribution
 

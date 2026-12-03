@@ -24,7 +24,7 @@ INSERT INTO sources(id,status,enabled,synthetic,public_metadata) VALUES(?,?,0,0,
 -- name: grant-upsert
 INSERT INTO rights_grants(source_id,fetch,store,"index",display,export,redistribute,evidence) VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(source_id) WHERE edition_id IS NULL DO UPDATE SET fetch=excluded.fetch,store=excluded.store,"index"=excluded."index",display=excluded.display,export=excluded.export,redistribute=excluded.redistribute,evidence=excluded.evidence;
 -- name: registry-disable
-UPDATE sources SET enabled=0 WHERE synthetic=0;
+UPDATE sources SET enabled=0,status='rejected' WHERE synthetic=0;
 -- name: integrity
 PRAGMA integrity_check;
 -- name: foreign-keys

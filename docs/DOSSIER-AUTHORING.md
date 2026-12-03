@@ -4,14 +4,10 @@ Choose one defined question or one accurately attributed claim. Record the scope
 
 ## Create a private working copy
 
-Select the verified library in which the evidence exists. For a private demonstration, use a new destination while the source library is stopped.
+Select the verified library in which the evidence exists. To author on an isolated production copy, follow the [recovery drill](RESTORE.md) first. Keep the original server and all other copies of the same ledger stopped during maintenance.
 
 ```sh
-mkdir -p bin
-CGO_ENABLED=0 go build -trimpath -o bin/salafipedia ./cmd/salafipedia
-./bin/salafipedia library init --from "$HOME/.local/share/salafipedia-production" \
-	--data-dir "$HOME/.local/share/salafipedia-dossier-review" --timeout 3m
-export SALAFIPEDIA_DATA_DIR="$HOME/.local/share/salafipedia-dossier-review"
+export SALAFIPEDIA_DATA_DIR="$HOME/.local/share/salafipedia-recovery-drill"
 umask 077
 ./bin/salafipedia dossiers template --id tawhid-terminology > "$SALAFIPEDIA_DATA_DIR/tawhid-draft.json"
 ```

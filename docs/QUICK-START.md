@@ -10,14 +10,15 @@ export SALAFIPEDIA_DATA_DIR="$HOME/.local/share/salafipedia-production"
 ./bin/salafipedia library status --timeout 30s
 ```
 
-The first line of each human-readable administration command identifies the selected library. The application still uses its existing default path if neither this environment variable nor `--data-dir` is supplied. Keep the existing production directory. Stop its server before migration, import, preview, approval, transfer or publication. M5b uses schema 007 and registry revision 7. Run the additive migration while the server is stopped when upgrading from M5a.
+The first line identifies the selected library. Keep the existing production directory. Stop the prior server before maintenance. On the first M6a upgrade, run the following against the verified current production directory. Enter your actual name and type `salafipedia-production` when asked to authorize adoption of that directory.
 
 ```sh
-./bin/salafipedia migrate --timeout 2m
-./bin/salafipedia library status --timeout 30s
+./bin/salafipedia maintenance adopt --timeout 3m
+./bin/salafipedia maintenance ledger
+./bin/salafipedia verify --timeout 3m
 ```
 
-Only for a brand-new production installation, use `./bin/salafipedia library init --data-dir "$HOME/.local/share/salafipedia-production" --timeout 2m`. It reports an error if that path already exists.
+Record the ledger identity and current head separately under your control. That head is required for recovery. Future migrations use this existing ledger. For a completely new installation, `library init` requires an unused directory. Adopt it before operational backups and before serving populated production content. [First backup](BACKUP.md) · [Recovery drill](RESTORE.md)
 
 ## Review and publish
 

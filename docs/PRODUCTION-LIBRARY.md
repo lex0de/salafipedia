@@ -4,7 +4,7 @@ Use one private data directory for production at `${XDG_DATA_HOME:-$HOME/.local/
 
 ## Existing production state
 
-A read-only inventory on 2026-12-02 verified schema 006, registry revision 7, two active Quran releases with 6,236 records each and the 50-record OpenITI Wasitiyyah. The recorded QuranEnc check for 1.1.3 was at 14:52:10 UTC on December 2 and expired at 14:52:10 UTC on December 3. Consult `library status` for current readability. The application-defined 24-hour check remains separate from the publication state.
+A read-only inventory on 2026-12-02 verified schema 007, registry revision 7, two active Quran releases with 6,236 records each and the 50-record OpenITI Wasitiyyah. The recorded QuranEnc check for 1.1.3 was at 14:52:10 UTC on December 2 and was due to expire at 14:52:10 UTC on December 3. Consult `library status` for current readability. The application-defined 24-hour check remains separate from the publication state.
 
 | Production edition | Exact run | Exact retained report SHA-256 | Observed state |
 | ------------------ | --------- | ---------------------------- | -------------- |
@@ -34,8 +34,6 @@ This procedure does not merge SQLite databases. A transfer stages or reuses the 
 
 ## New library or recovery
 
-For a **new** destination only, `library init` can initialize a fresh production database or clone a complete stopped production archive using `--from`. The archive lock must exist and the WAL must be empty. The command reads the archive without changing it, copies private files under the required grants, verifies hashes and migrates and verifies the clone. A development archive is rejected. A destination collision is reported explicitly. If a failure leaves a new private partial destination, inspect it before choosing another unused path. Apply this workflow only to licensed storage under the same operator's control.
+`library init` creates an unused production path. On M6a, adopt only the original current installation to establish its authoritative ledger and apply migration 008. The `library init --from` whole-database path is closed. Use a registered verified backup and the independently trusted current ledger and head for a new recovery directory. Synthetic backups require a separate development ledger and an explicit synthetic flag.
 
-Pre-migration backups use the existing stopped database, exact digests, snapshots and permitted artifacts. Restore into a new private directory and apply the current registry before serving. If a custom reviewed registry is used, supply the same manifest on every command. Keep existing approved source objects exact unless their evidence changes. [Backup and restoration detail](INGESTION.md#backup-restoration-and-limits)
-
-The [operator quick start](QUICK-START.md) provides concrete commands for inspecting both published Quran editions, reusing retained artifacts, refreshing QuranEnc and serving. The separate M2 staging archive and Osoul Center PDF review material remain in their original directories.
+Registry snapshots, exact approvals, provider-check records and citations remain in the backup. The same ledger is shared by the original installation and recovery drill. After restoration, check provider versions explicitly as required. Choose the custom source manifest consistently if you use one. The original archives remain private and separate. [Backup](BACKUP.md) · [Restore](RESTORE.md) · [Recovery](RECOVERY.md)

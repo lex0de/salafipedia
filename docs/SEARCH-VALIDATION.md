@@ -55,6 +55,8 @@ The production copy used 40,202,240 database bytes and 2,920,448 bytes of FTS sh
 
 Reproduce the store measures on a new verified private copy with these commands from the repository root:
 
+The following commands record the M5a procedure. For a current qualification copy, use the [M6a recovery drill](RESTORE.md).
+
 ```sh
 CGO_ENABLED=0 go build -trimpath -o bin/salafipedia ./cmd/salafipedia
 ./bin/salafipedia library init --from "$HOME/.local/share/salafipedia-production" \

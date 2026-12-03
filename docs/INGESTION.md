@@ -109,11 +109,9 @@ Rebuilding derives only eligible projections, preserves existing eligible curate
 
 ## Backup, restoration and limits
 
-Before a changed schema/registry migration, the exclusive writer checkpoints/truncates WAL, closes all DB handles and creates a private verified database snapshot. Schema hashes and referenced artifact identities are recorded in its JSON manifest; permitted referenced artifacts are copied into the adjoining `.sqlite.artifacts` directory. The database contains the exact registry snapshots, staging, permission records, reviews and citations. An unpermitted artifact-storage grant prevents making that additional copy. Migration failure does not delete a prior backup.
+Prior to modifying an existing schema or registry, migration makes a restricted private database safety snapshot under its stopped-service lock. These older-layout migration artifacts retain diagnostic evidence. They carry no independent authorization to recover old publication state.
 
-To restore an automatic snapshot, stop all readers/writers. Create a new 0700 directory, copy the chosen `.sqlite` as `library.sqlite`, restore each adjoining artifact as `artifacts/sha256/HASH` and keep files 0600. Verify the database/file hashes against the backup manifest. Supply the matching external registry, then run `verify --timeout 2m`. Apply current restrictions with an explicit `migrate` before serving if the live registry has changed. Do not overwrite the working database or delete live sidecars. A manual full backup must retain the closed database, any remaining sidecars, artifacts and manifest together.
-
-Backups are local private storage, not permission to redistribute datasets. A general backup/restore command, withdrawal ledger and controlled physical purge remain later operational work. Existing immutable-delete guards deliberately prevent ad hoc purging. Do not promise withdrawal-aware automated restoration. Native FreeBSD execution and visual Quran typography remain separate acceptance gates.
+Use the dedicated format-1 `backup` command for maintained recovery packages. Never import a missing approval from a different artifact or run. Restore to a new private directory with the current external withdrawal ledger and independently recorded head. Verify current storage permissions, approval evidence and the exact data before service. [Backup](BACKUP.md) · [Recovery](RECOVERY.md)
 
 ## M3a hadith workflow and retained Quran reviews
 

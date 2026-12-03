@@ -23,7 +23,7 @@ import (
 )
 
 // Version identifies this milestone; release automation may set it with -ldflags.
-var Version = "0.5.0-dev.m5b"
+var Version = "0.6.0-dev.m6a"
 
 const help = `Salafipedia - a local Islamic reference library
 
@@ -31,7 +31,7 @@ Usage: salafipedia [options] COMMAND [options]
   --help                         Show this help
   --version                      Show application version
   status | library status        Inspect the active library and its review queue
-  library init [--from ARCHIVE]  Initialize an unused production path
+  library init                   Initialize an unused production path
   library import-artifact --from ARCHIVE --source ID
                                  Stage or reuse an exact retained artifact
   library transfer-review --from ARCHIVE --source ID
@@ -63,7 +63,15 @@ Usage: salafipedia [options] COMMAND [options]
   dua resolve --record-version ID --ordinal N --locator REF --target-version ID
          --evidence TEXT --reviewer NAME --attest-reviewed
   scholars approve --id ID --reviewer NAME --attest-reviewed
-  index rebuild                  Rebuild eligible text indexes transactionally
+  backup --output PATH [--label TEXT]
+  backup inspect | backup verify --file PATH
+  backup list [--ledger PATH]
+  restore --file PATH --data-dir NEW_PATH --ledger PATH --head SHA256
+  maintenance status | checkpoint | optimize | vacuum | ledger | recover | adopt
+  sources withdraw | withdrawal-status | purge --source ID [--edition ID] [--release ID]
+  sources withdrawals [--ledger PATH]
+  releases list | show | rollback --edition ID [--release ID]
+  index status | index verify | index rebuild
   sources check --source ID --online
                                  Explicit provider version check; never automatic
   dev fixtures --confirm-synthetic
@@ -97,6 +105,9 @@ type options struct {
 	confirm, help, version                          bool
 	file, run, reportHash, reviewer                 string
 	network, dryRun, attest, authorize, online      bool
+	output, label, ledger, head                     string
+	actor, reason, scopeKind, retention             string
+	release, typed                                  string
 }
 
 func parse(args []string) (options, error) {
@@ -132,6 +143,16 @@ func parse(args []string) (options, error) {
 	fs.BoolVar(&o.attest, "attest-reviewed", false, "")
 	fs.BoolVar(&o.authorize, "authorize-publication", false, "")
 	fs.BoolVar(&o.online, "online", false, "")
+	fs.StringVar(&o.output, "output", "", "")
+	fs.StringVar(&o.label, "label", "", "")
+	fs.StringVar(&o.ledger, "ledger", "", "")
+	fs.StringVar(&o.head, "head", "", "")
+	fs.StringVar(&o.actor, "actor", "", "")
+	fs.StringVar(&o.reason, "reason", "", "")
+	fs.StringVar(&o.scopeKind, "kind", "", "")
+	fs.StringVar(&o.retention, "retention", "", "")
+	fs.StringVar(&o.release, "release", "", "")
+	fs.StringVar(&o.typed, "confirm", "", "")
 	var flags, words []string
 	for i := 0; i < len(args); i++ {
 		arg := args[i]
@@ -154,7 +175,8 @@ func parse(args []string) (options, error) {
 	}
 	fs.Visit(func(f *flag.Flag) {
 		switch f.Name {
-		case "edition", "revision", "from", "record", "position", "id", "record-version", "target-version", "ordinal", "locator", "evidence", "source", "confirm-synthetic", "help", "version", "file", "run", "report-sha256", "reviewer", "network", "dry-run", "attest-reviewed", "authorize-publication", "online":
+		case "edition", "revision", "from", "record", "position", "id", "record-version", "target-version", "ordinal", "locator", "evidence", "source", "confirm-synthetic", "help", "version", "file", "run", "report-sha256", "reviewer", "network", "dry-run", "attest-reviewed", "authorize-publication", "online",
+			"output", "label", "ledger", "head", "actor", "reason", "kind", "retention", "release", "confirm":
 		default:
 			o.flags[f.Name] = f.Value.String()
 		}
@@ -167,6 +189,13 @@ func parse(args []string) (options, error) {
 	if o.help || o.version {
 		return o, nil
 	}
+	if isOperations(o.command) {
+		return o, validateOperationsOptions(o)
+	}
+	if o.output != "" || o.label != "" || o.ledger != "" || o.head != "" || o.actor != "" || o.reason != "" ||
+		o.scopeKind != "" || o.retention != "" || o.release != "" || o.typed != "" {
+		return o, fmt.Errorf("operational flags require an applicable maintenance command")
+	}
 	if isDossierCommand(o.command) {
 		return o, validateDossierOptions(o)
 	}
@@ -176,7 +205,7 @@ func parse(args []string) (options, error) {
 	switch o.command {
 	case "status", "library status", "library inspect", "library init", "library import-artifact", "library transfer-review", "review", "review list", "review show", "review inspect", "review approve", "review approve-fidelity", "review publish", "sources status", "sources pending", "sources inspect":
 		return o, validateAdminOptions(o)
-	case "scholars approve", "dua resolve", "serve", "migrate", "sources list", "sources verify", "verify", "dev fixtures", "dev hadith-fixtures", "dev dua-fixtures", "dev book-fixtures", "dev writing-fixtures", "import", "import list", "import show", "import report", "import revalidate", "import approve", "import promote", "index rebuild", "sources check":
+	case "scholars approve", "dua resolve", "serve", "migrate", "sources list", "sources verify", "verify", "dev fixtures", "dev hadith-fixtures", "dev dua-fixtures", "dev book-fixtures", "dev writing-fixtures", "import", "import list", "import show", "import report", "import revalidate", "import approve", "import promote", "sources check":
 	default:
 		return o, fmt.Errorf("choose an implemented command; see --help")
 	}
@@ -227,6 +256,13 @@ func run(ctx context.Context, args []string, in io.Reader, out, errOut io.Writer
 	registry, err := catalog.Load(cfg.Manifest)
 	if err != nil {
 		return failure(errOut, cfg.JSON, 4, "manifest_invalid", err)
+	}
+	if isOperations(o.command) {
+		code, err := runOperations(ctx, o, cfg, registry, in, out)
+		if err != nil {
+			return operationFailure(errOut, cfg.JSON, err)
+		}
+		return code
 	}
 	if isDossierCommand(o.command) {
 		code, err := runDossiers(ctx, o, cfg, registry, in, out)
@@ -285,6 +321,12 @@ func run(ctx context.Context, args []string, in io.Reader, out, errOut io.Writer
 	}
 	opCtx, cancel := context.WithTimeout(ctx, cfg.Timeout)
 	s, err := store.Open(opCtx, cfg.DataDir, o.command != "serve", o.command == "migrate")
+	if err == nil && (o.command == "serve" || o.command == "migrate") {
+		err = s.RequireOperationalLineage(opCtx)
+		if err != nil {
+			err = errors.Join(err, s.Close())
+		}
+	}
 	cancel()
 	if err != nil {
 		return operationFailure(errOut, cfg.JSON, err)

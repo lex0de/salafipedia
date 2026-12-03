@@ -1,6 +1,14 @@
 # Salafipedia implementation progress
 
-Updated 2026-12-02. **M5b engineering ready for owner review on Linux/amd64.** Baseline `dfbb68e` implements M5a. Real dossier publication, native FreeBSD, hosted CI and M6 operations are separate gates.
+Updated 2026-12-03. **M6a engineering ready for operational review on Linux/amd64.** Baseline `630275f` implements approved M5b. Physical purge, power-loss testing, native FreeBSD, hosted CI and concurrent search qualification remain open.
+
+## M6a implementation record
+
+- Added format-1 stopped backups, registered inventory, verification and new-directory restore. Migration 008 binds activation to the trusted external withdrawal ledger and data directory. Installed source registry revision 7, Go 1.27.4, modernc.org/sqlite v1.63.0 and golang.org/x/text v0.44.0 remain pinned. [Backup](BACKUP.md) · [Restore](RESTORE.md)
+- Source, edition and release withdrawals apply current permissions to readers, search, dossier evidence and historical citations. A durable ledger entry precedes an atomic database replay. Scoped release rollback requires the previous exact approval, retained artifact and applicable current provider check. Rebuild, full verification, WAL checkpoint, optimize and vacuum are explicit commands. [Maintenance](MAINTENANCE.md) · [Recovery](RECOVERY.md)
+- Canonical production remains at schema 007 with two 6,236-record Quran editions, 50 Wasitiyyah reading units and 22 external entries. Qualification used copied libraries. Restore preserved original review and citation rows. The restored English translation awaits the existing explicit provider check as a safety measure for recovered provider state. [Operations validation](OPERATIONS-VALIDATION.md)
+- The full Linux and race suites, static checks, fuzzing, vulnerability scan and native smoke tests passed. All four CGO-free targets built. The same-inventory concurrent HTTP comparison measured 338.81 ms p95 against the 300 ms objective. [Tests and measurements](OPERATIONS-VALIDATION.md#executed-checks)
+- Purge dry runs inventory affected versions, reviews, dossier dependencies, shared artifacts and backups. Physical deletion remains disabled pending verified reconstruction. The next owner step is to adopt the verified live production directory, record the independent head, make the first backup and run a recovery drill. [Quick start](QUICK-START.md) · [Withdrawal](WITHDRAWAL.md)
 
 ## M5b implementation record
 

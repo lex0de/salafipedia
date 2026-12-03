@@ -283,7 +283,10 @@ func TestUpgradeM2Catalogue(t *testing.T) {
 			ctx := context.Background()
 			// Reconstitute exactly the predecessor schema using unchanged migration 002.
 			// Only this test-owned database is changed; no retained review material is used.
-			if _, err := s.db.Exec(`DROP VIEW dossier_current; DROP VIEW dossier_public_revisions;
+			if _, err := s.db.Exec(`DROP VIEW restricted_artifact_hashes; DROP TRIGGER withdrawal_source_guard; DROP TRIGGER withdrawal_source_insert;
+		DROP TRIGGER withdrawal_release_insert; DROP TRIGGER withdrawal_release_guard;
+		DROP TRIGGER operational_mode_guard; DROP TABLE release_activations; DROP TABLE withdrawal_entries; DROP TABLE operation_state; DROP TABLE restore_provider_rechecks;
+		DROP VIEW dossier_current; DROP VIEW dossier_public_revisions;
 		DROP TABLE dossier_fts; DROP TABLE dossier_publications; DROP TABLE dossier_reviews; DROP TABLE dossier_evidence; DROP TABLE dossier_topics;
 		DROP TABLE dossier_sections; DROP TABLE dossier_revisions; DROP TABLE dossiers;
 		DROP VIEW permitted_passages; DROP VIEW readable_versions; DROP VIEW permitted_versions;
@@ -322,7 +325,7 @@ func TestUpgradeM2Catalogue(t *testing.T) {
 				}
 			}
 			var count int
-			if err := s.db.QueryRow(`SELECT count(*) FROM schema_migrations`).Scan(&count); err != nil || count != 7 {
+			if err := s.db.QueryRow(`SELECT count(*) FROM schema_migrations`).Scan(&count); err != nil || count != 8 {
 				t.Fatal(count, err)
 			}
 		})

@@ -1,6 +1,6 @@
 # Salafipedia development plan
 
-Updated 2026-12-02. **M5a engineering approved. M5b authorized.** The Refutation Library is a curated, immutable dossier workflow using existing source permissions, editions and versioned readers. Development and verification use private copies. Deployment and operations remain a subsequent milestone.
+Updated 2026-12-02. **M5b engineering approved. M6a authorized.** The Refutation Library is a curated, immutable dossier workflow using existing source permissions, editions and versioned readers. Development and verification use private copies. Deployment and operations remain a subsequent milestone.
 
 ## Contents
 
@@ -509,6 +509,8 @@ Run as an unprivileged user on a private local data path. Linux systemd and Free
 
 ### Backup, restore and recovery
 
+M6a uses a versioned private directory and an independently controlled ledger. Backup creation uses the stopped-service lock. Only the current ledger and independently trusted head can authorize restorable state. Adopt only the known live predecessor. Restore checks storage before copying, applies the restrictive suffix before service, and requires a fresh provider verification where current-version terms apply. Scoped withdrawal updates both historical visibility and search atomically after committing the ledger. Physical purge requires a separately qualified reconstruction. [Backup](BACKUP.md) · [Restore](RESTORE.md) · [Withdrawal](WITHDRAWAL.md)
+
 For the first version prefer a **stopped-service backup**: acquire exclusive maintenance lock, close all application database handles, checkpoint/close WAL through SQLite, verify success, then copy the consistent closed database, source manifest/review records, permissions, withdrawal ledger and permitted immutable artifacts. Include a format/schema/application version manifest and SHA-256 for each file. Do not claim a live copy of only `library.sqlite` is safe when its WAL contains committed data. SQLite documents consistent online backup as a future alternative in its [backup API](https://sqlite.org/backup.html).
 
 Default backups are local/private, not public dataset exports. Permission checks apply to stored bodies and any distribution destination. Operators choose retention, encryption and offsite storage within their grants. Unknown retention requirements block deletion of the last known good backup except explicit withdrawal obligations.
@@ -562,8 +564,9 @@ The owner has approved the roadmap and authorized M0, M1a and subsequently M1b o
 | M4b: contemporary works and fatawa | Edition-specific permission for contemporary writing, commentary and Q&A. | Source-backed texts with preserved question, answer, author, date and references. | Engineering approved. |
 | M4c: IslamQA.info and content administration | Factual linked records and terminal review, exact approval, publication and production transfer. | Link-only unless the applicable permissions are established. Preserve prior reviews and published content. | Engineering approved. |
 | M5a: Unified Evidence Finder | Admitted corpus packs and shared verified references. | Multilingual retrieval, traceable citations and permission-sensitive cross-corpus evidence. | Engineering approved. |
-| M5b: Refutation Library | Reviewed claims and source-backed dossiers. | Attributed arguments, counterpositions and context, without generated religious conclusions. | Current authorized milestone. |
-| M6: production and final qualification | Approved deployment, operational checks and performance tuning. | Authorized deployment, tested backup/restore, native support and final security/qualification record. | Separate approval. |
+| M5b: Refutation Library | Reviewed claims and source-backed dossiers. | Attributed arguments, counterpositions and context, without generated religious conclusions. | Engineering approved. |
+| M6a: operational administration and recovery | Stopped private backups, new-directory restore, trusted withdrawals, maintenance and safe release rollback. | Verified production-copy and synthetic operations with physical purge qualified separately. | Implement this milestone only. |
+| M6b: production qualification and optimization | Authorized production deployment, native qualification and operational performance. | Native platform results, concurrent latency and remaining operational gates. | Separate approval. |
 
 Corpus clearance can proceed independently after M0, but each implementation milestone has its own review checkpoint. A blocked source does not justify broadening scope or rewriting the architecture. The owner may approve completing infrastructure with synthetic fixtures while external permissions are pending; that does not close a corpus milestone. Release notes must list actual enabled content, missing editions and untested platforms.
 
@@ -581,3 +584,5 @@ M4c uses the shared local fatwa contract for any future permission-qualified Isl
 M5a uses the [documented retrieval tiers](SEARCH.md), permission-scoped context links and reviewed topic classification. The [approved editorial policy](EDITORIAL-REVIEW.md) preserves the same approval and release schema. No new migration is required.
 
 M5b establishes [dossier authoring and qualified review](DOSSIER-AUTHORING.md), the [Refutation Library](REFUTATIONS.md) and [migration 007](SCHEMA.md#m5b-dossier-revisions-and-publication). The existing 300 ms concurrent search p95 remains an operational objective. Evidence projection rechecks and no source body duplication are required before optimizing read paths.
+
+M6a adds backup format 1 and migration 008. The next owner action is to adopt the verified current production directory, record its separate trusted ledger head, and perform a new-directory restore drill. Physical purge, native FreeBSD and the concurrent search target remain open. [Operator guide](QUICK-START.md) · [Qualification](OPERATIONS-VALIDATION.md)

@@ -156,6 +156,10 @@ func (s *Store) history(ctx context.Context) (int, error) {
 // Migrate applies embedded SQL and registry metadata in one transaction.
 // Existing changes require a verified, closed-file backup under the held lock.
 func (s *Store) Migrate(ctx context.Context, registry *catalog.Registry, appVersion string) error {
+	return s.migrate(ctx, registry, appVersion, true)
+}
+
+func (s *Store) migrate(ctx context.Context, registry *catalog.Registry, appVersion string, preserveSnapshot bool) error {
 	if !s.write {
 		return fmt.Errorf("maintenance mode required")
 	}
@@ -179,8 +183,17 @@ func (s *Store) Migrate(ctx context.Context, registry *catalog.Registry, appVers
 		if hash == registry.Hash && version == len(sequence) {
 			return nil
 		}
-		if err := s.backup(ctx, appVersion); err != nil {
-			return fmt.Errorf("pre-migration backup: %w", err)
+		if preserveSnapshot {
+			var ledger WithdrawalLedger
+			if s.ledger != nil {
+				ledger = s.ledger.data
+			}
+			if _, err := s.backupMaterials(ctx, registry, ledger); err != nil {
+				return fmt.Errorf("pre-migration storage review: %w", err)
+			}
+			if err := s.backup(ctx, appVersion); err != nil {
+				return fmt.Errorf("pre-migration backup: %w", err)
+			}
 		}
 	}
 	tx, err := s.db.BeginTx(ctx, nil)
@@ -500,6 +513,9 @@ func (s *Store) Verify(ctx context.Context) error {
 		return err
 	}
 	if err := s.verifyHadith(ctx); err != nil {
+		return err
+	}
+	if err := s.verifyRetainedEvidence(ctx); err != nil {
 		return err
 	}
 	return s.verifyDossiers(ctx)

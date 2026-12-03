@@ -86,11 +86,17 @@ CREATE TEMP TABLE rebuild_aliases AS SELECT passage_id,aliases FROM search_proje
 -- name: rebuild-alias-drop
 DROP TABLE temp.rebuild_aliases;
 -- name: rebuild-eligible
-SELECT p.id,p.original,coalesce(sp.aliases,'') FROM permitted_passages p JOIN readable_versions v ON v.id=p.version_id LEFT JOIN temp.rebuild_aliases sp ON sp.passage_id=p.id WHERE v.source_index='allow' AND v.edition_index='allow' AND p.component_index=1 ORDER BY p.id;
+SELECT p.id,p.original,coalesce(sp.aliases,'') FROM permitted_passages p JOIN readable_versions v ON v.id=p.version_id LEFT JOIN temp.rebuild_aliases sp ON sp.passage_id=p.id WHERE v.source_index='allow' AND v.edition_index='allow' AND p.component_index=1
+AND NOT EXISTS(SELECT 1 FROM hadith_components h JOIN rights_grants g ON g.source_id=h.source_id AND g.edition_id IS NULL
+	WHERE h.passage_id=p.id AND g."index"<>'allow') ORDER BY p.id;
 -- name: quran-active-records
 SELECT q.surah,q.ayah,p.original,coalesce((SELECT group_concat(original,char(0)) FROM (SELECT original FROM passages p2 WHERE p2.version_id=v.id AND p2.ordinal>0 ORDER BY p2.ordinal)),''),coalesce(h.original,'') FROM quran_verses q JOIN document_versions v ON v.id=q.version_id JOIN editions e ON e.active_release_id=v.release_id JOIN passages p ON p.version_id=v.id AND p.ordinal=0 LEFT JOIN quran_headers h ON h.release_id=q.release_id AND h.surah=q.surah AND q.ayah=1 WHERE v.edition_id=? ORDER BY q.surah,q.ayah;
 -- name: quran-editions
-SELECT e.id,e.title,e.language,c.role,rev.upstream_version,r.id,e.source_id,c.requires_current,coalesce(sc.checked_at,''),coalesce(sc.valid_until,''),c.notice FROM editions e JOIN quran_edition_conventions c ON c.edition_id=e.id JOIN edition_releases r ON r.id=e.active_release_id JOIN source_revisions rev ON rev.id=r.revision_id LEFT JOIN source_checks sc ON sc.source_id=e.source_id WHERE EXISTS(SELECT 1 FROM readable_versions v WHERE v.release_id=r.id) ORDER BY c.role,e.id;
+SELECT e.id,e.title,e.language,c.role,rev.upstream_version,r.id,e.source_id,c.requires_current,coalesce(sc.checked_at,''),coalesce(sc.valid_until,''),c.notice FROM editions e JOIN quran_edition_conventions c ON c.edition_id=e.id JOIN edition_releases r ON r.id=e.active_release_id JOIN source_revisions rev ON rev.id=r.revision_id LEFT JOIN source_checks sc ON sc.source_id=e.source_id
+WHERE (c.requires_current=0 OR sc.version=rev.upstream_version
+	AND sc.valid_until>strftime('%Y-%m-%dT%H:%M:%SZ','now')
+	AND NOT EXISTS(SELECT 1 FROM restore_provider_rechecks pending WHERE pending.source_id=e.source_id))
+	AND EXISTS(SELECT 1 FROM readable_versions v WHERE v.release_id=r.id) ORDER BY c.role,e.id;
 -- name: quran-read
 SELECT q.surah,q.ayah,v.document_id,v.id,v.edition_id,v.edition_title,v.edition_language,v.source_id,v.source_url,v.release_id,v.record_locator,v.can_export,v.synthetic,rev.upstream_version,c.role,d.notice,d.front_matter,d.conventions,p.ordinal,p.original,p.language,coalesce(pr.role,'verse'),coalesce(h.original,''),coalesce((SELECT group_concat(value, ', ') FROM json_each((SELECT specification FROM import_runs WHERE id=(SELECT run_id FROM release_admissions WHERE release_id=v.release_id)),'$.translators')),'')
 FROM quran_verses q JOIN permitted_versions v ON v.id=q.version_id JOIN source_revisions rev ON rev.id=v.revision_id JOIN quran_edition_conventions c ON c.edition_id=v.edition_id JOIN quran_release_details d ON d.release_id=v.release_id JOIN passages p ON p.version_id=v.id LEFT JOIN passage_roles pr ON pr.passage_id=p.id LEFT JOIN quran_headers h ON h.release_id=v.release_id AND h.surah=q.surah AND q.ayah=1

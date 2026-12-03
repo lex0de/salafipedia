@@ -80,8 +80,28 @@ func (w Withdrawal) digest() string {
 }
 
 func validDigest(s string) bool {
+	if len(s) != 64 {
+		return false
+	}
 	raw, err := hex.DecodeString(s)
 	return err == nil && len(raw) == 32 && strings.ToLower(s) == s
+}
+
+func parseTrustedHead(head string) (string, error) {
+	head = strings.ToLower(head)
+	if !validDigest(head) {
+		return "", fmt.Errorf("%w: --head must be a 64-character SHA-256 hexadecimal digest. Supply the independently recorded current ledger head", ErrIntegrity)
+	}
+	return head, nil
+}
+
+func trustedHeadMismatch(ledger WithdrawalLedger, head string) error {
+	for sequence := 0; sequence < len(ledger.Entries); sequence++ {
+		if ledger.prefix(sequence, head) {
+			return fmt.Errorf("%w: trusted head is stale at revision %d. Retrieve the independently recorded current checkpoint", ErrIntegrity, sequence)
+		}
+	}
+	return fmt.Errorf("%w: trusted head does not match the current withdrawal ledger. Check the ledger identity and independent checkpoint", ErrIntegrity)
 }
 
 func validActor(s string, limit int) bool {

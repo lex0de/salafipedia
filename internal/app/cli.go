@@ -23,7 +23,7 @@ import (
 )
 
 // Version identifies this milestone; release automation may set it with -ldflags.
-var Version = "0.6.0-dev.m6a"
+var Version = "0.6.0-dev.m6b"
 
 const help = `Salafipedia - a local Islamic reference library
 

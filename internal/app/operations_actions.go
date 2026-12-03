@@ -147,7 +147,7 @@ func operateWithdrawal(ctx context.Context, o options, cfg config.Config, r *cat
 func printImpact(out io.Writer, v store.WithdrawalImpact) {
 	fmt.Fprintf(out, "Scope: %s %s %s\nPublished records: %d · historical versions: %d · original passages: %d · projections: %d\n",
 		v.Scope.Source, v.Scope.Edition, v.Scope.Release, v.Published, v.Versions, v.Passages, v.Projections)
-	fmt.Fprintf(out, "Import runs: %d · import reviews: %d · citations: %d · external links: %d\n", v.ImportRuns, v.ImportReviews, v.Citations, v.ExternalLinks)
+	fmt.Fprintf(out, "Import runs: %d · pending runs: %d · staged rows: %d · import reviews: %d · citations: %d · external links: %d\n", v.ImportRuns, v.PendingRuns, v.StagedRows, v.ImportReviews, v.Citations, v.ExternalLinks)
 	for _, r := range v.Releases {
 		fmt.Fprintf(out, "  %s / %s · %d records (%s)\n", r.Edition, r.Release, r.Records, r.State)
 	}

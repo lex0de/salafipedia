@@ -108,7 +108,7 @@ M2 retains the approved architecture and content policy with these explicit scop
 
 ## Native FreeBSD acceptance
 
-Run these commands on an actual FreeBSD host, using an unprivileged account, a private local disk and Go 1.27.4 already made available by the owner. No remote access or installation is implied. Use the exact reviewed M2 files, then run the database procedure in [QUALIFICATION.md](QUALIFICATION.md#native-freebsd-instructions) and the application checks below. Native FreeBSD/amd64 and FreeBSD/arm64 need separate execution records. The full Go suite includes M2 synthetic Quran import/promotion/read/search/rollback tests.
+Run `./scripts/qualify-native.sh` first on the actual FreeBSD kernel using an unprivileged account, local storage and Go 1.27.4. Each architecture needs its own recorded run. The script and the full Go suite cover SQLite, backup, restore, withdrawal and synthetic corpus operations. The following manual M1b reader and route checks can supplement the script. [Current native procedure](FREEBSD-QUALIFICATION.md)
 
 ```sh
 uname -srm
@@ -116,7 +116,7 @@ go version
 go env GOOS GOARCH CGO_ENABLED
 env GOTOOLCHAIN=local go mod download
 env GOTOOLCHAIN=local go mod verify
-env GOTOOLCHAIN=local CGO_ENABLED=0 go test -count=1 ./...
+env GOTOOLCHAIN=local CGO_ENABLED=0 go test -count=1 -timeout 15m ./...
 env GOTOOLCHAIN=local go vet ./...
 env GOTOOLCHAIN=local CGO_ENABLED=0 go build -trimpath -o /tmp/salafipedia ./cmd/salafipedia
 wc -c /tmp/salafipedia
@@ -156,7 +156,7 @@ wait "$freebsd_pid"
 /tmp/salafipedia verify --data-dir "$freebsd_data" --timeout 10s
 ```
 
-Record successful process exit, closed listener, original Arabic rendering, English phrase search, synthetic labels, denied paths, copyable version citations, desktop/mobile keyboard behavior and offline operation. On an already provisioned FreeBSD/amd64 development host, run `CGO_ENABLED=1 go test -race -count=1 ./...`; FreeBSD/arm64 race support is not assumed. Record compiler/tool availability and any skipped check. A cross-build or ELF ABI label is not native acceptance.
+Record successful process exit, closed listener, original Arabic rendering, English phrase search, synthetic labels, denied paths, copyable version citations, desktop/mobile keyboard behavior and offline operation. The current native script runs the 35-minute-bounded race suite on FreeBSD/amd64 when a configured C compiler is available. It reports the race skip on FreeBSD/arm64 and when the required compiler is unavailable.
 
 ## M3a implemented schema
 
@@ -228,7 +228,7 @@ For the M4b native FreeBSD acceptance check, run the existing [Go/SQLite qualifi
 
 ```sh
 go version
-CGO_ENABLED=0 go test -count=1 ./...
+CGO_ENABLED=0 go test -count=1 -timeout 15m ./...
 CGO_ENABLED=0 go build -trimpath -o bin/salafipedia ./cmd/salafipedia
 demo=$(mktemp -d)
 ./bin/salafipedia migrate --data-dir "$demo"
@@ -256,7 +256,7 @@ Guided review uses `import_runs`, `import_reviews`, exact stage rows and `releas
 For the M4c native FreeBSD smoke check, build with pinned Go and use a newly chosen private directory. Keep production data separate.
 
 ```sh
-CGO_ENABLED=0 go test -count=1 ./...
+CGO_ENABLED=0 go test -count=1 -timeout 15m ./...
 CGO_ENABLED=0 go build -trimpath -o bin/salafipedia ./cmd/salafipedia
 demo=$(mktemp -d)
 ./bin/salafipedia migrate --data-dir "$demo"
@@ -294,3 +294,8 @@ Migration 001–006 files, registry revision 7, digital-fidelity review and corp
 Migration 008 adds `operation_state`, an explicit binding to an authorized data directory, independent ledger identity and minimum sequence/digest. `withdrawal_entries` retains the applied append-only restriction suffix. Persistent guards prevent registry synchronization or publication from reactivating a withdrawn source or release. The shared-artifact view identifies retention conflicts across scope boundaries. Source bodies, report bytes and existing releases retain their identities.
 
 `release_activations` appends an operator's exact release rollback without changing prior review history. `restore_provider_rechecks` suspends readability of restored current-version editions while preserving the original verification record. Ordinary version checks clear this marker and rebuild eligibility in one transaction. Ledger inventory and the trusted current checkpoint live outside replaceable SQLite snapshots. Migrations 001–007 stay immutable. [Operational recovery](RECOVERY.md)
+
+
+## M6b availability accounting
+
+Schema 008 remains current. The shared service lock excludes normal writes to a library while it is being read. The bounded in-memory summaries hold only edition and source metadata and counts. Durable catalogue generation, provider version and expiry state, the restore hold and registry identity govern recalculation. Historical body, rights and FTS checks still execute for the relevant result. [Method and measurements](PERFORMANCE.md)

@@ -1,6 +1,14 @@
 # Salafipedia implementation progress
 
-Updated 2026-12-03. **M6a engineering ready for operational review on Linux/amd64.** Baseline `630275f` implements approved M5b. Physical purge, power-loss testing, native FreeBSD, hosted CI and concurrent search qualification remain open.
+Updated 2026-12-03. **M6b ready for engineering review on Linux.** Baseline `5756983` implements approved M6a. The canonical production library and the completed owner recovery drill use schema 008. Native FreeBSD, physical purge, power-loss testing and hosted CI remain open.
+
+## M6b implementation record
+
+- Availability summaries are generation-aware and follow provider expiry and restoration holds. Four-reader mixed p95 in the reproducible production-copy workload improved from 574.20 to 97.70 ms. No storage or ranked-search schema change was required. [Performance](PERFORMANCE.md)
+- The portable native script passed the Linux/amd64 full CGO-free and race suites, SQLite qualification, stopped backup, restoration, withdrawal, current-ledger replay and graceful loopback shutdown. Four CGO-free builds repeated byte for byte. FreeBSD runtime remains pending. [Qualification](FREEBSD-QUALIFICATION.md) · [Build records](RELEASE-READINESS.md)
+- Restore identifies malformed and stale ledger heads, database and lock files reject hard links, artifact reads fail promptly on nonregular files, and vacuum requires rights to create its temporary copy. Purge reports staged rows and retains its execution restriction. [Purge and security](PURGE-VALIDATION.md)
+- The actual production database, artifact hashes, independent ledger and existing registrations matched before and after. The owner recovery drill is already present. A second private backup and restore preserved the original passages, exact approvals, reports and versioned citations. [Operational evidence](OPERATIONS-VALIDATION.md)
+- Native Firefox verified Quran and dossier reading at 1280 and 390 pixels, including keyboard focus, mixed direction and 200% layout zoom after a navigation wrapping fix. [Accessibility checks](OPERATIONS-VALIDATION.md#security-and-accessibility)
 
 ## M6a implementation record
 

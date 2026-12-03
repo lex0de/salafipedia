@@ -5,20 +5,20 @@
 From the repository root, with Go 1.27.4 installed:
 
 ```sh
-CGO_ENABLED=0 go build -trimpath -o bin/salafipedia ./cmd/salafipedia
+mkdir -p bin
+CGO_ENABLED=0 go build -mod=readonly -trimpath -o bin/salafipedia ./cmd/salafipedia
 export SALAFIPEDIA_DATA_DIR="$HOME/.local/share/salafipedia-production"
 ./bin/salafipedia library status --timeout 30s
 ```
 
-The first line identifies the selected library. Keep the existing production directory. Stop the prior server before maintenance. On the first M6a upgrade, run the following against the verified current production directory. Enter your actual name and type `salafipedia-production` when asked to authorize adoption of that directory.
+The first line identifies the selected library. The owner has already adopted the canonical production directory at schema 008 and completed the first restore drill. Continue using the existing ledger at `$HOME/.local/share/salafipedia-production.operations`. Stop the service for database maintenance and backups.
 
 ```sh
-./bin/salafipedia maintenance adopt --timeout 3m
-./bin/salafipedia maintenance ledger
 ./bin/salafipedia verify --timeout 3m
+./bin/salafipedia serve
 ```
 
-Record the ledger identity and current head separately under your control. That head is required for recovery. Future migrations use this existing ledger. For a completely new installation, `library init` requires an unused directory. Adopt it before operational backups and before serving populated production content. [First backup](BACKUP.md) · [Recovery drill](RESTORE.md)
+Check recorded provider freshness using `library status`. The [backup guide](BACKUP.md) covers one-time adoption for installations that have not yet established a ledger. For routine backups on the canonical installation, use [backup and verification](BACKUP.md#create-and-verify) and the [checked recovery drill](RESTORE.md). The drill requests the independently recorded current 64-character SHA-256 ledger head and returns to the original production directory after loopback testing.
 
 ## Review and publish
 
@@ -72,4 +72,4 @@ Open [Evidence Finder](http://127.0.0.1:8080/evidence). Try `2:255`, `Al-Aqidah 
 
 ## Research dossiers
 
-Open [the Refutation Library](http://127.0.0.1:8080/refutations) after verification. A new library shows an empty catalogue until it has actual authorized dossiers. Use the [private-copy authoring walkthrough](DOSSIER-AUTHORING.md#create-a-private-working-copy) and the [qualified review procedure](DOSSIER-REVIEW.md) to prepare a dossier. Existing source approvals do not need renewal for this migration.
+Open [the Refutation Library](http://127.0.0.1:8080/refutations) after verification. A new library shows an empty catalogue until it has actual authorized dossiers. M6b retains schema 008 and the existing exact approvals. Use the [private-copy authoring walkthrough](DOSSIER-AUTHORING.md#create-a-private-working-copy) and the [qualified review procedure](DOSSIER-REVIEW.md) to prepare a dossier.

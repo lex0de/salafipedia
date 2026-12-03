@@ -38,18 +38,18 @@ func OpenStoppedArchive(ctx context.Context, dir string) (*Store, error) {
 	if err := rejectBackupRoot(root); err != nil {
 		return fail(err)
 	}
-	s.lock, err = root.OpenFile("maintenance.lock", os.O_RDONLY|syscall.O_NOFOLLOW, 0)
+	s.lock, err = root.OpenFile("maintenance.lock", os.O_RDONLY|syscall.O_NOFOLLOW|syscall.O_NONBLOCK, 0)
 	if err != nil {
 		return fail(fmt.Errorf("open the existing archive lock: %w", err))
 	}
-	if fi, err := s.lock.Stat(); err != nil || !fi.Mode().IsRegular() || fi.Mode().Perm()&0077 != 0 {
-		return fail(fmt.Errorf("archive lock must be a private regular file"))
+	if fi, err := s.lock.Stat(); err != nil || !privateSingleLink(fi) {
+		return fail(fmt.Errorf("archive lock must be private, regular and free of hard links"))
 	}
 	if err := syscall.Flock(int(s.lock.Fd()), syscall.LOCK_EX|syscall.LOCK_NB); err != nil {
 		return fail(fmt.Errorf("archive is busy; stop its services and maintenance commands: %w", err))
 	}
 	if fi, err := root.Lstat("library.sqlite-wal"); err == nil {
-		if !fi.Mode().IsRegular() || fi.Size() != 0 {
+		if !privateSingleLink(fi) || fi.Size() != 0 {
 			return fail(fmt.Errorf("archive requires a stopped, checkpointed database"))
 		}
 	} else if !errors.Is(err, os.ErrNotExist) {
@@ -59,8 +59,8 @@ func OpenStoppedArchive(ctx context.Context, dir string) (*Store, error) {
 	if err != nil {
 		return fail(err)
 	}
-	if !fi.Mode().IsRegular() || fi.Mode().Perm()&0077 != 0 {
-		return fail(fmt.Errorf("archive database must be a private regular file"))
+	if !privateSingleLink(fi) {
+		return fail(fmt.Errorf("archive database must be private, regular and free of hard links"))
 	}
 	u := url.URL{Scheme: "file", Path: dir + "/library.sqlite", RawQuery: "mode=ro&immutable=1&_pragma=trusted_schema(0)&_pragma=query_only(1)"}
 	s.db, err = sql.Open("sqlite", u.String())

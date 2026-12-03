@@ -221,39 +221,7 @@ The retraction check `go list -m -u -json all` returned no `Retracted` entries f
 
 ## Native FreeBSD instructions
 
-The acceptance gate is open because no suitable native environment was authorized or available. Run the following **on the actual FreeBSD host**, under an unprivileged account, from an exact copy of this reviewed repository state. Use a local disk, not NFS/SMB. An operator must make Go 1.27.4 available first; these instructions perform no system package installation or remote access.
-
-With the selected Go directory first on PATH, verify the version before continuing:
-
-```sh
-uname -srm
-go version
-go env GOOS GOARCH CGO_ENABLED
-env GOTOOLCHAIN=local go mod download
-env GOTOOLCHAIN=local go mod verify
-env GOTOOLCHAIN=local CGO_ENABLED=0 go test -count=1 -v -timeout=2m ./...
-env GOTOOLCHAIN=local go vet ./...
-env GOTOOLCHAIN=local CGO_ENABLED=0 go build ./...
-env GOTOOLCHAIN=local CGO_ENABLED=0 go test -c -trimpath \
-	-o /tmp/salafipedia-freebsd-qualification.test ./internal/qualification
-/tmp/salafipedia-freebsd-qualification.test -test.v -test.timeout=2m
-wc -c /tmp/salafipedia-freebsd-qualification.test
-sha256 /tmp/salafipedia-freebsd-qualification.test
-```
-
-For an already provisioned FreeBSD/amd64 development host with a suitable C compiler, also run:
-
-```sh
-env GOTOOLCHAIN=local CGO_ENABLED=1 go test -race -count=1 -timeout=2m ./...
-qualification_tools=$(mktemp -d /tmp/salafipedia-tools.XXXXXX)
-env GOTOOLCHAIN=local GOBIN="$qualification_tools" \
-	go install golang.org/x/vuln/cmd/govulncheck@v1.10.0
-env GOTOOLCHAIN=local "$qualification_tools/govulncheck" -test ./...
-```
-
-The scanner is installed in a private temporary tools directory outside the checkout. `-race` requires CGO and a C compiler and is [supported on FreeBSD/amd64, not FreeBSD/arm64](https://go.dev/doc/articles/race_detector). A missing compiler or unsupported race target is a recorded skip, not permission to install packages or a native test pass. The normal binary remains CGO-free. Scanner use needs network access; offline execution of the tests does not.
-
-Retain OS/release/architecture, filesystem, Go/scanner/SQLite versions, all command output/exit codes and binary size/hash. Confirm Arabic exact/normalized searches, four fresh/recycled connection checks, simultaneous snapshots, cancellation, unclosed WAL recovery and restored originals/indexes. Report failures verbatim; do not switch drivers or declare another architecture supported based on cross-compilation. Repeat on native FreeBSD/arm64 before qualifying that secondary runtime target.
+Use the consolidated [native platform qualification](FREEBSD-QUALIFICATION.md) rather than historic per-package commands. It applies the current Go pin and realistic 15-minute CGO-free and 35-minute race test budgets. Native FreeBSD remains pending.
 
 ## Source admission checkpoint
 

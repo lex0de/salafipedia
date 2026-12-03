@@ -51,8 +51,11 @@ func (h *ledgerHandle) registerBackup(path string, m BackupManifest) error {
 }
 
 func restoreEligibility(id string, seq int, head string, dev bool, materials []BackupMaterial, current WithdrawalLedger, registry *catalog.Registry) (string, error) {
-	if id != current.Identity || dev != current.Development || !current.prefix(seq, head) {
-		return "blocked: ledger lineage or revision differs", fmt.Errorf("%w: historical ledger is not a prefix of the trusted current history", ErrIntegrity)
+	if id != current.Identity || dev != current.Development {
+		return "blocked: incorrect ledger identity", fmt.Errorf("%w: the backup belongs to a different withdrawal ledger or library mode", ErrIntegrity)
+	}
+	if !current.prefix(seq, head) {
+		return "blocked: ledger revision differs", fmt.Errorf("%w: the historical checkpoint is missing from the trusted current ledger", ErrIntegrity)
 	}
 	grants := map[string]bool{}
 	known := map[string]bool{}
@@ -164,15 +167,19 @@ func RestoreAssessment(ctx context.Context, m BackupManifest, path, head string,
 }
 
 func trustedLedger(ctx context.Context, path, head string) (*ledgerHandle, error) {
-	if !filepath.IsAbs(path) || filepath.Clean(path) != path || !validDigest(head) {
-		return nil, fmt.Errorf("%w: supply the independent current ledger path and trusted head", ErrIntegrity)
+	head, err := parseTrustedHead(head)
+	if err != nil {
+		return nil, err
+	}
+	if !filepath.IsAbs(path) || filepath.Clean(path) != path {
+		return nil, fmt.Errorf("%w: supply the absolute path to the independent current ledger directory", ErrIntegrity)
 	}
 	h, err := openLedger(ctx, path, false)
 	if err != nil {
 		return nil, fmt.Errorf("%w: %w", ErrIntegrity, err)
 	}
 	if !h.data.prefix(len(h.data.Entries), head) {
-		return nil, errors.Join(fmt.Errorf("%w: trusted head does not match the current withdrawal ledger", ErrIntegrity), h.close())
+		return nil, errors.Join(trustedHeadMismatch(h.data, head), h.close())
 	}
 	return h, nil
 }
@@ -180,6 +187,9 @@ func trustedLedger(ctx context.Context, path, head string) (*ledgerHandle, error
 // Restore verifies and activates a snapshot only at a new destination.
 func Restore(ctx context.Context, registry *catalog.Registry, version, input, output, path, head string, development bool) (BackupManifest, error) {
 	var empty BackupManifest
+	if _, err := parseTrustedHead(head); err != nil {
+		return empty, err
+	}
 	dest, err := operationDestination(output)
 	if err != nil {
 		return empty, err
@@ -204,7 +214,7 @@ func Restore(ctx context.Context, registry *catalog.Registry, version, input, ou
 	defer h.close()
 	b, err := openBackup(ctx, input)
 	if err != nil {
-		return empty, err
+		return empty, fmt.Errorf("open backup package %s: %w", input, err)
 	}
 	defer b.root.Close()
 	m := b.manifest

@@ -23,12 +23,14 @@ var ErrIntegrity = errors.New("library integrity check failed")
 
 // Store holds a shared lifetime reader lock or exclusive maintenance lock.
 type Store struct {
-	db     *sql.DB
-	root   *os.Root
-	lock   *os.File
-	dir    string
-	write  bool
-	ledger *ledgerHandle
+	db             *sql.DB
+	root           *os.Root
+	lock           *os.File
+	dir            string
+	write          bool
+	ledger         *ledgerHandle
+	evidenceCache  availabilityCache[EvidenceCoverage]
+	catalogueCache availabilityCache[catalogueReadability]
 }
 
 // Open never creates or migrates a database unless create is explicit.
@@ -66,7 +68,7 @@ func openStore(ctx context.Context, dir string, write, create, recovery bool) (*
 	if err := rejectBackupRoot(root); err != nil {
 		return fail(err)
 	}
-	s.lock, err = root.OpenFile("maintenance.lock", os.O_CREATE|os.O_RDWR|syscall.O_NOFOLLOW, 0600)
+	s.lock, err = root.OpenFile("maintenance.lock", os.O_CREATE|os.O_RDWR|syscall.O_NOFOLLOW|syscall.O_NONBLOCK, 0600)
 	if err != nil {
 		return fail(err)
 	}
@@ -74,8 +76,8 @@ func openStore(ctx context.Context, dir string, write, create, recovery bool) (*
 	if err != nil {
 		return fail(err)
 	}
-	if !info.Mode().IsRegular() || info.Mode().Perm()&0077 != 0 {
-		return fail(fmt.Errorf("maintenance lock must be private and regular"))
+	if !privateSingleLink(info) {
+		return fail(fmt.Errorf("maintenance lock must be private, regular and free of hard links"))
 	}
 	operation := syscall.LOCK_SH
 	if write {
@@ -105,8 +107,8 @@ func openStore(ctx context.Context, dir string, write, create, recovery bool) (*
 		if err != nil {
 			return fail(err)
 		}
-		if !info.Mode().IsRegular() || info.Mode().Perm()&0077 != 0 {
-			return fail(fmt.Errorf("database and sidecars must be private regular files"))
+		if !privateSingleLink(info) {
+			return fail(fmt.Errorf("database and sidecars must be private regular files without hard links"))
 		}
 	}
 	if create {
@@ -130,6 +132,11 @@ func openStore(ctx context.Context, dir string, write, create, recovery bool) (*
 		}
 	}
 	return s, nil
+}
+
+func privateSingleLink(info os.FileInfo) bool {
+	st, ok := info.Sys().(*syscall.Stat_t)
+	return ok && st.Nlink == 1 && info.Mode().IsRegular() && info.Mode().Perm()&0077 == 0
 }
 
 func rejectBackupRoot(root *os.Root) error {

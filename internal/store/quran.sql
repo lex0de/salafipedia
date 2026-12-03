@@ -112,7 +112,8 @@ SELECT q.surah,q.ayah,q.release_id,coalesce((SELECT group_concat(value, ', ') FR
 -- name: document-details
 SELECT r.upstream_version,coalesce(d.notice,''),coalesce(d.front_matter,'') FROM document_versions v JOIN source_revisions r ON r.id=v.revision_id LEFT JOIN quran_release_details d ON d.release_id=v.release_id WHERE v.id=?;
 -- name: source-runtime
-SELECT s.id,s.status,s.enabled,(SELECT count(*) FROM readable_versions v WHERE v.source_id=s.id) FROM sources s WHERE s.synthetic=0;
+WITH counts AS MATERIALIZED (SELECT source_id,count(*) AS total FROM readable_versions GROUP BY source_id)
+SELECT s.id,s.status,s.enabled,coalesce(c.total,0) FROM sources s LEFT JOIN counts c ON c.source_id=s.id;
 -- name: backup-artifacts
 SELECT ir.artifact_hash,ir.artifact_bytes,g.store FROM import_runs ir JOIN rights_grants g ON g.source_id=ir.source_id AND g.edition_id IS NULL GROUP BY ir.artifact_hash,ir.artifact_bytes,g.store;
 -- name: quran-verify-releases

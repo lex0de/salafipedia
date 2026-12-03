@@ -24,6 +24,7 @@ type WithdrawalImpact struct {
 	History                                    []Withdrawal
 	Published, Versions, Passages, Projections int
 	ImportRuns, ImportReviews, Citations       int
+	PendingRuns, StagedRows                    int
 	ExternalLinks                              int
 }
 
@@ -36,7 +37,7 @@ func (s *Store) WithdrawalImpact(ctx context.Context, registry *catalog.Registry
 	const scope = `WITH release_scope AS (
 		SELECT r.id,r.edition_id FROM edition_releases r WHERE r.source_id=:source AND :edition IN('',r.edition_id) AND :release IN('',r.id)
 	), run_scope AS (
-		SELECT ir.id,ir.artifact_hash FROM import_runs ir WHERE ir.source_id=:source AND :edition IN('',ir.edition_id)
+		SELECT ir.id,ir.artifact_hash,ir.state FROM import_runs ir WHERE ir.source_id=:source AND :edition IN('',ir.edition_id)
 		AND (:release='' OR :release=ir.release_id)
 	), version_scope AS (
 		SELECT v.id,v.release_id FROM document_versions v JOIN release_scope r ON r.id=v.release_id
@@ -54,8 +55,11 @@ func (s *Store) WithdrawalImpact(ctx context.Context, registry *catalog.Registry
 	(SELECT count(*) FROM search_projections p JOIN passage_scope s ON s.id=p.passage_id),
 	(SELECT count(*) FROM run_scope),(SELECT count(*) FROM import_reviews rr JOIN run_scope r ON r.id=rr.run_id),
 	(SELECT count(*) FROM citations c JOIN version_scope v ON v.id=c.version_id),
+	(SELECT count(*) FROM run_scope WHERE state IN('staging','awaiting-review','approved','validation-failed')),
+	(SELECT count(*) FROM staged_quran q JOIN run_scope r ON r.id=q.run_id)
+		+(SELECT count(*) FROM staged_hadith h JOIN run_scope r ON r.id=h.run_id),
 	(SELECT count(*) FROM external_resources WHERE source_id=:source AND :edition='')`, args...).Scan(
-		&out.Published, &out.Versions, &out.Passages, &out.Projections, &out.ImportRuns, &out.ImportReviews, &out.Citations, &out.ExternalLinks)
+		&out.Published, &out.Versions, &out.Passages, &out.Projections, &out.ImportRuns, &out.ImportReviews, &out.Citations, &out.PendingRuns, &out.StagedRows, &out.ExternalLinks)
 	if err != nil {
 		return out, err
 	}

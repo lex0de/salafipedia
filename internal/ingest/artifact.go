@@ -289,7 +289,7 @@ func OpenArtifact(dataDir string, a Artifact) (*os.File, error) {
 		return nil, err
 	}
 	defer root.Close()
-	f, err := root.OpenFile(a.Path, os.O_RDONLY|syscall.O_NOFOLLOW, 0)
+	f, err := root.OpenFile(a.Path, os.O_RDONLY|syscall.O_NOFOLLOW|syscall.O_NONBLOCK, 0)
 	if err != nil {
 		return nil, err
 	}

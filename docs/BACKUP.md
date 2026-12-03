@@ -2,7 +2,7 @@
 
 ## First-time setup
 
-Stop Salafipedia and verify that this directory is the current production library. Adopt it once when upgrading from M5b. Supply your actual operator name and type the library name when asked. Adoption inspects storage rights, applies migration 008 with the previous pre-migration preservation behavior, verifies the database and binds the new ledger. It makes no editorial approval or source admission.
+The canonical production library has already been adopted. Continue with [Create and verify](#create-and-verify). Apply the following one-time procedure only to an unbound, verified predecessor when upgrading from M5b. Stop Salafipedia, supply your actual operator name and type the library name when asked. Adoption checks storage rights, preserves the predecessor, applies migration 008, verifies the database and binds the new ledger. Existing editorial approvals remain in place.
 
 ```sh
 export SALAFIPEDIA_DATA_DIR="$HOME/.local/share/salafipedia-production"
@@ -17,14 +17,21 @@ The default ledger directory is `$HOME/.local/share/salafipedia-production.opera
 Keep all app processes that use this library stopped. Use a private destination on storage under your control. The final directory must be unused.
 
 ```sh
-umask 077
-mkdir -p "$HOME/.local/share/salafipedia-backups"
-./bin/salafipedia backup \
-	--output "$HOME/.local/share/salafipedia-backups/first-m6a-backup" \
-	--label "Initial operational backup" --timeout 3m
-./bin/salafipedia backup inspect \
-	--file "$HOME/.local/share/salafipedia-backups/first-m6a-backup" --timeout 3m
-./bin/salafipedia backup list
+(
+	set -eu
+	umask 077
+	export SALAFIPEDIA_DATA_DIR="$HOME/.local/share/salafipedia-production"
+	mkdir -p "$HOME/.local/share/salafipedia-backups"
+	salafipedia_backup_path="$HOME/.local/share/salafipedia-backups/production-$(date -u +%Y%m%dT%H%M%SZ)"
+	./bin/salafipedia backup --output "$salafipedia_backup_path" --timeout 3m
+	./bin/salafipedia backup inspect --file "$salafipedia_backup_path" --timeout 3m
+	printf 'Independently recorded current ledger head: '
+	IFS= read -r salafipedia_backup_head
+	./bin/salafipedia backup verify --file "$salafipedia_backup_path" \
+		--ledger "$HOME/.local/share/salafipedia-production.operations" \
+		--head "$salafipedia_backup_head" --timeout 3m
+	./bin/salafipedia backup list
+)
 ```
 
 Creation takes the exclusive library lock, checks current affirmative retention rights, verifies SQLite, provenance and FTS, checkpoints the database and copies the snapshot with its required artifacts. All files are synchronized and structurally verified before the final directory is activated. A backup may fail if any retained source or component cannot lawfully be copied. Investigate permissions and withdrawals before trying again.

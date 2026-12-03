@@ -109,39 +109,26 @@ func (s *Store) QuranRead(ctx context.Context, surah, first, last int, edition, 
 
 // RuntimeSources intersects registry metadata with actual database admission.
 func (s *Store) RuntimeSources(ctx context.Context, r *catalog.Registry) ([]catalog.PublicSource, error) {
-	result := make([]catalog.PublicSource, 0, len(r.Sources))
-	lookup := map[string]int{}
-	for _, source := range r.Sources {
-		lookup[source.ID] = len(result)
-		result = append(result, source.Public())
-	}
-	rows, err := s.db.QueryContext(ctx, query("source-runtime"))
+	catalogue, err := s.catalogueReadability(ctx)
 	if err != nil {
 		return nil, err
 	}
-	for rows.Next() {
-		var id, status string
-		var enabled bool
-		var count int
-		if err := rows.Scan(&id, &status, &enabled, &count); err != nil {
-			return nil, errors.Join(err, rows.Close())
-		}
-		index, ok := lookup[id]
-		if !ok {
-			continue
-		}
-		if enabled {
-			result[index].ReadableRecords = count
-			result[index].Status = status
-			result[index].Verification = "Exact-artifact operator approval recorded; availability remains subject to current permissions and provider conditions"
-			if count > 0 {
-				result[index].Availability = fmt.Sprintf("%d currently readable local records", count)
+	result := make([]catalog.PublicSource, 0, len(r.Sources))
+	for _, source := range r.Sources {
+		public := source.Public()
+		if current := catalogue.sources[source.ID]; current.enabled {
+			public.ReadableRecords = current.count
+			public.Status = current.status
+			public.Verification = "Exact-artifact operator approval recorded; availability remains subject to current permissions and provider conditions"
+			if current.count > 0 {
+				public.Availability = fmt.Sprintf("%d currently readable local records", current.count)
 			} else {
-				result[index].Availability = "Admitted release currently unavailable under its conditions"
+				public.Availability = "Admitted release currently unavailable under its conditions"
 			}
 		}
+		result = append(result, public)
 	}
-	return result, errors.Join(rows.Err(), rows.Close())
+	return result, nil
 }
 
 // QuranCopy includes every supplied explanatory field and required notices.

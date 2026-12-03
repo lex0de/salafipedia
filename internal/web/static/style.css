@@ -34,7 +34,7 @@ p { margin: .6rem 0 1rem; }
 .skip:focus { top: 1rem; }
 .masthead-note { background: var(--green); color: #f0eddf; font-size: .72rem; letter-spacing: .04em; display: flex; justify-content: space-between; padding: .45rem max(5%, calc((100vw - 1200px) / 2)); gap: 1rem; }
 .site-header { max-width: 1200px; padding: 1.7rem 0; margin: auto; display: flex; align-items: center; gap: 2.4rem; }
-.brand { display: flex; align-items: center; gap: .7rem; font-size: 1.9rem; text-decoration: none; color: var(--ink); line-height: 1.2; }
+.brand { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; max-inline-size: 100%; font-size: 1.9rem; text-decoration: none; color: var(--ink); line-height: 1.2; overflow-wrap: anywhere; }
 .brand-mark { display: grid; place-items: center; width: 47px; height: 52px; font-size: 2rem; border: 1px solid var(--gold); color: var(--green); border-radius: 22px 22px 3px 3px; }
 .brand small { display: block; font: .57rem system-ui, sans-serif; letter-spacing: .22em; margin-top: .4rem; }
 .header-search { display: flex; max-width: 480px; margin-left: auto; flex: 1; }

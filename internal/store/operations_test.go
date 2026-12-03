@@ -217,6 +217,10 @@ func TestOperationsInterruptedWithdrawalAndStorageDenial(t *testing.T) {
 	if _, err := s.Backup(ctx, r, "test", dir+"-blocked-backup", ""); !errors.Is(err, ingest.ErrPermission) {
 		t.Fatal("created another copy of withdrawn material", err)
 	}
+	if err := s.Maintain(ctx, "vacuum", r); !errors.Is(err, ingest.ErrPermission) {
+		t.Fatal("vacuum can write a temporary copy of withdrawn material", err)
+	}
+
 	n, err := countScalar(ctx, s.db, "SELECT count(*) FROM edition_releases WHERE state<>'withdrawn'")
 	if err != nil || n != 0 {
 		t.Fatal("other fixture releases share a denied artifact and must be suppressed too", n, err)
@@ -280,7 +284,7 @@ func TestOperationsMaintenanceAndRestoreRegistry(t *testing.T) {
 		t.Fatal(status, err)
 	}
 	for _, action := range []string{"checkpoint", "optimize", "vacuum"} {
-		if err := s.Maintain(ctx, action); err != nil {
+		if err := s.Maintain(ctx, action, r); err != nil {
 			t.Fatal(action, err)
 		}
 	}

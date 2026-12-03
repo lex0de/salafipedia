@@ -94,3 +94,8 @@ Firefox 161 native headless captures were reviewed at 1,280 and 390 pixels. The 
 | Native HTTP and SIGTERM | Passed. The local test server exited cleanly. |
 
 Qualification logs, benchmarks and screenshots remain under the private `$HOME/.local/share/salafipedia-m5a.GP0rhX` directory. The original production database SHA-256 remained `fa3798ae23cbfc727ecbdac967d7308daa4856a1a05b0ee30212b4d9e2019648`. The original M2 and M4a archives and the Osoul PDF also retained their recorded hashes.
+
+
+## M6b availability and security regression
+
+A repeated 15-route comparison on one restored production inventory measured four-reader warm p95 of 574.20 ms at the M6a baseline and 97.70 ms for the M6b candidate, using the median of three runs. Canonical availability counts follow the generation and provider clock. No source body or query result is held in the cache. The exact, normalized and expanded query contract is unchanged. [Workload, full results and caveats](PERFORMANCE.md)

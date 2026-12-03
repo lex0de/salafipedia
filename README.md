@@ -188,11 +188,11 @@ Contemporary search supports explicit fatwa numbers, author and institution filt
 ## Testing
 
 ```sh
-gofmt -l cmd internal sources
-CGO_ENABLED=0 go test -count=1 ./...
+gofmt -l cmd internal sources scripts
+CGO_ENABLED=0 go test -count=1 -timeout 15m ./...
 go vet ./...
 go mod verify
-CGO_ENABLED=1 go test -race -count=1 ./...
+CGO_ENABLED=1 go test -race -count=1 -timeout 35m ./...
 go install golang.org/x/vuln/cmd/govulncheck@v1.10.0
 govulncheck -test ./...
 go test ./internal/search -run '^$' -fuzz FuzzCompile -fuzztime=5s
@@ -208,7 +208,7 @@ Put the selected Go `bin` directory first on PATH for govulncheck, as explained 
 
 ## Backup and updates
 
-Stop the service for database writes, backup, restore preparation and withdrawal. Keep the canonical production directory. On the first M6a upgrade, use `maintenance adopt` on the verified current predecessor to create its independent withdrawal ledger and apply migration 008. Migrations 001–007 are unchanged. A populated legacy database cannot be opened for service until it has a trusted lineage.
+Stop the service for database writes, backup, restore preparation and withdrawal. If schema 008 is already bound to a ledger, continue using the existing lineage. Keep the canonical production directory. An unbound legacy installation requires the one-time `maintenance adopt` procedure on its verified predecessor. M6b preserves migrations 001–008. A populated legacy database cannot be opened for service until it has a trusted lineage.
 
 Use `backup --output` to create a new verified package. Keep the current ledger and its latest trusted head separately. Restore with `restore` to a new directory and review the restored inventory on loopback first. Full backup and restoration honor current storage permissions, including retention decisions for withdrawn sources. Physical purge remains open. Routine startup is offline. [Backup](docs/BACKUP.md) · [Recovery drill](docs/RESTORE.md) · [Withdrawal](docs/WITHDRAWAL.md) · [Maintenance](docs/MAINTENANCE.md)
 
@@ -218,10 +218,12 @@ Application code and original artificial fixtures use [ISC](LICENSE). Third-part
 
 Acquisition (`fetch`), storage, indexing, display, export and redistribution are distinct decisions. Unknown fails closed. No software licence, architecture approval or noncommercial intent admits a corpus. IslamQA.info remains factual link metadata only, with all body capabilities denied. Its questions, answers, title catalogue and snippets are not acquired or indexed. The 12 verified local language records store only factual metadata and external links. See the [permission evidence](docs/ISLAMQA-VALIDATION.md).
 
-See [SOURCES.md](docs/SOURCES.md), [CONTENT_POLICY.md](docs/CONTENT_POLICY.md), [SCHEMA.md](docs/SCHEMA.md) and [PLAN.md](docs/PLAN.md). Quran text retains Tanzil's notice/link; translations retain QuranEnc credits, version, original transcript information and all supplied explanatory material. Tanzil surah metadata v1.0 is marked CC BY, copyright 2008-2009 Tanzil.info. No font is redistributed. Human Quran edition approval, transliteration rights/review and later corpus qualifications remain open.
+Quran text retains Tanzil's notice and link. Translations retain QuranEnc credits, version, original transcript information and all supplied explanatory material. Tanzil surah metadata v1.0 is marked CC BY, copyright 2008-2009 Tanzil.info. The canonical library already records approvals for both published Quran editions. A complete transliteration and additional corpus qualifications remain open. [Sources](docs/SOURCES.md) · [Content policy](docs/CONTENT_POLICY.md) · [Schema](docs/SCHEMA.md)
 
 ## Platform limitations
 
+Run `./scripts/qualify-native.sh` for an isolated native Linux or FreeBSD check. It uses Go 1.27.4, a private synthetic library, the existing dependency cache and loopback HTTP. [Native procedure](docs/FREEBSD-QUALIFICATION.md) · [Performance](docs/PERFORMANCE.md) · [Release readiness](docs/RELEASE-READINESS.md)
+
 Linux/amd64 is executed natively. CGO-free Linux/amd64, Linux/arm64, FreeBSD/amd64 and FreeBSD/arm64 executables cross-build. Other architectures have not been executed natively. **Native FreeBSD acceptance remains open.** See [the application smoke-test instructions](docs/SCHEMA.md#native-freebsd-acceptance) and the retained [database qualification procedure](docs/QUALIFICATION.md#native-freebsd-instructions). No SSH, privileged installation or remote runtime test has been performed.
 
-M5a was inspected in native Firefox at desktop and mobile widths. Native HTTP and automated permissions checks were run separately. The verified production copy contains both Quran editions and the Arabic OpenITI Wasitiyyah. Contemporary performance figures use synthetic records. See [validation and remaining gates](docs/SEARCH-VALIDATION.md).
+M6b was inspected in Firefox at desktop and mobile widths. Native HTTP and automated permissions checks ran separately. The verified production copy contains both Quran editions and the Arabic OpenITI Wasitiyyah. Performance results distinguish actual sources from synthetic records. [Validation and remaining gates](docs/OPERATIONS-VALIDATION.md) · [Performance](docs/PERFORMANCE.md)

@@ -1,4 +1,38 @@
-# M6a operational qualification
+# Operational qualification
+
+## M6b production and recovery evidence
+
+The canonical production installation and the owner's existing recovery drill were inspected read-only at schema 008. Both held 6,236 Tanzil records, 6,236 Hilali-Khan records, 50 Wasitiyyah reading units, 22 external entries including 12 IslamQA language records, and zero dossiers. Both had an applicable provider stamp and zero restoration holds at inspection. Publication and provider readability are separate checks.
+
+The production SQLite file remained 40,357,888 bytes and SHA-256 `f1e7fef009b06268361508f9c0701e50cc5efddf596c9863759fcf732ec58927` before and after qualification. Seven file hashes matched, covering that database, the current independent withdrawal ledger, backup registration inventory, first backup manifest and all three production artifacts. The artifact digests in the M6a record below remain current. The retained M2 and M4a review database hashes and the M4b Osoul PDF hash also matched their earlier records. The ledger's private checkpoint is kept outside this repository.
+
+The first registered M6a package verified under a private copy of the independent ledger and its installed checkpoint. The supported `restore` command created a new private production copy. Its independent `verify` and index checks passed. Exact comparisons in both directions across 22 tables confirmed 13,241 original passages, 12,522 document versions and citations, all three artifacts, import reports, approvals and admissions, both registry snapshots, rights grants, external entries, the prior provider stamp and the dossier inventory. Hash verification also passed for all restored artifacts. The copied translation remained published and had a fresh-verification hold. No online check was made for this copy. Loopback routes exercised Quran, the Wasitiyyah historical citation, Evidence Finder, factual IslamQA entries and the empty Refutation Library.
+
+The Linux native script also created and verified a new synthetic backup, withdrew an English book source, rejected the older trusted head, restored with the current checkpoint, replayed recovery, verified the index and read the remaining Arabic document over loopback. SIGTERM stopped the test service cleanly. Dedicated checks exercised abrupt-process WAL recovery, per-connection PRAGMAs, FTS5, Unicode and cancellation. Other synthetic operations covered interrupted withdrawal, access to historical releases, release rollback, lock contention, path substitution, corrupt packages and SQLite `SQLITE_FULL` from a configured page limit. The page limit simulates storage exhaustion. Filesystem power-loss durability remains unqualified. [Native procedure](FREEBSD-QUALIFICATION.md)
+
+The final Linux executable made a new 43,580,032-byte format-1 backup of the private production copy and restored it into another unused directory. One local sample measured backup at 1.09 s, inspection and verification at 0.43 s each, restore at 1.61 s and independent library verification at 0.46 s. Peak RSS was 35,216 KiB for backup and 37,660 KiB for restore. Index rebuild and verification took 0.86 s and 0.29 s. The 22 original-data comparisons still matched after rebuilding. The test rejected an existing destination, missing backup, missing ledger and malformed checkpoint without activating a directory. These are single operational samples taken while the native suite ran.
+
+### Security and accessibility
+
+- Medium, operator-local storage policy. `Store.Maintain` now checks current source and ledger storage grants before `VACUUM` can write a temporary full database. The regression denies a copy after a synthetic retention withdrawal. `VACUUM` remains a space-maintenance operation. [Purge scope](PURGE-VALIDATION.md)
+- Low, operator-local file substitution. `Open` and `OpenStoppedArchive` reject multiply linked database and lock files. Nonblocking, no-follow opens reject nonregular maintenance or artifact files without waiting on a FIFO writer. Native tests exercise hard links, symlinks, a FIFO and shared readers excluding a maintenance writer. Existing rooted backup extraction and artifact integrity checks remain in use.
+- Restore refused a username supplied as `--head` and explained how to retrieve the independently recorded SHA-256 checkpoint. Synthetic ledger checks distinguish stale revisions, different lineage and wrong current heads. Real restore still requires the operator's independent checkpoint.
+- Firefox 161 at 1280 and 390 CSS pixels verified original Arabic combining marks, RTL and LTR, mixed citation isolation, visible keyboard focus, filters, highlights, an unavailable translation, empty states and synthetic dossier printing. At 200% layout zoom, the long branding label initially forced a horizontal scroll. The existing header now wraps at both widths. Quran and dossier checks repeated successfully on the final executable.
+
+The application security pass also reviewed bounded request and query handling, SQL binding and FTS compilation, template escaping, no-store HTML and media policies, untrusted import metadata, rooted package validation, ledger replay, immutable source readers, dossier privacy, current rights and provider expiry. These paths retain their existing controls. Audit evidence comes from the local code and regression suite.
+
+Retained offline format evidence passed separately. All 6,236 Tanzil XML/TXT records matched by explicit key, 12 Hilali-Khan CSV/API comparisons matched text and notes, and the Wasitiyyah parser confirmed 50 reading units, six sections, one digital volume and 46 page markers. No source files were reacquired.
+
+### Executed checks and outstanding evidence
+
+- `./scripts/qualify-native.sh` passed on Linux/amd64. Its CGO-free full suite, dedicated SQLite suite, focused operational tests, CGO-enabled race suite and native terminal and HTTP exercise all completed. The race store suite took 946.203 s and web suite took 306.130 s. A final targeted web race check also passed in 330.156 s. The synthetic server returned success and exited cleanly.
+- Final `gofmt`, `go vet ./...`, `go mod verify`, CGO-free `go test`, POSIX shell syntax and `git diff --check` passed. The dependency pins, source manifest and all eight migration files matched the baseline. `govulncheck -test ./...` found no vulnerabilities.
+- Bounded fuzzing passed for `FuzzCompile` with 11,145 executions, `FuzzOperationsLedger` with 3,075, `FuzzAuthoring` with 18,910 and `FuzzQuranParsers` with 67,555. The default unit runs omit opt-in artifact comparisons and measured workloads, which were run separately with private files. The WAL writer helper ran as a subprocess of its parent recovery test.
+- Native FreeBSD was unavailable and Linux/arm64 was cross-built only. Hosted Actions, physical purge and power-loss behavior remain unqualified. No public deployment or third-party service was exercised.
+
+See the [performance record](PERFORMANCE.md) for repeatable HTTP and SQL measurements and the [release record](RELEASE-READINESS.md) for exact executable sizes, digests and outstanding platform gates.
+
+## M6a operational qualification
 
 ## Production preservation
 

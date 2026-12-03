@@ -1,6 +1,6 @@
 # Salafipedia development plan
 
-Updated 2026-12-02. **M5b engineering approved. M6a authorized.** The Refutation Library is a curated, immutable dossier workflow using existing source permissions, editions and versioned readers. Development and verification use private copies. Deployment and operations remain a subsequent milestone.
+Updated 2026-12-03. **M6a engineering approved. M6b authorized.** The Refutation Library is a curated, immutable dossier workflow using existing source permissions, editions and versioned readers. Development and verification use private copies. Deployment and operations remain a subsequent milestone.
 
 ## Contents
 
@@ -565,8 +565,9 @@ The owner has approved the roadmap and authorized M0, M1a and subsequently M1b o
 | M4c: IslamQA.info and content administration | Factual linked records and terminal review, exact approval, publication and production transfer. | Link-only unless the applicable permissions are established. Preserve prior reviews and published content. | Engineering approved. |
 | M5a: Unified Evidence Finder | Admitted corpus packs and shared verified references. | Multilingual retrieval, traceable citations and permission-sensitive cross-corpus evidence. | Engineering approved. |
 | M5b: Refutation Library | Reviewed claims and source-backed dossiers. | Attributed arguments, counterpositions and context, without generated religious conclusions. | Engineering approved. |
-| M6a: operational administration and recovery | Stopped private backups, new-directory restore, trusted withdrawals, maintenance and safe release rollback. | Verified production-copy and synthetic operations with physical purge qualified separately. | Implement this milestone only. |
-| M6b: production qualification and optimization | Authorized production deployment, native qualification and operational performance. | Native platform results, concurrent latency and remaining operational gates. | Separate approval. |
+| M6a: operational administration and recovery | Stopped private backups, new-directory restore, trusted withdrawals, maintenance and safe release rollback. | Verified production-copy and synthetic operations with physical purge qualified separately. | Engineering approved. |
+| M6b: native qualification and hardening | Native tools, load measurement, operational diagnostics and safe withdrawal constraints. | Reproducible Linux and native FreeBSD evidence where available. | Authorized. |
+| M6c: deployment checkpoint | Separate authorization and operational gates. | Deployment procedures reviewed against actual qualification evidence. | Pending owner review. |
 
 Corpus clearance can proceed independently after M0, but each implementation milestone has its own review checkpoint. A blocked source does not justify broadening scope or rewriting the architecture. The owner may approve completing infrastructure with synthetic fixtures while external permissions are pending; that does not close a corpus milestone. Release notes must list actual enabled content, missing editions and untested platforms.
 
@@ -585,4 +586,7 @@ M5a uses the [documented retrieval tiers](SEARCH.md), permission-scoped context 
 
 M5b establishes [dossier authoring and qualified review](DOSSIER-AUTHORING.md), the [Refutation Library](REFUTATIONS.md) and [migration 007](SCHEMA.md#m5b-dossier-revisions-and-publication). The existing 300 ms concurrent search p95 remains an operational objective. Evidence projection rechecks and no source body duplication are required before optimizing read paths.
 
-M6a adds backup format 1 and migration 008. The next owner action is to adopt the verified current production directory, record its separate trusted ledger head, and perform a new-directory restore drill. Physical purge, native FreeBSD and the concurrent search target remain open. [Operator guide](QUICK-START.md) · [Qualification](OPERATIONS-VALIDATION.md)
+M6a added backup format 1 and migration 008. The owner adopted the canonical library, established its independent ledger and completed a new-directory restore drill. Routine backups and further drills continue using the existing lineage. [Operator guide](QUICK-START.md) · [Qualification](OPERATIONS-VALIDATION.md)
+
+
+M6b retains schema 008 and the independent withdrawal ledger. The measured four-reader production-copy workload meets the concurrent search target on the documented Linux host. Native FreeBSD execution, physical purge qualification and hosted CI evidence remain open before deployment readiness. [Measured workload](PERFORMANCE.md) · [Native qualification](FREEBSD-QUALIFICATION.md) · [Physical purge](PURGE-VALIDATION.md)

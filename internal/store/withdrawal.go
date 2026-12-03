@@ -192,6 +192,10 @@ func (s *Store) AdoptOperations(ctx context.Context, registry *catalog.Registry,
 
 // RecoverOperations reapplies the trusted restrictive suffix in one database transaction.
 func (s *Store) RecoverOperations(ctx context.Context, path, head string) error {
+	head, err := parseTrustedHead(head)
+	if err != nil {
+		return err
+	}
 	b, h, err := s.openOperationalLedger(ctx, path, head, true)
 	if err != nil {
 		return err
@@ -222,7 +226,7 @@ func (s *Store) openOperationalLedger(ctx context.Context, path, head string, ex
 		return b, nil, fmt.Errorf("%w: %w", ErrIntegrity, err)
 	}
 	if head != "" && !h.data.prefix(len(h.data.Entries), head) {
-		return b, nil, errors.Join(fmt.Errorf("%w: independently trusted head does not match current ledger", ErrIntegrity), h.close())
+		return b, nil, errors.Join(trustedHeadMismatch(h.data, head), h.close())
 	}
 	if err := s.checkLedger(ctx, b, h, true); err != nil {
 		return b, nil, errors.Join(err, h.close())

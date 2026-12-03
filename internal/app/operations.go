@@ -218,7 +218,7 @@ func useOperationsLibrary(ctx context.Context, o options, cfg config.Config, r *
 		}
 		fallthrough
 	case "maintenance checkpoint", "maintenance optimize":
-		return opResult(t.out, cfg, o.command, s.Maintain(ctx, strings.TrimPrefix(o.command, "maintenance ")))
+		return opResult(t.out, cfg, o.command, s.Maintain(ctx, strings.TrimPrefix(o.command, "maintenance "), r))
 	}
 	return 0, fmt.Errorf("unavailable operational action")
 }

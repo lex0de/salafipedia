@@ -113,4 +113,4 @@ wait "$hadith_native_pid"
 /tmp/salafipedia verify --data-dir "$hadith_native_dir" --timeout 30s
 ```
 
-Record native OS/architecture, exit codes, closed listener, database integrity, UTF-8 preservation, offline behavior and rendered UI checks. On supported FreeBSD/amd64 with its C toolchain already installed also run `CGO_ENABLED=1 go test -race -count=1 -timeout=15m ./...`. Retain the full [SQLite qualification procedure](QUALIFICATION.md#native-freebsd-instructions). No native FreeBSD host was accessed here.
+Record native OS and architecture, exit codes, closed listener, database integrity, UTF-8 preservation, offline behavior and rendered UI checks. Use `./scripts/qualify-native.sh` for the full native suite, including the supported race run with a 35-minute test timeout. [Native qualification procedure](FREEBSD-QUALIFICATION.md)

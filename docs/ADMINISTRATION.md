@@ -39,3 +39,7 @@ Use `dossiers template`, `dossiers create` and `dossiers revise` to prepare priv
 ## Operational actions
 
 `library status` includes a fresh database quick check, active edition readability, provider freshness, index status, backup inventory and ledger diagnostics. If an unresolved withdrawal prevents opening, use `maintenance status` or inspect the trusted ledger directly. Use the stopped-library workflow for [backup and restore](BACKUP.md), [withdrawal and retention](WITHDRAWAL.md) and [index and release maintenance](MAINTENANCE.md). Operational authorization records the actual operator and requires an exact confirmation independently of source and dossier reviews.
+
+## M6b operator diagnostics
+
+`restore`, `backup verify` with a trusted checkpoint and `maintenance recover` distinguish an invalid SHA-256 head from a stale or mismatched checkpoint. Supply the latest independent operator record. The application's ledger display is available for inspection and does not supply an automatic default for recovery. A stopped and verified production library remains the starting point for routine snapshots. [Successful and failed recovery examples](RESTORE.md)

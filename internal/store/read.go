@@ -100,9 +100,8 @@ func (s *Store) Citation(ctx context.Context, id string) (catalog.Document, erro
 
 // Count returns only currently readable document versions.
 func (s *Store) Count(ctx context.Context) (int, error) {
-	var count int
-	err := s.db.QueryRowContext(ctx, query("count-readable")).Scan(&count)
-	return count, err
+	coverage, err := s.catalogueReadability(ctx)
+	return coverage.total, err
 }
 
 // Browse pages the admitted catalogue, never the raw documents table.

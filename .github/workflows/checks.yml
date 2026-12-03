@@ -8,7 +8,7 @@ permissions:
 jobs:
   linux:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -18,19 +18,22 @@ jobs:
           go-version: '1.27.4'
           check-latest: false
       - name: Formatting
-        run: test -z "$(gofmt -l cmd internal sources)"
+        run: test -z "$(gofmt -l cmd internal sources scripts)"
+      - run: go mod download
       - run: go mod verify
       - run: go vet ./...
-      - run: go test -count=1 ./...
+      - run: go test -mod=readonly -count=1 -timeout 15m ./...
         env:
           CGO_ENABLED: '0'
-      - run: go test -race -count=1 ./...
+      - run: go test -mod=readonly -race -count=1 -timeout 35m ./...
         env:
           CGO_ENABLED: '1'
       - name: Native Linux build
-        run: go build -trimpath -o /tmp/salafipedia ./cmd/salafipedia
+        run: go build -mod=readonly -trimpath -o /tmp/salafipedia ./cmd/salafipedia
         env:
           CGO_ENABLED: '0'
+      - name: Native Linux operational smoke
+        run: ./scripts/qualify-native.sh --smoke-only
       - name: Vulnerability check
         run: |
           go install golang.org/x/vuln/cmd/govulncheck@v1.10.0
@@ -53,8 +56,10 @@ jobs:
         with:
           go-version: '1.27.4'
           check-latest: false
+      - run: go mod download
+      - run: go mod verify
       - name: Compile only; no native execution claim
-        run: go build -trimpath -o /tmp/salafipedia ./cmd/salafipedia
+        run: go build -mod=readonly -trimpath -o /tmp/salafipedia ./cmd/salafipedia
         env:
           CGO_ENABLED: '0'
           GOOS: ${{ matrix.target.os }}

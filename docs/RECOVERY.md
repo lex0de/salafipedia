@@ -6,16 +6,19 @@
 4. Inspect or verify the backup and restore into a new private directory if required. [Recovery drill](RESTORE.md)
 
 ```sh
-export SALAFIPEDIA_DATA_DIR="$HOME/.local/share/salafipedia-production"
-./bin/salafipedia maintenance ledger \
-	--ledger "$HOME/.local/share/salafipedia-production.operations"
-printf 'Independently recorded current ledger head: '
-IFS= read -r salafipedia_recovery_head
-./bin/salafipedia maintenance recover \
-	--ledger "$HOME/.local/share/salafipedia-production.operations" \
-	--head "$salafipedia_recovery_head" --timeout 3m
-./bin/salafipedia verify --timeout 3m
+(
+	set -eu
+	export SALAFIPEDIA_DATA_DIR="$HOME/.local/share/salafipedia-production"
+	printf 'Independently recorded current ledger head: '
+	IFS= read -r salafipedia_recovery_head
+	./bin/salafipedia maintenance recover \
+		--ledger "$HOME/.local/share/salafipedia-production.operations" \
+		--head "$salafipedia_recovery_head" --timeout 3m
+	./bin/salafipedia verify --timeout 3m
+)
 ```
+
+A username or any value of the wrong length fails the digest-format check. A known older digest gives a stale checkpoint error. A different lineage or unexplained mismatch needs the actual trusted current record. The command never fills the input from the current ledger file.
 
 | Interrupted or damaged operation | Recovery |
 | -------------------------------- | -------- |

@@ -211,7 +211,7 @@ func (s *Store) maintenanceLedgerStatus(ctx context.Context, registry *catalog.R
 }
 
 // Maintain executes explicit stopped-library housekeeping. Vacuum never certifies erasure.
-func (s *Store) Maintain(ctx context.Context, action string) error {
+func (s *Store) Maintain(ctx context.Context, action string, registry *catalog.Registry) error {
 	if !s.write {
 		return ingest.ErrPermission
 	}
@@ -224,6 +224,13 @@ func (s *Store) Maintain(ctx context.Context, action string) error {
 		}
 		return s.checkpoint(ctx)
 	case "vacuum":
+		var ledger WithdrawalLedger
+		if s.ledger != nil {
+			ledger = s.ledger.data
+		}
+		if _, err := s.backupMaterials(ctx, registry, ledger); err != nil {
+			return fmt.Errorf("vacuum would reconstruct a temporary copy: %w", err)
+		}
 		if err := s.Verify(ctx); err != nil {
 			return err
 		}

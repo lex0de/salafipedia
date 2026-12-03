@@ -27,6 +27,15 @@ type EvidenceEdition struct {
 
 // EvidenceAvailability summarizes eligible search records without exposing staging data.
 func (s *Store) EvidenceAvailability(ctx context.Context, registry *catalog.Registry) (EvidenceCoverage, error) {
+	result, err := getAvailability(ctx, s, &s.evidenceCache, registry.Hash, func(ctx context.Context) (EvidenceCoverage, error) {
+		return s.readEvidenceAvailability(ctx, registry)
+	})
+	result.Editions = slices.Clone(result.Editions)
+	result.Unsearchable = slices.Clone(result.Unsearchable)
+	return result, err
+}
+
+func (s *Store) readEvidenceAvailability(ctx context.Context, registry *catalog.Registry) (EvidenceCoverage, error) {
 	var result EvidenceCoverage
 	rows, err := s.db.QueryContext(ctx, `SELECT v.edition_id,v.edition_title,v.kind,
 		coalesce((SELECT qc.role FROM quran_edition_conventions qc WHERE qc.edition_id=v.edition_id),''),

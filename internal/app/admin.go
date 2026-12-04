@@ -121,6 +121,9 @@ func adminSources(o options, cfg config.Config, r *catalog.Registry, out io.Writ
 		printRights(out, s)
 		if o.command == "sources inspect" {
 			fmt.Fprintf(out, "Original source: %s\n", s.URL)
+			if s.Publisher != nil {
+				fmt.Fprintln(out, "Original publisher:", terminalText(*s.Publisher))
+			}
 			if s.Rights.License != nil {
 				fmt.Fprintln(out, "Licence:", terminalText(*s.Rights.License))
 			}
@@ -129,6 +132,13 @@ func adminSources(o options, cfg config.Config, r *catalog.Registry, out io.Writ
 			}
 			for _, url := range s.Rights.Evidence {
 				fmt.Fprintln(out, "Evidence:", terminalText(url))
+			}
+			if basis := s.Rights.Basis; basis != nil {
+				fmt.Fprintln(out, "Rights holder:", terminalText(basis.Holder))
+				fmt.Fprintln(out, "Holder evidence reference:", terminalText(basis.Reference))
+				fmt.Fprintln(out, "Operator's recorded scope:", terminalText(basis.Scope), "·", basis.Recorded)
+				fmt.Fprintln(out, "Update conditions:", terminalText(basis.Updates))
+				fmt.Fprintln(out, "Withdrawal conditions:", terminalText(basis.Withdrawals))
 			}
 			for _, item := range s.Rights.Conditions {
 				fmt.Fprintln(out, "Condition:", terminalText(item))

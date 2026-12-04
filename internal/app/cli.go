@@ -23,7 +23,7 @@ import (
 )
 
 // Version identifies this milestone; release automation may set it with -ldflags.
-var Version = "0.6.0-dev.m6b"
+var Version = "0.7.0-dev.m7a"
 
 const help = `Salafipedia - a local Islamic reference library
 
@@ -46,6 +46,12 @@ Usage: salafipedia [options] COMMAND [options]
   dossiers validate | dossiers submit | dossiers review | dossiers publish | dossiers withdraw
                                  Select a dossier with --id SLUG
   sources status | sources pending | sources inspect --source ID
+  sources manage                  Browse and manage source editions
+  sources inventory [--corpus TYPE] [--author NAME] [--work ID] [--language CODE]
+  sources propose [--output PATH]  Prepare a new private manifest proposal
+  sources acquire --source IDS [--file PATH | --from DIR] [--dry-run] [--confirm IDS]
+  sources review-batch [--source ID]
+  sources publish-batch --source IDS [--confirm IDS]
   sources refresh --source ID --online
                                  Refresh a provider version explicitly
   serve                          Start the read-only website
@@ -108,6 +114,7 @@ type options struct {
 	output, label, ledger, head                     string
 	actor, reason, scopeKind, retention             string
 	release, typed                                  string
+	corpus, author, work, language                  string
 }
 
 func parse(args []string) (options, error) {
@@ -153,6 +160,10 @@ func parse(args []string) (options, error) {
 	fs.StringVar(&o.retention, "retention", "", "")
 	fs.StringVar(&o.release, "release", "", "")
 	fs.StringVar(&o.typed, "confirm", "", "")
+	fs.StringVar(&o.corpus, "corpus", "", "")
+	fs.StringVar(&o.author, "author", "", "")
+	fs.StringVar(&o.work, "work", "", "")
+	fs.StringVar(&o.language, "language", "", "")
 	var flags, words []string
 	for i := 0; i < len(args); i++ {
 		arg := args[i]
@@ -176,7 +187,7 @@ func parse(args []string) (options, error) {
 	fs.Visit(func(f *flag.Flag) {
 		switch f.Name {
 		case "edition", "revision", "from", "record", "position", "id", "record-version", "target-version", "ordinal", "locator", "evidence", "source", "confirm-synthetic", "help", "version", "file", "run", "report-sha256", "reviewer", "network", "dry-run", "attest-reviewed", "authorize-publication", "online",
-			"output", "label", "ledger", "head", "actor", "reason", "kind", "retention", "release", "confirm":
+			"output", "label", "ledger", "head", "actor", "reason", "kind", "retention", "release", "confirm", "corpus", "author", "work", "language":
 		default:
 			o.flags[f.Name] = f.Value.String()
 		}
@@ -188,6 +199,12 @@ func parse(args []string) (options, error) {
 
 	if o.help || o.version {
 		return o, nil
+	}
+	if isSourceManager(o.command) {
+		return o, validateSourceManagerOptions(o)
+	}
+	if o.corpus != "" || o.author != "" || o.work != "" || o.language != "" {
+		return o, fmt.Errorf("coverage filters require sources inventory")
 	}
 	if isOperations(o.command) {
 		return o, validateOperationsOptions(o)
@@ -256,6 +273,13 @@ func run(ctx context.Context, args []string, in io.Reader, out, errOut io.Writer
 	registry, err := catalog.Load(cfg.Manifest)
 	if err != nil {
 		return failure(errOut, cfg.JSON, 4, "manifest_invalid", err)
+	}
+	if isSourceManager(o.command) {
+		code, err := runSourceManager(ctx, o, cfg, registry, in, out)
+		if err != nil {
+			return operationFailure(errOut, cfg.JSON, err)
+		}
+		return code
 	}
 	if isOperations(o.command) {
 		code, err := runOperations(ctx, o, cfg, registry, in, out)

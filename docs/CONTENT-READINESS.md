@@ -4,7 +4,7 @@ Production has Tanzil Arabic, Hilali-Khan English and the Arabic OpenITI Wasitiy
 
 ## Next expansion priorities
 
-1. Qualify a second classical Arabic foundation text with exact print or stable digital locators and applicable permissions. Start with the previously identified candidates for Kitab al-Tawhid and Al-Usul al-Thalathah. [Classical source queue](SOURCES.md#b4-priority-work-qualification-queue)
+1. Complete qualified human review of the seven newly staged Arabic editions, then separately authorize eligible publications. For English, obtain rights and independently verify the text and alignment of the two acquired PDFs. Prioritize the Dagher Wasitiyyah translation as the first missing English edition to request. [Exact acquisition and review choices](FOUNDATIONAL-WORKS.md) · [Operator commands](SOURCE-ACQUISITION.md)
 2. Qualify one complete, independently reviewed Quran transliteration against all 6,236 keys.
 3. Establish Bukhari Arabic and English edition, storage, indexing, display and bilingual correspondence rights.
 4. Do the same for Muslim, including suffix references and parallel reports.
@@ -12,6 +12,10 @@ Production has Tanzil Arabic, Hilali-Khan English and the Arabic OpenITI Wasitiy
 6. Obtain the exact Hisn al-Muslim structured editions and attest references and repetitions.
 7. Pursue the retained Osoul PDF and one authorized, versioned contemporary Q&A subset.
 8. Seek permission for an official IslamQA export only if the owner authorizes outreach. Until then, use the existing factual link catalogue.
+
+M7a identified English edition leads for all nine priority works. Retain the Tadmuriyyah original privately until its OpenITI marker handling can be reviewed. The Rowad/Rabwah compilation and Al-Ibaanah translation are unchanged PDFs with independent conditions. No conversion, approval or local publication was recorded. [Full corpus matrix](CORPUS-COVERAGE.md) · [Unsent requests](SOURCE-ACQUISITION.md#unsent-permission-requests)
+
+The current Sunnah.com developer page still describes a checked subset and a request-based offline channel. Any separately discovered dump needs first-party access and written edition-level rights evidence before acquisition. The current IslamHouse catalogue confirms an English Two Holy Mosques Hisn PDF for item 2846907. Exact translator, indexing, display and edition inventory remain outstanding. Quranpedia's December 1 terms retain third-party rights and correction obligations. These are discovery leads for separate work. [Sunnah.com developers](https://sunnah.com/developers) · [Hisn item](https://l.islamhouse.com/en/books/2846907) · [Quranpedia data terms](https://api.quranpedia.net/dumps/LICENSE.md)
 
 ## 1. Tanzil Arabic and 2. Hilali-Khan English
 

@@ -4,7 +4,7 @@ M2/M3a use one offline-first ingestion pipeline with provider-specific Quran par
 
 ## Admission boundaries
 
-The embedded or explicitly supplied registry is the acquisition specification. Only individually qualified editions can use production adapters. Quran network adapters remain fixed provider exports; hadith ingestion currently accepts the documented local contract only. Fetch and storage permissions must both be affirmative before opening a local file or making an approved provider request. Full text remains private until an exact validation report is reviewed and publication explicitly authorized. A registry `approved` label, application architecture approval or successful structural check cannot replace this review.
+The embedded or explicitly supplied registry is the acquisition specification. Only individually qualified editions can use production adapters. Quran network adapters remain fixed provider exports. OpenITI acquisition permits only the exact release work path derived from its commit and version URI. Hadith ingestion currently accepts the documented local contract. Fetch and storage permissions must both be affirmative before opening a local file or making an approved provider request. Full text remains private until an exact validation report is reviewed and publication explicitly authorized. [Source Manager and registration](SOURCE-MANAGER.md) · [Acquisition examples](SOURCE-ACQUISITION.md)
 
 The source specification, registry digest, upstream version, parser version, artifact SHA-256 and byte count are pinned per run. Production source objects are checked against the exact stored registry snapshot. Review records name the actual operator and retain the exact report hash, UTC time, attestation and publication authority. No reviewer, credentials or review date is supplied by the software. The CLI records an operator attestation; it cannot independently certify that person's scholarly competence.
 
@@ -13,6 +13,8 @@ Development databases have a persistent marker and reserved synthetic IDs. They 
 ## Initialize and acquire
 
 Build as described in [README.md](../README.md). These examples use a new production directory and the embedded registry. Add the same `--manifest PATH` to every command when using a reviewed external registry.
+
+M7a uses the same import rows and exact reports for `sources acquire`. For previously retained files use `--from` with names matching their OpenITI URI or SHA-256. For read-only inventory use `sources inventory`. For pending source reports use `sources review-batch`. The existing `review`, `library transfer-review` and `import` commands remain available. The OpenITI `preserve-inline-bars` profile is explicit in new applicable source specifications. It preserves literal `|` characters while retaining the existing bounds and unknown-annotation checks. The Wasitiyyah specification does not opt into it. [Exact OpenITI inventory](FOUNDATIONAL-WORKS.md)
 
 ```sh
 ./bin/salafipedia migrate --data-dir ./data/library --timeout 30s

@@ -9,6 +9,8 @@ The owner approved two review categories for the exact staged report. Review and
 
 Digital fidelity concerns what the published application reproduces. Questions about religious authenticity, translation quality, attribution or interpretation require evidence and qualified review when they remain unresolved. A changed artifact, parser, substantive transformation, OCR, unresolved wording, unverified translation or transliteration, uncertain edition alignment, uncertain grading attribution or interpretive annotation cannot inherit a fidelity decision.
 
+M7a does not add OpenITI or PDF books to the digital-fidelity category. The seven Arabic stages need qualified review of the exact cleaned edition, representative wording against an appropriate edition reference, inherited annotation and omitted paratext, stable locators and source grant. The English PDFs need separate permission and text verification for a structured rendition. A future official structured book may merit digital-fidelity review after documented publisher provenance, verified exact-file reproduction, a complete inventory, translator/editor attribution, settled annotation semantics and no unresolved substantive changes. Any such eligibility requires explicit policy and implementation review. [Batch review](SOURCE-ACQUISITION.md) · [Known gaps](FOUNDATIONAL-WORKS.md)
+
 ## Eligible official artifacts
 
 - Tanzil Uthmani Hafs 1.1. The exact XML pin and keyed dataset digest bind all 6,236 records and 112 openings. A separate official TXT export matched all keys. Tanzil documents the two preserved basmalah variants at 95:1 and 97:1.

@@ -46,7 +46,7 @@ func NewID() (string, error) {
 	return hex.EncodeToString(b), nil
 }
 
-// CheckSource restricts real acquisition to individually configured Quran adapters.
+// CheckSource requires an individually qualified edition and supported acquisition contract.
 func CheckSource(s catalog.Source) error {
 	if !s.CanStage() {
 		return ErrPermission
@@ -58,7 +58,8 @@ func CheckSource(s catalog.Source) error {
 			}
 			return nil
 		}
-		if s.Acquisition.Network || s.Acquisition.Parser == nil || *s.Acquisition.Parser != s.LocalParser() || len(s.Rights.Evidence) == 0 {
+		_, openITI := s.OpenITIArtifactURL()
+		if s.Acquisition.Network && !openITI || s.Acquisition.Parser == nil || *s.Acquisition.Parser != s.LocalParser() || len(s.Rights.Evidence) == 0 {
 			return ErrPermission
 		}
 		return nil
@@ -101,6 +102,9 @@ func ProviderURL(s catalog.Source) (string, error) {
 		return "", err
 	}
 	if s.LocalEdition() != nil {
+		if location, ok := s.OpenITIArtifactURL(); ok && !s.Synthetic() {
+			return location, nil
+		}
 		return "", ErrPermission
 	}
 	q := s.Quran

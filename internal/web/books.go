@@ -32,9 +32,11 @@ type scholarlyView struct {
 	Sections                      []store.BookSection
 	Volumes                       []string
 	Reading                       []bookCard
+	ReaderEditions                []store.BookEdition
 	Choices                       []scholarlyChoice
 	Edition, Next, PrintURL, Mode string
 	Print, Export, Resolved       bool
+	ReviewedPair                  bool
 }
 
 type bookCard struct {
@@ -147,7 +149,7 @@ func (s *site) bookRoute(w http.ResponseWriter, r *http.Request) {
 	v.Book = &all[0]
 	p.Title = v.Book.Title
 	for _, source := range s.registry.Sources {
-		if source.BookWork == v.Book.ID || source.Book != nil && source.Book.CollectionID == v.Book.ID {
+		if source.BookWork == v.Book.ID || slices.Contains(source.BookWorks, v.Book.ID) || source.Book != nil && source.Book.CollectionID == v.Book.ID {
 			v.Candidates = append(v.Candidates, source.Public())
 		}
 	}
@@ -164,7 +166,16 @@ func (s *site) bookRoute(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	v.Edition = parts[2]
-	q := store.BookQuery{Work: v.Book.ID, Edition: v.Edition, Parallel: params.Get("parallel") == "1"}
+	mode := params.Get("reading")
+	if !slices.Contains([]string{"", "arabic", "english", "stacked", "side-by-side"}, mode) {
+		s.error(w, r, 400, "Unknown reading layout.")
+		return
+	}
+	v.Mode = mode
+	if params.Get("parallel") == "1" && mode == "" && len(parts) == 5 && parts[3] == "passages" {
+		v.Mode = "stacked"
+	}
+	q := store.BookQuery{Work: v.Book.ID, Edition: v.Edition, Parallel: v.Mode != ""}
 	switch {
 	case len(parts) == 3:
 	case len(parts) == 5 && parts[3] == "volumes":
@@ -183,6 +194,10 @@ func (s *site) bookRoute(w http.ResponseWriter, r *http.Request) {
 	}
 	if q.Version != "" && !catalog.ValidID(q.Version) {
 		s.error(w, r, 400, "Invalid exact version.")
+		return
+	}
+	if q.Parallel && q.Document == "" {
+		s.error(w, r, 400, "Choose a specific passage for reviewed parallel reading.")
 		return
 	}
 	if after := params.Get("after"); after != "" {
@@ -217,8 +232,39 @@ func (s *site) bookRoute(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 	}
+	v.ReaderEditions, err = s.store.BookEditions(ctx, q.Work)
+	if err != nil {
+		s.error(w, r, 503, "Edition choices unavailable.")
+		return
+	}
+	if q.Parallel {
+		var arabic, english bool
+		for _, rec := range records {
+			arabic = arabic || rec.Language == "ar"
+			english = english || rec.Language == "en"
+		}
+		v.ReviewedPair = arabic && english
+		if v.Mode == "english" || v.Mode == "arabic" {
+			language := map[string]string{"arabic": "ar", "english": "en"}[v.Mode]
+			records = slices.DeleteFunc(records, func(v store.BookReading) bool { return v.Language != language })
+			if len(records) == 0 {
+				s.error(w, r, 404, "No currently permitted reviewed passage in that language.")
+				return
+			}
+		} else if v.ReviewedPair {
+			slices.SortStableFunc(records, func(a, b store.BookReading) int { return strings.Compare(a.Language, b.Language) })
+		}
+	}
 	v.Export = true
 	for _, record := range records {
+		if v.Mode != "" {
+			if record.Previous != "" {
+				record.Previous += "&reading=" + v.Mode
+			}
+			if record.Next != "" {
+				record.Next += "&reading=" + v.Mode
+			}
+		}
 		card := bookCard{BookReading: record, Citation: citation.Book(s.cfg.BaseURL, record)}
 		exportable := true
 		var permitted []string

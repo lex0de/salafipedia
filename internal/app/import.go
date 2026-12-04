@@ -143,41 +143,7 @@ func runImportCommand(ctx context.Context, o options, cfg config.Config, s *stor
 		if err != nil {
 			return 0, err
 		}
-		if err := s.CheckImportWithdrawal(ctx, source); err != nil {
-			return 0, err
-		}
-		if o.network {
-			version, err := ingest.CheckVersion(ctx, source)
-			if err != nil {
-				return 0, err
-			}
-			if version != source.Quran.Version {
-				if err := s.RecordSourceCheck(ctx, source.ID, version); err != nil {
-					return 0, err
-				}
-				return 0, fmt.Errorf("%w: provider version changed; update the registry and review new artifacts", ingest.ErrPermission)
-			}
-		}
-		artifact, err := ingest.Acquire(ctx, cfg.DataDir, source, o.file, o.network)
-		if err != nil {
-			return 0, err
-		}
-		if o.network {
-			version, err := ingest.CheckVersion(ctx, source)
-			if err != nil {
-				return 0, err
-			}
-			if version != source.Quran.Version {
-				if err := s.RecordSourceCheck(ctx, source.ID, version); err != nil {
-					return 0, err
-				}
-				return 0, fmt.Errorf("%w: provider changed during acquisition", ingest.ErrIntegrity)
-			}
-			if err := s.RecordSourceCheck(ctx, source.ID, version); err != nil {
-				return 0, err
-			}
-		}
-		run, err := s.StageImport(ctx, r.Hash, source, artifact, o.dryRun)
+		run, err := acquireAndStage(ctx, s, cfg.DataDir, r.Hash, source, o.file, o.network, o.dryRun)
 		if run.ID != "" {
 			if code := output(out, map[string]string{"run": run.ID, "state": run.State, "report_sha256": run.ReportSHA256, "artifact_sha256": run.ArtifactSHA256}); code != 0 {
 				return code, nil
@@ -212,4 +178,46 @@ func runImportCommand(ctx context.Context, o options, cfg config.Config, s *stor
 		return 0, err
 	}
 	return output(out, map[string]string{"run": run.ID, "status": "ok", "command": o.command}), nil
+}
+
+func acquireAndStage(ctx context.Context, s *store.Store, dir, registry string, source catalog.Source, file string, network, dryRun bool) (store.ImportRun, error) {
+	if err := s.CheckImportWithdrawal(ctx, source); err != nil {
+		return store.ImportRun{}, err
+	}
+	check := network && source.Quran != nil
+	if check {
+		if err := checkAcquisitionVersion(ctx, s, source, false); err != nil {
+			return store.ImportRun{}, err
+		}
+	}
+	artifact, err := ingest.Acquire(ctx, dir, source, file, network)
+	if err != nil {
+		return store.ImportRun{}, err
+	}
+	if check {
+		if err := checkAcquisitionVersion(ctx, s, source, true); err != nil {
+			return store.ImportRun{}, err
+		}
+	}
+	return s.StageImport(ctx, registry, source, artifact, dryRun)
+}
+
+func checkAcquisitionVersion(ctx context.Context, s *store.Store, source catalog.Source, acquired bool) error {
+	version, err := ingest.CheckVersion(ctx, source)
+	if err != nil {
+		return err
+	}
+	changed := version != source.Quran.Version
+	if acquired || changed {
+		if err := s.RecordSourceCheck(ctx, source.ID, version); err != nil {
+			return err
+		}
+	}
+	if changed && acquired {
+		return fmt.Errorf("%w: provider changed during acquisition", ingest.ErrIntegrity)
+	}
+	if changed {
+		return fmt.Errorf("%w: provider version changed; update the registry and review new artifacts", ingest.ErrPermission)
+	}
+	return nil
 }

@@ -40,6 +40,10 @@ func openITI(ctx context.Context, scanner *bufio.Scanner, source catalog.Source,
 	var headerEnded, editorial bool
 	seenVolumes := map[string]bool{}
 	volume := "unlabelled"
+	unsupportedInline := "@|~"
+	if spec.OpenITIProfile == "preserve-inline-bars" {
+		unsupportedInline = "@~"
+	}
 	finishParagraph := func() {
 		if paragraph.text != "" {
 			page = append(page, paragraph)
@@ -138,7 +142,7 @@ func openITI(ctx context.Context, scanner *bufio.Scanner, source catalog.Source,
 			if part == "" {
 				return nil
 			}
-			if strings.ContainsAny(part, "@|~") || strings.Contains(part, "PageV") || strings.Contains(part, "%~%") {
+			if strings.ContainsAny(part, unsupportedInline) || strings.Contains(part, "PageV") || strings.Contains(part, "%~%") {
 				return fmt.Errorf("unsupported inline annotation on line %d", line)
 			}
 			pendingBytes += len(part) + 1

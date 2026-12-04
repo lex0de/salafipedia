@@ -14,9 +14,11 @@ import (
 type LocalSource struct {
 	WritingContributors []WritingContributor `json:"writing_contributors,omitempty"`
 	AuthorID            string               `json:"author_id,omitempty"`
+	ArabicTitle         string               `json:"arabic_title,omitempty"`
 	Subject             string               `json:"subject,omitempty"`
 	WorkLinks           []BookLink           `json:"work_links,omitempty"`
 	CorpusURI           string               `json:"corpus_uri,omitempty"`
+	OpenITIProfile      string               `json:"openiti_profile,omitempty"`
 	Volumes             int                  `json:"expected_volumes,omitempty"`
 	Editor              string               `json:"editor,omitempty"`
 	Publication         string               `json:"publication_date,omitempty"`
@@ -97,7 +99,8 @@ func (s Source) validateLocal() error {
 	if s.Dua != nil && (s.Kind != "dua" || h.ExpectedChapters < 1 || h.ExpectedChapters > 5000 || !validHash(h.ChapterInventory) || h.CollectionID != "hisn-al-muslim" || h.Language == "en" && len(s.Translators) == 0 || h.Language == "ar-Latn" && strings.TrimSpace(h.Transliterator) == "") {
 		return fmt.Errorf("unknown dua edition or missing contributor")
 	}
-	if h.Synthetic || !s.CanStage() || s.Acquisition.Network || s.Acquisition.Hash == nil || *s.Acquisition.Hash != h.SHA256 || s.Acquisition.Parser == nil || *s.Acquisition.Parser != s.LocalParser() || len(s.Rights.Evidence) == 0 || len(s.Authors) == 0 {
+	_, openITI := s.OpenITIArtifactURL()
+	if h.Synthetic || !s.CanStage() || s.Acquisition.Network && !openITI || s.Acquisition.Hash == nil || *s.Acquisition.Hash != h.SHA256 || s.Acquisition.Parser == nil || *s.Acquisition.Parser != s.LocalParser() || len(s.Rights.Evidence) == 0 || len(s.Authors) == 0 {
 		return fmt.Errorf("invalid local edition qualification: %s", s.ID)
 	}
 	foundLanguage := false

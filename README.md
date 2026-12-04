@@ -4,12 +4,15 @@ Salafipedia is a lightweight, self-hosted Islamic digital library and research p
 
 The canonical production library contains published Tanzil Uthmani Hafs and Hilali-Khan Quran editions. The Arabic OpenITI Wasitiyyah is published in production and in its private review archive. Hadith, supplication and contemporary writing catalogues support edition-aware reading and search as content is admitted. See the [content admission queue](docs/CONTENT-READINESS.md).
 
+The terminal Source Manager shows edition coverage and guides acquisition, review and publication. Seven additional Arabic foundational editions are privately staged for exact review. Two English publisher PDFs are retained separately. [Source Manager](docs/SOURCE-MANAGER.md) · [Foundational works](docs/FOUNDATIONAL-WORKS.md)
+
 Evidence Finder searches local originals and curated external metadata. The Refutation Library publishes manually reviewed research dossiers with exact evidence and counterpositions. Its results identify the edition, exact reference and available context. Use the [operator quick start](docs/QUICK-START.md) to select and serve the production library.
 
 ## Contents
 
 - [Operator quick start](docs/QUICK-START.md)
 - [Content administration](docs/ADMINISTRATION.md)
+- [Source Manager and coverage](docs/SOURCE-MANAGER.md)
 - [Requirements](#requirements)
 - [Native compilation](#native-compilation)
 - [Configuration](#configuration)
@@ -68,7 +71,7 @@ Precedence is explicit CLI flags, then environment, then defaults. Configuration
 
 Without an explicit data directory, nonempty `XDG_DATA_HOME` must be absolute; the default data path is its `salafipedia` child. Otherwise the user home fallback applies. An explicit data directory or usable XDG default does not require HOME to be set. Duration values must be positive and at most five minutes. `--timeout` defaults to `2s` for lock acquisition, database operations and each web query. Increase it explicitly for slower maintenance work. HTTP header and idle timeouts are five and sixty seconds. Search accepts at most 256 characters and 16 normalized terms, with four concurrent searches and twenty results per page.
 
-Use `--manifest PATH` to validate and use a local schema-one registry instead of the embedded registry. No arbitrary URL is accepted. Only individually qualified Quran acquisition specifications enable their fixed provider adapters. A manifest cannot directly admit an edition. Registry changes require stopping the service and explicitly running `migrate` with the same manifest; startup rejects a mismatched snapshot. The running process uses the validated startup registry, so editing an external file does not change an already running service.
+Use `--manifest PATH` to validate and use a local schema-one registry instead of the embedded registry. Exact qualified Quran exports and commit-pinned OpenITI work files can be acquired through their limited provider adapters. A manifest cannot directly admit an edition. Registry changes require stopping the service and explicitly running `migrate` with the same manifest. Starting the service requires the matching installed snapshot. [Register an edition](docs/SOURCE-MANAGER.md#register-a-new-edition)
 
 ## Initialize and run
 

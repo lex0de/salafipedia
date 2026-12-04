@@ -2,6 +2,8 @@
 
 The commands operate on the configured data directory and registry. Set `SALAFIPEDIA_DATA_DIR` or use `--data-dir`. On this installation use [the quick start](QUICK-START.md) for the canonical production path. Inspection of source permissions works offline before initialization. The library status command can inspect the installed snapshot and reports if an explicit registry update is pending. Mutation, review, preview and source checks require the appropriate private maintenance lock.
 
+Start with `./bin/salafipedia sources manage` to browse edition coverage, inspect permissions, propose a new manifest and start explicit local or network staging. For multiple reviewed editions, `sources publish-batch` shows the exact eligible selections and their activation differences. Each edition keeps its individual approval and publication record. [Source Manager commands](SOURCE-MANAGER.md)
+
 | Command                       | Purpose |
 | ----------------------------- | ------- |
 | `status`, `library status`   | Show the schema, installed registry, mode, readable and published counts, retained import artifacts, pending and failed runs, source restrictions and recorded provider checks |

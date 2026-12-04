@@ -57,8 +57,8 @@ SELECT v.work_id,v.work_title,v.edition_id,v.document_id,v.id,v.edition_title,v.
 	coalesce((SELECT '/documents/'||target.document_id||'/versions/'||target.id FROM permitted_versions target WHERE target.id=pr.target_version),''),
 	coalesce(pr.external_url,''),coalesce(pr.evidence,''),
 	(SELECT max(position) FROM chosen), (SELECT count(*) FROM roots)>20,
-	coalesce((SELECT '/documents/'||adj.document_id||'/versions/'||adj.id FROM book_entries neighbor CROSS JOIN permitted_versions adj ON adj.id=neighbor.version_id WHERE :document<>'' AND neighbor.release_id=b.release_id AND neighbor.position=b.position-1),''),
-	coalesce((SELECT '/documents/'||adj.document_id||'/versions/'||adj.id FROM book_entries neighbor CROSS JOIN permitted_versions adj ON adj.id=neighbor.version_id WHERE :document<>'' AND neighbor.release_id=b.release_id AND neighbor.position=b.position+1),'')
+	coalesce((SELECT '/books/'||adj.work_id||'/'||adj.edition_id||'/passages/'||adj.document_id||'?version='||adj.id FROM book_entries neighbor CROSS JOIN permitted_versions adj ON adj.id=neighbor.version_id WHERE :document<>'' AND neighbor.release_id=b.release_id AND neighbor.position=b.position-1),''),
+	coalesce((SELECT '/books/'||adj.work_id||'/'||adj.edition_id||'/passages/'||adj.document_id||'?version='||adj.id FROM book_entries neighbor CROSS JOIN permitted_versions adj ON adj.id=neighbor.version_id WHERE :document<>'' AND neighbor.release_id=b.release_id AND neighbor.position=b.position+1),'')
 FROM links l CROSS JOIN permitted_versions v ON v.id=l.version_id
 JOIN book_entries b ON b.version_id=v.id JOIN book_sections cs ON cs.release_id=b.release_id AND cs.id=b.section
 JOIN import_runs ir ON ir.release_id=b.release_id JOIN source_revisions r ON r.id=v.revision_id

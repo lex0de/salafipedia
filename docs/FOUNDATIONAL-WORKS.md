@@ -1,0 +1,42 @@
+# Foundational editions acquired in M7a
+
+Eight exact Arabic OpenITI files and two English publisher editions are retained privately at `$HOME/.local/share/salafipedia-m7a.C8WhmbFd/originals`. Seven Arabic files have passed the production staging parser. No new work was approved or published. The existing Arabic Wasitiyyah remains published and its artifact was reused through a verified production restore.
+
+## Pinned Arabic files
+
+All eight files come from OpenITI release `v2025.1.9`, commit `cfc4157a3cf2054c0888f133970a4eaa3e22e58c`. Their individual version YAMLs identify the cleaned files and the removal of paratext. Each retained file matched the listed bytes and Git blob digest before it was assigned a SHA-256 pin. The qualification covers the cleaned digital transcription, with noncommercial use, attribution and share-alike as applicable. Modern paratext, print-page equivalence and unselected editions have separate rights and verification questions. Inspect the source record for its exact file link, YAML and attribution. [OpenITI source and licence](https://openiti.org/documentation/#how-can-i-use-openiti-what-license-is-used) · [Pinned release](https://github.com/OpenITI/RELEASE/tree/cfc4157a3cf2054c0888f133970a4eaa3e22e58c) · [Licence terms](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+| Work | Source ID | Exact version URI / original filename | Bytes | SHA-256 |
+| ---- | --------- | ------------------------------------- | ----- | ------- |
+| Kitab al-Tawhid | `openiti-tawhid-jk006870` | `1206IbnCabdWahhab.Tawhid.JK006870-ara1` | 167,394 | `3605b04e7474f00017e15315a9a3c78d70859ade8265f7215114af16596577aa` |
+| Al-Usul al-Thalathah | `openiti-usul-jk006872` | `1206IbnCabdWahhab.ThalathatUsul.JK006872-ara1` | 25,189 | `fb9a4cda4debbd331077c8df0263344594e4e302581b62e03912df693a9d9c40` |
+| Al-Qawa'id al-Arba' | `openiti-qawaid-jk006873` | `1206IbnCabdWahhab.QawacidArbaca.JK006873-ara1` | 8,694 | `5ee03361c21e9c043b5f95abf626154eb5b09861df7a884ac9ccbd5a167ac446` |
+| Kashf al-Shubuhat | `openiti-kashf-jk006871` | `1206IbnCabdWahhab.KashfShubuhat.JK006871-ara1` | 52,441 | `30b6b2ac7176316535d6566b6c1dee0bb12eeda61f6344cb0ec0ae3492896272` |
+| Lum'at al-I'tiqad | `openiti-lumat-jk000352` | `0620IbnQudamaMaqdisi.LumcatIctiqad.JK000352-ara1` | 36,449 | `89f70204e5603f51b031cb7c31a2520aa9fb9eecec0326bff6c1444f56b32c59` |
+| Sharh al-Sunnah | `openiti-sharh-sunna-jk000752` | `0329Barbahari.SharhSunna.JK000752-ara1` | 66,331 | `9a4e4d79c23cd493876c8d01a5371c236ee3f33ce8b534c4dbedf989bf430552` |
+| Al-Hamawiyyah | `openiti-hamawiyyah-shamela0018381` | `0728IbnTaymiyya.HamawiyyaKubra.Shamela0018381-ara1` | 237,725 | `8a8a41c5e6b0ed90656d8436b7c46bb79ee6afe897394109c296a5d442379167` |
+| Al-Tadmuriyyah | `openiti-tadmuriyyah-shamela0022666` | `0728IbnTaymiyya.RisalaTadmuriyya.Shamela0022666-ara1` | 265,606 | `82a7d3983abd7d53bf9c5fc11af8ba16d9c59068d3c7e28bd2d71a75ca7fd404` |
+
+Al-Tadmuriyyah stops at an unsupported structure beginning `### $` on line 1600. Its private original is retained. Establish the semantics and review any parser change before staging it. The four Ibn Abd al-Wahhab sources opt into retaining literal inline bars. The recorded source profile keeps them intact in the reading unit. Other unknown annotation forms still fail closed. The existing Wasitiyyah parser profile, source specification, report and approvals are unchanged. [Validation record](CONTENT-EXPANSION-VALIDATION.md)
+
+NYU's Arabic Collections Online identifies an American University of Beirut scan of a different *Kitab al-Tawhid* issue, catalogue identity `aub_aco002229`, Idarat al-Tiba'ah al-Muniriyah, 1346 AH, with Muhammad Munir al-Dimashqi credited as compiler. It is a witness for comparison. Establish textual differences before using it as a print locator for any OpenITI passage. No scan was added to the batch. [Exact catalogue item](https://aco.dlib.nyu.edu/book/aub_aco002229/1) · [Edition metadata](https://aco.dlib.nyu.edu/search?page=2&publisher=%5B%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9+%D8%A7%D9%84%D8%B7%D8%A8%D8%A7%D8%B9%D8%A9+%D8%A7%D9%84%D9%85%D9%86%D9%8A%D8%B1%D9%8A%D8%A9%5D%D8%8C&scope=matches) · [ACO copyright policy](https://aco.dlib.nyu.edu/about)
+
+## English editions and blockers
+
+| Work | Best checked English lead | M7a outcome |
+| ---- | ------------------------- | ----------- |
+| Wasitiyyah | Muhammad Dagher translation, Jamil Rashid editor, Dar Al Salam ISBN 9789773426538 | [Bibliographic lead](https://kitaabun.com/shopping3/products_new.php?page=253). An authorized digital master and exact rights are outstanding. Darussalam ISBN 9789960899633 identifies a distinct commentary. |
+| Kitab al-Tawhid | Darussalam English translation | [Publisher listing](https://darussalam.com/kitab-at-tauhid-the-book-of-monotheism/). Exact issue and text authority, authorized export and downstream rights still needed. |
+| Al-Usul al-Thalathah | Rowad/Rabwah English publication with corporate translation credit on the exact edition | Acquired the publisher's 18-page PDF. It contains three treatises. See the exact issue below. The separate Two Holy Mosques item 2842560 has a 31-page file and needs its own grant. [Separate item](https://islamhouse.com/en/books/2842560/) |
+| Al-Qawa'id al-Arba' | English *Four Rules*, within the same Rowad/Rabwah publication | Acquired as part of the same PDF. No independent extracted edition or reviewed passage alignment. |
+| Kashf al-Shubuhat | Al Ihsan edition credited to Abu Sulaymaan Muhammad Abdul-Azim | [Bilingual commentary listing](https://www.daraltawhid.com/collections/aqidah-creed/products/a-commentary-on-the-removal-of-doubts). Requires exact permission and distinction between base text and commentary. |
+| Lum'at al-I'tiqad | Isma'eel Alarcon, Al-Ibaanah Book Publishing, first edition March 2003 | Acquired the 32-page publisher PDF under its notice. Selected notes, digital restrictions and exact Arabic alignment require separate review. |
+| Sharh al-Sunnah | Abu Talhah Dawud Burbank, Al-Haneed print edition, 1995 | [Bibliographic lead](https://www.abaa.org/book/1565142349). A circulating PDF is described as abridged. Matching the complete print edition and getting an exact reuse grant remain open. |
+| Al-Hamawiyyah | Anwar Wright's translation of the introduction with commentary, ISBN 9781939833099 | [Edition listing](https://darmakkah.co.uk/product/introduction-to-al-fatwa-al-hamawiyyah/). This is an introduction. Obtain a complete edition and applicable rights for a full pair. |
+| Al-Tadmuriyyah | *Towards Understanding of Tadmuriyyah*, SM Islamic Books | [Edition lead](https://lafzbookstore.com/product/towards-understanding-of-tadmuriyyah-ibn-taymiyyah-al-uthaymeen/). Includes the Ibn Uthaymin explanation. Exact translator, edition correspondence and reuse grant remain open. |
+
+**`islamhouse-usul-rowad-en`** is `en-three-fundamental-principles.pdf`, 471,208 bytes, SHA-256 `619db1644ce242edb597fc73323f83446d47b4fe57e29a7d6db30d0f13466647`. The exact PDF identifies the Rabwah association, Rowad Translation Center and IslamHouse. No individual translator was verified. Its notice allows unchanged attributed storage and reproduction with a quality condition. Its imprint identifies three separate treatises. Acquisition and private retention are recorded. Separate text-adapter, attribution and alignment review are outstanding. [Edition and permission notice](https://d1.islamhouse.com/data/en/ih_books/single3/en-three-fundamental-principles.pdf#page=2)
+
+**`al-ibaanah-lumat-alarcon-en`** is `en-sufficiency-in-creed.pdf`, 485,580 bytes, SHA-256 `d4d637f78f5ee97647473891e0350743296f7c57b3955837b08281eb2af09994`. The reproduced publisher file identifies Isma'eel Alarcon and Al-Ibaanah Book Publishing. The notice permits unchanged noncommercial electronic reproduction with required attribution. The PDF permissions allow printing and disallow copying and alteration. Only the unchanged artifact is retained. No structured conversion, extraction right or search admission is established. [Edition and permission notice](https://abdurrahman.org/wp-content/uploads/2014/08/sufficiency-in-creed-al-maqdisee-al-ibaanah-com.pdf#page=2)
+
+The two English PDFs are edition leads for three Arabic works. A human reviewer must establish any eventual paragraph-level pairs, including variant readings, notes and edition-specific ordering. [Bilingual editions](BILINGUAL-EDITIONS.md) · [Reviewing the batch](SOURCE-ACQUISITION.md)

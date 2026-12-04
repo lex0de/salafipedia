@@ -1,6 +1,6 @@
 # Salafipedia source audit
 
-Updated 2026-12-02. **M4c source and content administration review.** The two exact Quran editions are published in the canonical production library. The archived Wasitiyyah is published separately and is staged in production. Hadith and Hisn rights and edition qualification remain open. Earlier source audits remain dated evidence. [Production state](PRODUCTION-LIBRARY.md) · [Current admission queue](CONTENT-READINESS.md)
+Updated 2026-12-03. Registry revision 8 preserves the previous 47 records and adds 16 scoped foundational edition records. Both Quran editions and Wasitiyyah are published in the canonical library. Seven additional Arabic texts have private staged reports. Two English PDFs and the Arabic Tadmuriyyah original are retained separately. Earlier source audits remain dated evidence. [Foundational acquisition](FOUNDATIONAL-WORKS.md) · [Coverage and rights matrix](CORPUS-COVERAGE.md) · [Production state](PRODUCTION-LIBRARY.md)
 
 ## Contents
 

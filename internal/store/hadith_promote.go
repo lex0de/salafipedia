@@ -83,7 +83,7 @@ func (s *Store) promoteHadith(ctx context.Context, id string, current catalog.So
 		if _, err = tx.ExecContext(ctx, `INSERT INTO works VALUES(?,?,'book') ON CONFLICT(id) DO NOTHING`, work, collection.Title); err != nil {
 			return err
 		}
-		if _, err = tx.ExecContext(ctx, `INSERT INTO book_titles VALUES(?,'',?,?) ON CONFLICT DO NOTHING`, work, h.Subject, current.URL); err != nil {
+		if _, err = tx.ExecContext(ctx, `INSERT INTO book_titles VALUES(?,?,?,?) ON CONFLICT DO NOTHING`, work, h.ArabicTitle, h.Subject, current.URL); err != nil {
 			return err
 		}
 	} else if isDua {

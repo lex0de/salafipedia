@@ -5,8 +5,29 @@ package catalog
 
 import (
 	"fmt"
+	"regexp"
 	"strings"
 )
+
+var openITICommit = regexp.MustCompile(`^[0-9a-f]{40}$`)
+var openITIURI = regexp.MustCompile(`^([0-9]{4}[A-Za-z0-9]+)\.([A-Za-z0-9]+)\.([A-Za-z0-9]+-ara[1-9][0-9]*)$`)
+
+// OpenITIArtifactURL validates an exact work file at an immutable OpenITI commit.
+func (s Source) OpenITIArtifactURL() (string, bool) {
+	if s.Provider != "OpenITI" || s.Book == nil || s.Book.Format != "openiti-markdown" ||
+		!s.Acquisition.Network || s.Acquisition.Method != "openiti-pinned-file" || s.Acquisition.URL == nil ||
+		s.Upstream.Kind != "git-commit" || s.Upstream.Commit == nil || !openITICommit.MatchString(*s.Upstream.Commit) ||
+		s.Upstream.Version == nil || *s.Upstream.Version != s.Book.Version {
+		return "", false
+	}
+	uri := openITIURI.FindStringSubmatch(s.Book.CorpusURI)
+	if uri == nil {
+		return "", false
+	}
+	path := *s.Upstream.Commit + "/data/" + uri[1] + "/" + uri[1] + "." + uri[2] + "/" + uri[0]
+	location := "https://raw.githubusercontent.com/OpenITI/RELEASE/" + path
+	return location, *s.Acquisition.URL == location && s.URL == "https://github.com/OpenITI/RELEASE/blob/"+path
+}
 
 // BookLink documents a relationship at work level with exact source evidence.
 type BookLink struct {
@@ -20,6 +41,9 @@ func (s Source) validateBook() error {
 	if s.Kind != "book" || b.Volumes < 1 || b.Volumes > 500 || b.ExpectedChapters < 1 || b.ExpectedChapters > 5000 ||
 		!validHash(b.ChapterInventory) || b.Language == "en" && len(s.Translators) == 0 || len(b.WorkLinks) > 32 {
 		return fmt.Errorf("invalid book qualification")
+	}
+	if b.OpenITIProfile != "" && (b.Format != "openiti-markdown" || b.OpenITIProfile != "preserve-inline-bars") {
+		return fmt.Errorf("unsupported OpenITI profile")
 	}
 	if b.AuthorID != "" && !ValidID(b.AuthorID) || b.Subject != "" && !ValidID(b.Subject) {
 		return fmt.Errorf("invalid book catalogue identity")

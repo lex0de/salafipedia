@@ -36,15 +36,22 @@ type Edition struct {
 	Review       string   `json:"human_review_status"`
 	Reading      string   `json:"reading,omitempty"`
 	Upstream     string   `json:"upstream_edition,omitempty"`
+	Relationship string   `json:"work_relationship,omitempty"`
 	Contributors []struct {
 		Name string `json:"name"`
 		Role string `json:"role"`
 	} `json:"contributors,omitempty"`
 }
 
+// RelationshipLabel names the edition's work-level relationship for readers.
+func (e Edition) RelationshipLabel() string {
+	return strings.ReplaceAll(e.Relationship, "-", " ")
+}
+
 // Source keeps private qualification evidence separate from its Public view.
 type Source struct {
 	BookWork    string        `json:"book_work_id,omitempty"`
+	BookWorks   []string      `json:"other_book_work_ids,omitempty"`
 	Writing     *LocalSource  `json:"writing_ingestion,omitempty"`
 	Book        *LocalSource  `json:"book_ingestion,omitempty"`
 	Dua         *LocalSource  `json:"dua_ingestion,omitempty"`
@@ -86,6 +93,7 @@ type Source struct {
 		Conditions  []string           `json:"conditions"`
 		Attribution *string            `json:"attribution"`
 		Metadata    string             `json:"metadata_scope,omitempty"`
+		Basis       *PermissionBasis   `json:"permission_basis,omitempty"`
 	} `json:"rights"`
 	Verification struct {
 		Date     string  `json:"metadata_reviewed_at"`
@@ -102,6 +110,16 @@ type Source struct {
 		Chapters *int    `json:"claimed_chapters,omitempty"`
 	} `json:"coverage"`
 	Blockers []string `json:"blockers"`
+}
+
+// PermissionBasis separates an operator's recorded scope from the holder's evidence.
+type PermissionBasis struct {
+	Holder      string `json:"holder"`
+	Reference   string `json:"evidence_reference"`
+	Scope       string `json:"operator_scope"`
+	Recorded    string `json:"recorded_on"`
+	Updates     string `json:"updates"`
+	Withdrawals string `json:"withdrawals"`
 }
 
 // QuranSource qualifies acquisition and format; exact content review stays per run.
@@ -255,6 +273,18 @@ func Parse(b []byte) (*Registry, error) {
 		if s.BookWork != "" && (s.Kind != "book" || !ValidID(s.BookWork) || s.Book != nil && s.BookWork != s.Book.CollectionID) {
 			return nil, fmt.Errorf("invalid book work identity")
 		}
+		if len(s.BookWorks) > 0 {
+			if s.Kind != "book" || s.BookWork == "" || s.Book != nil || len(s.BookWorks) > 20 {
+				return nil, fmt.Errorf("additional works require an identified compilation")
+			}
+			works := map[string]bool{s.BookWork: true}
+			for _, work := range s.BookWorks {
+				if !ValidID(work) || works[work] {
+					return nil, fmt.Errorf("invalid or duplicate compilation work")
+				}
+				works[work] = true
+			}
+		}
 		seen[s.ID] = true
 		switch s.Status {
 		case "approved", "conditional", "unknown", "link-only", "rejected":
@@ -314,9 +344,19 @@ func Parse(b []byte) (*Registry, error) {
 		if err := s.Rights.Permissions.Validate(); err != nil {
 			return nil, fmt.Errorf("%s: %w", s.ID, err)
 		}
+		if p := s.Rights.Basis; p != nil {
+			if _, err := time.Parse("2006-01-02", p.Recorded); err != nil || p.Holder == "" || p.Reference == "" || p.Scope == "" || p.Updates == "" || p.Withdrawals == "" {
+				return nil, fmt.Errorf("incomplete permission evidence for %s", s.ID)
+			}
+		}
 		for _, e := range s.Editions {
 			if !ValidID(e.ID) || editions[e.ID] || e.Title == "" || e.Language == "" {
 				return nil, fmt.Errorf("invalid or duplicate edition: %s", e.ID)
+			}
+			switch e.Relationship {
+			case "", "original", "direct-translation", "abridged-translation", "commentary", "explanation", "adaptation", "extracts", "unverified":
+			default:
+				return nil, fmt.Errorf("unknown edition relationship: %s", e.ID)
 			}
 			editions[e.ID] = true
 		}

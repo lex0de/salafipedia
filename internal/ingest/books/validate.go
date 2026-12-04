@@ -29,6 +29,18 @@ type Report struct {
 
 // Validate parses either a pinned OpenITI artifact or a local structured edition.
 func Validate(ctx context.Context, r io.Reader, s catalog.Source, head func(hadith.Header) error, emit func(hadith.Record) error) (Report, error) {
+	return validate(ctx, r, s, head, emit, true)
+}
+
+// Inventory derives structural pins for a proposed book edition without admitting it.
+func Inventory(ctx context.Context, r io.Reader, s catalog.Source) (Report, error) {
+	if s.Book == nil {
+		return Report{}, fmt.Errorf("book specification required")
+	}
+	return validate(ctx, r, s, func(hadith.Header) error { return nil }, func(hadith.Record) error { return nil }, false)
+}
+
+func validate(ctx context.Context, r io.Reader, s catalog.Source, head func(hadith.Header) error, emit func(hadith.Record) error, pinned bool) (Report, error) {
 	spec := s.LocalEdition()
 	isWriting := s.Writing != nil
 	var result Report
@@ -189,7 +201,10 @@ func Validate(ctx context.Context, r io.Reader, s catalog.Source, head func(hadi
 	result.DatasetSHA256 = fmt.Sprintf("%x", digest.Sum(nil))
 	result.InventorySHA256 = fmt.Sprintf("%x", inventory.Sum(nil))
 	result.SectionSHA256 = fmt.Sprintf("%x", chapterKeys.Sum(nil))
-	if result.Records != spec.ExpectedRecords || result.Volumes != spec.Volumes || result.Sections != spec.ExpectedChapters || result.InventorySHA256 != spec.InventorySHA256 || result.SectionSHA256 != spec.ChapterInventory {
+	if result.Records == 0 || result.Sections == 0 {
+		return result, fmt.Errorf("book has no reading units or sections")
+	}
+	if pinned && (result.Records != spec.ExpectedRecords || result.Volumes != spec.Volumes || result.Sections != spec.ExpectedChapters || result.InventorySHA256 != spec.InventorySHA256 || result.SectionSHA256 != spec.ChapterInventory) {
 		return result, fmt.Errorf("book inventory differs from publication pins")
 	}
 	return result, ctx.Err()

@@ -13,6 +13,8 @@ export SALAFIPEDIA_DATA_DIR="$HOME/.local/share/salafipedia-production"
 
 The first line identifies the selected library. The owner has already adopted the canonical production directory at schema 008 and completed the first restore drill. Continue using the existing ledger at `$HOME/.local/share/salafipedia-production.operations`. Stop the service for database maintenance and backups.
 
+The M7a executable ships registry revision 8. If status still reports an installed revision of 7, stop the service and verify a backup before `./bin/salafipedia migrate --timeout 3m`. That step installs the new source snapshot and retains the existing schema and publication evidence. [Production procedure](SOURCE-ACQUISITION.md#bring-the-acquired-set-to-production)
+
 ```sh
 ./bin/salafipedia verify --timeout 3m
 ./bin/salafipedia serve
@@ -33,6 +35,15 @@ Once an approval exists, `./bin/salafipedia review publish --timeout 2m` lists a
 ## Existing publications
 
 The canonical library already contains both Quran editions and the Arabic OpenITI Wasitiyyah. The review archives hold the previous reports and evidence. Verify and serve the established library using the commands below. [Production inventory and recovery](PRODUCTION-LIBRARY.md)
+
+## Review the foundational source batch
+
+```sh
+./bin/salafipedia sources manage \
+	--data-dir "$HOME/.local/share/salafipedia-m7a.C8WhmbFd/review-library" --timeout 2m
+```
+
+Choose `queue` to see the seven exact reports. Choose `review` to inspect any staged passage. Only an actual qualified reviewer should enter the attestation and authorize an edition. When ready, use the documented production procedure to reuse the retained originals or transfer an applicable exact approval. [Acquisition and publication commands](SOURCE-ACQUISITION.md)
 
 ## Inspect or import a retained Quran artifact
 

@@ -17,8 +17,8 @@ func TestRegistry(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(r.Sources) != 47 {
-		t.Fatal(len(r.Sources))
+	if r.Revision != 8 || len(r.Sources) != 63 {
+		t.Fatalf("unexpected revision %d with %d sources", r.Revision, len(r.Sources))
 	}
 	for _, s := range r.Sources {
 		if s.Enabled {
@@ -28,7 +28,7 @@ func TestRegistry(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		for _, private := range []string{"evidence_urls", "blockers", "artifact_sha256", "reviewer", "parser_version"} {
+		for _, private := range []string{"evidence_urls", "permission_basis", "blockers", "artifact_sha256", "reviewer", "parser_version"} {
 			if bytes.Contains(public, []byte(private)) {
 				t.Fatal("private field", private)
 			}

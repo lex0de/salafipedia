@@ -15,8 +15,8 @@
 		"unknown_permissions": "deny"
 	},
 	"project_use": "noncommercial",
-	"registry_revision": 7,
-	"reviewed_at": "2026-12-02",
+	"registry_revision": 8,
+	"reviewed_at": "2026-12-03",
 	"schema_version": 1,
 	"scope": "M3a hadith engineering; Quran acquisition pins retained; all religious publication requires exact-artifact review",
 	"sources": [
@@ -3892,6 +3892,1696 @@
 				"Publisher PDF acquired. Text display, export and indexing stay disabled pending complete, unaltered conversion and exact edition review.",
 				"Translator attribution, printed page mapping, rights conditions and apparent embedded reference material require a reviewer check."
 			]
+		},
+		{
+			"source_id": "openiti-tawhid-jk006870",
+			"title": "Kitab al-Tawhid",
+			"kind": "book",
+			"provider": "OpenITI",
+			"original_publisher": null,
+			"authors": [
+				"Muhammad ibn Abd al-Wahhab"
+			],
+			"translators": [],
+			"languages": [
+				"ar"
+			],
+			"formats": [
+				"openiti-markdown"
+			],
+			"canonical_url": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/1206IbnCabdWahhab/1206IbnCabdWahhab.Tawhid/1206IbnCabdWahhab.Tawhid.JK006870-ara1",
+			"status": "conditional",
+			"enabled": false,
+			"upstream": {
+				"version": "v2025.1.9",
+				"commit": "cfc4157a3cf2054c0888f133970a4eaa3e22e58c",
+				"revision_kind": "git-commit"
+			},
+			"editions": [
+				{
+					"edition_id": "openiti-tawhid-jk006870-ar",
+					"title": "Kitab al-Tawhid",
+					"language": "ar",
+					"edition_statement": "Cleaned Arabic digital OpenITI version; print mapping unverified",
+					"authors": [
+						"Muhammad ibn Abd al-Wahhab"
+					],
+					"translators": [],
+					"publisher": null,
+					"numbering_scheme": "OpenITI digital markers",
+					"human_review_status": "unreviewed",
+					"work_relationship": "original",
+					"upstream_edition": "1206IbnCabdWahhab.Tawhid.JK006870-ara1"
+				}
+			],
+			"acquisition": {
+				"method": "openiti-pinned-file",
+				"network_enabled": true,
+				"artifact_url": "https://raw.githubusercontent.com/OpenITI/RELEASE/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/1206IbnCabdWahhab/1206IbnCabdWahhab.Tawhid/1206IbnCabdWahhab.Tawhid.JK006870-ara1",
+				"artifact_sha256": "3605b04e7474f00017e15315a9a3c78d70859ade8265f7215114af16596577aa",
+				"parser_version": "openiti-v1",
+				"artifact_bytes": 167394,
+				"acquired_at": "2026-12-03T15:11:22Z"
+			},
+			"rights": {
+				"license": "CC BY-NC-SA 4.0, scoped to cleaned OpenITI text",
+				"terms_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+				"evidence_urls": [
+					"https://openiti.org/documentation/#how-can-i-use-openiti-what-license-is-used",
+					"https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/1206IbnCabdWahhab/1206IbnCabdWahhab.Tawhid/1206IbnCabdWahhab.Tawhid.JK006870-ara1.yml",
+					"https://creativecommons.org/licenses/by-nc-sa/4.0/"
+				],
+				"permissions": {
+					"fetch": "allow",
+					"store": "allow",
+					"index": "allow",
+					"display": "allow",
+					"export": "allow",
+					"redistribute": "allow"
+				},
+				"conditions": [
+					"Noncommercial use",
+					"Attribution to OpenITI with exact URI, commit, digital source and cleaning credit",
+					"CC BY-NC-SA 4.0 for adapted corpus material",
+					"Independent edition review and explicit publication authorization"
+				],
+				"attribution": "Open Islamicate Texts Initiative, v2025.1.9, 1206IbnCabdWahhab.Tawhid.JK006870-ara1, commit cfc4157a3cf2054c0888f133970a4eaa3e22e58c. Digital source: al-Jami al-Kabir. Cleaned by HRH and MGR, OpenITI Clean operation 2023. CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/). OpenITI removed paratext. Structural annotations are rendered as navigation. Keep this notice and the exact version link in permitted reuse.",
+				"permission_basis": {
+					"holder": "OpenITI for its release; third-party rights preserved",
+					"evidence_reference": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/1206IbnCabdWahhab/1206IbnCabdWahhab.Tawhid/1206IbnCabdWahhab.Tawhid.JK006870-ara1.yml",
+					"operator_scope": "Cleaned pinned Arabic transcription only; no grant for modern material removed from the underlying edition.",
+					"recorded_on": "2026-12-03",
+					"updates": "Immutable Git revision; review newer versions separately.",
+					"withdrawals": "Honor any subsequent source restriction through the independent withdrawal ledger."
+				}
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-12-03",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "Exact cleaned digital file; no print coverage or page equivalence claim",
+				"expected_records": 220,
+				"claimed_records": null,
+				"observed_records": 220,
+				"complete": false
+			},
+			"blockers": [
+				"Qualified editorial review of text and provenance; explicit publication authorization",
+				"Print correspondence and omitted modern paratext remain outside the digital coverage claim"
+			],
+			"book_work_id": "kitab-al-tawhid",
+			"book_ingestion": {
+				"collection_id": "kitab-al-tawhid",
+				"edition_id": "openiti-tawhid-jk006870-ar",
+				"language": "ar",
+				"version": "v2025.1.9",
+				"format": "openiti-markdown",
+				"sha256": "3605b04e7474f00017e15315a9a3c78d70859ade8265f7215114af16596577aa",
+				"bytes": 167394,
+				"max_bytes": 167394,
+				"expected_records": 220,
+				"inventory_sha256": "4f52a0aecf01bc0a254b6d3b9413a9564d2d6fab9f56a91033624abdfb1ea526",
+				"expected_chapters": 137,
+				"chapter_inventory_sha256": "4f1c9069c2372b095a48672b1055778d36a90f6d97ae76972ecb820f3c345264",
+				"expected_volumes": 1,
+				"corpus_uri": "1206IbnCabdWahhab.Tawhid.JK006870-ara1",
+				"arabic_title": "كتاب التوحيد",
+				"author_id": "ibn-abd-al-wahhab",
+				"subject": "tawhid",
+				"inventory_evidence": "Git blob fe6f21166f6aee64e3a5baa987e55d2c280fb9c6 and pinned structural inventory",
+				"conventions": "Digital PageV ending markers. Preserve original reading units; print equivalence unverified.",
+				"notice": "Open Islamicate Texts Initiative, v2025.1.9, 1206IbnCabdWahhab.Tawhid.JK006870-ara1, commit cfc4157a3cf2054c0888f133970a4eaa3e22e58c. Digital source: al-Jami al-Kabir. Cleaned by HRH and MGR, OpenITI Clean operation 2023. CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/). OpenITI removed paratext. Structural annotations are rendered as navigation. Keep this notice and the exact version link in permitted reuse.",
+				"acquisition_qualified": true,
+				"coverage": "complete",
+				"openiti_profile": "preserve-inline-bars"
+			}
+		},
+		{
+			"source_id": "openiti-usul-jk006872",
+			"title": "Al-Usul al-Thalathah",
+			"kind": "book",
+			"provider": "OpenITI",
+			"original_publisher": null,
+			"authors": [
+				"Muhammad ibn Abd al-Wahhab"
+			],
+			"translators": [],
+			"languages": [
+				"ar"
+			],
+			"formats": [
+				"openiti-markdown"
+			],
+			"canonical_url": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/1206IbnCabdWahhab/1206IbnCabdWahhab.ThalathatUsul/1206IbnCabdWahhab.ThalathatUsul.JK006872-ara1",
+			"status": "conditional",
+			"enabled": false,
+			"upstream": {
+				"version": "v2025.1.9",
+				"commit": "cfc4157a3cf2054c0888f133970a4eaa3e22e58c",
+				"revision_kind": "git-commit"
+			},
+			"editions": [
+				{
+					"edition_id": "openiti-usul-jk006872-ar",
+					"title": "Al-Usul al-Thalathah",
+					"language": "ar",
+					"edition_statement": "Cleaned Arabic digital OpenITI version; print mapping unverified",
+					"authors": [
+						"Muhammad ibn Abd al-Wahhab"
+					],
+					"translators": [],
+					"publisher": null,
+					"numbering_scheme": "OpenITI digital markers",
+					"human_review_status": "unreviewed",
+					"work_relationship": "original",
+					"upstream_edition": "1206IbnCabdWahhab.ThalathatUsul.JK006872-ara1"
+				}
+			],
+			"acquisition": {
+				"method": "openiti-pinned-file",
+				"network_enabled": true,
+				"artifact_url": "https://raw.githubusercontent.com/OpenITI/RELEASE/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/1206IbnCabdWahhab/1206IbnCabdWahhab.ThalathatUsul/1206IbnCabdWahhab.ThalathatUsul.JK006872-ara1",
+				"artifact_sha256": "fb9a4cda4debbd331077c8df0263344594e4e302581b62e03912df693a9d9c40",
+				"parser_version": "openiti-v1",
+				"artifact_bytes": 25189,
+				"acquired_at": "2026-12-03T15:11:23Z"
+			},
+			"rights": {
+				"license": "CC BY-NC-SA 4.0, scoped to cleaned OpenITI text",
+				"terms_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+				"evidence_urls": [
+					"https://openiti.org/documentation/#how-can-i-use-openiti-what-license-is-used",
+					"https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/1206IbnCabdWahhab/1206IbnCabdWahhab.ThalathatUsul/1206IbnCabdWahhab.ThalathatUsul.JK006872-ara1.yml",
+					"https://creativecommons.org/licenses/by-nc-sa/4.0/"
+				],
+				"permissions": {
+					"fetch": "allow",
+					"store": "allow",
+					"index": "allow",
+					"display": "allow",
+					"export": "allow",
+					"redistribute": "allow"
+				},
+				"conditions": [
+					"Noncommercial use",
+					"Attribution to OpenITI with exact URI, commit, digital source and cleaning credit",
+					"CC BY-NC-SA 4.0 for adapted corpus material",
+					"Independent edition review and explicit publication authorization"
+				],
+				"attribution": "Open Islamicate Texts Initiative, v2025.1.9, 1206IbnCabdWahhab.ThalathatUsul.JK006872-ara1, commit cfc4157a3cf2054c0888f133970a4eaa3e22e58c. Digital source: al-Jami al-Kabir. Cleaned by HRH and MGR, OpenITI Clean operation 2023. CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/). OpenITI removed paratext. Structural annotations are rendered as navigation. Keep this notice and the exact version link in permitted reuse.",
+				"permission_basis": {
+					"holder": "OpenITI for its release; third-party rights preserved",
+					"evidence_reference": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/1206IbnCabdWahhab/1206IbnCabdWahhab.ThalathatUsul/1206IbnCabdWahhab.ThalathatUsul.JK006872-ara1.yml",
+					"operator_scope": "Cleaned pinned Arabic transcription only; no grant for modern material removed from the underlying edition.",
+					"recorded_on": "2026-12-03",
+					"updates": "Immutable Git revision; review newer versions separately.",
+					"withdrawals": "Honor any subsequent source restriction through the independent withdrawal ledger."
+				}
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-12-03",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "Exact cleaned digital file; no print coverage or page equivalence claim",
+				"expected_records": 15,
+				"claimed_records": null,
+				"observed_records": 15,
+				"complete": false
+			},
+			"blockers": [
+				"Qualified editorial review of text and provenance; explicit publication authorization",
+				"Print correspondence and omitted modern paratext remain outside the digital coverage claim"
+			],
+			"book_work_id": "al-usul-al-thalathah",
+			"book_ingestion": {
+				"collection_id": "al-usul-al-thalathah",
+				"edition_id": "openiti-usul-jk006872-ar",
+				"language": "ar",
+				"version": "v2025.1.9",
+				"format": "openiti-markdown",
+				"sha256": "fb9a4cda4debbd331077c8df0263344594e4e302581b62e03912df693a9d9c40",
+				"bytes": 25189,
+				"max_bytes": 25189,
+				"expected_records": 15,
+				"inventory_sha256": "418eb9925f23c9f61352bbed8dc5fb704dd8139e159723c11a70cb2c42bd8b06",
+				"expected_chapters": 5,
+				"chapter_inventory_sha256": "fb367cb935d04e8836705b87ed2cbd5cf1f313d2d076a1d38f1efbd185b442d9",
+				"expected_volumes": 1,
+				"corpus_uri": "1206IbnCabdWahhab.ThalathatUsul.JK006872-ara1",
+				"arabic_title": "الأصول الثلاثة",
+				"author_id": "ibn-abd-al-wahhab",
+				"subject": "aqidah",
+				"inventory_evidence": "Git blob fa5a10309e9f1e45f957f528b91d51f9fa680294 and pinned structural inventory",
+				"conventions": "Digital PageV ending markers. Preserve original reading units; print equivalence unverified.",
+				"notice": "Open Islamicate Texts Initiative, v2025.1.9, 1206IbnCabdWahhab.ThalathatUsul.JK006872-ara1, commit cfc4157a3cf2054c0888f133970a4eaa3e22e58c. Digital source: al-Jami al-Kabir. Cleaned by HRH and MGR, OpenITI Clean operation 2023. CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/). OpenITI removed paratext. Structural annotations are rendered as navigation. Keep this notice and the exact version link in permitted reuse.",
+				"acquisition_qualified": true,
+				"coverage": "complete",
+				"openiti_profile": "preserve-inline-bars"
+			}
+		},
+		{
+			"source_id": "openiti-qawaid-jk006873",
+			"title": "Al-Qawa’id al-Arba’",
+			"kind": "book",
+			"provider": "OpenITI",
+			"original_publisher": null,
+			"authors": [
+				"Muhammad ibn Abd al-Wahhab"
+			],
+			"translators": [],
+			"languages": [
+				"ar"
+			],
+			"formats": [
+				"openiti-markdown"
+			],
+			"canonical_url": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/1206IbnCabdWahhab/1206IbnCabdWahhab.QawacidArbaca/1206IbnCabdWahhab.QawacidArbaca.JK006873-ara1",
+			"status": "conditional",
+			"enabled": false,
+			"upstream": {
+				"version": "v2025.1.9",
+				"commit": "cfc4157a3cf2054c0888f133970a4eaa3e22e58c",
+				"revision_kind": "git-commit"
+			},
+			"editions": [
+				{
+					"edition_id": "openiti-qawaid-jk006873-ar",
+					"title": "Al-Qawa’id al-Arba’",
+					"language": "ar",
+					"edition_statement": "Cleaned Arabic digital OpenITI version; print mapping unverified",
+					"authors": [
+						"Muhammad ibn Abd al-Wahhab"
+					],
+					"translators": [],
+					"publisher": null,
+					"numbering_scheme": "OpenITI digital markers",
+					"human_review_status": "unreviewed",
+					"work_relationship": "original",
+					"upstream_edition": "1206IbnCabdWahhab.QawacidArbaca.JK006873-ara1"
+				}
+			],
+			"acquisition": {
+				"method": "openiti-pinned-file",
+				"network_enabled": true,
+				"artifact_url": "https://raw.githubusercontent.com/OpenITI/RELEASE/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/1206IbnCabdWahhab/1206IbnCabdWahhab.QawacidArbaca/1206IbnCabdWahhab.QawacidArbaca.JK006873-ara1",
+				"artifact_sha256": "5ee03361c21e9c043b5f95abf626154eb5b09861df7a884ac9ccbd5a167ac446",
+				"parser_version": "openiti-v1",
+				"artifact_bytes": 8694,
+				"acquired_at": "2026-12-03T15:11:22Z"
+			},
+			"rights": {
+				"license": "CC BY-NC-SA 4.0, scoped to cleaned OpenITI text",
+				"terms_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+				"evidence_urls": [
+					"https://openiti.org/documentation/#how-can-i-use-openiti-what-license-is-used",
+					"https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/1206IbnCabdWahhab/1206IbnCabdWahhab.QawacidArbaca/1206IbnCabdWahhab.QawacidArbaca.JK006873-ara1.yml",
+					"https://creativecommons.org/licenses/by-nc-sa/4.0/"
+				],
+				"permissions": {
+					"fetch": "allow",
+					"store": "allow",
+					"index": "allow",
+					"display": "allow",
+					"export": "allow",
+					"redistribute": "allow"
+				},
+				"conditions": [
+					"Noncommercial use",
+					"Attribution to OpenITI with exact URI, commit, digital source and cleaning credit",
+					"CC BY-NC-SA 4.0 for adapted corpus material",
+					"Independent edition review and explicit publication authorization"
+				],
+				"attribution": "Open Islamicate Texts Initiative, v2025.1.9, 1206IbnCabdWahhab.QawacidArbaca.JK006873-ara1, commit cfc4157a3cf2054c0888f133970a4eaa3e22e58c. Digital source: al-Jami al-Kabir. Cleaned by HRH and MGR, OpenITI Clean operation 2023. CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/). OpenITI removed paratext. Structural annotations are rendered as navigation. Keep this notice and the exact version link in permitted reuse.",
+				"permission_basis": {
+					"holder": "OpenITI for its release; third-party rights preserved",
+					"evidence_reference": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/1206IbnCabdWahhab/1206IbnCabdWahhab.QawacidArbaca/1206IbnCabdWahhab.QawacidArbaca.JK006873-ara1.yml",
+					"operator_scope": "Cleaned pinned Arabic transcription only; no grant for modern material removed from the underlying edition.",
+					"recorded_on": "2026-12-03",
+					"updates": "Immutable Git revision; review newer versions separately.",
+					"withdrawals": "Honor any subsequent source restriction through the independent withdrawal ledger."
+				}
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-12-03",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "Exact cleaned digital file; no print coverage or page equivalence claim",
+				"expected_records": 7,
+				"claimed_records": null,
+				"observed_records": 7,
+				"complete": false
+			},
+			"blockers": [
+				"Qualified editorial review of text and provenance; explicit publication authorization",
+				"Print correspondence and omitted modern paratext remain outside the digital coverage claim"
+			],
+			"book_work_id": "al-qawaid-al-arba",
+			"book_ingestion": {
+				"collection_id": "al-qawaid-al-arba",
+				"edition_id": "openiti-qawaid-jk006873-ar",
+				"language": "ar",
+				"version": "v2025.1.9",
+				"format": "openiti-markdown",
+				"sha256": "5ee03361c21e9c043b5f95abf626154eb5b09861df7a884ac9ccbd5a167ac446",
+				"bytes": 8694,
+				"max_bytes": 8694,
+				"expected_records": 7,
+				"inventory_sha256": "4258af9bcbec4d69b21d244d1d6e6535b51d6e44f4da62842db22ac84da0c54c",
+				"expected_chapters": 5,
+				"chapter_inventory_sha256": "34f7b08175afb30552f78f7e94392703ef3abbb13ddf47022bd7dd82fb832a83",
+				"expected_volumes": 1,
+				"corpus_uri": "1206IbnCabdWahhab.QawacidArbaca.JK006873-ara1",
+				"arabic_title": "القواعد الأربع",
+				"author_id": "ibn-abd-al-wahhab",
+				"subject": "tawhid",
+				"inventory_evidence": "Git blob baebcaabc480a974cd7ca8ad5a6d50113ca2dce1 and pinned structural inventory",
+				"conventions": "Digital PageV ending markers. Preserve original reading units; print equivalence unverified.",
+				"notice": "Open Islamicate Texts Initiative, v2025.1.9, 1206IbnCabdWahhab.QawacidArbaca.JK006873-ara1, commit cfc4157a3cf2054c0888f133970a4eaa3e22e58c. Digital source: al-Jami al-Kabir. Cleaned by HRH and MGR, OpenITI Clean operation 2023. CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/). OpenITI removed paratext. Structural annotations are rendered as navigation. Keep this notice and the exact version link in permitted reuse.",
+				"acquisition_qualified": true,
+				"coverage": "complete",
+				"openiti_profile": "preserve-inline-bars"
+			}
+		},
+		{
+			"source_id": "openiti-kashf-jk006871",
+			"title": "Kashf al-Shubuhat",
+			"kind": "book",
+			"provider": "OpenITI",
+			"original_publisher": null,
+			"authors": [
+				"Muhammad ibn Abd al-Wahhab"
+			],
+			"translators": [],
+			"languages": [
+				"ar"
+			],
+			"formats": [
+				"openiti-markdown"
+			],
+			"canonical_url": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/1206IbnCabdWahhab/1206IbnCabdWahhab.KashfShubuhat/1206IbnCabdWahhab.KashfShubuhat.JK006871-ara1",
+			"status": "conditional",
+			"enabled": false,
+			"upstream": {
+				"version": "v2025.1.9",
+				"commit": "cfc4157a3cf2054c0888f133970a4eaa3e22e58c",
+				"revision_kind": "git-commit"
+			},
+			"editions": [
+				{
+					"edition_id": "openiti-kashf-jk006871-ar",
+					"title": "Kashf al-Shubuhat",
+					"language": "ar",
+					"edition_statement": "Cleaned Arabic digital OpenITI version; print mapping unverified",
+					"authors": [
+						"Muhammad ibn Abd al-Wahhab"
+					],
+					"translators": [],
+					"publisher": null,
+					"numbering_scheme": "OpenITI digital markers",
+					"human_review_status": "unreviewed",
+					"work_relationship": "original",
+					"upstream_edition": "1206IbnCabdWahhab.KashfShubuhat.JK006871-ara1"
+				}
+			],
+			"acquisition": {
+				"method": "openiti-pinned-file",
+				"network_enabled": true,
+				"artifact_url": "https://raw.githubusercontent.com/OpenITI/RELEASE/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/1206IbnCabdWahhab/1206IbnCabdWahhab.KashfShubuhat/1206IbnCabdWahhab.KashfShubuhat.JK006871-ara1",
+				"artifact_sha256": "30b6b2ac7176316535d6566b6c1dee0bb12eeda61f6344cb0ec0ae3492896272",
+				"parser_version": "openiti-v1",
+				"artifact_bytes": 52441,
+				"acquired_at": "2026-12-03T15:11:21Z"
+			},
+			"rights": {
+				"license": "CC BY-NC-SA 4.0, scoped to cleaned OpenITI text",
+				"terms_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+				"evidence_urls": [
+					"https://openiti.org/documentation/#how-can-i-use-openiti-what-license-is-used",
+					"https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/1206IbnCabdWahhab/1206IbnCabdWahhab.KashfShubuhat/1206IbnCabdWahhab.KashfShubuhat.JK006871-ara1.yml",
+					"https://creativecommons.org/licenses/by-nc-sa/4.0/"
+				],
+				"permissions": {
+					"fetch": "allow",
+					"store": "allow",
+					"index": "allow",
+					"display": "allow",
+					"export": "allow",
+					"redistribute": "allow"
+				},
+				"conditions": [
+					"Noncommercial use",
+					"Attribution to OpenITI with exact URI, commit, digital source and cleaning credit",
+					"CC BY-NC-SA 4.0 for adapted corpus material",
+					"Independent edition review and explicit publication authorization"
+				],
+				"attribution": "Open Islamicate Texts Initiative, v2025.1.9, 1206IbnCabdWahhab.KashfShubuhat.JK006871-ara1, commit cfc4157a3cf2054c0888f133970a4eaa3e22e58c. Digital source: al-Jami al-Kabir. Cleaned by HRH and MGR, OpenITI Clean operation 2023. CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/). OpenITI removed paratext. Structural annotations are rendered as navigation. Keep this notice and the exact version link in permitted reuse.",
+				"permission_basis": {
+					"holder": "OpenITI for its release; third-party rights preserved",
+					"evidence_reference": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/1206IbnCabdWahhab/1206IbnCabdWahhab.KashfShubuhat/1206IbnCabdWahhab.KashfShubuhat.JK006871-ara1.yml",
+					"operator_scope": "Cleaned pinned Arabic transcription only; no grant for modern material removed from the underlying edition.",
+					"recorded_on": "2026-12-03",
+					"updates": "Immutable Git revision; review newer versions separately.",
+					"withdrawals": "Honor any subsequent source restriction through the independent withdrawal ledger."
+				}
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-12-03",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "Exact cleaned digital file; no print coverage or page equivalence claim",
+				"expected_records": 28,
+				"claimed_records": null,
+				"observed_records": 28,
+				"complete": false
+			},
+			"blockers": [
+				"Qualified editorial review of text and provenance; explicit publication authorization",
+				"Print correspondence and omitted modern paratext remain outside the digital coverage claim"
+			],
+			"book_work_id": "kashf-al-shubuhat",
+			"book_ingestion": {
+				"collection_id": "kashf-al-shubuhat",
+				"edition_id": "openiti-kashf-jk006871-ar",
+				"language": "ar",
+				"version": "v2025.1.9",
+				"format": "openiti-markdown",
+				"sha256": "30b6b2ac7176316535d6566b6c1dee0bb12eeda61f6344cb0ec0ae3492896272",
+				"bytes": 52441,
+				"max_bytes": 52441,
+				"expected_records": 28,
+				"inventory_sha256": "95ae47d330e875181b880e1e9d78ecbf1590f0f5a47615b3db359705d1cb31c1",
+				"expected_chapters": 3,
+				"chapter_inventory_sha256": "f6261d32adfa37f3b79758cba20a5421e79a177d64df376dbe540ee992767813",
+				"expected_volumes": 1,
+				"corpus_uri": "1206IbnCabdWahhab.KashfShubuhat.JK006871-ara1",
+				"arabic_title": "كشف الشبهات",
+				"author_id": "ibn-abd-al-wahhab",
+				"subject": "tawhid",
+				"inventory_evidence": "Git blob 4e3b489f15c436c9b73fddcd4bc3309511fa6b9e and pinned structural inventory",
+				"conventions": "Digital PageV ending markers. Preserve original reading units; print equivalence unverified.",
+				"notice": "Open Islamicate Texts Initiative, v2025.1.9, 1206IbnCabdWahhab.KashfShubuhat.JK006871-ara1, commit cfc4157a3cf2054c0888f133970a4eaa3e22e58c. Digital source: al-Jami al-Kabir. Cleaned by HRH and MGR, OpenITI Clean operation 2023. CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/). OpenITI removed paratext. Structural annotations are rendered as navigation. Keep this notice and the exact version link in permitted reuse.",
+				"acquisition_qualified": true,
+				"coverage": "complete",
+				"openiti_profile": "preserve-inline-bars"
+			}
+		},
+		{
+			"source_id": "openiti-lumat-jk000352",
+			"title": "Lum’at al-I’tiqad",
+			"kind": "book",
+			"provider": "OpenITI",
+			"original_publisher": null,
+			"authors": [
+				"Ibn Qudamah"
+			],
+			"translators": [],
+			"languages": [
+				"ar"
+			],
+			"formats": [
+				"openiti-markdown"
+			],
+			"canonical_url": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0620IbnQudamaMaqdisi/0620IbnQudamaMaqdisi.LumcatIctiqad/0620IbnQudamaMaqdisi.LumcatIctiqad.JK000352-ara1",
+			"status": "conditional",
+			"enabled": false,
+			"upstream": {
+				"version": "v2025.1.9",
+				"commit": "cfc4157a3cf2054c0888f133970a4eaa3e22e58c",
+				"revision_kind": "git-commit"
+			},
+			"editions": [
+				{
+					"edition_id": "openiti-lumat-jk000352-ar",
+					"title": "Lum’at al-I’tiqad",
+					"language": "ar",
+					"edition_statement": "Cleaned Arabic digital OpenITI version; print mapping unverified",
+					"authors": [
+						"Ibn Qudamah"
+					],
+					"translators": [],
+					"publisher": null,
+					"numbering_scheme": "OpenITI digital markers",
+					"human_review_status": "unreviewed",
+					"work_relationship": "original",
+					"upstream_edition": "0620IbnQudamaMaqdisi.LumcatIctiqad.JK000352-ara1"
+				}
+			],
+			"acquisition": {
+				"method": "openiti-pinned-file",
+				"network_enabled": true,
+				"artifact_url": "https://raw.githubusercontent.com/OpenITI/RELEASE/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0620IbnQudamaMaqdisi/0620IbnQudamaMaqdisi.LumcatIctiqad/0620IbnQudamaMaqdisi.LumcatIctiqad.JK000352-ara1",
+				"artifact_sha256": "89f70204e5603f51b031cb7c31a2520aa9fb9eecec0326bff6c1444f56b32c59",
+				"parser_version": "openiti-v1",
+				"artifact_bytes": 36449,
+				"acquired_at": "2026-12-03T15:11:20Z"
+			},
+			"rights": {
+				"license": "CC BY-NC-SA 4.0, scoped to cleaned OpenITI text",
+				"terms_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+				"evidence_urls": [
+					"https://openiti.org/documentation/#how-can-i-use-openiti-what-license-is-used",
+					"https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0620IbnQudamaMaqdisi/0620IbnQudamaMaqdisi.LumcatIctiqad/0620IbnQudamaMaqdisi.LumcatIctiqad.JK000352-ara1.yml",
+					"https://creativecommons.org/licenses/by-nc-sa/4.0/"
+				],
+				"permissions": {
+					"fetch": "allow",
+					"store": "allow",
+					"index": "allow",
+					"display": "allow",
+					"export": "allow",
+					"redistribute": "allow"
+				},
+				"conditions": [
+					"Noncommercial use",
+					"Attribution to OpenITI with exact URI, commit, digital source and cleaning credit",
+					"CC BY-NC-SA 4.0 for adapted corpus material",
+					"Independent edition review and explicit publication authorization"
+				],
+				"attribution": "Open Islamicate Texts Initiative, v2025.1.9, 0620IbnQudamaMaqdisi.LumcatIctiqad.JK000352-ara1, commit cfc4157a3cf2054c0888f133970a4eaa3e22e58c. Digital source: al-Jami al-Kabir. Cleaned by HRH and MGR, OpenITI Clean operation 2023. CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/). OpenITI removed paratext. Structural annotations are rendered as navigation. Keep this notice and the exact version link in permitted reuse.",
+				"permission_basis": {
+					"holder": "OpenITI for its release; third-party rights preserved",
+					"evidence_reference": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0620IbnQudamaMaqdisi/0620IbnQudamaMaqdisi.LumcatIctiqad/0620IbnQudamaMaqdisi.LumcatIctiqad.JK000352-ara1.yml",
+					"operator_scope": "Cleaned pinned Arabic transcription only; no grant for modern material removed from the underlying edition.",
+					"recorded_on": "2026-12-03",
+					"updates": "Immutable Git revision; review newer versions separately.",
+					"withdrawals": "Honor any subsequent source restriction through the independent withdrawal ledger."
+				}
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-12-03",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "Exact cleaned digital file; no print coverage or page equivalence claim",
+				"expected_records": 113,
+				"claimed_records": null,
+				"observed_records": 113,
+				"complete": false
+			},
+			"blockers": [
+				"Qualified editorial review of text and provenance; explicit publication authorization",
+				"Print correspondence and omitted modern paratext remain outside the digital coverage claim"
+			],
+			"book_work_id": "lumat-al-itiqad",
+			"book_ingestion": {
+				"collection_id": "lumat-al-itiqad",
+				"edition_id": "openiti-lumat-jk000352-ar",
+				"language": "ar",
+				"version": "v2025.1.9",
+				"format": "openiti-markdown",
+				"sha256": "89f70204e5603f51b031cb7c31a2520aa9fb9eecec0326bff6c1444f56b32c59",
+				"bytes": 36449,
+				"max_bytes": 36449,
+				"expected_records": 113,
+				"inventory_sha256": "0d3db4dfaac16bb4411e47b3b5e3a297e2574425b35333f83864cc34730b9a57",
+				"expected_chapters": 8,
+				"chapter_inventory_sha256": "336dbf0b31122b4f190a797a74db4129d375487130d029059955584e635164ee",
+				"expected_volumes": 1,
+				"corpus_uri": "0620IbnQudamaMaqdisi.LumcatIctiqad.JK000352-ara1",
+				"arabic_title": "لمعة الاعتقاد",
+				"author_id": "ibn-qudamah",
+				"subject": "aqidah",
+				"inventory_evidence": "Git blob 923af680f82963fec7d42ce30d56ddf40d1d9c31 and pinned structural inventory",
+				"conventions": "Digital PageV ending markers. Preserve original reading units; print equivalence unverified.",
+				"notice": "Open Islamicate Texts Initiative, v2025.1.9, 0620IbnQudamaMaqdisi.LumcatIctiqad.JK000352-ara1, commit cfc4157a3cf2054c0888f133970a4eaa3e22e58c. Digital source: al-Jami al-Kabir. Cleaned by HRH and MGR, OpenITI Clean operation 2023. CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/). OpenITI removed paratext. Structural annotations are rendered as navigation. Keep this notice and the exact version link in permitted reuse.",
+				"acquisition_qualified": true,
+				"coverage": "complete"
+			}
+		},
+		{
+			"source_id": "openiti-sharh-sunna-jk000752",
+			"title": "Sharh al-Sunnah",
+			"kind": "book",
+			"provider": "OpenITI",
+			"original_publisher": null,
+			"authors": [
+				"Al-Barbahari"
+			],
+			"translators": [],
+			"languages": [
+				"ar"
+			],
+			"formats": [
+				"openiti-markdown"
+			],
+			"canonical_url": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0329Barbahari/0329Barbahari.SharhSunna/0329Barbahari.SharhSunna.JK000752-ara1",
+			"status": "conditional",
+			"enabled": false,
+			"upstream": {
+				"version": "v2025.1.9",
+				"commit": "cfc4157a3cf2054c0888f133970a4eaa3e22e58c",
+				"revision_kind": "git-commit"
+			},
+			"editions": [
+				{
+					"edition_id": "openiti-sharh-sunna-jk000752-ar",
+					"title": "Sharh al-Sunnah",
+					"language": "ar",
+					"edition_statement": "Cleaned Arabic digital OpenITI version; print mapping unverified",
+					"authors": [
+						"Al-Barbahari"
+					],
+					"translators": [],
+					"publisher": null,
+					"numbering_scheme": "OpenITI digital markers",
+					"human_review_status": "unreviewed",
+					"work_relationship": "original",
+					"upstream_edition": "0329Barbahari.SharhSunna.JK000752-ara1"
+				}
+			],
+			"acquisition": {
+				"method": "openiti-pinned-file",
+				"network_enabled": true,
+				"artifact_url": "https://raw.githubusercontent.com/OpenITI/RELEASE/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0329Barbahari/0329Barbahari.SharhSunna/0329Barbahari.SharhSunna.JK000752-ara1",
+				"artifact_sha256": "9a4e4d79c23cd493876c8d01a5371c236ee3f33ce8b534c4dbedf989bf430552",
+				"parser_version": "openiti-v1",
+				"artifact_bytes": 66331,
+				"acquired_at": "2026-12-03T15:11:20Z"
+			},
+			"rights": {
+				"license": "CC BY-NC-SA 4.0, scoped to cleaned OpenITI text",
+				"terms_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+				"evidence_urls": [
+					"https://openiti.org/documentation/#how-can-i-use-openiti-what-license-is-used",
+					"https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0329Barbahari/0329Barbahari.SharhSunna/0329Barbahari.SharhSunna.JK000752-ara1.yml",
+					"https://creativecommons.org/licenses/by-nc-sa/4.0/"
+				],
+				"permissions": {
+					"fetch": "allow",
+					"store": "allow",
+					"index": "allow",
+					"display": "allow",
+					"export": "allow",
+					"redistribute": "allow"
+				},
+				"conditions": [
+					"Noncommercial use",
+					"Attribution to OpenITI with exact URI, commit, digital source and cleaning credit",
+					"CC BY-NC-SA 4.0 for adapted corpus material",
+					"Independent edition review and explicit publication authorization"
+				],
+				"attribution": "Open Islamicate Texts Initiative, v2025.1.9, 0329Barbahari.SharhSunna.JK000752-ara1, commit cfc4157a3cf2054c0888f133970a4eaa3e22e58c. Digital source: al-Jami al-Kabir. Cleaned by HRH and MGR, OpenITI Clean operation 2023. CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/). OpenITI removed paratext. Structural annotations are rendered as navigation. Keep this notice and the exact version link in permitted reuse.",
+				"permission_basis": {
+					"holder": "OpenITI for its release; third-party rights preserved",
+					"evidence_reference": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0329Barbahari/0329Barbahari.SharhSunna/0329Barbahari.SharhSunna.JK000752-ara1.yml",
+					"operator_scope": "Cleaned pinned Arabic transcription only; no grant for modern material removed from the underlying edition.",
+					"recorded_on": "2026-12-03",
+					"updates": "Immutable Git revision; review newer versions separately.",
+					"withdrawals": "Honor any subsequent source restriction through the independent withdrawal ledger."
+				}
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-12-03",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "Exact cleaned digital file; no print coverage or page equivalence claim",
+				"expected_records": 165,
+				"claimed_records": null,
+				"observed_records": 165,
+				"complete": false
+			},
+			"blockers": [
+				"Qualified editorial review of text and provenance; explicit publication authorization",
+				"Print correspondence and omitted modern paratext remain outside the digital coverage claim"
+			],
+			"book_work_id": "sharh-al-sunnah",
+			"book_ingestion": {
+				"collection_id": "sharh-al-sunnah",
+				"edition_id": "openiti-sharh-sunna-jk000752-ar",
+				"language": "ar",
+				"version": "v2025.1.9",
+				"format": "openiti-markdown",
+				"sha256": "9a4e4d79c23cd493876c8d01a5371c236ee3f33ce8b534c4dbedf989bf430552",
+				"bytes": 66331,
+				"max_bytes": 66331,
+				"expected_records": 165,
+				"inventory_sha256": "2b802e1e3327822c0919926f43c4170ed84e285aebbc06473e56bc4802b42cd0",
+				"expected_chapters": 1,
+				"chapter_inventory_sha256": "9e2ec912af5dff2a72300863864fc4da04e81999339d9fac5c7590ba8a3f4e11",
+				"expected_volumes": 1,
+				"corpus_uri": "0329Barbahari.SharhSunna.JK000752-ara1",
+				"arabic_title": "شرح السنة",
+				"author_id": "al-barbahari",
+				"subject": "aqidah",
+				"inventory_evidence": "Git blob f62cc46b4975da0b08f6287079ee276d22785839 and pinned structural inventory",
+				"conventions": "Digital PageV ending markers. Preserve original reading units; print equivalence unverified.",
+				"notice": "Open Islamicate Texts Initiative, v2025.1.9, 0329Barbahari.SharhSunna.JK000752-ara1, commit cfc4157a3cf2054c0888f133970a4eaa3e22e58c. Digital source: al-Jami al-Kabir. Cleaned by HRH and MGR, OpenITI Clean operation 2023. CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/). OpenITI removed paratext. Structural annotations are rendered as navigation. Keep this notice and the exact version link in permitted reuse.",
+				"acquisition_qualified": true,
+				"coverage": "complete"
+			}
+		},
+		{
+			"source_id": "openiti-hamawiyyah-shamela0018381",
+			"title": "Al-Hamawiyyah",
+			"kind": "book",
+			"provider": "OpenITI",
+			"original_publisher": null,
+			"authors": [
+				"Ibn Taymiyyah"
+			],
+			"translators": [],
+			"languages": [
+				"ar"
+			],
+			"formats": [
+				"openiti-markdown"
+			],
+			"canonical_url": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0728IbnTaymiyya/0728IbnTaymiyya.HamawiyyaKubra/0728IbnTaymiyya.HamawiyyaKubra.Shamela0018381-ara1",
+			"status": "conditional",
+			"enabled": false,
+			"upstream": {
+				"version": "v2025.1.9",
+				"commit": "cfc4157a3cf2054c0888f133970a4eaa3e22e58c",
+				"revision_kind": "git-commit"
+			},
+			"editions": [
+				{
+					"edition_id": "openiti-hamawiyyah-shamela0018381-ar",
+					"title": "Al-Hamawiyyah",
+					"language": "ar",
+					"edition_statement": "Cleaned Arabic digital OpenITI version; print mapping unverified",
+					"authors": [
+						"Ibn Taymiyyah"
+					],
+					"translators": [],
+					"publisher": null,
+					"numbering_scheme": "OpenITI digital markers",
+					"human_review_status": "unreviewed",
+					"work_relationship": "original",
+					"upstream_edition": "0728IbnTaymiyya.HamawiyyaKubra.Shamela0018381-ara1"
+				}
+			],
+			"acquisition": {
+				"method": "openiti-pinned-file",
+				"network_enabled": true,
+				"artifact_url": "https://raw.githubusercontent.com/OpenITI/RELEASE/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0728IbnTaymiyya/0728IbnTaymiyya.HamawiyyaKubra/0728IbnTaymiyya.HamawiyyaKubra.Shamela0018381-ara1",
+				"artifact_sha256": "8a8a41c5e6b0ed90656d8436b7c46bb79ee6afe897394109c296a5d442379167",
+				"parser_version": "openiti-v1",
+				"artifact_bytes": 237725,
+				"acquired_at": "2026-12-03T15:11:21Z"
+			},
+			"rights": {
+				"license": "CC BY-NC-SA 4.0, scoped to cleaned OpenITI text",
+				"terms_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+				"evidence_urls": [
+					"https://openiti.org/documentation/#how-can-i-use-openiti-what-license-is-used",
+					"https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0728IbnTaymiyya/0728IbnTaymiyya.HamawiyyaKubra/0728IbnTaymiyya.HamawiyyaKubra.Shamela0018381-ara1.yml",
+					"https://creativecommons.org/licenses/by-nc-sa/4.0/"
+				],
+				"permissions": {
+					"fetch": "allow",
+					"store": "allow",
+					"index": "allow",
+					"display": "allow",
+					"export": "allow",
+					"redistribute": "allow"
+				},
+				"conditions": [
+					"Noncommercial use",
+					"Attribution to OpenITI with exact URI, commit, digital source and cleaning credit",
+					"CC BY-NC-SA 4.0 for adapted corpus material",
+					"Independent edition review and explicit publication authorization"
+				],
+				"attribution": "Open Islamicate Texts Initiative, v2025.1.9, 0728IbnTaymiyya.HamawiyyaKubra.Shamela0018381-ara1, commit cfc4157a3cf2054c0888f133970a4eaa3e22e58c. Digital source: Shamela. Cleaned by HRH and MGR, OpenITI Clean operation 2023. CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/). OpenITI removed paratext. Structural annotations are rendered as navigation. Keep this notice and the exact version link in permitted reuse.",
+				"permission_basis": {
+					"holder": "OpenITI for its release; third-party rights preserved",
+					"evidence_reference": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0728IbnTaymiyya/0728IbnTaymiyya.HamawiyyaKubra/0728IbnTaymiyya.HamawiyyaKubra.Shamela0018381-ara1.yml",
+					"operator_scope": "Cleaned pinned Arabic transcription only; no grant for modern material removed from the underlying edition.",
+					"recorded_on": "2026-12-03",
+					"updates": "Immutable Git revision; review newer versions separately.",
+					"withdrawals": "Honor any subsequent source restriction through the independent withdrawal ledger."
+				}
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-12-03",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "Exact cleaned digital file; no print coverage or page equivalence claim",
+				"expected_records": 1068,
+				"claimed_records": null,
+				"observed_records": 1068,
+				"complete": false
+			},
+			"blockers": [
+				"Qualified editorial review of text and provenance; explicit publication authorization",
+				"Print correspondence and omitted modern paratext remain outside the digital coverage claim"
+			],
+			"book_work_id": "al-hamawiyyah",
+			"book_ingestion": {
+				"collection_id": "al-hamawiyyah",
+				"edition_id": "openiti-hamawiyyah-shamela0018381-ar",
+				"language": "ar",
+				"version": "v2025.1.9",
+				"format": "openiti-markdown",
+				"sha256": "8a8a41c5e6b0ed90656d8436b7c46bb79ee6afe897394109c296a5d442379167",
+				"bytes": 237725,
+				"max_bytes": 237725,
+				"expected_records": 1068,
+				"inventory_sha256": "7e4a05d246b9e5fcaf861917c4e43ffeae1d10b10a95f563b318c2ecab0b8363",
+				"expected_chapters": 151,
+				"chapter_inventory_sha256": "567a09609d2c681495c7d6e10227a9918942bab9828a134f66e61cf4a7defa3f",
+				"expected_volumes": 1,
+				"corpus_uri": "0728IbnTaymiyya.HamawiyyaKubra.Shamela0018381-ara1",
+				"arabic_title": "الحموية",
+				"author_id": "ibn-taymiyyah",
+				"subject": "aqidah",
+				"inventory_evidence": "Git blob b11a3907880e45edc0ce3ce08702a9d6040ed420 and pinned structural inventory",
+				"conventions": "Digital PageV ending markers. Preserve original reading units; print equivalence unverified.",
+				"notice": "Open Islamicate Texts Initiative, v2025.1.9, 0728IbnTaymiyya.HamawiyyaKubra.Shamela0018381-ara1, commit cfc4157a3cf2054c0888f133970a4eaa3e22e58c. Digital source: Shamela. Cleaned by HRH and MGR, OpenITI Clean operation 2023. CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/). OpenITI removed paratext. Structural annotations are rendered as navigation. Keep this notice and the exact version link in permitted reuse.",
+				"acquisition_qualified": true,
+				"coverage": "complete"
+			}
+		},
+		{
+			"source_id": "openiti-tadmuriyyah-shamela0022666",
+			"title": "Al-Tadmuriyyah",
+			"kind": "book",
+			"provider": "OpenITI",
+			"original_publisher": null,
+			"authors": [
+				"Ibn Taymiyyah"
+			],
+			"translators": [],
+			"languages": [
+				"ar"
+			],
+			"formats": [
+				"openiti-markdown"
+			],
+			"canonical_url": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0728IbnTaymiyya/0728IbnTaymiyya.RisalaTadmuriyya/0728IbnTaymiyya.RisalaTadmuriyya.Shamela0022666-ara1",
+			"status": "conditional",
+			"enabled": false,
+			"upstream": {
+				"version": "v2025.1.9",
+				"commit": "cfc4157a3cf2054c0888f133970a4eaa3e22e58c",
+				"revision_kind": "git-commit"
+			},
+			"editions": [
+				{
+					"edition_id": "openiti-tadmuriyyah-shamela0022666-ar",
+					"title": "Al-Tadmuriyyah",
+					"language": "ar",
+					"edition_statement": "Cleaned Arabic digital OpenITI version; print mapping unverified",
+					"authors": [
+						"Ibn Taymiyyah"
+					],
+					"translators": [],
+					"publisher": null,
+					"numbering_scheme": "OpenITI digital markers",
+					"human_review_status": "unreviewed",
+					"work_relationship": "original",
+					"upstream_edition": "0728IbnTaymiyya.RisalaTadmuriyya.Shamela0022666-ara1"
+				}
+			],
+			"acquisition": {
+				"method": "pinned-local-file",
+				"network_enabled": false,
+				"artifact_url": "https://raw.githubusercontent.com/OpenITI/RELEASE/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0728IbnTaymiyya/0728IbnTaymiyya.RisalaTadmuriyya/0728IbnTaymiyya.RisalaTadmuriyya.Shamela0022666-ara1",
+				"artifact_sha256": "82a7d3983abd7d53bf9c5fc11af8ba16d9c59068d3c7e28bd2d71a75ca7fd404",
+				"parser_version": null,
+				"artifact_bytes": 265606,
+				"acquired_at": "2026-12-03T15:11:21Z"
+			},
+			"rights": {
+				"license": "CC BY-NC-SA 4.0, scoped to cleaned OpenITI text",
+				"terms_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+				"evidence_urls": [
+					"https://openiti.org/documentation/#how-can-i-use-openiti-what-license-is-used",
+					"https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0728IbnTaymiyya/0728IbnTaymiyya.RisalaTadmuriyya/0728IbnTaymiyya.RisalaTadmuriyya.Shamela0022666-ara1.yml",
+					"https://creativecommons.org/licenses/by-nc-sa/4.0/"
+				],
+				"permissions": {
+					"fetch": "allow",
+					"store": "allow",
+					"index": "allow",
+					"display": "allow",
+					"export": "allow",
+					"redistribute": "allow"
+				},
+				"conditions": [
+					"Noncommercial use",
+					"Attribution to OpenITI with exact URI, commit, digital source and cleaning credit",
+					"CC BY-NC-SA 4.0 for adapted corpus material",
+					"Independent edition review and explicit publication authorization"
+				],
+				"attribution": "Open Islamicate Texts Initiative, v2025.1.9, 0728IbnTaymiyya.RisalaTadmuriyya.Shamela0022666-ara1, commit cfc4157a3cf2054c0888f133970a4eaa3e22e58c. Digital source: Shamela. Cleaned by HRH and MGR, OpenITI Clean operation 2023. CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/). OpenITI removed paratext. Structural annotations are rendered as navigation. Keep this notice and the exact version link in permitted reuse.",
+				"permission_basis": {
+					"holder": "OpenITI for its release; third-party rights preserved",
+					"evidence_reference": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0728IbnTaymiyya/0728IbnTaymiyya.RisalaTadmuriyya/0728IbnTaymiyya.RisalaTadmuriyya.Shamela0022666-ara1.yml",
+					"operator_scope": "Cleaned pinned Arabic transcription only; no grant for modern material removed from the underlying edition.",
+					"recorded_on": "2026-12-03",
+					"updates": "Immutable Git revision; review newer versions separately.",
+					"withdrawals": "Honor any subsequent source restriction through the independent withdrawal ledger."
+				}
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-12-03",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "Exact cleaned digital file; no print coverage or page equivalence claim",
+				"expected_records": null,
+				"claimed_records": null,
+				"observed_records": null,
+				"complete": false
+			},
+			"blockers": [
+				"Qualified editorial review of text and provenance; explicit publication authorization",
+				"Print correspondence and omitted modern paratext remain outside the digital coverage claim",
+				"Unsupported ### $ structure at artifact line 1600; retained original stays outside the text importer"
+			],
+			"book_work_id": "al-tadmuriyyah"
+		},
+		{
+			"source_id": "islamhouse-usul-rowad-en",
+			"title": "The Three Fundamental Principles of Islam and Their Proofs",
+			"kind": "book",
+			"provider": "IslamHouse",
+			"original_publisher": "Islamic Guidance & Community Awareness Association in Rabwah",
+			"authors": [
+				"Muhammad ibn Abd al-Wahhab"
+			],
+			"translators": [
+				"Rowad Translation Center (edition credit; individual translator unspecified)"
+			],
+			"languages": [
+				"en"
+			],
+			"formats": [
+				"pdf"
+			],
+			"canonical_url": "https://islamhouse.com/en/books/1333/",
+			"status": "conditional",
+			"enabled": false,
+			"upstream": {
+				"version": "Rowad/Rabwah, PDF dated 2022-02-16, 18 pages",
+				"commit": null,
+				"revision_kind": "edition"
+			},
+			"editions": [
+				{
+					"edition_id": "islamhouse-usul-rowad-en",
+					"title": "The Three Fundamental Principles of Islam and Their Proofs",
+					"language": "en",
+					"edition_statement": "Rowad/Rabwah, PDF dated 2022-02-16, 18 pages",
+					"authors": [
+						"Muhammad ibn Abd al-Wahhab"
+					],
+					"translators": [
+						"Rowad Translation Center (edition credit; individual translator unspecified)"
+					],
+					"publisher": "Islamic Guidance & Community Awareness Association in Rabwah",
+					"numbering_scheme": null,
+					"human_review_status": "unreviewed",
+					"work_relationship": "direct-translation"
+				}
+			],
+			"acquisition": {
+				"method": "retained-unaltered-pdf",
+				"network_enabled": false,
+				"artifact_url": "https://d1.islamhouse.com/data/en/ih_books/single3/en-three-fundamental-principles.pdf",
+				"artifact_sha256": "619db1644ce242edb597fc73323f83446d47b4fe57e29a7d6db30d0f13466647",
+				"parser_version": null,
+				"artifact_bytes": 471208,
+				"acquired_at": "2026-12-03T15:11:23Z"
+			},
+			"rights": {
+				"license": "Edition-specific publisher notice, unchanged document only",
+				"terms_url": "https://d1.islamhouse.com/data/en/ih_books/single3/en-three-fundamental-principles.pdf#page=2",
+				"evidence_urls": [
+					"https://d1.islamhouse.com/data/en/ih_books/single3/en-three-fundamental-principles.pdf#page=2"
+				],
+				"permissions": {
+					"fetch": "allow",
+					"store": "allow",
+					"index": "unknown",
+					"display": "unknown",
+					"export": "unknown",
+					"redistribute": "unknown"
+				},
+				"conditions": [
+					"Publisher permits storage and unchanged attributed publication; quality and association acknowledgement conditions apply.",
+					"No structured conversion or local serving admitted"
+				],
+				"attribution": "Islamic Guidance & Community Awareness Association in Rabwah",
+				"permission_basis": {
+					"holder": "Islamic Guidance & Community Awareness Association in Rabwah",
+					"evidence_reference": "https://d1.islamhouse.com/data/en/ih_books/single3/en-three-fundamental-principles.pdf#page=2",
+					"operator_scope": "Acquire and retain exact publisher PDF privately. Any other capability must be recorded for the exact serving or conversion mode.",
+					"recorded_on": "2026-12-03",
+					"updates": "Exact static PDF retained; verify material changes separately.",
+					"withdrawals": "Apply holder notices and keep admitted material within available withdrawal controls."
+				}
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-12-03",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "English compilation of three treatises including Al-Usul al-Thalathah and Al-Qawa’id al-Arba’",
+				"expected_records": null,
+				"claimed_records": null,
+				"observed_records": null,
+				"complete": false
+			},
+			"blockers": [
+				"Exact PDF retained only; no qualified structured conversion or independent alignment",
+				"Verify translation credit and rights for proposed reading or indexing mode"
+			],
+			"book_work_id": "al-usul-al-thalathah",
+			"other_book_work_ids": [
+				"al-qawaid-al-arba"
+			]
+		},
+		{
+			"source_id": "al-ibaanah-lumat-alarcon-en",
+			"title": "Sufficiency in Creed",
+			"kind": "book",
+			"provider": "Al-Ibaanah Book Publishing",
+			"original_publisher": "Al-Ibaanah Book Publishing",
+			"authors": [
+				"Ibn Qudamah"
+			],
+			"translators": [
+				"Isma’eel Alarcon"
+			],
+			"languages": [
+				"en"
+			],
+			"formats": [
+				"pdf"
+			],
+			"canonical_url": "https://abdurrahman.org/wp-content/uploads/2014/08/sufficiency-in-creed-al-maqdisee-al-ibaanah-com.pdf",
+			"status": "conditional",
+			"enabled": false,
+			"upstream": {
+				"version": "First edition, March 2003, 32 pages",
+				"commit": null,
+				"revision_kind": "edition"
+			},
+			"editions": [
+				{
+					"edition_id": "al-ibaanah-lumat-alarcon-en",
+					"title": "Sufficiency in Creed",
+					"language": "en",
+					"edition_statement": "First edition, March 2003, 32 pages",
+					"authors": [
+						"Ibn Qudamah"
+					],
+					"translators": [
+						"Isma’eel Alarcon"
+					],
+					"publisher": "Al-Ibaanah Book Publishing",
+					"numbering_scheme": null,
+					"human_review_status": "unreviewed",
+					"work_relationship": "direct-translation"
+				}
+			],
+			"acquisition": {
+				"method": "retained-unaltered-pdf",
+				"network_enabled": false,
+				"artifact_url": "https://abdurrahman.org/wp-content/uploads/2014/08/sufficiency-in-creed-al-maqdisee-al-ibaanah-com.pdf",
+				"artifact_sha256": "d4d637f78f5ee97647473891e0350743296f7c57b3955837b08281eb2af09994",
+				"parser_version": null,
+				"artifact_bytes": 485580,
+				"acquired_at": "2026-12-03T15:14:25Z"
+			},
+			"rights": {
+				"license": "Edition-specific publisher notice, unchanged document only",
+				"terms_url": "https://abdurrahman.org/wp-content/uploads/2014/08/sufficiency-in-creed-al-maqdisee-al-ibaanah-com.pdf#page=2",
+				"evidence_urls": [
+					"https://abdurrahman.org/wp-content/uploads/2014/08/sufficiency-in-creed-al-maqdisee-al-ibaanah-com.pdf#page=2"
+				],
+				"permissions": {
+					"fetch": "allow",
+					"store": "allow",
+					"index": "unknown",
+					"display": "unknown",
+					"export": "unknown",
+					"redistribute": "unknown"
+				},
+				"conditions": [
+					"Publisher notice permits unchanged noncommercial copies with attribution; PDF disallows content copying and alteration.",
+					"No structured conversion or local serving admitted"
+				],
+				"attribution": "Al-Ibaanah Book Publishing",
+				"permission_basis": {
+					"holder": "Al-Ibaanah Book Publishing",
+					"evidence_reference": "https://abdurrahman.org/wp-content/uploads/2014/08/sufficiency-in-creed-al-maqdisee-al-ibaanah-com.pdf#page=2",
+					"operator_scope": "Acquire and retain exact publisher PDF privately. Any other capability must be recorded for the exact serving or conversion mode.",
+					"recorded_on": "2026-12-03",
+					"updates": "Exact static PDF retained; verify material changes separately.",
+					"withdrawals": "Apply holder notices and keep admitted material within available withdrawal controls."
+				}
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-12-03",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "English translation with supplementary selected notes; exact Arabic alignment unverified",
+				"expected_records": null,
+				"claimed_records": null,
+				"observed_records": null,
+				"complete": false
+			},
+			"blockers": [
+				"Exact PDF retained only; no qualified structured conversion or independent alignment",
+				"Verify translation credit and rights for proposed reading or indexing mode"
+			],
+			"book_work_id": "lumat-al-itiqad"
+		},
+		{
+			"source_id": "dar-al-salam-wasitiyyah-dagher",
+			"title": "The Text of Al-Aqidahtul Wasitiyah",
+			"kind": "book",
+			"provider": "Dar Al Salam Egypt",
+			"original_publisher": "Dar Al Salam Egypt",
+			"authors": [
+				"Ibn Taymiyyah"
+			],
+			"translators": [
+				"Muhammad Dagher"
+			],
+			"languages": [
+				"en"
+			],
+			"formats": [
+				"print-catalogue"
+			],
+			"canonical_url": "https://kitaabun.com/shopping3/products_new.php?page=253",
+			"status": "unknown",
+			"enabled": false,
+			"upstream": {
+				"version": "ISBN 9789773426538, editor Jamil Rashid",
+				"commit": null,
+				"revision_kind": "edition"
+			},
+			"editions": [
+				{
+					"edition_id": "dar-al-salam-wasitiyyah-dagher",
+					"title": "The Text of Al-Aqidahtul Wasitiyah",
+					"language": "en",
+					"edition_statement": "ISBN 9789773426538, editor Jamil Rashid",
+					"authors": [
+						"Ibn Taymiyyah"
+					],
+					"translators": [
+						"Muhammad Dagher"
+					],
+					"publisher": "Dar Al Salam Egypt",
+					"numbering_scheme": null,
+					"human_review_status": "unreviewed",
+					"work_relationship": "direct-translation"
+				}
+			],
+			"acquisition": {
+				"method": "metadata-only",
+				"network_enabled": false,
+				"artifact_url": null,
+				"artifact_sha256": null,
+				"parser_version": null
+			},
+			"rights": {
+				"license": null,
+				"terms_url": null,
+				"evidence_urls": [],
+				"permissions": {
+					"fetch": "unknown",
+					"store": "unknown",
+					"index": "unknown",
+					"display": "unknown",
+					"export": "unknown",
+					"redistribute": "unknown"
+				},
+				"conditions": [],
+				"attribution": null
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-12-03",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "Exact candidate edition",
+				"expected_records": null,
+				"claimed_records": null,
+				"observed_records": null,
+				"complete": false
+			},
+			"blockers": [
+				"No authorized digital artifact or edition-specific storage and display grant established",
+				"Confirm translation, complete source identity and scope independently"
+			],
+			"book_work_id": "al-aqidah-al-wasitiyyah"
+		},
+		{
+			"source_id": "darussalam-tawhid-en",
+			"title": "Kitab At-Tauhid (The Book of Monotheism)",
+			"kind": "book",
+			"provider": "Darussalam",
+			"original_publisher": "Darussalam",
+			"authors": [
+				"Muhammad ibn Abd al-Wahhab"
+			],
+			"translators": [
+				"Darussalam translation team"
+			],
+			"languages": [
+				"en"
+			],
+			"formats": [
+				"print-catalogue"
+			],
+			"canonical_url": "https://darussalam.com/kitab-at-tauhid-the-book-of-monotheism/",
+			"status": "unknown",
+			"enabled": false,
+			"upstream": {
+				"version": "Darussalam English translation, exact issue to confirm",
+				"commit": null,
+				"revision_kind": "edition"
+			},
+			"editions": [
+				{
+					"edition_id": "darussalam-tawhid-en",
+					"title": "Kitab At-Tauhid (The Book of Monotheism)",
+					"language": "en",
+					"edition_statement": "Darussalam English translation, exact issue to confirm",
+					"authors": [
+						"Muhammad ibn Abd al-Wahhab"
+					],
+					"translators": [
+						"Darussalam translation team"
+					],
+					"publisher": "Darussalam",
+					"numbering_scheme": null,
+					"human_review_status": "unreviewed",
+					"work_relationship": "direct-translation"
+				}
+			],
+			"acquisition": {
+				"method": "metadata-only",
+				"network_enabled": false,
+				"artifact_url": null,
+				"artifact_sha256": null,
+				"parser_version": null
+			},
+			"rights": {
+				"license": null,
+				"terms_url": null,
+				"evidence_urls": [],
+				"permissions": {
+					"fetch": "unknown",
+					"store": "unknown",
+					"index": "unknown",
+					"display": "unknown",
+					"export": "unknown",
+					"redistribute": "unknown"
+				},
+				"conditions": [],
+				"attribution": null
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-12-03",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "Exact candidate edition",
+				"expected_records": null,
+				"claimed_records": null,
+				"observed_records": null,
+				"complete": false
+			},
+			"blockers": [
+				"No authorized digital artifact or edition-specific storage and display grant established",
+				"Confirm translation, complete source identity and scope independently"
+			],
+			"book_work_id": "kitab-al-tawhid"
+		},
+		{
+			"source_id": "al-ihsan-kashf-en",
+			"title": "A Commentary on the Removal of Doubts",
+			"kind": "book",
+			"provider": "Al Ihsan Publications",
+			"original_publisher": "Al Ihsan Publications",
+			"authors": [
+				"Muhammad ibn Abd al-Wahhab"
+			],
+			"translators": [
+				"Abu Sulaymaan Muhammad Abdul-Azim"
+			],
+			"languages": [
+				"en"
+			],
+			"formats": [
+				"print-catalogue"
+			],
+			"canonical_url": "https://www.daraltawhid.com/collections/aqidah-creed/products/a-commentary-on-the-removal-of-doubts",
+			"status": "unknown",
+			"enabled": false,
+			"upstream": {
+				"version": "Bilingual text and commentary listing",
+				"commit": null,
+				"revision_kind": "edition"
+			},
+			"editions": [
+				{
+					"edition_id": "al-ihsan-kashf-en",
+					"title": "A Commentary on the Removal of Doubts",
+					"language": "en",
+					"edition_statement": "Bilingual text and commentary listing",
+					"authors": [
+						"Muhammad ibn Abd al-Wahhab"
+					],
+					"translators": [
+						"Abu Sulaymaan Muhammad Abdul-Azim"
+					],
+					"publisher": "Al Ihsan Publications",
+					"numbering_scheme": null,
+					"human_review_status": "unreviewed",
+					"work_relationship": "commentary"
+				}
+			],
+			"acquisition": {
+				"method": "metadata-only",
+				"network_enabled": false,
+				"artifact_url": null,
+				"artifact_sha256": null,
+				"parser_version": null
+			},
+			"rights": {
+				"license": null,
+				"terms_url": null,
+				"evidence_urls": [],
+				"permissions": {
+					"fetch": "unknown",
+					"store": "unknown",
+					"index": "unknown",
+					"display": "unknown",
+					"export": "unknown",
+					"redistribute": "unknown"
+				},
+				"conditions": [],
+				"attribution": null
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-12-03",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "Exact candidate edition",
+				"expected_records": null,
+				"claimed_records": null,
+				"observed_records": null,
+				"complete": false
+			},
+			"blockers": [
+				"No authorized digital artifact or edition-specific storage and display grant established",
+				"Confirm translation, complete source identity and scope independently"
+			],
+			"book_work_id": "kashf-al-shubuhat"
+		},
+		{
+			"source_id": "al-haneed-sharh-creed-burbank",
+			"title": "Explanation of the Creed",
+			"kind": "book",
+			"provider": "Al-Haneed Publications",
+			"original_publisher": "Al-Haneed Publications",
+			"authors": [
+				"Al-Barbahari"
+			],
+			"translators": [
+				"Abu Talhah Dawud Burbank"
+			],
+			"languages": [
+				"en"
+			],
+			"formats": [
+				"print-catalogue"
+			],
+			"canonical_url": "https://www.abaa.org/book/1565142349",
+			"status": "unknown",
+			"enabled": false,
+			"upstream": {
+				"version": "Birmingham, 1995; verify correspondence of any digital file",
+				"commit": null,
+				"revision_kind": "edition"
+			},
+			"editions": [
+				{
+					"edition_id": "al-haneed-sharh-creed-burbank",
+					"title": "Explanation of the Creed",
+					"language": "en",
+					"edition_statement": "Birmingham, 1995; verify correspondence of any digital file",
+					"authors": [
+						"Al-Barbahari"
+					],
+					"translators": [
+						"Abu Talhah Dawud Burbank"
+					],
+					"publisher": "Al-Haneed Publications",
+					"numbering_scheme": null,
+					"human_review_status": "unreviewed",
+					"work_relationship": "unverified"
+				}
+			],
+			"acquisition": {
+				"method": "metadata-only",
+				"network_enabled": false,
+				"artifact_url": null,
+				"artifact_sha256": null,
+				"parser_version": null
+			},
+			"rights": {
+				"license": null,
+				"terms_url": null,
+				"evidence_urls": [],
+				"permissions": {
+					"fetch": "unknown",
+					"store": "unknown",
+					"index": "unknown",
+					"display": "unknown",
+					"export": "unknown",
+					"redistribute": "unknown"
+				},
+				"conditions": [],
+				"attribution": null
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-12-03",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "Exact candidate edition",
+				"expected_records": null,
+				"claimed_records": null,
+				"observed_records": null,
+				"complete": false
+			},
+			"blockers": [
+				"No authorized digital artifact or edition-specific storage and display grant established",
+				"Confirm translation, complete source identity and scope independently"
+			],
+			"book_work_id": "sharh-al-sunnah"
+		},
+		{
+			"source_id": "hamawiyyah-anwar-wright-intro",
+			"title": "Introduction to al-Fatwa al-Hamawiyyah",
+			"kind": "book",
+			"provider": "Dar Makkah",
+			"original_publisher": "Dar Makkah",
+			"authors": [
+				"Ibn Taymiyyah"
+			],
+			"translators": [
+				"Anwar Wright"
+			],
+			"languages": [
+				"en"
+			],
+			"formats": [
+				"print-catalogue"
+			],
+			"canonical_url": "https://darmakkah.co.uk/product/introduction-to-al-fatwa-al-hamawiyyah/",
+			"status": "unknown",
+			"enabled": false,
+			"upstream": {
+				"version": "ISBN 9781939833099, introduction with commentary",
+				"commit": null,
+				"revision_kind": "edition"
+			},
+			"editions": [
+				{
+					"edition_id": "hamawiyyah-anwar-wright-intro",
+					"title": "Introduction to al-Fatwa al-Hamawiyyah",
+					"language": "en",
+					"edition_statement": "ISBN 9781939833099, introduction with commentary",
+					"authors": [
+						"Ibn Taymiyyah"
+					],
+					"translators": [
+						"Anwar Wright"
+					],
+					"publisher": "Dar Makkah",
+					"numbering_scheme": null,
+					"human_review_status": "unreviewed",
+					"work_relationship": "extracts"
+				}
+			],
+			"acquisition": {
+				"method": "metadata-only",
+				"network_enabled": false,
+				"artifact_url": null,
+				"artifact_sha256": null,
+				"parser_version": null
+			},
+			"rights": {
+				"license": null,
+				"terms_url": null,
+				"evidence_urls": [],
+				"permissions": {
+					"fetch": "unknown",
+					"store": "unknown",
+					"index": "unknown",
+					"display": "unknown",
+					"export": "unknown",
+					"redistribute": "unknown"
+				},
+				"conditions": [],
+				"attribution": null
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-12-03",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "Exact candidate edition",
+				"expected_records": null,
+				"claimed_records": null,
+				"observed_records": null,
+				"complete": false
+			},
+			"blockers": [
+				"No authorized digital artifact or edition-specific storage and display grant established",
+				"Confirm translation, complete source identity and scope independently"
+			],
+			"book_work_id": "al-hamawiyyah"
+		},
+		{
+			"source_id": "sm-islamic-tadmuriyyah-en",
+			"title": "Towards Understanding of Tadmuriyyah",
+			"kind": "book",
+			"provider": "SM Islamic Books",
+			"original_publisher": "SM Islamic Books",
+			"authors": [
+				"Ibn Taymiyyah"
+			],
+			"translators": [],
+			"languages": [
+				"en"
+			],
+			"formats": [
+				"print-catalogue"
+			],
+			"canonical_url": "https://lafzbookstore.com/product/towards-understanding-of-tadmuriyyah-ibn-taymiyyah-al-uthaymeen/",
+			"status": "unknown",
+			"enabled": false,
+			"upstream": {
+				"version": "Ibn Uthaymin explanation alongside base text; confirm translation credit",
+				"commit": null,
+				"revision_kind": "edition"
+			},
+			"editions": [
+				{
+					"edition_id": "sm-islamic-tadmuriyyah-en",
+					"title": "Towards Understanding of Tadmuriyyah",
+					"language": "en",
+					"edition_statement": "Ibn Uthaymin explanation alongside base text; confirm translation credit",
+					"authors": [
+						"Ibn Taymiyyah"
+					],
+					"translators": [],
+					"publisher": "SM Islamic Books",
+					"numbering_scheme": null,
+					"human_review_status": "unreviewed",
+					"work_relationship": "explanation"
+				}
+			],
+			"acquisition": {
+				"method": "metadata-only",
+				"network_enabled": false,
+				"artifact_url": null,
+				"artifact_sha256": null,
+				"parser_version": null
+			},
+			"rights": {
+				"license": null,
+				"terms_url": null,
+				"evidence_urls": [],
+				"permissions": {
+					"fetch": "unknown",
+					"store": "unknown",
+					"index": "unknown",
+					"display": "unknown",
+					"export": "unknown",
+					"redistribute": "unknown"
+				},
+				"conditions": [],
+				"attribution": null
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-12-03",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "Exact candidate edition",
+				"expected_records": null,
+				"claimed_records": null,
+				"observed_records": null,
+				"complete": false
+			},
+			"blockers": [
+				"No authorized digital artifact or edition-specific storage and display grant established",
+				"Confirm translation, complete source identity and scope independently"
+			],
+			"book_work_id": "al-tadmuriyyah"
 		}
 	]
 }

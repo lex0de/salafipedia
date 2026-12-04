@@ -590,3 +590,9 @@ M6a added backup format 1 and migration 008. The owner adopted the canonical lib
 
 
 M6b retains schema 008 and the independent withdrawal ledger. The measured four-reader production-copy workload meets the concurrent search target on the documented Linux host. Native FreeBSD execution, physical purge qualification and hosted CI evidence remain open before deployment readiness. [Measured workload](PERFORMANCE.md) · [Native qualification](FREEBSD-QUALIFICATION.md) · [Physical purge](PURGE-VALIDATION.md)
+
+## M7 content expansion
+
+The owner approved M6b engineering and prioritized edition acquisition ahead of permanent deployment. M7a implements a terminal Source Manager, edition registration and rights recording, bounded individual and batch staging, review and independently authorized publication, and reviewed exact-version bilingual reading. The first acquisition batch is foundational Arabic texts plus individually cleared English originals. Keep the deployment and native platform gates open. [Operator workflow](SOURCE-MANAGER.md) · [First acquisitions](FOUNDATIONAL-WORKS.md)
+
+M7b is a separate canonical hadith acquisition decision. Start with exact Bukhari and Muslim edition and permission evidence, then the other canonical collections. Expand supplementary hadith, supplications and scholarly literature through independently qualified editions. Corpus expansion and public deployment require their respective owner decisions. [Current coverage and queue](CORPUS-COVERAGE.md)

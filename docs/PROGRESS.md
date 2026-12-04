@@ -1,6 +1,13 @@
 # Salafipedia implementation progress
 
-Updated 2026-12-03. **M6b ready for engineering review on Linux.** Baseline `5756983` implements approved M6a. The canonical production library and the completed owner recovery drill use schema 008. Native FreeBSD, physical purge, power-loss testing and hosted CI remain open.
+Updated 2026-12-03. **M7a ready for engineering and edition review.** Baseline `edebaa9` implements approved M6b. The canonical production library and its independent ledger were preserved. Native FreeBSD, physical purge, power-loss testing and hosted CI remain open.
+
+## M7a implementation record
+
+- The Source Manager provides filtered inventory, holder evidence and operator rights scope, validated registry proposals, bounded local or provider acquisition, batch review inspection and independent batch publication. It uses the existing review, authorization and withdrawal checks. Registry revision 8 preserves all 47 previous source specifications and adds 16 scoped foundational records. [Source Manager](SOURCE-MANAGER.md) · [Corpus coverage](CORPUS-COVERAGE.md)
+- Eight Arabic OpenITI originals and two unchanged English publisher PDFs were acquired. Seven Arabic stages passed structural validation and revalidation with 1,616 reading units. Their exact reports await qualified review. Tadmuriyyah remains parser-blocked. English edition leads cover all nine priorities and no new real bilingual pair was admitted. [Artifacts and English edition evidence](FOUNDATIONAL-WORKS.md) · [Review and publication commands](SOURCE-ACQUISITION.md)
+- The book reader supports independent editions and exact reviewed Arabic-English navigation, stacked and side-by-side layouts, and separate attribution and quotation controls. Firefox verified the synthetic pair at desktop and mobile widths. Existing Quran and Wasitiyyah publications and approvals compared exactly on a private migrated restore. [Bilingual editions](BILINGUAL-EDITIONS.md) · [Validation](CONTENT-EXPANSION-VALIDATION.md)
+- Linux CGO-free, full race and final targeted race checks passed, along with vet, module verification, bounded fuzzing, vulnerability scanning and native smoke. Four CGO-free builds succeeded. Private staging alongside restored production measured 93.78 ms four-reader p95 on the documented local workload. M7b canonical hadith acquisition remains a separate permission and edition qualification decision. [Executed evidence and build sizes](CONTENT-EXPANSION-VALIDATION.md)
 
 ## M6b implementation record
 

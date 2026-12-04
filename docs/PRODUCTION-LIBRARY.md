@@ -4,7 +4,7 @@ Use one private data directory for production at `${XDG_DATA_HOME:-$HOME/.local/
 
 ## Existing production state
 
-A read-only inventory on 2026-12-02 verified schema 007, registry revision 7, two active Quran releases with 6,236 records each and the 50-record OpenITI Wasitiyyah. The recorded QuranEnc check for 1.1.3 was at 14:52:10 UTC on December 2 and was due to expire at 14:52:10 UTC on December 3. Consult `library status` for current readability. The application-defined 24-hour check remains separate from the publication state.
+The M7a read-only inventory on 2026-12-03 verified schema 008 and the existing registry revision 7. It found two Quran publications with 6,236 records each, the 50-record OpenITI Wasitiyyah and 22 external entries. A supported private restore of the latest existing verified backup installed registry revision 8 and preserved the originals, immutable citations, artifacts and exact review evidence. The canonical database and independent ledger were preserved. The application-defined QuranEnc 24-hour check remains separate from publication state. Use `library status` for current readability and refresh only with the explicit provider command. [Preservation results](CONTENT-EXPANSION-VALIDATION.md)
 
 | Production edition | Exact run | Exact retained report SHA-256 | Observed state |
 | ------------------ | --------- | ---------------------------- | -------------- |
@@ -13,6 +13,8 @@ A read-only inventory on 2026-12-02 verified schema 007, registry revision 7, tw
 | OpenITI Wasitiyyah | `176321cc28a0ecb8c4bc6fc8be3a9a6d` | `0da2ef788454d92cc371209d979233c5b6c8d4a91effc72b7638d32cee3880f2` | Published |
 
 The original Wasitiyyah is still published in `$HOME/.local/share/salafipedia-m4a-review/review-library`, with 50 passages, its archived run `23947350143e0853fa9d19cfb56c6700`, report SHA-256 `4f54707efc25de8c6102d3e6122129e1c7e7106e60a22805e82618b6f6045fce` and artifact SHA-256 `dc1e19adcacfcb5561ff01390b840305655edceb4596a899bbe073f343725d6f`. The production publication uses that exact artifact and its own destination authorization. Keep both runs.
+
+The seven M7a staged originals and exact reports are in the new acquisition review library. Stop production and verify a backup before installing registry 8. Use the existing adopted lineage. The Source Manager can stage the originals as a batch and show the exact queue. Avoid reacquisition and reuse eligible review evidence through the established transfer command. [Exact owner workflow](SOURCE-ACQUISITION.md#bring-the-acquired-set-to-production)
 
 ## Restore the reviewed edition if a recovery library lacks it
 

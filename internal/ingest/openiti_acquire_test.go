@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/ingest/openiti_acquire_test.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/ingest/openiti_acquire_test.go
 
 package ingest
 
@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/lex0de/salafipedia/internal/catalog"
+	"github.com/lex0de/shiapedia/internal/catalog"
 )
 
 func TestOpenITIAcquisitionRequiresExactEditionPin(t *testing.T) {

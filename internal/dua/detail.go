@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/dua/detail.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/dua/detail.go
 
 // Package dua models evidence attached to independently sourced supplication passages.
 package dua
@@ -7,7 +7,7 @@ package dua
 import (
 	"errors"
 
-	"github.com/lex0de/salafipedia/internal/catalog"
+	"github.com/lex0de/shiapedia/internal/catalog"
 )
 
 // Detail belongs to one permission-checked passage. Text always retains the original wording.

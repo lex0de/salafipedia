@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/app/cli_test.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/app/cli_test.go
 
 package app
 
@@ -24,7 +24,7 @@ func TestCLI(t *testing.T) {
 			var out, errOut bytes.Buffer
 			isolated := filepath.Join(t.TempDir(), "unused")
 			isolatedLookup := func(key string) (string, bool) {
-				if key == "SALAFIPEDIA_DATA_DIR" {
+				if key == "SHIAPEDIA_DATA_DIR" {
 					return isolated, true
 				}
 				return "", false

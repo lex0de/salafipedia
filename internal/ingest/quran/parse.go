@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/ingest/quran/parse.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/ingest/quran/parse.go
 
 // Package quran parses provider formats without rewriting original text fields.
 package quran
@@ -14,7 +14,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	model "github.com/lex0de/salafipedia/internal/quran"
+	model "github.com/lex0de/shiapedia/internal/quran"
 )
 
 // ParserVersion changes when extraction or validation semantics change.
@@ -24,6 +24,8 @@ const ParserVersion = "quran-v3"
 func Parse(ctx context.Context, r io.Reader, format string, emit func(model.Verse) error) (string, error) {
 	r = &boundedReader{ctx: ctx, r: r, left: 16 << 20}
 	switch format {
+	case "shiapedia-quran-jsonl-v1":
+		return localJSONL(ctx, r, emit)
 	case "tanzil-xml":
 		return tanzil(ctx, r, emit)
 	case "quranenc-csv":

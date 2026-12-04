@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/ingest/dua/validate.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/ingest/dua/validate.go
 
 // Package dua validates the typed portions of the shared local JSONL contract.
 package dua
@@ -7,7 +7,7 @@ package dua
 import (
 	"errors"
 
-	"github.com/lex0de/salafipedia/internal/hadith"
+	"github.com/lex0de/shiapedia/internal/hadith"
 )
 
 // Record checks source attribution and each typed field before staging.
@@ -17,7 +17,7 @@ func Record(v hadith.Record, language string) error {
 	default:
 		return errors.New("missing attribution kind")
 	}
-	body := map[string]string{"ar": "arabic", "en": "translation", "ar-Latn": "transliteration"}[language]
+	body := map[string]string{"ar": "arabic", "en": "translation", "fa": "translation", "ar-Latn": "transliteration"}[language]
 	if len(v.Passages) == 0 || v.Passages[0].Role != body || body == "" {
 		return errors.New("missing independently attributed edition body")
 	}

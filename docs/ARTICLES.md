@@ -1,3 +1,5 @@
+> Legacy technical reference carried forward from Salafipedia. Historical measurements and private archive paths below are not new Shiapedia qualification claims. See [Shiapedia validation](VALIDATION.md) and [conversion](CONVERSION.md) for current results and commands. The original version is preserved under `legacy-salafipedia/`.
+
 # Contemporary articles and lessons
 
 The /articles catalogue and /scholars/{slug}/articles list admitted articles and external resource links. Supported resource types are article, letter, treatise, research, existing transcript and edited lesson notes. A fatwa must actually be identified as such by its edition and uses /fatawa. Ordinary books and multivolume commentaries belong in the shared [book library](BOOKS.md). Linking a catalogue entry to a scholar does not create a duplicate edition or duplicate full text.

@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/app/dossiers_test.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/app/dossiers_test.go
 
 package app
 
@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/lex0de/salafipedia/internal/dossiers"
+	"github.com/lex0de/shiapedia/internal/dossiers"
 )
 
 func TestDossierTerminalDecisions(t *testing.T) {

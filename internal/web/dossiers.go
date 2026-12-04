@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/web/dossiers.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/web/dossiers.go
 
 package web
 
@@ -13,10 +13,10 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/lex0de/salafipedia/internal/catalog"
-	"github.com/lex0de/salafipedia/internal/dossiers"
-	"github.com/lex0de/salafipedia/internal/search"
-	"github.com/lex0de/salafipedia/internal/store"
+	"github.com/lex0de/shiapedia/internal/catalog"
+	"github.com/lex0de/shiapedia/internal/dossiers"
+	"github.com/lex0de/shiapedia/internal/search"
+	"github.com/lex0de/shiapedia/internal/store"
 )
 
 type dossierView struct {
@@ -36,7 +36,7 @@ func dossierPath(slug string, number int) string {
 }
 
 func dossierCitation(base string, d store.Dossier) string {
-	return fmt.Sprintf("%s. %s. Salafipedia research dossier, revision %d. Reviewed %s. %s%s",
+	return fmt.Sprintf("%s. %s. Shiapedia research dossier, revision %d. Reviewed %s. %s%s",
 		d.Input.Author, d.Input.Title, d.Number, d.ReviewedAt, strings.TrimSuffix(base, "/"), dossierPath(d.Input.Slug, d.Number))
 }
 
@@ -53,7 +53,7 @@ func (s *site) dossierRoute(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	view := &dossierView{}
-	p := page{Kind: "refutations", Title: "Refutation Library", Dossier: view, Synthetic: s.synthetic}
+	p := page{Kind: "refutations", Title: "Research and Comparative Theology", Dossier: view, Synthetic: s.synthetic}
 	if r.URL.Path == "/refutations" {
 		view.Filter = store.DossierFilter{Term: values.Get("q"), Mode: values.Get("mode"), Topic: values.Get("topic"), Language: values.Get("language"),
 			Sort: values.Get("sort"), Source: values.Get("source"), Edition: values.Get("edition"), Author: values.Get("author"), Work: values.Get("work"), Citation: values.Get("citation")}

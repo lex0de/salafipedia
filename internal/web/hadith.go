@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/web/hadith.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/web/hadith.go
 
 package web
 
@@ -11,11 +11,11 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/lex0de/salafipedia/internal/catalog"
-	"github.com/lex0de/salafipedia/internal/citation"
-	"github.com/lex0de/salafipedia/internal/hadith"
-	"github.com/lex0de/salafipedia/internal/search"
-	"github.com/lex0de/salafipedia/internal/store"
+	"github.com/lex0de/shiapedia/internal/catalog"
+	"github.com/lex0de/shiapedia/internal/citation"
+	"github.com/lex0de/shiapedia/internal/hadith"
+	"github.com/lex0de/shiapedia/internal/search"
+	"github.com/lex0de/shiapedia/internal/store"
 )
 
 type hadithShelf struct {
@@ -93,6 +93,9 @@ func (s *site) hadithRoute(w http.ResponseWriter, r *http.Request) {
 	}
 	if len(parts) == 0 {
 		for _, c := range collections {
+			if !s.synthetic && values.Get("comparative") != "1" && !isPrimaryHadith(c.ID) {
+				continue
+			}
 			sh := hadithShelf{Collection: c}
 			for _, e := range all {
 				if e.Collection == c.ID {
@@ -269,4 +272,13 @@ func sectionLabel(r store.HadithReader) string {
 		}
 	}
 	return strings.Join(labels, "; ")
+}
+
+func isPrimaryHadith(id string) bool {
+	for _, c := range hadith.PrimaryCollections() {
+		if c.ID == id {
+			return true
+		}
+	}
+	return false
 }

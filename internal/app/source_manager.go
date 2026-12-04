@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/app/source_manager.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/app/source_manager.go
 
 package app
 
@@ -14,11 +14,11 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/lex0de/salafipedia/internal/catalog"
-	"github.com/lex0de/salafipedia/internal/config"
-	"github.com/lex0de/salafipedia/internal/ingest"
-	"github.com/lex0de/salafipedia/internal/search"
-	"github.com/lex0de/salafipedia/internal/store"
+	"github.com/lex0de/shiapedia/internal/catalog"
+	"github.com/lex0de/shiapedia/internal/config"
+	"github.com/lex0de/shiapedia/internal/ingest"
+	"github.com/lex0de/shiapedia/internal/search"
+	"github.com/lex0de/shiapedia/internal/store"
 )
 
 func isSourceManager(command string) bool {
@@ -204,6 +204,7 @@ func showSourceInventory(ctx context.Context, cfg config.Config, r *catalog.Regi
 	for _, e := range v.Entries {
 		s := e.Source
 		fmt.Fprintf(out, "%s · %s · %s · %s\n  %s · %s · %s\n", s.ID, terminalText(s.Title), e.Class, strings.Join(s.Languages, ", "), s.Status, e.Acquisition, e.Validation)
+		fmt.Fprintln(out, "  Editorial collection:", s.EditorialScope())
 		if len(e.Counterparts) > 0 {
 			fmt.Fprintln(out, "  Other language leads:", strings.Join(e.Counterparts, "; "))
 		} else if e.Work != "" {
@@ -269,7 +270,7 @@ func sourceAction(ctx context.Context, t terminal, cfg config.Config, r *catalog
 }
 
 func manageSources(ctx context.Context, t terminal, cfg config.Config, r *catalog.Registry) (int, error) {
-	fmt.Fprintf(t.out, "Salafipedia Source Manager\nLibrary: %s\n", terminalText(cfg.DataDir))
+	fmt.Fprintf(t.out, "Shiapedia Source Manager\nLibrary: %s\n", terminalText(cfg.DataDir))
 	for {
 		answer, err := t.ask("Choose list, corpus, scholar, work, language, inspect, propose, acquire, local, queue, review, publish, updates or exit: ")
 		if err != nil {

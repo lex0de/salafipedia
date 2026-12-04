@@ -1,12 +1,12 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/store/writing_fixtures.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/store/writing_fixtures.go
 
 package store
 
 import (
 	"context"
 
-	"github.com/lex0de/salafipedia/internal/ingest/books"
+	"github.com/lex0de/shiapedia/internal/ingest/books"
 )
 
 // SeedWritingDevelopment imports invented catalogue maintenance records in a development library.

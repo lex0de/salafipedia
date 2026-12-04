@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/web/books.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/web/books.go
 
 package web
 
@@ -12,11 +12,11 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/lex0de/salafipedia/internal/books"
-	"github.com/lex0de/salafipedia/internal/catalog"
-	"github.com/lex0de/salafipedia/internal/citation"
-	"github.com/lex0de/salafipedia/internal/search"
-	"github.com/lex0de/salafipedia/internal/store"
+	"github.com/lex0de/shiapedia/internal/books"
+	"github.com/lex0de/shiapedia/internal/catalog"
+	"github.com/lex0de/shiapedia/internal/citation"
+	"github.com/lex0de/shiapedia/internal/search"
+	"github.com/lex0de/shiapedia/internal/store"
 )
 
 type scholarlyView struct {
@@ -85,6 +85,9 @@ func (s *site) scholarRoute(w http.ResponseWriter, r *http.Request) {
 	if len(parts) == 1 {
 		name, period, region, language, specialization := params.Get("name"), params.Get("period"), params.Get("region"), params.Get("language"), params.Get("specialization")
 		for _, sc := range all {
+			if !s.synthetic && params.Get("comparative") != "1" && sc.Tradition != "imami" {
+				continue
+			}
 			if store.MatchScholar(sc, name, false) && (period == "" || sc.Period == period) && (region == "" || sc.Region == region) && (language == "" || sc.Language == language) && (specialization == "" || slices.Contains(sc.Specializations, specialization)) && (params.Get("local") != "1" || sc.Local) {
 				v.Scholars = append(v.Scholars, sc)
 			}
@@ -129,6 +132,9 @@ func (s *site) bookRoute(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		for _, b := range all {
+			if !s.synthetic && params.Get("comparative") != "1" && !b.Imami {
+				continue
+			}
 			term := search.Normalize(params.Get("title"))
 			if (params.Get("subject") == "" || params.Get("subject") == b.Subject) && (term == "" || strings.Contains(search.Normalize(b.Title+" "+b.Arabic), term)) {
 				v.Books = append(v.Books, b)
@@ -318,6 +324,9 @@ func (s *site) scholarlyReference(r *http.Request, q, edition string) (*scholarl
 		return nil, err
 	}
 	for _, b := range all {
+		if !s.synthetic && r.URL.Query().Get("comparative") != "1" && !b.Imami {
+			continue
+		}
 		titles := append([]string{b.Arabic, b.Title}, books.Aliases(b.ID)...)
 		if !slices.ContainsFunc(titles, func(t string) bool { return t != "" && books.TitleKey(t) == books.TitleKey(ref.Title) }) {
 			continue
@@ -353,6 +362,9 @@ func (s *site) scholarlyReference(r *http.Request, q, edition string) (*scholarl
 			return nil, err
 		}
 		for _, sc := range profiles {
+			if !s.synthetic && r.URL.Query().Get("comparative") != "1" && sc.Tradition != "imami" {
+				continue
+			}
 			if store.MatchScholar(sc, q, true) {
 				v.Resolved = true
 				v.Choices = append(v.Choices, scholarlyChoice{sc.Name, "/scholars/" + sc.ID})

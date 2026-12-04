@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/store/promote.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/store/promote.go
 
 package store
 
@@ -11,10 +11,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/lex0de/salafipedia/internal/catalog"
-	"github.com/lex0de/salafipedia/internal/ingest"
-	"github.com/lex0de/salafipedia/internal/quran"
-	"github.com/lex0de/salafipedia/internal/search"
+	"github.com/lex0de/shiapedia/internal/catalog"
+	"github.com/lex0de/shiapedia/internal/ingest"
+	"github.com/lex0de/shiapedia/internal/quran"
+	"github.com/lex0de/shiapedia/internal/search"
 )
 
 // PromoteImport atomically publishes one reviewed complete independent edition.
@@ -43,13 +43,7 @@ func (s *Store) PromoteImport(ctx context.Context, id string, current catalog.So
 		return fmt.Errorf("%w: matching review missing", ingest.ErrPermission)
 	}
 	q := current.Quran
-	language := "ar"
-	if q.Role == "translation" {
-		language = "en"
-	}
-	if q.Role == "transliteration" {
-		language = "ar-Latn"
-	}
+	language := current.QuranLanguage()
 	if q.RequiresCurrent {
 		version, _, until, err := s.SourceCheck(ctx, current.ID)
 		pending, pendingErr := s.restoreProviderPending(ctx, current.ID)
@@ -135,7 +129,7 @@ func (s *Store) PromoteImport(ctx context.Context, id string, current catalog.So
 		if q.Role == "arabic" {
 			url = "https://tanzil.net/#" + v.Key()
 		}
-		if q.Role == "translation" {
+		if current.ID == "quranenc-hilali-khan" {
 			url = fmt.Sprintf("https://quranenc.com/api/v1/translation/aya/english_hilali_khan/%d/%d", v.Surah, v.Ayah)
 		}
 		if run.Synthetic {

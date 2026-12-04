@@ -1,5 +1,5 @@
--- Salafipedia - Developed by lex0de (lex0de@tuta.com)
--- salafipedia/internal/qualification/schema.sql
+-- Shiapedia - Developed by lex0de (lex0de@tuta.com)
+-- shiapedia/internal/qualification/schema.sql
 
 -- Synthetic experiment only, not an application migration.
 CREATE TABLE parents (

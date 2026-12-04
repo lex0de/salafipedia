@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/web/islamqa_test.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/web/islamqa_test.go
 
 package web
 

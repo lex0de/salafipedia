@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/web/quran.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/web/quran.go
 
 package web
 
@@ -12,11 +12,11 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/lex0de/salafipedia/internal/catalog"
-	"github.com/lex0de/salafipedia/internal/citation"
-	"github.com/lex0de/salafipedia/internal/quran"
-	"github.com/lex0de/salafipedia/internal/search"
-	"github.com/lex0de/salafipedia/internal/store"
+	"github.com/lex0de/shiapedia/internal/catalog"
+	"github.com/lex0de/shiapedia/internal/citation"
+	"github.com/lex0de/shiapedia/internal/quran"
+	"github.com/lex0de/shiapedia/internal/search"
+	"github.com/lex0de/shiapedia/internal/store"
 )
 
 type quranPanel struct {
@@ -42,7 +42,7 @@ type quranView struct {
 }
 
 var quranRoles = []string{"arabic", "transliteration", "translation"}
-var roleLabels = map[string]string{"arabic": "Arabic text (Uthmani Hafs)", "translation": "English translation of the meanings (Hilali-Khan)", "transliteration": "Latin transliteration (reading aid)"}
+var roleLabels = map[string]string{"arabic": "Arabic text (Uthmani Hafs)", "translation": "Translation of the meanings (see selected translator and edition)", "transliteration": "Latin transliteration (reading aid)"}
 
 func (s *site) quranRoute(w http.ResponseWriter, r *http.Request) {
 	metadata, err := quran.Catalogue()
@@ -160,7 +160,7 @@ func (s *site) quranRoute(w http.ResponseWriter, r *http.Request) {
 	}
 	selected := map[string]store.QuranEdition{}
 	for _, e := range editions {
-		if _, ok := selected[e.Role]; !ok {
+		if _, ok := selected[e.Role]; !ok || e.Role == "translation" && s.preferredQuranTranslation(e) {
 			selected[e.Role] = e
 		}
 	}
@@ -367,4 +367,21 @@ func readingRoles(mode string) (map[string]bool, bool) {
 		return map[string]bool{"arabic": true, "translation": true, "transliteration": true}, true
 	}
 	return nil, false
+}
+
+func (s *site) preferredQuranTranslation(e store.QuranEdition) bool {
+	if e.Language != "en" {
+		return false
+	}
+	for _, src := range s.registry.Sources {
+		if src.ID != e.SourceID || src.Tradition != "imami" {
+			continue
+		}
+		for _, translator := range src.Translators {
+			if strings.Contains(search.Normalize(translator), "ali quli") {
+				return true
+			}
+		}
+	}
+	return false
 }

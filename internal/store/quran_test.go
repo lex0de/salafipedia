@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/store/quran_test.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/store/quran_test.go
 
 package store
 
@@ -16,10 +16,10 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/lex0de/salafipedia/internal/catalog"
-	"github.com/lex0de/salafipedia/internal/ingest"
-	"github.com/lex0de/salafipedia/internal/ingest/ingesttest"
-	"github.com/lex0de/salafipedia/internal/search"
+	"github.com/lex0de/shiapedia/internal/catalog"
+	"github.com/lex0de/shiapedia/internal/ingest"
+	"github.com/lex0de/shiapedia/internal/ingest/ingesttest"
+	"github.com/lex0de/shiapedia/internal/search"
 )
 
 func stageFixture(t testing.TB, s *Store, r *catalog.Registry, d ingesttest.Dataset, dry bool) ImportRun {

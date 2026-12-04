@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/store/dua_test.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/store/dua_test.go
 
 package store
 
@@ -13,10 +13,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/lex0de/salafipedia/internal/ingest"
-	dua "github.com/lex0de/salafipedia/internal/ingest/dua"
-	"github.com/lex0de/salafipedia/internal/ingest/ingesttest"
-	"github.com/lex0de/salafipedia/internal/search"
+	"github.com/lex0de/shiapedia/internal/ingest"
+	dua "github.com/lex0de/shiapedia/internal/ingest/dua"
+	"github.com/lex0de/shiapedia/internal/ingest/ingesttest"
+	"github.com/lex0de/shiapedia/internal/search"
 )
 
 func TestDuaPublicationAndPermissions(t *testing.T) {

@@ -1,5 +1,5 @@
-# Salafipedia - Developed by lex0de (lex0de@tuta.com)
-# salafipedia/.github/workflows/checks.yml
+# Shiapedia - Developed by lex0de (lex0de@tuta.com)
+# shiapedia/.github/workflows/checks.yml
 
 name: Go checks
 on: [push, pull_request]
@@ -18,7 +18,7 @@ jobs:
           go-version: '1.27.4'
           check-latest: false
       - name: Formatting
-        run: test -z "$(gofmt -l cmd internal sources scripts)"
+        run: test -z "$(gofmt -l cmd internal sources scripts tools)"
       - run: go mod download
       - run: go mod verify
       - run: go vet ./...
@@ -29,7 +29,7 @@ jobs:
         env:
           CGO_ENABLED: '1'
       - name: Native Linux build
-        run: go build -mod=readonly -trimpath -o /tmp/salafipedia ./cmd/salafipedia
+        run: go build -mod=readonly -trimpath -o /tmp/shiapedia ./cmd/shiapedia
         env:
           CGO_ENABLED: '0'
       - name: Native Linux operational smoke
@@ -59,7 +59,7 @@ jobs:
       - run: go mod download
       - run: go mod verify
       - name: Compile only; no native execution claim
-        run: go build -mod=readonly -trimpath -o /tmp/salafipedia ./cmd/salafipedia
+        run: go build -mod=readonly -trimpath -o /tmp/shiapedia ./cmd/shiapedia
         env:
           CGO_ENABLED: '0'
           GOOS: ${{ matrix.target.os }}

@@ -1,5 +1,5 @@
--- Salafipedia - Developed by lex0de (lex0de@tuta.com)
--- salafipedia/internal/store/hadith.sql
+-- Shiapedia - Developed by lex0de (lex0de@tuta.com)
+-- shiapedia/internal/store/hadith.sql
 
 -- name: hadith-stage-insert
 INSERT INTO staged_hadith VALUES(?,?,?,?,?);

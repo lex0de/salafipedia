@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/store/stage.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/store/stage.go
 
 package store
 
@@ -15,10 +15,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/lex0de/salafipedia/internal/catalog"
-	"github.com/lex0de/salafipedia/internal/ingest"
-	parser "github.com/lex0de/salafipedia/internal/ingest/quran"
-	"github.com/lex0de/salafipedia/internal/quran"
+	"github.com/lex0de/shiapedia/internal/catalog"
+	"github.com/lex0de/shiapedia/internal/ingest"
+	parser "github.com/lex0de/shiapedia/internal/ingest/quran"
+	"github.com/lex0de/shiapedia/internal/quran"
 )
 
 // ImportRun exposes administrative identity/reports, never staging text over HTTP.
@@ -83,7 +83,7 @@ func (s *Store) checkImportSource(ctx context.Context, source catalog.Source, re
 	if err := s.CheckImportWithdrawal(ctx, source); err != nil {
 		return err
 	}
-	if source.LocalEdition() == nil && !source.Quran.Synthetic && (source.Acquisition.Parser == nil || *source.Acquisition.Parser != parser.ParserVersion) {
+	if source.LocalEdition() == nil && !source.Quran.Synthetic && (source.Acquisition.Parser == nil || *source.Acquisition.Parser != parser.VersionFor(source.Quran.Format)) {
 		return fmt.Errorf("%w: registry/parser version mismatch", ingest.ErrIntegrity)
 	}
 	development, _, hash, err := s.State(ctx)
@@ -149,7 +149,7 @@ func (s *Store) StageImport(ctx context.Context, registry string, source catalog
 	}
 	if !dryRun {
 		var id string
-		err := s.db.QueryRowContext(ctx, query("import-find-identity"), source.ID, artifact.SHA256, parser.ParserVersion, string(specification)).Scan(&id)
+		err := s.db.QueryRowContext(ctx, query("import-find-identity"), source.ID, artifact.SHA256, parser.VersionFor(source.Quran.Format), string(specification)).Scan(&id)
 		if err == nil {
 			return s.ImportRun(ctx, id)
 		}
@@ -180,10 +180,10 @@ func (s *Store) StageImport(ctx context.Context, registry string, source catalog
 			return run, err
 		}
 	}
-	if _, err := tx.ExecContext(ctx, query("import-insert"), id, source.ID, source.Quran.EditionID, source.Quran.Version, artifact.SHA256, artifact.Bytes, parser.ParserVersion, registry, string(specification), created, source.Quran.Synthetic); err != nil {
+	if _, err := tx.ExecContext(ctx, query("import-insert"), id, source.ID, source.Quran.EditionID, source.Quran.Version, artifact.SHA256, artifact.Bytes, parser.VersionFor(source.Quran.Format), registry, string(specification), created, source.Quran.Synthetic); err != nil {
 		return run, err
 	}
-	report := ingest.Report{RunID: id, SourceID: source.ID, EditionID: source.Quran.EditionID, Version: source.Quran.Version, ArtifactSHA256: artifact.SHA256, ArtifactBytes: artifact.Bytes, ParserVersion: parser.ParserVersion, RegistrySHA256: registry}
+	report := ingest.Report{RunID: id, SourceID: source.ID, EditionID: source.Quran.EditionID, Version: source.Quran.Version, ArtifactSHA256: artifact.SHA256, ArtifactBytes: artifact.Bytes, ParserVersion: parser.VersionFor(source.Quran.Format), RegistrySHA256: registry}
 	f, err := ingest.OpenArtifact(s.dir, artifact)
 	if err != nil {
 		return run, err
@@ -329,7 +329,7 @@ func (s *Store) validateEvidence(ctx context.Context, run ImportRun, current cat
 	if current.LocalEdition() != nil {
 		return s.validateHadithEvidence(ctx, run, current)
 	}
-	if run.Synthetic != current.Quran.Synthetic || run.SourceID != current.ID || run.EditionID != current.Quran.EditionID || run.ParserVersion != parser.ParserVersion || run.Version != current.Quran.Version || run.ArtifactSHA256 != current.Quran.SHA256 || run.ArtifactBytes != current.Quran.Bytes {
+	if run.Synthetic != current.Quran.Synthetic || run.SourceID != current.ID || run.EditionID != current.Quran.EditionID || run.ParserVersion != parser.VersionFor(current.Quran.Format) || run.Version != current.Quran.Version || run.ArtifactSHA256 != current.Quran.SHA256 || run.ArtifactBytes != current.Quran.Bytes {
 		return ingest.ErrIntegrity
 	}
 	pinned, _ := json.Marshal(run.Specification)

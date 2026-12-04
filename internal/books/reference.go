@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/books/reference.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/books/reference.go
 
 package books
 
@@ -7,7 +7,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/lex0de/salafipedia/internal/search"
+	"github.com/lex0de/shiapedia/internal/search"
 )
 
 var numbered = regexp.MustCompile(`^(.+?) +([0-9]{1,9}) *[/:] *([0-9]{1,9}[a-z]?)$`)

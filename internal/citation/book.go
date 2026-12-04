@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/citation/book.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/citation/book.go
 
 package citation
 
@@ -7,7 +7,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/lex0de/salafipedia/internal/store"
+	"github.com/lex0de/shiapedia/internal/store"
 )
 
 // Book formats a version-pinned citation using the edition's attributed metadata.

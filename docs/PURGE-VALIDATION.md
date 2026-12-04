@@ -1,3 +1,5 @@
+> Legacy technical reference carried forward from Salafipedia. Historical measurements and private archive paths below are not new Shiapedia qualification claims. See [Shiapedia validation](VALIDATION.md) and [conversion](CONVERSION.md) for current results and commands. The original version is preserved under `legacy-salafipedia/`.
+
 # Physical purge qualification
 
 ## Scope and current restriction
@@ -7,9 +9,9 @@ M6b retains withdrawal and a read-only purge inventory. The destructive command 
 A source identifier, optional edition and optional release define the SQL selection. The recorded storage decision and applicable source rights determine what may be retained. Review these independently of the display decision. A later destructive operation must bind the exact current ledger revision, installed registry, catalogue generation, original hashes and selected dependency graph. Explicit operator authorization must name the exact scope.
 
 ```sh
-export SALAFIPEDIA_DATA_DIR="$HOME/.local/share/salafipedia-production"
-./bin/salafipedia sources purge --source tanzil-uthmani-hafs --dry-run --timeout 2m
-./bin/salafipedia backup list
+export SHIAPEDIA_DATA_DIR="$HOME/.local/share/salafipedia-production"
+./bin/shiapedia sources purge --source tanzil-uthmani-hafs --dry-run --timeout 2m
+./bin/shiapedia backup list
 ```
 
 The inventory inspects releases, historical versions, passages, parsed staging rows, projections, review and citation IDs by scope, related dossiers, artifacts and registered backups. Shared artifact owners and generic scratch paths require separate inspection. Use every applicable rights-holder condition when determining what may remain.

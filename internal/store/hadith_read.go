@@ -1,16 +1,17 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/store/hadith_read.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/store/hadith_read.go
 
 package store
 
 import (
 	"context"
 	"database/sql"
+	"encoding/json"
 	"errors"
 	"fmt"
 
-	"github.com/lex0de/salafipedia/internal/catalog"
-	"github.com/lex0de/salafipedia/internal/hadith"
+	"github.com/lex0de/shiapedia/internal/catalog"
+	"github.com/lex0de/shiapedia/internal/hadith"
 )
 
 // HadithEdition reports actual readable records for one independent edition.
@@ -39,6 +40,7 @@ type HadithComponent struct {
 
 // HadithReader contains public fields only, not private staged JSON or evidence paths.
 type HadithReader struct {
+	Speaker                                        *hadith.Speaker
 	Document                                       catalog.Document
 	Collection, Release, UpstreamID, Book, Chapter string
 	Position                                       int
@@ -154,6 +156,15 @@ func (s *Store) Hadith(ctx context.Context, id, version string) (HadithReader, e
 		return result, err
 	}
 	result.Document = d
+	var recordJSON string
+	if err := s.db.QueryRowContext(ctx, `SELECT original_record FROM hadith_entries WHERE version_id=?`, d.Version).Scan(&recordJSON); err != nil {
+		return result, err
+	}
+	var original hadith.Record
+	if err := json.Unmarshal([]byte(recordJSON), &original); err != nil {
+		return result, err
+	}
+	result.Speaker = original.Speaker
 	if err := s.db.QueryRowContext(ctx, query("hadith-entry-key"), d.Version).Scan(&result.Collection, &result.Release, &result.UpstreamID, &result.Book, &result.Chapter, &result.Position); err != nil {
 		return result, err
 	}

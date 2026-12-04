@@ -1,3 +1,5 @@
+> Legacy technical reference carried forward from Salafipedia. Historical measurements and private archive paths below are not new Shiapedia qualification claims. See [Shiapedia validation](VALIDATION.md) and [conversion](CONVERSION.md) for current results and commands. The original version is preserved under `legacy-salafipedia/`.
+
 # Hadith qualification and validation
 
 Reviewed: 2026-12-01. Baseline commit: `7b25dc0f54a46a2574bc3246fa491404fcfae0d3`. Engineering validation uses explicitly synthetic records. **Actual acquired Arabic reports: 0. Actual acquired English reports: 0. Verified real bilingual mappings: 0. Published real grading assertions: 0.** No complete canonical collection is admitted. Structural validation is not religious authentication.
@@ -91,24 +93,24 @@ Acquisition writes bounded chunks to a private temporary file and verifies hash/
 For a separately qualified local export and reviewed external manifest:
 
 ```sh
-./bin/salafipedia migrate --manifest /private/manifest.json --data-dir /private/library --timeout 2m
-./bin/salafipedia import --source EXACT_SOURCE_ID --file /private/edition.jsonl \
+./bin/shiapedia migrate --manifest /private/manifest.json --data-dir /private/library --timeout 2m
+./bin/shiapedia import --source EXACT_SOURCE_ID --file /private/edition.jsonl \
 	--dry-run --manifest /private/manifest.json --data-dir /private/library --timeout 5m --json
-./bin/salafipedia import --source EXACT_SOURCE_ID --file /private/edition.jsonl \
+./bin/shiapedia import --source EXACT_SOURCE_ID --file /private/edition.jsonl \
 	--manifest /private/manifest.json --data-dir /private/library --timeout 5m --json
-./bin/salafipedia import report --run RUN_ID --manifest /private/manifest.json --data-dir /private/library
-./bin/salafipedia import revalidate --run RUN_ID --manifest /private/manifest.json --data-dir /private/library --timeout 5m
+./bin/shiapedia import report --run RUN_ID --manifest /private/manifest.json --data-dir /private/library
+./bin/shiapedia import revalidate --run RUN_ID --manifest /private/manifest.json --data-dir /private/library --timeout 5m
 ```
 
 After actual human review of the exact original export, inventory, all notes/grades, numbering and relationship evidence:
 
 ```sh
-./bin/salafipedia import approve --run RUN_ID --report-sha256 EXACT_REPORT_HASH \
+./bin/shiapedia import approve --run RUN_ID --report-sha256 EXACT_REPORT_HASH \
 	--reviewer 'ACTUAL REVIEWER NAME' --attest-reviewed --authorize-publication \
 	--manifest /private/manifest.json --data-dir /private/library --timeout 5m
-./bin/salafipedia import promote --run RUN_ID \
+./bin/shiapedia import promote --run RUN_ID \
 	--manifest /private/manifest.json --data-dir /private/library --timeout 5m
-./bin/salafipedia verify --manifest /private/manifest.json --data-dir /private/library --timeout 5m
+./bin/shiapedia verify --manifest /private/manifest.json --data-dir /private/library --timeout 5m
 ```
 
 No production approval command was executed here. Dry runs cannot be approved. Promotion rehashes/reparses the artifact, checks staged digests, exact report/review, source/edition/collection ownership and current rights, then publishes provenance, records, components, numbers, grades, crosswalks, active pointer and FTS atomically. Idempotent imports reuse an unchanged run. Updated artifacts produce new reports and require renewed review. Diffs distinguish body, note, narrator, grading, numbering, mapping and ordering changes; common addition/removal counts cover all records while example key lists are bounded to 100. Metadata changes are reported separately. Historical text and artifact hashes remain retained.

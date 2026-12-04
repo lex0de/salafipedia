@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/dossiers/templates.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/dossiers/templates.go
 
 package dossiers
 

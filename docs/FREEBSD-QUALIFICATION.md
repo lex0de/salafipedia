@@ -1,26 +1,18 @@
-# Native platform qualification
+# Native Linux and FreeBSD qualification
 
-Run the qualification from the repository root as an unprivileged user on the target kernel. Use local storage, Go 1.27.4 and the pinned authenticated module cache. The script sets `GOPROXY=off`. Prepare the Go toolchain and run `go mod download` beforehand on a suitable authorized machine if you need to populate the cache. The script creates an independent synthetic library and never opens any existing library.
+Cross-builds for Linux/amd64, Linux/arm64, FreeBSD/amd64 and FreeBSD/arm64 pass. Only Linux/amd64 has current native execution evidence. No remote machine was accessed, no FreeBSD results were invented and no service was installed.
+
+On an actual FreeBSD kernel, use the checkout and Go 1.27.4 as an unprivileged user. Populate the pinned module cache beforehand if needed. The script then uses `GOPROXY=off`, creates a new private synthetic directory, records kernel, architecture, filesystem, commit, dependencies and logs, and never opens an existing library:
 
 ```sh
+cd "$HOME/Projects/shiapedia"
 go version
-uname -a
+go mod download
 ./scripts/qualify-native.sh
 ```
 
-The command reports its private log directory. Retain `qualification.log` with the native kernel, OS/architecture, Go version, checkout identity and dirty-state listing, dependency graph, filesystem and binary digest. Use `SALAFIPEDIA_QUALIFY_PORT=18669 ./scripts/qualify-native.sh` if the default loopback port is occupied. Check every failed command before retrying. A filesystem where file or directory synchronization fails is a qualification failure for these operations.
+The full procedure builds a CGO-free executable, runs tests with a 15-minute budget, tests SQLite FTS5, Unicode, WAL, per-connection PRAGMAs, foreign keys, cancellation, filesystem restrictions, reader/maintenance locks, synthetic imports, backup, withdrawal recovery, restoration, index verification, loopback HTTP and graceful SIGTERM. Logs identify every executed check and skip. No religious corpus download or provider check is performed.
 
-The default mode runs CGO-free build and full tests, dedicated SQLite tests, focused filesystem and ledger recovery tests, backup, withdrawal, stale checkpoint rejection, restore, index verification, loopback reader/search and graceful SIGTERM. Dedicated tests cover WAL recovery after an abruptly exited process, per-connection PRAGMAs, foreign-key enforcement and cancellation. The operational tests qualify hard-link, no-follow and shared reader/exclusive maintenance behavior. These tests model process interruption. Physical power-loss behavior needs separate evidence.
+Supported race execution requires an existing compiler and has a 35-minute budget. FreeBSD/arm64 is outside the selected Go race toolchain's supported matrix; report that skip rather than a pass. `--skip-race` records an explicit skip; `--smoke-only` runs selected SQLite/operational checks and records that the full suite and race were skipped. Current Linux smoke qualification passed separately from full Linux test and race runs. Power-loss qualification remains open.
 
-| Native target | CGO-free tests | Race |
-| ------------- | -------------- | ---- |
-| Linux/amd64   | Run by default | Run if the configured C compiler is available |
-| Linux/arm64   | Run by default | Run if the configured C compiler is available |
-| FreeBSD/amd64 | Run by default | Run if the configured C compiler is available |
-| FreeBSD/arm64 | Run by default | Unsupported by this Go race toolchain |
-
-The race executable uses CGO only for testing and has a 35-minute test timeout. The ordinary test budget is 15 minutes. `--skip-race` explicitly records a race skip. `--smoke-only` retains the SQLite and focused operational tests and records the broader suite and race skips. The production executable is CGO-free in all modes. [Go race toolchain support](https://go.dev/doc/articles/race_detector#requirements)
-
-The full script passed on the Linux/amd64 development host, including the race suite, synthetic withdrawal and recovery, and graceful native HTTP shutdown. Its private log is `/tmp/salafipedia-native.3E9MWGeK/qualification.log`. The host had no provisioned FreeBSD guest or authorized FreeBSD host. The FreeBSD application and operational test binaries are compile evidence. Run the script separately on actual FreeBSD/amd64 and FreeBSD/arm64 installations to close the respective runtime gates. [Release readiness](RELEASE-READINESS.md) · [Executed Linux checks](OPERATIONS-VALIDATION.md#executed-checks-and-outstanding-evidence)
-
-GitHub's official hosted and self-hosted runner OS lists omit FreeBSD. The current workflow retains pinned Linux actions and FreeBSD cross-builds. An operator-controlled native FreeBSD test host running this standalone script is the initial native automation option. Integrating an external service or runner requires a separate decision. [Hosted runner platforms](https://docs.github.com/en/actions/concepts/runners/github-hosted-runners) · [Self-hosted runner platforms](https://docs.github.com/en/actions/reference/runners/self-hosted-runners#supported-operating-systems)
+The script is portable POSIX shell and uses Go for application operations. Run independently on FreeBSD/amd64 and FreeBSD/arm64 to establish runtime evidence. Hosted Linux CI and cross-compilation do not close these gates. Retain the emitted private qualification directory and inspect failures before retrying. No third-party native runner or paid service has been configured.

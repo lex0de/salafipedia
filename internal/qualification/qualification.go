@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/qualification/qualification.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/qualification/qualification.go
 
 // Package qualification contains isolated M1a experiments, not application APIs.
 package qualification

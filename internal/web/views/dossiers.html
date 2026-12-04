@@ -1,5 +1,5 @@
-{{/* Salafipedia - Developed by lex0de (lex0de@tuta.com)
-	salafipedia/internal/web/views/dossiers.html */}}
+{{/* Shiapedia - Developed by lex0de (lex0de@tuta.com)
+	shiapedia/internal/web/views/dossiers.html */}}
 {{define "dossier-date"}}<time datetime="{{.}}">{{if ge (len .) 10}}{{slice . 0 10}}{{else}}{{.}}{{end}}</time>{{end}}
 {{define "dossier-cards"}}
 {{if .}}
@@ -22,13 +22,13 @@
 {{define "dossiers"}}
 {{with .Dossier}}
 {{if not .Read}}
-<header class="page-heading"><h1>Refutation Library</h1><p>Reviewed research dossiers organize existing evidence, scholarly responses and documented counterpositions.</p></header>
-<form action="/refutations" method="get" class="search-form" role="search" aria-label="Search dossiers">
+<header class="page-heading"><h1>Research and Comparative Theology</h1><p>Reviewed research dossiers organize existing evidence, scholarly responses and documented counterpositions.</p></header>
+<form action="/research" method="get" class="search-form" role="search" aria-label="Search dossiers">
 	<label for="dossier-query">Title, research question or cited source</label>
 	<div class="search-box"><input id="dossier-query" name="q" value="{{.Filter.Term}}" dir="auto" maxlength="256" type="search"><button>Find dossiers</button></div>
 	<div class="dossier-filters">
 		<label>Topic <select name="topic"><option value="">All topics</option>{{range evidenceTopics}}<option value="{{.ID}}" {{if eq $.Dossier.Filter.Topic .ID}}selected{{end}}>{{.Title}} · {{.Arabic}}</option>{{end}}</select></label>
-		<label>Language <select name="language"><option value="">All languages</option><option value="en" {{if eq .Filter.Language "en"}}selected{{end}}>English</option><option value="ar" {{if eq .Filter.Language "ar"}}selected{{end}}>Arabic</option><option value="mul" {{if eq .Filter.Language "mul"}}selected{{end}}>Mixed</option></select></label>
+		<label>Language <select name="language"><option value="">All languages</option><option value="en" {{if eq .Filter.Language "en"}}selected{{end}}>English</option><option value="ar" {{if eq .Filter.Language "ar"}}selected{{end}}>Arabic</option><option value="fa" {{if eq .Filter.Language "fa"}}selected{{end}}>Persian</option><option value="mul" {{if eq .Filter.Language "mul"}}selected{{end}}>Mixed</option></select></label>
 		<label>Order <select name="sort"><option value="recent">Recently published</option><option value="title" {{if eq .Filter.Sort "title"}}selected{{end}}>Title</option></select></label>
 	</div>
 </form>
@@ -39,7 +39,7 @@
 {{$v:=.}}{{$d:=.Read}}
 {{if not $d.CanPrint}}<p class="dossier-print-message">Printing this dossier requires currently available evidence and affirmative quotation export rights.</p>{{end}}
 <article class="dossier-reader {{if not $d.CanPrint}}dossier-screen-only{{end}}" aria-labelledby="dossier-title">
-	<nav class="breadcrumb" aria-label="Dossier navigation"><a href="/refutations">Refutation Library</a> / Research dossier</nav>
+	<nav class="breadcrumb" aria-label="Dossier navigation"><a href="/refutations">Research and Comparative Theology</a> / Research dossier</nav>
 	<header class="page-heading">
 		<p class="eyebrow">Editorial research · Revision {{$d.Number}}{{if $d.Synthetic}} · Synthetic demonstration{{end}}</p>
 		<h1 id="dossier-title" dir="auto">{{$d.Input.Title}}</h1>
@@ -63,7 +63,7 @@
 	<section id="section-{{$section.ID}}" class="dossier-section">
 		<h2 dir="auto">{{$section.Title}}</h2>
 		{{if eq $section.Kind "counterpositions"}}<p class="eyebrow">Counterpositions and documented disagreement</p>{{end}}
-		{{if $section.Editorial}}<div class="dossier-editorial"><h3>Salafipedia editorial commentary</h3><p dir="auto">{{$section.Editorial}}</p></div>{{end}}
+		{{if $section.Editorial}}<div class="dossier-editorial"><h3>Shiapedia editorial commentary</h3><p dir="auto">{{$section.Editorial}}</p></div>{{end}}
 		{{range $j,$e:=index $d.Sections $i}}
 		<div class="dossier-source" id="evidence-{{$i}}-{{$j}}">
 			<h3>{{.Relation}}</h3>

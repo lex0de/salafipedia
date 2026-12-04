@@ -1,3 +1,5 @@
+> Legacy technical reference carried forward from Salafipedia. Historical measurements and private archive paths below are not new Shiapedia qualification claims. See [Shiapedia validation](VALIDATION.md) and [conversion](CONVERSION.md) for current results and commands. The original version is preserved under `legacy-salafipedia/`.
+
 # Hadith library
 
 M3a implements a shared-database, offline hadith subsystem. Content admission is separate from engineering: **no real Arabic or English hadith edition has been acquired, approved or published**. All six canonical collections remain unavailable pending individual rights, edition, coverage and editorial qualification. Development records contain invented catalogue prose, never invented prophetic quotations or assessments attributed to real scholars.
@@ -70,11 +72,11 @@ See [INGESTION.md](INGESTION.md) for shared acquisition/review commands and [HAD
 Explicit development demonstration:
 
 ```sh
-./bin/salafipedia migrate --data-dir ./data/hadith-development --timeout 30s
-./bin/salafipedia dev hadith-fixtures --confirm-synthetic \
+./bin/shiapedia migrate --data-dir ./data/hadith-development --timeout 30s
+./bin/shiapedia dev hadith-fixtures --confirm-synthetic \
 	--data-dir ./data/hadith-development --timeout 30s
-./bin/salafipedia verify --data-dir ./data/hadith-development --timeout 30s
-./bin/salafipedia serve --data-dir ./data/hadith-development
+./bin/shiapedia verify --data-dir ./data/hadith-development --timeout 30s
+./bin/shiapedia serve --data-dir ./data/hadith-development
 ```
 
 This command creates the development marker and M1 synthetic samples if the library is empty, then uses the real acquire, stage, synthetic review and atomic promotion workflow for two six-record invented editions. Only their first report has an explicit bilingual correspondence; equal numbers elsewhere deliberately establish none. Two invented assessments belong to invented reviewers. One denied note tests isolation. The command is repeatable in that development database and cannot enable a production source. Existing production content causes refusal.
@@ -89,7 +91,7 @@ go version
 go mod verify
 CGO_ENABLED=0 go test -count=1 ./...
 go vet ./...
-CGO_ENABLED=0 go build -trimpath -o /tmp/salafipedia ./cmd/salafipedia
+CGO_ENABLED=0 go build -trimpath -o /tmp/salafipedia ./cmd/shiapedia
 sha256 /tmp/salafipedia
 hadith_native_dir=$(mktemp -d /tmp/salafipedia-hadith.XXXXXX)
 /tmp/salafipedia migrate --data-dir "$hadith_native_dir" --timeout 30s

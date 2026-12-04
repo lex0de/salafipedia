@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/ingest/books/validate_test.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/ingest/books/validate_test.go
 
 package books
 
@@ -8,8 +8,8 @@ import (
 	"context"
 	"testing"
 
-	"github.com/lex0de/salafipedia/internal/catalog"
-	"github.com/lex0de/salafipedia/internal/hadith"
+	"github.com/lex0de/shiapedia/internal/catalog"
+	"github.com/lex0de/shiapedia/internal/hadith"
 )
 
 func parseTest(s catalog.Source, b []byte) (Report, error) {

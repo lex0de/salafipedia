@@ -1,3 +1,5 @@
+> Legacy technical reference carried forward from Salafipedia. Historical measurements and private archive paths below are not new Shiapedia qualification claims. See [Shiapedia validation](VALIDATION.md) and [conversion](CONVERSION.md) for current results and commands. The original version is preserved under `legacy-salafipedia/`.
+
 # Arabic and English editions
 
 A work can have independently admitted Arabic and English editions. Each has its own translator or editor credit, publisher, source, exact release, original text and quotation permissions. The catalogue may also show edition leads. A common title or catalogue identity does not establish that an English volume translates every passage of a particular Arabic edition.
@@ -14,9 +16,9 @@ For a local synthetic demonstration:
 
 ```sh
 demo=$(mktemp -d "${TMPDIR:-/tmp}/salafipedia-bilingual.XXXXXXXX")
-./bin/salafipedia migrate --data-dir "$demo" --timeout 2m
-./bin/salafipedia dev book-fixtures --data-dir "$demo" --confirm-synthetic --timeout 2m
-./bin/salafipedia serve --data-dir "$demo" --listen 127.0.0.1:8080 --timeout 5s
+./bin/shiapedia migrate --data-dir "$demo" --timeout 2m
+./bin/shiapedia dev book-fixtures --data-dir "$demo" --confirm-synthetic --timeout 2m
+./bin/shiapedia serve --data-dir "$demo" --listen 127.0.0.1:8080 --timeout 5s
 ```
 
 Open `/books/synthetic-workbook/synthetic-book-ar`, follow the first reading unit's exact locator and select a layout. The fixture explicitly relates one Arabic and English unit. Try the next passage to see the unaligned state. Use browser print only where all rendered components have permission. Rights can differ across the two editions and across notes.

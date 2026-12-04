@@ -1,3 +1,5 @@
+> Legacy technical reference carried forward from Salafipedia. Historical measurements and private archive paths below are not new Shiapedia qualification claims. See [Shiapedia validation](VALIDATION.md) and [conversion](CONVERSION.md) for current results and commands. The original version is preserved under `legacy-salafipedia/`.
+
 # M3b validation and acceptance
 
 ## Production coverage
@@ -36,10 +38,10 @@ Reports retain counts, hashes, source identity, parser version and validation ou
 
 ```sh
 demo="$HOME/.local/share/salafipedia-m3b-review-20261201"
-./bin/salafipedia verify --data-dir "$demo"
-./bin/salafipedia import list --data-dir "$demo"
+./bin/shiapedia verify --data-dir "$demo"
+./bin/shiapedia import list --data-dir "$demo"
 sha256sum "$demo"/reports/*.json
-./bin/salafipedia serve --data-dir "$demo"
+./bin/shiapedia serve --data-dir "$demo"
 ```
 
 ## Regression and permissions

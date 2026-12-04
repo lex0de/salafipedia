@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/app/operations_actions.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/app/operations_actions.go
 
 package app
 
@@ -8,14 +8,14 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/lex0de/salafipedia/internal/catalog"
-	"github.com/lex0de/salafipedia/internal/config"
-	"github.com/lex0de/salafipedia/internal/ingest"
-	"github.com/lex0de/salafipedia/internal/store"
+	"github.com/lex0de/shiapedia/internal/catalog"
+	"github.com/lex0de/shiapedia/internal/config"
+	"github.com/lex0de/shiapedia/internal/ingest"
+	"github.com/lex0de/shiapedia/internal/store"
 )
 
 func printMaintenance(out io.Writer, m store.MaintenanceStatus) {
-	fmt.Fprintf(out, "Salafipedia %s · schema %03d · %d pending migrations · SQLite %s\n", Version, m.Schema, m.PendingMigrations, m.SQLite)
+	fmt.Fprintf(out, "Shiapedia %s · schema %03d · %d pending migrations · SQLite %s\n", Version, m.Schema, m.PendingMigrations, m.SQLite)
 	fmt.Fprintf(out, "Current SQLite quick check: %s · database %d bytes · WAL %d bytes · artifacts %d bytes\n", m.Integrity, m.DatabaseBytes, m.WALBytes, m.ArtifactBytes)
 	fmt.Fprintf(out, "%d pages × %d bytes · %d free pages · plan for %d free bytes before vacuum\n", m.PageCount, m.PageSize, m.Freelist, m.VacuumSuggestedFreeBytes)
 	fmt.Fprintf(out, "Ledger applied %d / current %d · %s · %d storage restrictions requiring disposition\n", m.Ledger.Sequence, m.LedgerCurrent, terminalText(m.Recovery), m.PendingRetention)

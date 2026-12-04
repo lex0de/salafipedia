@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/store/hadith_stage.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/store/hadith_stage.go
 
 package store
 
@@ -13,11 +13,11 @@ import (
 	"io"
 	"time"
 
-	"github.com/lex0de/salafipedia/internal/catalog"
-	"github.com/lex0de/salafipedia/internal/hadith"
-	"github.com/lex0de/salafipedia/internal/ingest"
-	bookparser "github.com/lex0de/salafipedia/internal/ingest/books"
-	parser "github.com/lex0de/salafipedia/internal/ingest/hadith"
+	"github.com/lex0de/shiapedia/internal/catalog"
+	"github.com/lex0de/shiapedia/internal/hadith"
+	"github.com/lex0de/shiapedia/internal/ingest"
+	bookparser "github.com/lex0de/shiapedia/internal/ingest/books"
+	parser "github.com/lex0de/shiapedia/internal/ingest/hadith"
 )
 
 // HadithReport extends shared evidence without changing existing Quran report bytes.

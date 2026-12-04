@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/sources/embed.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/sources/embed.go
 
 // Package sources embeds the reviewed candidate registry for offline use.
 package sources

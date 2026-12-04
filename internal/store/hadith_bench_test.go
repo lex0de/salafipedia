@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/store/hadith_bench_test.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/store/hadith_bench_test.go
 
 package store
 
@@ -17,11 +17,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/lex0de/salafipedia/internal/catalog"
-	"github.com/lex0de/salafipedia/internal/hadith"
-	"github.com/lex0de/salafipedia/internal/ingest"
-	parser "github.com/lex0de/salafipedia/internal/ingest/hadith"
-	"github.com/lex0de/salafipedia/internal/search"
+	"github.com/lex0de/shiapedia/internal/catalog"
+	"github.com/lex0de/shiapedia/internal/hadith"
+	"github.com/lex0de/shiapedia/internal/ingest"
+	parser "github.com/lex0de/shiapedia/internal/ingest/hadith"
+	"github.com/lex0de/shiapedia/internal/search"
 )
 
 // largeHadithFixture writes one synthetic record at a time, exceeding 16 MiB.

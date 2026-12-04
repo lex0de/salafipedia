@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/store/maintenance.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/store/maintenance.go
 
 package store
 
@@ -11,9 +11,9 @@ import (
 	"os"
 	"time"
 
-	"github.com/lex0de/salafipedia/internal/catalog"
-	"github.com/lex0de/salafipedia/internal/ingest"
-	"github.com/lex0de/salafipedia/internal/search"
+	"github.com/lex0de/shiapedia/internal/catalog"
+	"github.com/lex0de/shiapedia/internal/ingest"
+	"github.com/lex0de/shiapedia/internal/search"
 )
 
 // IndexStatus distinguishes physical projection counts from current eligibility.

@@ -1,3 +1,5 @@
+> Legacy technical reference carried forward from Salafipedia. Historical measurements and private archive paths below are not new Shiapedia qualification claims. See [Shiapedia validation](VALIDATION.md) and [conversion](CONVERSION.md) for current results and commands. The original version is preserved under `legacy-salafipedia/`.
+
 # Contemporary edition validation
 
 ## Local JSONL contract
@@ -20,21 +22,21 @@ Credits reference agent IDs with the corresponding role. A qualified production 
 Stop the library service first. The data directory and manifest must identify the same private library for every command. Stage only after checking both acquisition and storage rights, exact attribution and the source inventory.
 
 ```sh
-export SALAFIPEDIA_DATA_DIR="$HOME/.local/share/salafipedia-production"
-./bin/salafipedia migrate --manifest "$MANIFEST" --timeout 2m
-./bin/salafipedia import --source "$SOURCE" --file "$ARTIFACT" --manifest "$MANIFEST" --dry-run --timeout 5m
-./bin/salafipedia import --source "$SOURCE" --file "$ARTIFACT" --manifest "$MANIFEST" --timeout 5m
-./bin/salafipedia import revalidate --run "$RUN" --manifest "$MANIFEST" --timeout 5m
-./bin/salafipedia import report --run "$RUN" --manifest "$MANIFEST" > "$REPORT"
+export SHIAPEDIA_DATA_DIR="$HOME/.local/share/salafipedia-production"
+./bin/shiapedia migrate --manifest "$MANIFEST" --timeout 2m
+./bin/shiapedia import --source "$SOURCE" --file "$ARTIFACT" --manifest "$MANIFEST" --dry-run --timeout 5m
+./bin/shiapedia import --source "$SOURCE" --file "$ARTIFACT" --manifest "$MANIFEST" --timeout 5m
+./bin/shiapedia import revalidate --run "$RUN" --manifest "$MANIFEST" --timeout 5m
+./bin/shiapedia import report --run "$RUN" --manifest "$MANIFEST" > "$REPORT"
 sha256sum "$REPORT"
 ```
 
 On FreeBSD use `sha256 "$REPORT"`. Compare the exact artifact and its paragraphs, separate questions and answers, notes, author or committee, signatories, translator, original dates, historical identifiers, and related opinions. Make sure the report records the intended complete or partial coverage. Review both originals and the mapping for each translated record. A change in the artifact, applicable source specification or parser contract requires a new exact report. After completing editorial review and authorizing publication, the authorized operator runs the following.
 
 ```sh
-./bin/salafipedia import approve --run "$RUN" --report-sha256 "$HASH" --reviewer "$REVIEWER" --attest-reviewed --authorize-publication --manifest "$MANIFEST" --timeout 5m
-./bin/salafipedia import promote --run "$RUN" --manifest "$MANIFEST" --timeout 5m
-./bin/salafipedia verify --manifest "$MANIFEST" --timeout 2m
+./bin/shiapedia import approve --run "$RUN" --report-sha256 "$HASH" --reviewer "$REVIEWER" --attest-reviewed --authorize-publication --manifest "$MANIFEST" --timeout 5m
+./bin/shiapedia import promote --run "$RUN" --manifest "$MANIFEST" --timeout 5m
+./bin/shiapedia verify --manifest "$MANIFEST" --timeout 2m
 ```
 
 The shared stage report binds type, originals, notes, credits and cross-references through canonical record and dataset digests. A record-level change is shown under changed record/text in the update report. Promotion revalidates and checks edition ownership, approved report, registered contributors and exact permitted relationship targets before one transaction publishes the release and rebuilds FTS. These checks cannot certify the meaning or authenticity of a fatwa.
@@ -88,7 +90,7 @@ Reproduce the benchmark in a fresh private directory with the pinned toolchain.
 ```sh
 bench=$(mktemp -d)
 go test -c -o "$bench/store.test" ./internal/store
-SALAFIPEDIA_WRITING_BENCH_DIR="$bench" /usr/bin/time -v "$bench/store.test" -test.run '^TestWritingPerformance$' -test.v
+SHIAPEDIA_WRITING_BENCH_DIR="$bench" /usr/bin/time -v "$bench/store.test" -test.run '^TestWritingPerformance$' -test.v
 ```
 
 ## Executables and platform gates

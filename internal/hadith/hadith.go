@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/hadith/hadith.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/hadith/hadith.go
 
 // Package hadith represents edition-specific reports without inferred alignment.
 package hadith
@@ -9,11 +9,11 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/lex0de/salafipedia/internal/books"
-	"github.com/lex0de/salafipedia/internal/dua"
-	"github.com/lex0de/salafipedia/internal/rights"
-	"github.com/lex0de/salafipedia/internal/search"
-	"github.com/lex0de/salafipedia/internal/writing"
+	"github.com/lex0de/shiapedia/internal/books"
+	"github.com/lex0de/shiapedia/internal/dua"
+	"github.com/lex0de/shiapedia/internal/rights"
+	"github.com/lex0de/shiapedia/internal/search"
+	"github.com/lex0de/shiapedia/internal/writing"
 )
 
 // Collection describes a work, not a universal numbering scheme.
@@ -22,8 +22,24 @@ type Collection struct {
 	Aliases                     []string
 }
 
-// Collections lists the six priorities; no locally imported coverage is implied.
+// Collections includes the Four Books and explicitly comparative collections.
+// Catalogue membership never establishes the authenticity of an individual report.
 func Collections() []Collection {
+	return append(PrimaryCollections(), ComparativeCollections()...)
+}
+
+// PrimaryCollections lists the Four Books of Imami hadith.
+func PrimaryCollections() []Collection {
+	return []Collection{
+		{"al-kafi", "الكافي", "Al-Kafi", "Muhammad ibn Yaqub al-Kulayni", []string{"al-kafi", "al kafi", "kafi", "الكافي"}},
+		{"al-faqih", "من لا يحضره الفقيه", "Man la Yahduruhu al-Faqih", "Muhammad ibn Ali al-Saduq", []string{"al-faqih", "man la yahduruhu al-faqih", "من لا يحضره الفقيه"}},
+		{"tahdhib-al-ahkam", "تهذيب الأحكام", "Tahdhib al-Ahkam", "Muhammad ibn al-Hasan al-Tusi", []string{"tahdhib al-ahkam", "tahdhib", "تهذيب الأحكام"}},
+		{"al-istibsar", "الاستبصار", "Al-Istibsar", "Muhammad ibn al-Hasan al-Tusi", []string{"al-istibsar", "istibsar", "الاستبصار"}},
+	}
+}
+
+// ComparativeCollections preserves reference resolution for other traditions.
+func ComparativeCollections() []Collection {
 	return []Collection{
 		{"bukhari", "صحيح البخاري", "Sahih al-Bukhari", "Muhammad ibn Isma'il al-Bukhari", []string{"bukhari", "sahih bukhari", "sahih al-bukhari", "البخاري", "صحيح البخاري"}},
 		{"muslim", "صحيح مسلم", "Sahih Muslim", "Muslim ibn al-Hajjaj", []string{"muslim", "sahih muslim", "مسلم", "صحيح مسلم"}},
@@ -76,8 +92,16 @@ type Relation struct {
 	Verified      bool   `json:"verified"`
 }
 
+// Speaker preserves source attribution, not an independently authenticated identity.
+type Speaker struct {
+	Name      string `json:"name"`
+	AgentID   string `json:"agent_id,omitempty"`
+	Reference string `json:"reference"`
+}
+
 // Record binds explicit numbers and source order to unchanged original passages.
 type Record struct {
+	Speaker     *Speaker          `json:"reported_speaker,omitempty"`
 	Writing     *writing.Metadata `json:"writing,omitempty"`
 	Location    *books.Location   `json:"book_location,omitempty"`
 	Attribution string            `json:"attribution_kind,omitempty"`
@@ -102,7 +126,7 @@ type Header struct {
 	Sections     []Section     `json:"sections"`
 }
 
-var number = regexp.MustCompile(`^[0-9]+[a-zA-Z]*(/[0-9]+[a-zA-Z]*)?$`)
+var number = regexp.MustCompile(`^[0-9]+[a-zA-Z]*(/[0-9]+[a-zA-Z]*){0,2}$`)
 
 // ValidNumber accepts bounded textual report numbers without floating-point conversion.
 func ValidNumber(s string) bool { return len(s) <= 64 && number.MatchString(s) }

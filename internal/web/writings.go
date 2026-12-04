@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/web/writings.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/web/writings.go
 
 package web
 
@@ -8,12 +8,13 @@ import (
 	"errors"
 	"net/http"
 	"net/url"
+	"slices"
 	"strconv"
 	"strings"
 
-	"github.com/lex0de/salafipedia/internal/catalog"
-	"github.com/lex0de/salafipedia/internal/search"
-	"github.com/lex0de/salafipedia/internal/store"
+	"github.com/lex0de/shiapedia/internal/catalog"
+	"github.com/lex0de/shiapedia/internal/search"
+	"github.com/lex0de/shiapedia/internal/store"
 )
 
 type writingsView struct {
@@ -47,11 +48,19 @@ func (s *site) writingsRoute(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	v := &writingsView{Path: r.URL.Path, Section: heading, Availability: values.Get("availability")}
-	f := store.WritingFilter{Kind: kind, Source: values.Get("source"), Language: values.Get("language"), From: values.Get("from"), To: values.Get("to")}
+	f := store.WritingFilter{PrimaryOnly: !s.synthetic && values.Get("comparative") != "1", Kind: kind, Source: values.Get("source"), Language: values.Get("language"), From: values.Get("from"), To: values.Get("to")}
 	options, err := s.store.WritingOptions(r.Context())
 	if err != nil {
 		s.error(w, r, 503, "Contemporary catalogue unavailable.")
 		return
+	}
+	if !s.synthetic && values.Get("comparative") != "1" {
+		options = slices.DeleteFunc(options, func(o store.WritingOption) bool {
+			if o.Kind == "topic" || o.ID == "sistani-office" {
+				return false
+			}
+			return true
+		})
 	}
 	v.Options = options
 	browse := ""

@@ -1,11 +1,11 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/web/evidence_test.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/web/evidence_test.go
 
 package web
 
 import (
 	"context"
-	"github.com/lex0de/salafipedia/internal/store"
+	"github.com/lex0de/shiapedia/internal/store"
 	"net/http/httptest"
 	"net/url"
 	"strings"

@@ -1,5 +1,5 @@
--- Salafipedia - Developed by lex0de (lex0de@tuta.com)
--- salafipedia/internal/store/queries.sql
+-- Shiapedia - Developed by lex0de (lex0de@tuta.com)
+-- shiapedia/internal/store/queries.sql
 
 -- name: tables
 SELECT name FROM sqlite_schema WHERE type='table' AND name NOT LIKE 'sqlite_%';
@@ -128,6 +128,7 @@ SELECT f.passage_id,p.version_id,v.document_id,v.work_id,v.kind,f.score,
 		WHEN 'note' THEN 3 WHEN 'editorial' THEN 3 ELSE 2 END AS field
 FROM hits f JOIN permitted_passages p ON p.id=f.passage_id JOIN readable_versions v ON v.id=p.version_id
 WHERE v.source_index='allow' AND v.edition_index='allow'
+AND (:comparative=1 OR v.synthetic=1 OR NOT EXISTS(SELECT 1 FROM source_traditions st WHERE st.source_id=v.source_id AND st.tradition='comparative'))
 AND (:mode<>'exact' OR instr(p.original,:literal)>0)
 AND (f.tier<>4 OR :mode='expanded' OR v.synthetic=1 AND :legacy=1)
 AND (:edition='' OR v.edition_id=:edition)

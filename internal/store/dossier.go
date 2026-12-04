@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/store/dossier.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/store/dossier.go
 
 package store
 
@@ -12,8 +12,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/lex0de/salafipedia/internal/dossiers"
-	"github.com/lex0de/salafipedia/internal/ingest"
+	"github.com/lex0de/shiapedia/internal/dossiers"
+	"github.com/lex0de/shiapedia/internal/ingest"
 )
 
 // Dossier is an exact private or publicly authorized revision.

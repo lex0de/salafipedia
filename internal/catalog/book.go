@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/catalog/book.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/catalog/book.go
 
 package catalog
 
@@ -26,7 +26,12 @@ func (s Source) OpenITIArtifactURL() (string, bool) {
 	}
 	path := *s.Upstream.Commit + "/data/" + uri[1] + "/" + uri[1] + "." + uri[2] + "/" + uri[0]
 	location := "https://raw.githubusercontent.com/OpenITI/RELEASE/" + path
-	return location, *s.Acquisition.URL == location && s.URL == "https://github.com/OpenITI/RELEASE/blob/"+path
+	for _, suffix := range []string{"", ".completed", ".mARkdown"} {
+		if *s.Acquisition.URL == location+suffix && s.URL == "https://github.com/OpenITI/RELEASE/blob/"+path+suffix {
+			return location + suffix, true
+		}
+	}
+	return "", false
 }
 
 // BookLink documents a relationship at work level with exact source evidence.
@@ -42,7 +47,7 @@ func (s Source) validateBook() error {
 		!validHash(b.ChapterInventory) || b.Language == "en" && len(s.Translators) == 0 || len(b.WorkLinks) > 32 {
 		return fmt.Errorf("invalid book qualification")
 	}
-	if b.OpenITIProfile != "" && (b.Format != "openiti-markdown" || b.OpenITIProfile != "preserve-inline-bars") {
+	if b.OpenITIProfile != "" && (b.Format != "openiti-markdown" || b.OpenITIProfile != "preserve-inline-bars" && b.OpenITIProfile != "imami-2026-v2") {
 		return fmt.Errorf("unsupported OpenITI profile")
 	}
 	if b.AuthorID != "" && !ValidID(b.AuthorID) || b.Subject != "" && !ValidID(b.Subject) {

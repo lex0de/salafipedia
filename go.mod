@@ -1,7 +1,7 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/go.mod
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/go.mod
 
-module github.com/lex0de/salafipedia
+module github.com/lex0de/shiapedia
 
 go 1.27.0
 

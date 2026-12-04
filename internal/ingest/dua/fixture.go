@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/ingest/dua/fixture.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/ingest/dua/fixture.go
 
 package dua
 
@@ -9,10 +9,10 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"github.com/lex0de/salafipedia/internal/catalog"
-	"github.com/lex0de/salafipedia/internal/dua"
-	"github.com/lex0de/salafipedia/internal/hadith"
-	"github.com/lex0de/salafipedia/internal/rights"
+	"github.com/lex0de/shiapedia/internal/catalog"
+	"github.com/lex0de/shiapedia/internal/dua"
+	"github.com/lex0de/shiapedia/internal/hadith"
+	"github.com/lex0de/shiapedia/internal/rights"
 )
 
 // Development produces invented catalogue cards with no religious instructions.

@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/store/editorial_test.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/store/editorial_test.go
 
 package store
 
@@ -8,8 +8,8 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/lex0de/salafipedia/internal/ingest"
-	"github.com/lex0de/salafipedia/internal/ingest/ingesttest"
+	"github.com/lex0de/shiapedia/internal/ingest"
+	"github.com/lex0de/shiapedia/internal/ingest/ingesttest"
 )
 
 func TestFidelityDoesNotAcceptSyntheticOrUnqualifiedReview(t *testing.T) {

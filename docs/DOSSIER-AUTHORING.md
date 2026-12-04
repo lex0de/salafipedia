@@ -1,3 +1,5 @@
+> Legacy technical reference carried forward from Salafipedia. Historical measurements and private archive paths below are not new Shiapedia qualification claims. See [Shiapedia validation](VALIDATION.md) and [conversion](CONVERSION.md) for current results and commands. The original version is preserved under `legacy-salafipedia/`.
+
 # Author a research dossier
 
 Choose one defined question or one accurately attributed claim. Record the scope and what the available sources leave unresolved. Write commentary in your own words. Keep quotations in exact source selections. Reuse established bilingual topic labels.
@@ -7,9 +9,9 @@ Choose one defined question or one accurately attributed claim. Record the scope
 Select the verified library in which the evidence exists. To author on an isolated production copy, follow the [recovery drill](RESTORE.md) first. Keep the original server and all other copies of the same ledger stopped during maintenance.
 
 ```sh
-export SALAFIPEDIA_DATA_DIR="$HOME/.local/share/salafipedia-recovery-drill"
+export SHIAPEDIA_DATA_DIR="$HOME/.local/share/salafipedia-recovery-drill"
 umask 077
-./bin/salafipedia dossiers template --id tawhid-terminology > "$SALAFIPEDIA_DATA_DIR/tawhid-draft.json"
+./bin/shiapedia dossiers template --id tawhid-terminology > "$SHIAPEDIA_DATA_DIR/tawhid-draft.json"
 ```
 
 The template has no selected sources. Use your own editorial name and complete the scope, context and coverage limitations in your text editor. Each template is private until an actual review and authorization. A draft can be created before all evidence is ready.
@@ -27,26 +29,26 @@ The template has no selected sources. Use your own editorial name and complete t
 | `hadith-grading`               | Differing attributed grading assessments |
 
 ```sh
-./bin/salafipedia dossiers create --file "$SALAFIPEDIA_DATA_DIR/tawhid-draft.json"
-./bin/salafipedia dossiers pick --record '١١٢:١-٤' --source tanzil-uthmani-hafs
-./bin/salafipedia dossiers pick --record '112:1-4' --edition quranenc-hilali-khan-english --json
+./bin/shiapedia dossiers create --file "$SHIAPEDIA_DATA_DIR/tawhid-draft.json"
+./bin/shiapedia dossiers pick --record '١١٢:١-٤' --source tanzil-uthmani-hafs
+./bin/shiapedia dossiers pick --record '112:1-4' --edition quranenc-hilali-khan-english --json
 ```
 
 The picker shows independently available editions and passage ordinals, including available note fields. It accepts a Quran ayah or range of up to 24 ayat, a typed hadith locator, a stable citation ID or `/citations/` path copied from Evidence Finder, and a verified external reference such as `IslamQA English 49030`. Inspect the source and its complete context first. You can attach one explicitly selected passage through the terminal.
 
 ```sh
-./bin/salafipedia dossiers add-evidence --id tawhid-terminology \
+./bin/shiapedia dossiers add-evidence --id tawhid-terminology \
 	--record '112:1-4' --source tanzil-uthmani-hafs
-./bin/salafipedia dossiers show --id tawhid-terminology
+./bin/shiapedia dossiers show --id tawhid-terminology
 ```
 
 Choose a numbered passage, the section ID, relationship, reason and context. For a range, use a separately chosen passage record for each ayah or note to preserve its exact boundary. To edit several fields, export the authoring document, edit it, and create a new revision.
 
 ```sh
-./bin/salafipedia dossiers export --id tawhid-terminology > "$SALAFIPEDIA_DATA_DIR/tawhid-edited.json"
-vi "$SALAFIPEDIA_DATA_DIR/tawhid-edited.json"
-./bin/salafipedia dossiers revise --file "$SALAFIPEDIA_DATA_DIR/tawhid-edited.json"
-./bin/salafipedia dossiers validate --id tawhid-terminology
+./bin/shiapedia dossiers export --id tawhid-terminology > "$SHIAPEDIA_DATA_DIR/tawhid-edited.json"
+vi "$SHIAPEDIA_DATA_DIR/tawhid-edited.json"
+./bin/shiapedia dossiers revise --file "$SHIAPEDIA_DATA_DIR/tawhid-edited.json"
+./bin/shiapedia dossiers validate --id tawhid-terminology
 ```
 
 ## Portable schema 1

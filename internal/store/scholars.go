@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/store/scholars.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/store/scholars.go
 
 package store
 
@@ -11,9 +11,9 @@ import (
 	"errors"
 	"strings"
 
-	"github.com/lex0de/salafipedia/internal/catalog"
-	"github.com/lex0de/salafipedia/internal/ingest"
-	"github.com/lex0de/salafipedia/internal/search"
+	"github.com/lex0de/shiapedia/internal/catalog"
+	"github.com/lex0de/shiapedia/internal/ingest"
+	"github.com/lex0de/shiapedia/internal/search"
 )
 
 //go:embed catalogue/scholars.json
@@ -29,6 +29,9 @@ type ScholarFact struct {
 
 // Scholar holds candidate identity metadata, independently of edition admission.
 type Scholar struct {
+	Tradition                                                   string
+	Roles                                                       []string
+	ImamNumber                                                  int
 	ID, Name, Arabic, Period, Language, Region, Status, Website string
 	Sources, Aliases, Specializations                           []string
 	Relationships                                               []ScholarRelationship

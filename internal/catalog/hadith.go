@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/catalog/hadith.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/catalog/hadith.go
 
 package catalog
 
@@ -72,6 +72,9 @@ func (s Source) LocalParser() string {
 	}
 	if s.Book != nil {
 		if s.Book.Format == "openiti-markdown" {
+			if s.Book.OpenITIProfile == "imami-2026-v2" {
+				return "openiti-v2"
+			}
 			return "openiti-v1"
 		}
 		return "book-jsonl-v1"
@@ -83,7 +86,7 @@ func (s Source) LocalParser() string {
 }
 func (s Source) canStageLocal() bool {
 	h := s.LocalEdition()
-	return h != nil && h.Qualified && (s.Status == "conditional" || s.Status == "approved") && s.Rights.Permissions.Allows("fetch", "store") && ValidID(h.CollectionID) && ValidID(h.EditionID) && len(h.EditionID) <= 80 && h.Version != "" && validHash(h.SHA256) && validHash(h.InventorySHA256) && h.Bytes > 0 && h.Bytes <= h.MaxBytes && h.MaxBytes <= 256<<20 && h.ExpectedRecords > 0 && h.ExpectedRecords <= 100000 && (h.Format == "salafipedia-"+s.LocalParser() || s.Book != nil && h.Format == "openiti-markdown" && h.Language == "ar" && h.CorpusURI != "") && (h.Language == "ar" || h.Language == "en" || s.Dua != nil && h.Language == "ar-Latn") && h.Conventions != "" && h.Notice != "" && h.InventoryEvidence != "" && (h.Coverage == "partial" || h.Coverage == "complete")
+	return h != nil && h.Qualified && (s.Status == "conditional" || s.Status == "approved") && s.Rights.Permissions.Allows("fetch", "store") && ValidID(h.CollectionID) && ValidID(h.EditionID) && len(h.EditionID) <= 80 && h.Version != "" && validHash(h.SHA256) && validHash(h.InventorySHA256) && h.Bytes > 0 && h.Bytes <= h.MaxBytes && h.MaxBytes <= 256<<20 && h.ExpectedRecords > 0 && h.ExpectedRecords <= 100000 && (h.Format == "salafipedia-"+s.LocalParser() || s.Book != nil && h.Format == "openiti-markdown" && h.Language == "ar" && h.CorpusURI != "") && (h.Language == "ar" || h.Language == "en" || h.Language == "fa" || s.Dua != nil && h.Language == "ar-Latn") && h.Conventions != "" && h.Notice != "" && h.InventoryEvidence != "" && (h.Coverage == "partial" || h.Coverage == "complete")
 }
 func (s Source) validateLocal() error {
 	h := s.LocalEdition()
@@ -96,7 +99,7 @@ func (s Source) validateLocal() error {
 		}
 	}
 
-	if s.Dua != nil && (s.Kind != "dua" || h.ExpectedChapters < 1 || h.ExpectedChapters > 5000 || !validHash(h.ChapterInventory) || h.CollectionID != "hisn-al-muslim" || h.Language == "en" && len(s.Translators) == 0 || h.Language == "ar-Latn" && strings.TrimSpace(h.Transliterator) == "") {
+	if s.Dua != nil && (s.Kind != "dua" || h.ExpectedChapters < 1 || h.ExpectedChapters > 5000 || !validHash(h.ChapterInventory) || h.Language == "en" && len(s.Translators) == 0 || h.Language == "ar-Latn" && strings.TrimSpace(h.Transliterator) == "") {
 		return fmt.Errorf("unknown dua edition or missing contributor")
 	}
 	_, openITI := s.OpenITIArtifactURL()

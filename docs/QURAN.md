@@ -1,3 +1,5 @@
+> Legacy technical reference carried forward from Salafipedia. Historical measurements and private archive paths below are not new Shiapedia qualification claims. See [Shiapedia validation](VALIDATION.md) and [conversion](CONVERSION.md) for current results and commands. The original version is preserved under `legacy-salafipedia/`.
+
 # Quran library
 
 M2 engineering supports independent Uthmani Hafs Arabic, Hilali-Khan English translation of the meanings and Latin transliteration editions. It does not generate religious text or transliteration. The Arabic and English artifacts acquired in this session each passed complete structural validation; neither has been published or assigned an invented human approval. No admissible transliteration has been established. Full M2 content acceptance remains open.
@@ -70,7 +72,7 @@ A version-pinned Quran link uses:
 
 Multi-edition reading URLs pin each selected role as `arabic=EDITION@RELEASE`, `translation=EDITION@RELEASE` and `transliteration=EDITION@RELEASE`. Reading controls may select a different edition explicitly; navigation preserves selected release identities. A missing or restricted requested release returns unavailable rather than silently resolving to the current edition. Generic document/version and citation IDs retain their immutable relationships.
 
-Attributed Quran citations include surah name/number, ayah or range, role, edition ID, upstream version, release, original source identity, actual translator where recorded and a stable local permalink. The original provider URL and edition conventions are visible in the reader metadata. Canonical links use `SALAFIPEDIA_BASE_URL` or `--base-url`; an untrusted HTTP Host/forwarded header is never used. Missing print publication details stay unknown. Bilingual citations list both independently versioned editions; combined text preserves explanations/notes. No corpus-specific page reference is invented.
+Attributed Quran citations include surah name/number, ayah or range, role, edition ID, upstream version, release, original source identity, actual translator where recorded and a stable local permalink. The original provider URL and edition conventions are visible in the reader metadata. Canonical links use `SHIAPEDIA_BASE_URL` or `--base-url`; an untrusted HTTP Host/forwarded header is never used. Missing print publication details stay unknown. Bilingual citations list both independently versioned editions; combined text preserves explanations/notes. No corpus-specific page reference is invented.
 
 ## Offline operation and current conditions
 

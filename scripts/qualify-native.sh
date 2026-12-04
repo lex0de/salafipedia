@@ -1,6 +1,6 @@
 #!/bin/sh
-# Salafipedia - Developed by lex0de (lex0de@tuta.com)
-# salafipedia/scripts/qualify-native.sh
+# Shiapedia - Developed by lex0de (lex0de@tuta.com)
+# shiapedia/scripts/qualify-native.sh
 
 set -eu
 umask 077
@@ -27,7 +27,7 @@ case "$(go version)" in
 	*) printf 'Native Go 1.27.4 is required. Observed %s\n' "$(go version)" >&2; exit 1 ;;
 esac
 
-trial=$(mktemp -d "${TMPDIR:-/tmp}/salafipedia-native.XXXXXXXX")
+trial=$(mktemp -d "${TMPDIR:-/tmp}/shiapedia-native.XXXXXXXX")
 log="$trial/qualification.log"
 printf 'Private qualification directory: %s\n' "$trial"
 trap 'printf "Qualification logs: %s\n" "$log" >&2' 0
@@ -45,14 +45,14 @@ trap 'printf "Qualification logs: %s\n" "$log" >&2' 0
 		df -PT "$trial"
 	fi
 	go mod verify
-	CGO_ENABLED=0 go build -mod=readonly -trimpath -o "$trial/salafipedia" ./cmd/salafipedia
+	CGO_ENABLED=0 go build -mod=readonly -trimpath -o "$trial/shiapedia" ./cmd/shiapedia
 	CGO_ENABLED=0 go build -mod=readonly -trimpath -o "$trial/bench-http" ./scripts
-	go version -m "$trial/salafipedia"
-	wc -c "$trial/salafipedia"
+	go version -m "$trial/shiapedia"
+	wc -c "$trial/shiapedia"
 	if [ "$native_os" = freebsd ]; then
-		sha256 "$trial/salafipedia"
+		sha256 "$trial/shiapedia"
 	else
-		sha256sum "$trial/salafipedia"
+		sha256sum "$trial/shiapedia"
 	fi
 
 	if [ "$mode" != smoke ]; then
@@ -81,32 +81,32 @@ trap 'printf "Qualification logs: %s\n" "$log" >&2' 0
 		printf 'Race skipped by selected script mode.\n'
 	fi
 
-	salafipedia="$trial/salafipedia"
-	export SALAFIPEDIA_DATA_DIR="$trial/library"
-	"$salafipedia" migrate --timeout 2m
-	"$salafipedia" dev book-fixtures --data-dir "$SALAFIPEDIA_DATA_DIR" --confirm-synthetic --timeout 2m
-	"$salafipedia" maintenance adopt --actor "Synthetic native qualification" --confirm library --timeout 2m
-	"$salafipedia" backup --output "$trial/before-withdrawal" --timeout 2m
+	shiapedia="$trial/shiapedia"
+	export SHIAPEDIA_DATA_DIR="$trial/library"
+	"$shiapedia" migrate --timeout 2m
+	"$shiapedia" dev book-fixtures --data-dir "$SHIAPEDIA_DATA_DIR" --confirm-synthetic --timeout 2m
+	"$shiapedia" maintenance adopt --actor "Synthetic native qualification" --confirm library --timeout 2m
+	"$shiapedia" backup --output "$trial/before-withdrawal" --timeout 2m
 	ledger="$trial/library.operations"
-	"$salafipedia" maintenance ledger > "$trial/synthetic-genesis.txt"
+	"$shiapedia" maintenance ledger > "$trial/synthetic-genesis.txt"
 	genesis=$(sed -n 's/^Head: //p' "$trial/synthetic-genesis.txt")
-	"$salafipedia" backup verify --file "$trial/before-withdrawal" --ledger "$ledger" --head "$genesis" --timeout 2m
-	"$salafipedia" sources withdraw --source synthetic-book-en --kind source-correction --retention allow \
+	"$shiapedia" backup verify --file "$trial/before-withdrawal" --ledger "$ledger" --head "$genesis" --timeout 2m
+	"$shiapedia" sources withdraw --source synthetic-book-en --kind source-correction --retention allow \
 		--actor "Synthetic native qualification" --reason "Synthetic restrictive replay test" --confirm synthetic-book-en --timeout 2m
-	"$salafipedia" maintenance ledger > "$trial/synthetic-current.txt"
+	"$shiapedia" maintenance ledger > "$trial/synthetic-current.txt"
 	current=$(sed -n 's/^Head: //p' "$trial/synthetic-current.txt")
-	if "$salafipedia" restore --file "$trial/before-withdrawal" --data-dir "$trial/stale" \
+	if "$shiapedia" restore --file "$trial/before-withdrawal" --data-dir "$trial/stale" \
 		--ledger "$ledger" --head "$genesis" --confirm-synthetic --timeout 2m; then
 		printf 'Stale synthetic checkpoint was accepted.\n' >&2
 		exit 1
 	fi
 	test ! -e "$trial/stale"
-	"$salafipedia" restore --file "$trial/before-withdrawal" --data-dir "$trial/restored" \
+	"$shiapedia" restore --file "$trial/before-withdrawal" --data-dir "$trial/restored" \
 		--ledger "$ledger" --head "$current" --confirm-synthetic --timeout 2m
-	"$salafipedia" maintenance recover --data-dir "$trial/restored" --head "$current" --timeout 2m
-	"$salafipedia" verify --data-dir "$trial/restored" --timeout 2m
-	"$salafipedia" index verify --data-dir "$trial/restored" --timeout 2m
-	"$salafipedia" library status --data-dir "$trial/restored" --timeout 2m
-	"$trial/bench-http" --smoke --binary "$salafipedia" --data-dir "$trial/restored" --port "${SALAFIPEDIA_QUALIFY_PORT:-18668}"
+	"$shiapedia" maintenance recover --data-dir "$trial/restored" --head "$current" --timeout 2m
+	"$shiapedia" verify --data-dir "$trial/restored" --timeout 2m
+	"$shiapedia" index verify --data-dir "$trial/restored" --timeout 2m
+	"$shiapedia" library status --data-dir "$trial/restored" --timeout 2m
+	"$trial/bench-http" --smoke --binary "$shiapedia" --data-dir "$trial/restored" --port "${SHIAPEDIA_QUALIFY_PORT:-18668}"
 	printf 'Selected native qualification checks completed on %s/%s.\n' "$native_os" "$native_arch"
 } > "$log" 2>&1

@@ -1,3 +1,5 @@
+> Legacy technical reference carried forward from Salafipedia. Historical measurements and private archive paths below are not new Shiapedia qualification claims. See [Shiapedia validation](VALIDATION.md) and [conversion](CONVERSION.md) for current results and commands. The original version is preserved under `legacy-salafipedia/`.
+
 # Duas and daily adhkar
 
 The collection catalogue at `/duas` identifies Hisn al-Muslim by Sa'id ibn Ali ibn Wahf al-Qahtani. Each admitted edition has its own language, revision, source and local record count. The default installation has zero admitted editions. Conditional counts, virtues, variants, grades and explanatory notes appear only when supplied and permitted.
@@ -5,12 +7,12 @@ The collection catalogue at `/duas` identifies Hisn al-Muslim by Sa'id ibn Ali i
 ## Try the reader
 
 ```sh
-CGO_ENABLED=0 go build -trimpath -o bin/salafipedia ./cmd/salafipedia
+CGO_ENABLED=0 go build -trimpath -o bin/shiapedia ./cmd/shiapedia
 demo=$(mktemp -d)
-./bin/salafipedia migrate --data-dir "$demo"
-./bin/salafipedia dev dua-fixtures --data-dir "$demo" --confirm-synthetic
-./bin/salafipedia verify --data-dir "$demo"
-./bin/salafipedia serve --data-dir "$demo"
+./bin/shiapedia migrate --data-dir "$demo"
+./bin/shiapedia dev dua-fixtures --data-dir "$demo" --confirm-synthetic
+./bin/shiapedia verify --data-dir "$demo"
+./bin/shiapedia serve --data-dir "$demo"
 ```
 
 Open `http://127.0.0.1:8080/duas`. The development command creates five invented catalogue cards in each of three editions. Their resemblance to an annotated source is structural. All examples concern cards and labels. Real data and retained staging databases belong in separate directories.
@@ -42,22 +44,22 @@ First obtain a permitted publisher export and retain the original privately. The
 Add `dua_ingestion` with collection/edition IDs, language, format, version, artifact SHA-256 and byte count, bounded `max_bytes`, `expected_records`, `expected_chapters`, `inventory_sha256`, `chapter_inventory_sha256`, `inventory_evidence`, `conventions`, required `notice`, `coverage` of partial or complete, and `acquisition_qualified:true`. For Latin also set `transliteration_credit` to the responsible person or editorial body. The acquisition section pins that same SHA-256, parser `dua-jsonl-v1` and local-file acquisition with network disabled. Inventory hashes are SHA-256 over independently verified ordered UTF-8 IDs, each followed by LF, including the last. Preserve the actual edition's coverage, even when it differs from another edition.
 
 ```sh
-export SALAFIPEDIA_DATA_DIR=/private/path/to/production-library
+export SHIAPEDIA_DATA_DIR=/private/path/to/production-library
 manifest=/private/path/to/qualified-manifest.json
 artifact=/private/path/to/authorized-edition.jsonl
 source_id=YOUR_QUALIFIED_SOURCE_ID
-./bin/salafipedia migrate --manifest "$manifest"
-./bin/salafipedia import --source "$source_id" --file "$artifact" --dry-run --manifest "$manifest"
-./bin/salafipedia import --source "$source_id" --file "$artifact" --manifest "$manifest"
-./bin/salafipedia import list --manifest "$manifest"
+./bin/shiapedia migrate --manifest "$manifest"
+./bin/shiapedia import --source "$source_id" --file "$artifact" --dry-run --manifest "$manifest"
+./bin/shiapedia import --source "$source_id" --file "$artifact" --manifest "$manifest"
+./bin/shiapedia import list --manifest "$manifest"
 # Set RUN from the staged import, not its dry run.
-./bin/salafipedia import report --run "$RUN" --manifest "$manifest" > "$RUN.report.json"
+./bin/shiapedia import report --run "$RUN" --manifest "$manifest" > "$RUN.report.json"
 sha256sum "$RUN.report.json"
-./bin/salafipedia import revalidate --run "$RUN" --manifest "$manifest"
+./bin/shiapedia import revalidate --run "$RUN" --manifest "$manifest"
 # Only after actual review of the exact evidence and publication authority:
-./bin/salafipedia import approve --run "$RUN" --report-sha256 "$REPORT_SHA256" --reviewer "$REVIEWER" --attest-reviewed --authorize-publication --manifest "$manifest"
-./bin/salafipedia import promote --run "$RUN" --manifest "$manifest"
-./bin/salafipedia verify --manifest "$manifest"
+./bin/shiapedia import approve --run "$RUN" --report-sha256 "$REPORT_SHA256" --reviewer "$REVIEWER" --attest-reviewed --authorize-publication --manifest "$manifest"
+./bin/shiapedia import promote --run "$RUN" --manifest "$manifest"
+./bin/shiapedia verify --manifest "$manifest"
 ```
 
 Use a private directory and `umask 077` when writing reports. Add `--timeout 5m` for a larger edition. Unchanged imports reuse their run. Updated records are compared by upstream ID and canonical original-record hash; a change to notes, instructions or mappings counts as a changed record. Review the original artifact and diff before activating the new revision.
@@ -65,11 +67,11 @@ Use a private directory and `umask 077` when writing reports. Add `--timeout 5m`
 For a previously unresolved citation, a reviewer may append a local resolution after the referenced edition is published. The ordinal is the zero-based original passage index. The target must match the supplied Quran ayah or an exact hadith report reference, with explicit edition and numbering scheme where applicable. This reviews one relationship and retains previous review history without changing the source text or reapproving its entire release.
 
 ```sh
-./bin/salafipedia dua resolve --record-version "$DUA_VERSION" --ordinal "$ORDINAL" \
+./bin/shiapedia dua resolve --record-version "$DUA_VERSION" --ordinal "$ORDINAL" \
 	--target-version "$TARGET_VERSION" --locator "$VERIFIED_LOCATOR" \
 	--evidence "$REFERENCE_EVIDENCE" --reviewer "$REVIEWER" --attest-reviewed --manifest "$manifest"
 ```
 
 ## Native FreeBSD check
 
-On an authorized unprivileged FreeBSD host, install the pinned Go toolchain, run `CGO_ENABLED=0 go test -count=1 ./...`, then run the four demo commands above. In a second terminal use `fetch -qo - http://127.0.0.1:8080/readyz` and `fetch -qo - 'http://127.0.0.1:8080/adhkar/morning?print=1'`. Stop the foreground service with Ctrl-C, then run `./bin/salafipedia verify --data-dir "$demo"` in the first terminal. Record native OS, architecture and results independently from cross-compilation.
+On an authorized unprivileged FreeBSD host, install the pinned Go toolchain, run `CGO_ENABLED=0 go test -count=1 ./...`, then run the four demo commands above. In a second terminal use `fetch -qo - http://127.0.0.1:8080/readyz` and `fetch -qo - 'http://127.0.0.1:8080/adhkar/morning?print=1'`. Stop the foreground service with Ctrl-C, then run `./bin/shiapedia verify --data-dir "$demo"` in the first terminal. Record native OS, architecture and results independently from cross-compilation.

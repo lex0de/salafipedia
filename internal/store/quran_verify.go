@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/store/quran_verify.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/store/quran_verify.go
 
 package store
 
@@ -12,8 +12,8 @@ import (
 	"io"
 	"unicode/utf8"
 
-	"github.com/lex0de/salafipedia/internal/ingest"
-	"github.com/lex0de/salafipedia/internal/quran"
+	"github.com/lex0de/shiapedia/internal/ingest"
+	"github.com/lex0de/shiapedia/internal/quran"
 )
 
 func (s *Store) verifyQuran(ctx context.Context) error {

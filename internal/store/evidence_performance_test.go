@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/store/evidence_performance_test.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/store/evidence_performance_test.go
 
 package store
 
@@ -13,13 +13,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/lex0de/salafipedia/internal/catalog"
-	"github.com/lex0de/salafipedia/internal/search"
+	"github.com/lex0de/shiapedia/internal/catalog"
+	"github.com/lex0de/shiapedia/internal/search"
 )
 
 // TestEvidenceMeasurements reads an operator-selected private qualification copy.
 func TestEvidenceMeasurements(t *testing.T) {
-	dir := os.Getenv("SALAFIPEDIA_EVIDENCE_BENCH_DIR")
+	dir := os.Getenv("SHIAPEDIA_EVIDENCE_BENCH_DIR")
 	if dir == "" {
 		t.Skip("configure a private qualification copy")
 	}

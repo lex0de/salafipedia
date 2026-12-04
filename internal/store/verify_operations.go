@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/store/verify_operations.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/store/verify_operations.go
 
 package store
 
@@ -8,7 +8,7 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/lex0de/salafipedia/internal/ingest"
+	"github.com/lex0de/shiapedia/internal/ingest"
 )
 
 func (s *Store) verifyRetainedEvidence(ctx context.Context) error {

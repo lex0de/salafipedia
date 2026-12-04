@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/store/dossier_evidence.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/store/dossier_evidence.go
 
 package store
 
@@ -10,11 +10,11 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/lex0de/salafipedia/internal/catalog"
-	"github.com/lex0de/salafipedia/internal/dossiers"
-	"github.com/lex0de/salafipedia/internal/hadith"
-	"github.com/lex0de/salafipedia/internal/quran"
-	"github.com/lex0de/salafipedia/internal/search"
+	"github.com/lex0de/shiapedia/internal/catalog"
+	"github.com/lex0de/shiapedia/internal/dossiers"
+	"github.com/lex0de/shiapedia/internal/hadith"
+	"github.com/lex0de/shiapedia/internal/quran"
+	"github.com/lex0de/shiapedia/internal/search"
 )
 
 // DossierEvidence contains the current, rights-scoped rendition of one exact target.

@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/quran/quran.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/quran/quran.go
 
 // Package quran defines explicit Hafs keys and attributed surah metadata.
 package quran
@@ -12,7 +12,7 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/lex0de/salafipedia/internal/search"
+	"github.com/lex0de/shiapedia/internal/search"
 )
 
 //go:embed data/surahs.json

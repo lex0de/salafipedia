@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/search/service.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/search/service.go
 
 package search
 
@@ -8,7 +8,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/lex0de/salafipedia/internal/catalog"
+	"github.com/lex0de/shiapedia/internal/catalog"
 )
 
 // Repository is the small read boundary used by the search service.

@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/web/evidence_reference.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/web/evidence_reference.go
 
 package web
 
@@ -10,11 +10,11 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/lex0de/salafipedia/internal/catalog"
-	"github.com/lex0de/salafipedia/internal/hadith"
-	"github.com/lex0de/salafipedia/internal/quran"
-	"github.com/lex0de/salafipedia/internal/search"
-	"github.com/lex0de/salafipedia/internal/store"
+	"github.com/lex0de/shiapedia/internal/catalog"
+	"github.com/lex0de/shiapedia/internal/hadith"
+	"github.com/lex0de/shiapedia/internal/quran"
+	"github.com/lex0de/shiapedia/internal/search"
+	"github.com/lex0de/shiapedia/internal/store"
 )
 
 var duaLocator = regexp.MustCompile(`^(?:hisn al-muslim|hisn al muslim|حصن المسلم|dua) +([a-z0-9][a-z0-9._-]{0,79})$`)
@@ -44,6 +44,17 @@ func (s *site) evidenceReferences(r *http.Request, q search.Query, available str
 			ref.Language = q.Language
 		}
 		result.External, err = s.store.IslamQAResults(ctx, ref, q.Subject)
+		return result, err
+	}
+	if ref, ok := imamiReference(q.Original); ok {
+		result.Recognized = true
+		if available == "external" || ref.Kind == "tafsir" && !allowsCorpus(q, "book") {
+			return result, nil
+		}
+		cards, err := s.store.ScholarlyLocators(ctx, store.LocatorFilter{Kind: ref.Kind, Locator: ref.Locator, Edition: q.Edition, Work: ref.Work, Source: q.Source, Surah: ref.Surah, Ayah: ref.Ayah})
+		for _, c := range cards {
+			result.Choices = append(result.Choices, scholarlyChoice{c.Title + " · " + c.Edition, versionPath(c.Document, c.Version)})
+		}
 		return result, err
 	}
 	if ref, ok, err := quran.Resolve(q.Original); ok {
@@ -128,7 +139,7 @@ func (s *site) evidenceReferences(r *http.Request, q search.Query, available str
 		if available == "external" || !allowsCorpus(q, "fatwa") || !simpleReference(q) || q.Work != "" || q.Collection != "" {
 			return result, nil
 		}
-		f := store.WritingFilter{Kind: "fatwa", Number: number, Edition: q.Edition, Source: q.Source, Language: q.Language}
+		f := store.WritingFilter{PrimaryOnly: !s.synthetic && !q.Comparative, Kind: "fatwa", Number: number, Edition: q.Edition, Source: q.Source, Language: q.Language}
 		if q.Author != "" {
 			f.Agent = q.Author
 			if !strings.HasPrefix(f.Agent, "scholar-") {

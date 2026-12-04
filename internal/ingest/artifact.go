@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/ingest/artifact.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/ingest/artifact.go
 
 package ingest
 
@@ -21,7 +21,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/lex0de/salafipedia/internal/catalog"
+	"github.com/lex0de/shiapedia/internal/catalog"
 )
 
 // ErrPermission is an explicit denied/unknown acquisition or publication gate.
@@ -74,7 +74,7 @@ func CheckSource(s catalog.Source) error {
 		}
 		return nil
 	}
-	if !regexp.MustCompile(`^[0-9]+\.[0-9]+(\.[0-9]+)?$`).MatchString(q.Version) {
+	if q.Format != "shiapedia-quran-jsonl-v1" && !regexp.MustCompile(`^[0-9]+\.[0-9]+(\.[0-9]+)?$`).MatchString(q.Version) {
 		return fmt.Errorf("%w: invalid provider version", ErrIntegrity)
 	}
 	switch s.ID {
@@ -91,7 +91,9 @@ func CheckSource(s catalog.Source) error {
 			return ErrPermission
 		}
 	default:
-		return ErrPermission
+		if q.Format != "shiapedia-quran-jsonl-v1" || q.Role != "translation" || s.Acquisition.Network || s.Acquisition.Method != "pinned-local-file" || len(s.Translators) == 0 || len(s.Rights.Evidence) == 0 {
+			return ErrPermission
+		}
 	}
 	return nil
 }
@@ -195,7 +197,7 @@ func Acquire(ctx context.Context, dataDir string, s catalog.Source, file string,
 		if err != nil {
 			return Artifact{}, err
 		}
-		req.Header.Set("User-Agent", "Salafipedia/0.2 source acquisition (lex0de@tuta.com)")
+		req.Header.Set("User-Agent", "Shiapedia/0.2 source acquisition (lex0de@tuta.com)")
 		response, err := client.Do(req)
 		if err != nil {
 			return Artifact{}, err

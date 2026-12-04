@@ -1,11 +1,11 @@
-/* Salafipedia - Developed by lex0de (lex0de@tuta.com) */
-/* salafipedia/internal/web/static/style.css */
+/* Shiapedia - Developed by lex0de (lex0de@tuta.com) */
+/* shiapedia/internal/web/static/style.css */
 :root {
-	--paper: #f8f6ef;
+	--paper: #f8f5ec;
 	--white: #fffef9;
 	--ink: #202e29;
 	--muted: #59645c;
-	--green: #244b3d;
+	--green: #123f35;
 	--gold: #8b6a36;
 	--line: #dcded2;
 	font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -140,3 +140,10 @@ legend { font-size: .75rem; padding-top: 1rem; }
 	main { margin: 0; }
 	.original { border: 0; padding: 0; }
 }
+
+.portal-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1.1rem;margin:2rem 0;}
+.portal-card {display:block;background:var(--white);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:4px;padding:1.5rem;text-decoration:none;overflow-wrap:anywhere;}
+.portal-card h2 {margin:.5rem 0;}
+.portal-card > span[lang="ar"] {display:block;font-size:1.6rem;color:var(--green);text-align:right;}
+.portal-card p,.portal-card small {color:var(--muted);font-size:.85rem;}
+.hero {background-image:repeating-linear-gradient(45deg,transparent,transparent 30px,#b2915910 31px,transparent 32px);}

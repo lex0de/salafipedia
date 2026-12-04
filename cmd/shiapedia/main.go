@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/cmd/salafipedia/main.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/cmd/shiapedia/main.go
 
 package main
 
@@ -9,7 +9,7 @@ import (
 	"os/signal"
 	"syscall"
 
-	"github.com/lex0de/salafipedia/internal/app"
+	"github.com/lex0de/shiapedia/internal/app"
 )
 
 func main() {

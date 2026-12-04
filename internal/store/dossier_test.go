@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/store/dossier_test.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/store/dossier_test.go
 
 package store
 
@@ -10,8 +10,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/lex0de/salafipedia/internal/dossiers"
-	"github.com/lex0de/salafipedia/internal/ingest"
+	"github.com/lex0de/shiapedia/internal/dossiers"
+	"github.com/lex0de/shiapedia/internal/ingest"
 )
 
 func syntheticDossier(target dossiers.Target) dossiers.Input {

@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/app/cli.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/app/cli.go
 
 // Package app composes the CLI, store and read-only web server.
 package app
@@ -15,19 +15,19 @@ import (
 	"os"
 	"strings"
 
-	"github.com/lex0de/salafipedia/internal/catalog"
-	"github.com/lex0de/salafipedia/internal/config"
-	"github.com/lex0de/salafipedia/internal/ingest"
-	"github.com/lex0de/salafipedia/internal/store"
-	"github.com/lex0de/salafipedia/internal/web"
+	"github.com/lex0de/shiapedia/internal/catalog"
+	"github.com/lex0de/shiapedia/internal/config"
+	"github.com/lex0de/shiapedia/internal/ingest"
+	"github.com/lex0de/shiapedia/internal/store"
+	"github.com/lex0de/shiapedia/internal/web"
 )
 
 // Version identifies this milestone; release automation may set it with -ldflags.
-var Version = "0.7.0-dev.m7a"
+var Version = "0.8.0-dev.shiapedia"
 
-const help = `Salafipedia - a local Islamic reference library
+const help = `Shiapedia - a local Islamic reference library
 
-Usage: salafipedia [options] COMMAND [options]
+Usage: shiapedia [options] COMMAND [options]
   --help                         Show this help
   --version                      Show application version
   status | library status        Inspect the active library and its review queue
@@ -54,6 +54,7 @@ Usage: salafipedia [options] COMMAND [options]
   sources publish-batch --source IDS [--confirm IDS]
   sources refresh --source ID --online
                                  Refresh a provider version explicitly
+  admin --listen 127.0.0.1:8091  Start authenticated private graphical administration
   serve                          Start the read-only website
   migrate                        Initialize/update schema and registry explicitly
   sources list                   List public candidate metadata (offline)
@@ -94,7 +95,7 @@ Usage: salafipedia [options] COMMAND [options]
 Options: --data-dir PATH --manifest PATH --listen HOST:PORT --base-url ORIGIN
          --json --timeout DURATION --log-level debug|info|warn|error
          --read-timeout DURATION --write-timeout DURATION
-Flags override SALAFIPEDIA_ environment values and defaults.
+Flags override SHIAPEDIA_ environment values and defaults.
 Development fixtures require an explicit --data-dir; never loaded by serve.
 `
 
@@ -120,7 +121,7 @@ type options struct {
 func parse(args []string) (options, error) {
 	var o options
 	o.flags = map[string]string{}
-	fs := flag.NewFlagSet("salafipedia", flag.ContinueOnError)
+	fs := flag.NewFlagSet("shiapedia", flag.ContinueOnError)
 	fs.SetOutput(io.Discard)
 	for _, name := range []string{"data-dir", "manifest", "listen", "base-url", "timeout", "log-level", "read-timeout", "write-timeout"} {
 		fs.String(name, "", "")
@@ -222,7 +223,7 @@ func parse(args []string) (options, error) {
 	switch o.command {
 	case "status", "library status", "library inspect", "library init", "library import-artifact", "library transfer-review", "review", "review list", "review show", "review inspect", "review approve", "review approve-fidelity", "review publish", "sources status", "sources pending", "sources inspect":
 		return o, validateAdminOptions(o)
-	case "scholars approve", "dua resolve", "serve", "migrate", "sources list", "sources verify", "verify", "dev fixtures", "dev hadith-fixtures", "dev dua-fixtures", "dev book-fixtures", "dev writing-fixtures", "import", "import list", "import show", "import report", "import revalidate", "import approve", "import promote", "sources check":
+	case "scholars approve", "dua resolve", "admin", "serve", "migrate", "sources list", "sources verify", "verify", "dev fixtures", "dev hadith-fixtures", "dev dua-fixtures", "dev book-fixtures", "dev writing-fixtures", "import", "import list", "import show", "import report", "import revalidate", "import approve", "import promote", "sources check":
 	default:
 		return o, fmt.Errorf("choose an implemented command; see --help")
 	}
@@ -263,7 +264,7 @@ func run(ctx context.Context, args []string, in io.Reader, out, errOut io.Writer
 		return 0
 	}
 	if o.version {
-		fmt.Fprintln(out, "salafipedia "+Version)
+		fmt.Fprintln(out, "shiapedia "+Version)
 		return 0
 	}
 	cfg, err := config.Load(o.flags, lookup)
@@ -273,6 +274,12 @@ func run(ctx context.Context, args []string, in io.Reader, out, errOut io.Writer
 	registry, err := catalog.Load(cfg.Manifest)
 	if err != nil {
 		return failure(errOut, cfg.JSON, 4, "manifest_invalid", err)
+	}
+	if o.command == "admin" {
+		if err := runGraphical(ctx, cfg, registry, out); err != nil {
+			return failure(errOut, cfg.JSON, 1, "admin", err)
+		}
+		return 0
 	}
 	if isSourceManager(o.command) {
 		code, err := runSourceManager(ctx, o, cfg, registry, in, out)

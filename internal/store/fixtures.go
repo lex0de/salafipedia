@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/store/fixtures.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/store/fixtures.go
 
 package store
 
@@ -14,9 +14,9 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/lex0de/salafipedia/internal/catalog"
-	"github.com/lex0de/salafipedia/internal/rights"
-	"github.com/lex0de/salafipedia/internal/search"
+	"github.com/lex0de/shiapedia/internal/catalog"
+	"github.com/lex0de/shiapedia/internal/rights"
+	"github.com/lex0de/shiapedia/internal/search"
 )
 
 //go:embed testdata/development.json
@@ -82,7 +82,7 @@ func (s *Store) publishDevelopment(ctx context.Context, fixture []byte) error {
 			decision = "unknown"
 		}
 		p := rights.Permissions{"fetch": "allow", "store": "allow", "index": decision, "display": decision, "export": "deny", "redistribute": "deny"}
-		public := catalog.PublicSource{ID: id, Title: "Synthetic fixture: " + id, Provider: "Salafipedia development fixtures (invented)", Kind: "synthetic", Status: "approved", Version: "fixture-v1", Attribution: "Invented engineering data; no religious source", Coverage: "Small synthetic demonstration only", Availability: "Synthetic development content", Languages: []string{"ar", "en", "ar-Latn"}, Permissions: p, License: "ISC for original synthetic prose"}
+		public := catalog.PublicSource{ID: id, Title: "Synthetic fixture: " + id, Provider: "Shiapedia development fixtures (invented)", Kind: "synthetic", Status: "approved", Version: "fixture-v1", Attribution: "Invented engineering data; no religious source", Coverage: "Small synthetic demonstration only", Availability: "Synthetic development content", Languages: []string{"ar", "en", "ar-Latn"}, Permissions: p, License: "ISC for original synthetic prose"}
 		if id == "synthetic-unavailable" {
 			public.Availability = "Unavailable synthetic source; no documents"
 		}

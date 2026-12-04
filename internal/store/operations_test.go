@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/store/operations_test.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/store/operations_test.go
 
 package store
 
@@ -14,9 +14,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/lex0de/salafipedia/internal/catalog"
-	"github.com/lex0de/salafipedia/internal/ingest"
-	parser "github.com/lex0de/salafipedia/internal/ingest/books"
+	"github.com/lex0de/shiapedia/internal/catalog"
+	"github.com/lex0de/shiapedia/internal/ingest"
+	parser "github.com/lex0de/shiapedia/internal/ingest/books"
 )
 
 func bindTestLibrary(t *testing.T, s *Store, r *catalog.Registry, dir string) string {

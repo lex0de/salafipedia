@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/qualification/recovery_test.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/qualification/recovery_test.go
 
 package qualification
 
@@ -30,7 +30,7 @@ func TestWALRecoveryAfterProcessExit(t *testing.T) {
 	defer cancel()
 	// A child process is necessary to leave real unclosed SQLite/WAL handles.
 	command := exec.CommandContext(ctx, executable, "-test.run=^TestCrashWriter$", "-test.v")
-	command.Env = append(os.Environ(), "SALAFIPEDIA_QUAL_CRASH_PATH="+path)
+	command.Env = append(os.Environ(), "SHIAPEDIA_QUAL_CRASH_PATH="+path)
 	output, err := command.CombinedOutput()
 	var exitError *exec.ExitError
 	if !errors.As(err, &exitError) || exitError.ExitCode() != 23 {
@@ -60,7 +60,7 @@ func TestWALRecoveryAfterProcessExit(t *testing.T) {
 }
 
 func TestCrashWriter(t *testing.T) {
-	path := os.Getenv("SALAFIPEDIA_QUAL_CRASH_PATH")
+	path := os.Getenv("SHIAPEDIA_QUAL_CRASH_PATH")
 	if path == "" {
 		t.Skip("subprocess helper, invoked by TestWALRecoveryAfterProcessExit")
 	}

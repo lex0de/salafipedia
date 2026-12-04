@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/catalog/manifest.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/catalog/manifest.go
 
 // Package catalog validates source identities and exposes public metadata only.
 package catalog
@@ -19,8 +19,8 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/lex0de/salafipedia/internal/rights"
-	"github.com/lex0de/salafipedia/sources"
+	"github.com/lex0de/shiapedia/internal/rights"
+	"github.com/lex0de/shiapedia/sources"
 )
 
 // Edition describes an independent, potentially unqualified edition.
@@ -50,6 +50,7 @@ func (e Edition) RelationshipLabel() string {
 
 // Source keeps private qualification evidence separate from its Public view.
 type Source struct {
+	Tradition   string        `json:"tradition,omitempty"`
 	BookWork    string        `json:"book_work_id,omitempty"`
 	BookWorks   []string      `json:"other_book_work_ids,omitempty"`
 	Writing     *LocalSource  `json:"writing_ingestion,omitempty"`
@@ -292,6 +293,9 @@ func Parse(b []byte) (*Registry, error) {
 			return nil, fmt.Errorf("invalid source status: %s", s.ID)
 		}
 		// Enabling a future corpus needs its own reviewed importer/admission milestone.
+		if s.Tradition != "" && s.Tradition != "shared" && s.Tradition != "imami" && s.Tradition != "comparative" {
+			return nil, fmt.Errorf("invalid editorial tradition: %s", s.ID)
+		}
 		if s.Enabled || (s.Acquisition.Network && (!s.CanStage() || !r.Policy.Network)) {
 			return nil, fmt.Errorf("manifest cannot directly admit production content: %s", s.ID)
 		}
@@ -323,7 +327,9 @@ func Parse(b []byte) (*Registry, error) {
 			switch s.ID {
 			case "tanzil-uthmani-hafs", "quranenc-hilali-khan", "tanzil-latin-transliteration", "understandquran-transliteration", "eliyasee-publisher-edition":
 			default:
-				return nil, fmt.Errorf("Quran source requires an independently reviewed adapter: %s", s.ID)
+				if s.Quran.Format != "shiapedia-quran-jsonl-v1" || s.Quran.Role != "translation" || s.Acquisition.Network || s.Acquisition.Method != "pinned-local-file" || (s.QuranLanguage() != "en" && s.QuranLanguage() != "fa") || len(s.Translators) == 0 || len(s.Rights.Evidence) == 0 || *s.Acquisition.Parser != "quran-jsonl-v1" {
+					return nil, fmt.Errorf("Quran source requires an independently qualified local translation contract: %s", s.ID)
+				}
 			}
 			if s.Quran.Role != "arabic" && s.Quran.Role != "translation" && s.Quran.Role != "transliteration" {
 				return nil, fmt.Errorf("invalid Quran role")
@@ -486,6 +492,7 @@ func uniqueJSON(d *json.Decoder, depth int) error {
 
 // PublicSource contains only owner-written catalogue fields, never raw evidence.
 type PublicSource struct {
+	Tradition                                                                                                   string
 	ReadableRecords                                                                                             int
 	ID, Title, Provider, Kind, URL, Status, Version, Attribution, Coverage, Availability, License, Verification string
 	Languages                                                                                                   []string
@@ -495,7 +502,7 @@ type PublicSource struct {
 
 // Public returns a deliberate whitelist for web/JSON output.
 func (s Source) Public() PublicSource {
-	p := PublicSource{ID: s.ID, Title: s.Title, Provider: s.Provider, Kind: s.Kind, URL: s.URL, Status: s.Status, Languages: s.Languages, Editions: s.Editions, Permissions: s.Rights.Permissions, Availability: "Unavailable locally; not admitted"}
+	p := PublicSource{Tradition: s.EditorialScope(), ID: s.ID, Title: s.Title, Provider: s.Provider, Kind: s.Kind, URL: s.URL, Status: s.Status, Languages: s.Languages, Editions: s.Editions, Permissions: s.Rights.Permissions, Availability: "Unavailable locally; not admitted"}
 	p.Verification = fmt.Sprintf("Metadata reviewed %s; body verified: %t; owner admitted: %t", s.Verification.Date, s.Verification.Body, s.Verification.Owner)
 	if s.Upstream.Version != nil {
 		p.Version = *s.Upstream.Version
@@ -519,4 +526,34 @@ func (s Source) Public() PublicSource {
 		p.Availability = "External links only; no local full text"
 	}
 	return p
+}
+
+// QuranLanguage identifies the independent edition language without changing its text.
+func (s Source) QuranLanguage() string {
+	if s.Quran == nil {
+		return ""
+	}
+	for _, e := range s.Editions {
+		if e.ID == s.Quran.EditionID {
+			return e.Language
+		}
+	}
+	if s.Quran.Synthetic {
+		return map[string]string{"arabic": "ar", "translation": "en", "transliteration": "ar-Latn"}[s.Quran.Role]
+	}
+	return ""
+}
+
+// EditorialScope is navigation metadata, never a legal permission decision.
+func (s Source) EditorialScope() string {
+	if s.Tradition != "" {
+		return s.Tradition
+	}
+	if s.ID == "tanzil-uthmani-hafs" {
+		return "shared"
+	}
+	if s.Synthetic() {
+		return "development"
+	}
+	return "comparative"
 }

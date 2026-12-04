@@ -1,3 +1,5 @@
+> Legacy technical reference carried forward from Salafipedia. Historical measurements and private archive paths below are not new Shiapedia qualification claims. See [Shiapedia validation](VALIDATION.md) and [conversion](CONVERSION.md) for current results and commands. The original version is preserved under `legacy-salafipedia/`.
+
 # M4a validation
 
 ## Acquired edition
@@ -46,13 +48,13 @@ Use the existing run. After a qualified person has compared the digital text, om
 review="$HOME/.local/share/salafipedia-m4a-review"
 run=23947350143e0853fa9d19cfb56c6700
 report=4f54707efc25de8c6102d3e6122129e1c7e7106e60a22805e82618b6f6045fce
-./bin/salafipedia import revalidate --run "$run" --data-dir "$review/review-library"
-./bin/salafipedia import report --run "$run" --data-dir "$review/review-library" | sha256sum
+./bin/shiapedia import revalidate --run "$run" --data-dir "$review/review-library"
+./bin/shiapedia import report --run "$run" --data-dir "$review/review-library" | sha256sum
 # Run only after the named review and explicit publication authorization.
-./bin/salafipedia import approve --run "$run" --report-sha256 "$report" \
+./bin/shiapedia import approve --run "$run" --report-sha256 "$report" \
 	--reviewer "$REVIEWER" --attest-reviewed --authorize-publication --data-dir "$review/review-library"
-./bin/salafipedia import promote --run "$run" --data-dir "$review/review-library"
-./bin/salafipedia verify --data-dir "$review/review-library"
+./bin/shiapedia import promote --run "$run" --data-dir "$review/review-library"
+./bin/shiapedia verify --data-dir "$review/review-library"
 ```
 
 A fresh reimport in another production library uses `import --source openiti-wasitiyyah-jk000359 --file "$review/0728IbnTaymiyya.CaqidaWasitiyya.JK000359-ara1"` with that data directory and generates an exact report for that run. There are zero real published book editions and zero approved scholar identities in the retained review library.

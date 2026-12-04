@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/web/dua.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/web/dua.go
 
 package web
 
@@ -11,10 +11,10 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/lex0de/salafipedia/internal/catalog"
-	"github.com/lex0de/salafipedia/internal/citation"
-	"github.com/lex0de/salafipedia/internal/hadith"
-	"github.com/lex0de/salafipedia/internal/store"
+	"github.com/lex0de/shiapedia/internal/catalog"
+	"github.com/lex0de/shiapedia/internal/citation"
+	"github.com/lex0de/shiapedia/internal/hadith"
+	"github.com/lex0de/shiapedia/internal/store"
 )
 
 type duaCard struct {
@@ -91,16 +91,32 @@ func (s *site) duaRoute(w http.ResponseWriter, r *http.Request) {
 		q.Topic = parts[2]
 		view.Reading = true
 		p.Title = "Context · " + q.Topic
-	case parts[0] == "duas" && (len(parts) == 1 || parts[1] == "hisn-al-muslim"):
-		p.Title = "Hisn al-Muslim"
+	case parts[0] == "duas":
+		p.Title = "Duas and Ziyarat"
+		if len(parts) > 1 {
+			q.Collection = parts[1]
+			p.Title = strings.ReplaceAll(q.Collection, "-", " ")
+		}
 		switch len(parts) {
 		case 1, 2:
 			view.Editions, err = s.store.DuaEditions(ctx)
+			view.Editions = slices.DeleteFunc(view.Editions, func(e store.HadithEdition) bool {
+				return q.Collection != "" && e.Collection != q.Collection || q.Collection == "" && !s.synthetic && !s.primarySource(e.Source)
+			})
 			if err == nil {
 				view.Topics, err = s.store.DuaTopics(ctx)
 			}
 		case 3, 5:
 			q.Edition = parts[2]
+			all, e := s.store.DuaEditions(ctx)
+			if e != nil {
+				err = e
+				break
+			}
+			if !slices.ContainsFunc(all, func(e store.HadithEdition) bool { return e.ID == q.Edition && e.Collection == q.Collection }) {
+				s.error(w, r, 404, "Edition belongs to another collection or is unavailable.")
+				return
+			}
 			view.Chapters, err = s.store.DuaChapters(ctx, q.Edition)
 			if err == nil && len(view.Chapters) == 0 {
 				s.error(w, r, 404, "Edition unavailable.")
@@ -160,7 +176,7 @@ func (s *site) duaRoute(w http.ResponseWriter, r *http.Request) {
 			for _, part := range record.Texts {
 				texts = append(texts, part.Text)
 			}
-			work := "Hisn al-Muslim"
+			work := record.Title
 			if s.synthetic {
 				work = "SYNTHETIC reading cards"
 			}

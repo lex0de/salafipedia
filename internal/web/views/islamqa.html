@@ -1,5 +1,5 @@
-{{/* Salafipedia - Developed by lex0de (lex0de@tuta.com)
-	salafipedia/internal/web/views/islamqa.html */}}
+{{/* Shiapedia - Developed by lex0de (lex0de@tuta.com)
+	shiapedia/internal/web/views/islamqa.html */}}
 {{define "islamqa-links"}}
 	{{range .}}<article class="result">
 		<h3><a href="{{.Reference.Path}}">IslamQA.info <bdi>{{.Reference.Number}}</bdi> · {{.Language}}</a></h3>
@@ -24,6 +24,6 @@
 	<p>{{len .IslamQA.Links}} verified language records in this selection.</p>
 	{{end}}
 	{{template "islamqa-links" .IslamQA.Links}}
-	<p>IslamQA.info is the publisher. Individual authorship and translation fidelity are recorded only when separately established. The topic labels are Salafipedia editorial navigation.</p>
+	<p>IslamQA.info is the publisher. Individual authorship and translation fidelity are recorded only when separately established. The topic labels are Shiapedia editorial navigation.</p>
 	<p><a href="https://islamqa.info/en/search" rel="noopener noreferrer">Search on IslamQA.info ↗</a> · <a href="/sources/islamqa-info-links">Source and permissions</a></p>
 {{end}}

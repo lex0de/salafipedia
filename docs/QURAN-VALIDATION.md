@@ -1,3 +1,5 @@
+> Legacy technical reference carried forward from Salafipedia. Historical measurements and private archive paths below are not new Shiapedia qualification claims. See [Shiapedia validation](VALIDATION.md) and [conversion](CONVERSION.md) for current results and commands. The original version is preserved under `legacy-salafipedia/`.
+
 # Quran validation and content acceptance
 
 Date: 2026-11-30. **Two complete acquired editions passed structural/provider consistency checks; zero production Quran editions have been approved or published.** No complete independently reviewed, permission-cleared transliteration was acquired. Full M2 content acceptance remains open. Structural validation and engineering tests are not certification of religious accuracy.
@@ -63,12 +65,12 @@ Export/verify the exact report bytes, including the trailing newline:
 
 ```sh
 quran_review_dir=/home/lex0de/.local/share/salafipedia-m2-review-20261130
-./bin/salafipedia import show --run 55231b4c0e3453769131ec8034d0374e --data-dir "$quran_review_dir"
-./bin/salafipedia import report --run 55231b4c0e3453769131ec8034d0374e --data-dir "$quran_review_dir" > /tmp/arabic-report.json
-./bin/salafipedia import report --run d5f281e93c686d0ebe250cd3dc420191 --data-dir "$quran_review_dir" > /tmp/english-report.json
+./bin/shiapedia import show --run 55231b4c0e3453769131ec8034d0374e --data-dir "$quran_review_dir"
+./bin/shiapedia import report --run 55231b4c0e3453769131ec8034d0374e --data-dir "$quran_review_dir" > /tmp/arabic-report.json
+./bin/shiapedia import report --run d5f281e93c686d0ebe250cd3dc420191 --data-dir "$quran_review_dir" > /tmp/english-report.json
 sha256sum /tmp/arabic-report.json /tmp/english-report.json
 sha256sum "$quran_review_dir"/artifacts/sha256/*
-./bin/salafipedia verify --data-dir "$quran_review_dir" --timeout 30s
+./bin/shiapedia verify --data-dir "$quran_review_dir" --timeout 30s
 ```
 
 Use `umask 077` before exporting private files. For another host, copy these private materials only within the applicable storage rights, or acquire/stage independently using [INGESTION.md](INGESTION.md). New runs get different IDs/report hashes even for identical source bytes; approve the actual newly generated report, never a hash copied from this document. A changed parser or applicable source specification requires a new run. Unrelated registry updates can revalidate unchanged source evidence without changing these report bytes; see the M3a procedure below.
@@ -112,7 +114,7 @@ Twelve QuranEnc official API responses were acquired for 1:1, 1:2, 1:6, 1:7, 2:2
 Reproduce this optional offline comparison without downloading through a test:
 
 ```sh
-SALAFIPEDIA_QURAN_VALIDATION_DIR=/private/provider-comparisons \
+SHIAPEDIA_QURAN_VALIDATION_DIR=/private/provider-comparisons \
 	go test -count=1 -v ./internal/ingest/quran
 ```
 
@@ -124,19 +126,19 @@ The owner must arrange actual qualified review of the complete artifacts, 719 fu
 
 ```sh
 quran_review_dir=/home/lex0de/.local/share/salafipedia-m2-review-20261130
-./bin/salafipedia import approve --run 55231b4c0e3453769131ec8034d0374e \
+./bin/shiapedia import approve --run 55231b4c0e3453769131ec8034d0374e \
 	--report-sha256 9fe4e39686e6761fdb600896937101093349333f3c8b0bab4461a9af0f548d47 \
 	--reviewer 'ACTUAL REVIEWER NAME' --attest-reviewed --authorize-publication \
 	--data-dir "$quran_review_dir" --timeout 2m
-./bin/salafipedia import approve --run d5f281e93c686d0ebe250cd3dc420191 \
+./bin/shiapedia import approve --run d5f281e93c686d0ebe250cd3dc420191 \
 	--report-sha256 17e74bb1d60046e71a4668038bf952708820f88e392340365dab1bf8805b59a5 \
 	--reviewer 'ACTUAL REVIEWER NAME' --attest-reviewed --authorize-publication \
 	--data-dir "$quran_review_dir" --timeout 2m
-./bin/salafipedia sources check --source quranenc-hilali-khan --online --data-dir "$quran_review_dir" --timeout 2m
-./bin/salafipedia import promote --run 55231b4c0e3453769131ec8034d0374e --data-dir "$quran_review_dir" --timeout 2m
-./bin/salafipedia import promote --run d5f281e93c686d0ebe250cd3dc420191 --data-dir "$quran_review_dir" --timeout 2m
-./bin/salafipedia verify --data-dir "$quran_review_dir" --timeout 30s
-./bin/salafipedia serve --data-dir "$quran_review_dir"
+./bin/shiapedia sources check --source quranenc-hilali-khan --online --data-dir "$quran_review_dir" --timeout 2m
+./bin/shiapedia import promote --run 55231b4c0e3453769131ec8034d0374e --data-dir "$quran_review_dir" --timeout 2m
+./bin/shiapedia import promote --run d5f281e93c686d0ebe250cd3dc420191 --data-dir "$quran_review_dir" --timeout 2m
+./bin/shiapedia verify --data-dir "$quran_review_dir" --timeout 30s
+./bin/shiapedia serve --data-dir "$quran_review_dir"
 ```
 
 These approval/promotion commands have **not** been executed for real content. If the provider now reports a newer version, stop and follow renewed acquisition/diff/review; do not bypass the current-version condition. The Arabic and English editions can be admitted independently with missing roles labelled. This still cannot close the complete three-edition gate without a qualified transliteration.
@@ -171,17 +173,17 @@ quran_review_dir="$HOME/.local/share/salafipedia-quran-review-m3a"
 # The destination must not already exist. Choose another new name if needed.
 test ! -e "$quran_review_dir" || exit 1
 cp -Rp "$quran_original_dir" "$quran_review_dir"
-./bin/salafipedia migrate --data-dir "$quran_review_dir" --timeout 30s
-./bin/salafipedia import revalidate --run 55231b4c0e3453769131ec8034d0374e \
+./bin/shiapedia migrate --data-dir "$quran_review_dir" --timeout 30s
+./bin/shiapedia import revalidate --run 55231b4c0e3453769131ec8034d0374e \
 	--data-dir "$quran_review_dir" --timeout 30s
-./bin/salafipedia import revalidate --run d5f281e93c686d0ebe250cd3dc420191 \
+./bin/shiapedia import revalidate --run d5f281e93c686d0ebe250cd3dc420191 \
 	--data-dir "$quran_review_dir" --timeout 30s
-./bin/salafipedia import report --run 55231b4c0e3453769131ec8034d0374e \
+./bin/shiapedia import report --run 55231b4c0e3453769131ec8034d0374e \
 	--data-dir "$quran_review_dir" > "$quran_review_dir/reports/arabic-revalidated.json"
-./bin/salafipedia import report --run d5f281e93c686d0ebe250cd3dc420191 \
+./bin/shiapedia import report --run d5f281e93c686d0ebe250cd3dc420191 \
 	--data-dir "$quran_review_dir" > "$quran_review_dir/reports/english-revalidated.json"
 sha256sum "$quran_review_dir"/reports/*revalidated.json
-./bin/salafipedia verify --data-dir "$quran_review_dir" --timeout 30s
+./bin/shiapedia verify --data-dir "$quran_review_dir" --timeout 30s
 ```
 
 Use `sha256` instead of `sha256sum` on FreeBSD. Revalidation must return success and the exported report hashes must remain `9fe4e39686e6761fdb600896937101093349333f3c8b0bab4461a9af0f548d47` and `17e74bb1d60046e71a4668038bf952708820f88e392340365dab1bf8805b59a5`. No review row or publication is created. A real source/parser change must not be forced through this compatibility path; stage the retained artifact against a newly qualified compatible specification and inspect the actual new report. Actual human approval and the unchanged QuranEnc current-version condition are still required before publication.

@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/writing/model.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/writing/model.go
 
 // Package writing models independently sourced contemporary writing records.
 package writing

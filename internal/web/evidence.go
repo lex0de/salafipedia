@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/web/evidence.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/web/evidence.go
 
 package web
 
@@ -12,11 +12,11 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/lex0de/salafipedia/internal/catalog"
-	"github.com/lex0de/salafipedia/internal/citation"
-	"github.com/lex0de/salafipedia/internal/dossiers"
-	"github.com/lex0de/salafipedia/internal/search"
-	"github.com/lex0de/salafipedia/internal/store"
+	"github.com/lex0de/shiapedia/internal/catalog"
+	"github.com/lex0de/shiapedia/internal/citation"
+	"github.com/lex0de/shiapedia/internal/dossiers"
+	"github.com/lex0de/shiapedia/internal/search"
+	"github.com/lex0de/shiapedia/internal/store"
 )
 
 type evidenceView struct {
@@ -121,7 +121,8 @@ func evidenceRequest(values url.Values) (search.Query, string, error) {
 	}
 	q.Corpora, q.Strict = corpora, true
 	q.Filters = search.Filters{
-		Collection: values.Get("collection"), Book: values.Get("book"), Chapter: values.Get("chapter"), Language: values.Get("language"),
+		Comparative: values.Get("comparative") == "1",
+		Collection:  values.Get("collection"), Book: values.Get("book"), Chapter: values.Get("chapter"), Language: values.Get("language"),
 		Narrator: values.Get("narrator"), Scholar: values.Get("scholar"), Grade: values.Get("grade"), Context: values.Get("context"),
 		Author: values.Get("author"), Work: values.Get("work"), Subject: values.Get("subject"), Volume: values.Get("volume"), Section: values.Get("section"),
 		Source: values.Get("source"), Institution: values.Get("institution"), Resource: values.Get("resource"), Field: values.Get("field"),
@@ -177,9 +178,22 @@ func (s *site) evidenceRoute(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 	view.Coverage, err = s.store.EvidenceAvailability(ctx, s.registry)
 	if err == nil {
+		if !q.Comparative && !s.synthetic {
+			view.Coverage.Editions = slices.DeleteFunc(view.Coverage.Editions, func(e store.EvidenceEdition) bool { return e.Tradition == "comparative" })
+		}
 		view.Missing = missingEvidence(view.Coverage)
 		var links []store.ExternalResource
 		links, err = s.store.ExternalResources(ctx, store.WritingFilter{}, "")
+		if !q.Comparative && !s.synthetic {
+			links = slices.DeleteFunc(links, func(e store.ExternalResource) bool {
+				for _, src := range s.registry.Sources {
+					if src.ID == e.Source {
+						return src.Tradition != "imami" && src.Tradition != "shared"
+					}
+				}
+				return true
+			})
+		}
 		view.ExternalCount = len(links)
 		if err == nil && p.Kind != "topics" {
 			err = s.loadEvidence(r, values, links, &p)

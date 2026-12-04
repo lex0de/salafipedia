@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/ingest/books/writing_test.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/ingest/books/writing_test.go
 
 package books
 
@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/lex0de/salafipedia/internal/hadith"
+	"github.com/lex0de/shiapedia/internal/hadith"
 )
 
 func TestWritingValidation(t *testing.T) {

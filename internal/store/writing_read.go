@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/store/writing_read.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/store/writing_read.go
 
 package store
 
@@ -12,13 +12,14 @@ import (
 	"strings"
 	"time"
 
-	"github.com/lex0de/salafipedia/internal/catalog"
-	"github.com/lex0de/salafipedia/internal/search"
-	"github.com/lex0de/salafipedia/internal/writing"
+	"github.com/lex0de/shiapedia/internal/catalog"
+	"github.com/lex0de/shiapedia/internal/search"
+	"github.com/lex0de/shiapedia/internal/writing"
 )
 
 // WritingFilter scopes a contemporary catalogue to independently identified metadata.
 type WritingFilter struct {
+	PrimaryOnly                                    bool
 	Kind, Source, Agent, Topic, Language, From, To string
 	Number, Edition                                string
 	After                                          int
@@ -26,7 +27,7 @@ type WritingFilter struct {
 
 // Validate bounds all catalogue and reference selectors.
 func (f WritingFilter) Validate() error {
-	if f.Kind != "" && f.Kind != "fatwa" && f.Kind != "article" || f.Language != "" && f.Language != "ar" && f.Language != "en" || f.After < 0 || f.After > 100000 || len(f.Number) > 120 {
+	if f.Kind != "" && f.Kind != "fatwa" && f.Kind != "article" || f.Language != "" && f.Language != "ar" && f.Language != "en" && f.Language != "fa" || f.After < 0 || f.After > 100000 || len(f.Number) > 120 {
 		return fmt.Errorf("invalid contemporary catalogue filter")
 	}
 	for _, value := range []string{f.Source, f.Agent, f.Topic, f.Edition} {
@@ -79,6 +80,7 @@ func (s *Store) Writings(ctx context.Context, f WritingFilter) ([]WritingCard, e
 		AND (?5='' OR EXISTS(SELECT 1 FROM writing_subjects sub WHERE sub.version_id=v.id AND sub.topic_id=?5))
 		AND (?6='' OR e.gregorian>=?6) AND (?7='' OR e.gregorian<>'' AND e.gregorian<=?7)
 		AND (?8='' OR e.number_key=?8) AND (?9='' OR v.edition_id=?9)
+		AND (?11=0 OR v.synthetic=1 OR NOT EXISTS(SELECT 1 FROM source_traditions st WHERE st.source_id=v.source_id AND st.tradition='comparative'))
 		ORDER BY v.title,v.document_id LIMIT 21 OFFSET ?10
 	)
 	SELECT document_id,id,source_id,edition_title,edition_language,kind,resource_type,
@@ -86,7 +88,7 @@ func (s *Store) Writings(ctx context.Context, f WritingFilter) ([]WritingCard, e
 	gregorian,record_locator,
 	coalesce((SELECT group_concat(name,', ') FROM (SELECT a.name FROM writing_credits c JOIN agents a ON a.id=c.agent_id WHERE c.version_id=m.id AND c.role IN('author','institution','speaker') ORDER BY c.position)), ''),
 	matching FROM matched m ORDER BY m.title,m.document_id`,
-		f.Kind, f.Source, f.Language, f.Agent, f.Topic, f.From, f.To, search.Normalize(f.Number), f.Edition, f.After)
+		f.Kind, f.Source, f.Language, f.Agent, f.Topic, f.From, f.To, search.Normalize(f.Number), f.Edition, f.After, f.PrimaryOnly)
 	if err != nil {
 		return nil, err
 	}

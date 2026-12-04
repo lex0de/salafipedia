@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/citation/citation_test.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/citation/citation_test.go
 
 package citation
 
@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/lex0de/salafipedia/internal/catalog"
+	"github.com/lex0de/shiapedia/internal/catalog"
 )
 
 func TestMetadataOnlyCitation(t *testing.T) {

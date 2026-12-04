@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/ingest/ingesttest/fixture.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/ingest/ingesttest/fixture.go
 
 // Package ingesttest constructs invented keyed structural fixtures for tests.
 // No generated sentence is a Quran verse or translation of a religious text.
@@ -15,9 +15,9 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/lex0de/salafipedia/internal/catalog"
-	"github.com/lex0de/salafipedia/internal/quran"
-	"github.com/lex0de/salafipedia/internal/rights"
+	"github.com/lex0de/shiapedia/internal/catalog"
+	"github.com/lex0de/shiapedia/internal/quran"
+	"github.com/lex0de/shiapedia/internal/rights"
 )
 
 // Dataset supplies exact bytes, explicit keyed originals and a test-only source.

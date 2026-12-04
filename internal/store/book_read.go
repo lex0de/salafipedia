@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/store/book_read.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/store/book_read.go
 
 package store
 
@@ -10,11 +10,12 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/lex0de/salafipedia/internal/catalog"
+	"github.com/lex0de/shiapedia/internal/catalog"
 )
 
 // Book describes a work independently of any edition's availability.
 type Book struct {
+	Imami                                        bool
 	ID, Title, Arabic, Subject, Evidence, Author string
 	Local                                        bool
 }
@@ -74,7 +75,7 @@ func (s *Store) Books(ctx context.Context, id, author string) ([]Book, error) {
 	var out []Book
 	for rows.Next() {
 		var w Book
-		if err := rows.Scan(&w.ID, &w.Title, &w.Arabic, &w.Subject, &w.Evidence, &w.Author, &w.Local); err != nil {
+		if err := rows.Scan(&w.ID, &w.Title, &w.Arabic, &w.Subject, &w.Evidence, &w.Author, &w.Local, &w.Imami); err != nil {
 			return nil, err
 		}
 		out = append(out, w)

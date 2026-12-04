@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/ingest/validate_test.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/ingest/validate_test.go
 
 package ingest_test
 
@@ -11,10 +11,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/lex0de/salafipedia/internal/ingest"
-	"github.com/lex0de/salafipedia/internal/ingest/ingesttest"
-	parser "github.com/lex0de/salafipedia/internal/ingest/quran"
-	"github.com/lex0de/salafipedia/internal/quran"
+	"github.com/lex0de/shiapedia/internal/ingest"
+	"github.com/lex0de/shiapedia/internal/ingest/ingesttest"
+	parser "github.com/lex0de/shiapedia/internal/ingest/quran"
+	"github.com/lex0de/shiapedia/internal/quran"
 )
 
 func TestCompleteIndependentFixtures(t *testing.T) {

@@ -1,3 +1,5 @@
+> Legacy technical reference carried forward from Salafipedia. Historical measurements and private archive paths below are not new Shiapedia qualification claims. See [Shiapedia validation](VALIDATION.md) and [conversion](CONVERSION.md) for current results and commands. The original version is preserved under `legacy-salafipedia/`.
+
 # Withdrawal, retention and source lifecycle
 
 ## Restrict publication
@@ -5,9 +7,9 @@
 Withdrawal is an explicit operator operation for the stated scope. It is available for a whole source, one edition, or one release belonging to that edition. The terminal displays affected records, citations, projections, dossiers, artifacts and registered backups.
 
 ```sh
-export SALAFIPEDIA_DATA_DIR="$HOME/.local/share/salafipedia-production"
-./bin/salafipedia sources withdrawal-status --source tanzil-uthmani-hafs --timeout 2m
-./bin/salafipedia sources withdrawals
+export SHIAPEDIA_DATA_DIR="$HOME/.local/share/salafipedia-production"
+./bin/shiapedia sources withdrawal-status --source tanzil-uthmani-hafs --timeout 2m
+./bin/shiapedia sources withdrawals
 ```
 
 Use `sources withdraw --source ID` only when the stated scope really requires restriction. Specify the actual operator, reason and applicable authority. The terminal accepts `suspension`, `rights-withdrawal`, `edition-replacement`, `source-correction` or `permanent-prohibition`. Record storage separately as `allow`, `deny` or `unknown`. A typed confirmation matches the most specific target. An append-only event records scope, UTC time, authority, reason, retention, sequence and digest. A temporary suspension remains in force until a separately designed reinstatement procedure is available. It has no expiry or automatic reversal.
@@ -25,14 +27,14 @@ After every withdrawal, independently record the current ledger identity, revisi
 ## Inventory and physical removal
 
 ```sh
-./bin/salafipedia sources purge --source tanzil-uthmani-hafs --dry-run --timeout 2m
-./bin/salafipedia backup list
+./bin/shiapedia sources purge --source tanzil-uthmani-hafs --dry-run --timeout 2m
+./bin/shiapedia backup list
 ```
 
 The dry run inventories source records, retained passage versions, staged runs, provenance, dependencies, artifact identities, possible shared ownership, application backup registrations and scratch paths to inspect. It does not delete material. For legacy backups, filesystem snapshots, unregistered copies and exported files, inspect the storage you control separately.
 
 A retention denial or unknown decision blocks another full backup or restoration that would copy those bytes. Such backups are flagged for quarantine or a separately authorized disposition. Existing files are never automatically removed.
 
-Physical purge remains an operational acceptance gate. Even with exact typed confirmation, the command refuses destructive deletion. SQLite core `secure_delete` does not independently cover FTS shadow tables. FTS5 has its own setting and file format implications. Checkpointing and vacuuming reduce retained pages or sidecars but do not remove live immutable originals. A future qualified reconstruction must verify the material retained, including shared artifacts, provenance and citations, then handle all known backups independently. Neither SQLite nor Salafipedia can certify erasure from SSDs, filesystem snapshots or distributed copies. [SQLite secure_delete](https://sqlite.org/pragma.html#pragma_secure_delete) · [FTS5 secure-delete](https://sqlite.org/fts5.html#the_secure_delete_configuration_option)
+Physical purge remains an operational acceptance gate. Even with exact typed confirmation, the command refuses destructive deletion. SQLite core `secure_delete` does not independently cover FTS shadow tables. FTS5 has its own setting and file format implications. Checkpointing and vacuuming reduce retained pages or sidecars but do not remove live immutable originals. A future qualified reconstruction must verify the material retained, including shared artifacts, provenance and citations, then handle all known backups independently. Neither SQLite nor Shiapedia can certify erasure from SSDs, filesystem snapshots or distributed copies. [SQLite secure_delete](https://sqlite.org/pragma.html#pragma_secure_delete) · [FTS5 secure-delete](https://sqlite.org/fts5.html#the_secure_delete_configuration_option)
 
 M6b includes pending run and parsed staging counts in purge inventory. Vacuum refuses a temporary complete copy if the current retention decision or storage grants forbid it. Physical purge remains blocked while the treatment of immutable citation and dossier dependencies and the recovery transition await qualification. [Purge verification and remaining tests](PURGE-VALIDATION.md)

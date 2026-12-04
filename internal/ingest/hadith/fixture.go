@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/ingest/hadith/fixture.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/ingest/hadith/fixture.go
 
 package hadith
 
@@ -9,9 +9,9 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"github.com/lex0de/salafipedia/internal/catalog"
-	model "github.com/lex0de/salafipedia/internal/hadith"
-	"github.com/lex0de/salafipedia/internal/rights"
+	"github.com/lex0de/shiapedia/internal/catalog"
+	model "github.com/lex0de/shiapedia/internal/hadith"
+	"github.com/lex0de/shiapedia/internal/rights"
 )
 
 // Development constructs invented catalogue prose, never religious quotations.

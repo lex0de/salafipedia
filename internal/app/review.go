@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/app/review.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/app/review.go
 
 package app
 
@@ -16,10 +16,10 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/lex0de/salafipedia/internal/catalog"
-	"github.com/lex0de/salafipedia/internal/config"
-	"github.com/lex0de/salafipedia/internal/ingest"
-	"github.com/lex0de/salafipedia/internal/store"
+	"github.com/lex0de/shiapedia/internal/catalog"
+	"github.com/lex0de/shiapedia/internal/config"
+	"github.com/lex0de/shiapedia/internal/ingest"
+	"github.com/lex0de/shiapedia/internal/store"
 )
 
 type terminal struct {
@@ -169,7 +169,7 @@ func reviewCommand(ctx context.Context, t terminal, s *store.Store, r *catalog.R
 			return 0, fmt.Errorf("select an import with --source or --run for JSON output")
 		}
 		if o.command == "review" {
-			fmt.Fprintln(t.out, "Salafipedia content review")
+			fmt.Fprintln(t.out, "Shiapedia content review")
 		}
 		printQueue(t.out, items)
 		if len(items) == 0 {

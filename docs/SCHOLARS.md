@@ -1,3 +1,5 @@
+> Legacy technical reference carried forward from Salafipedia. Historical measurements and private archive paths below are not new Shiapedia qualification claims. See [Shiapedia validation](VALIDATION.md) and [conversion](CONVERSION.md) for current results and commands. The original version is preserved under `legacy-salafipedia/`.
+
 # Scholar registry
 
 The directory at `/scholars` presents Arabic and English identity labels for 46 candidate profiles, including the 44 M4a identities and added profiles for Mustafa al-Adawi and Abd al-Salam al-Suhaymi. All start as candidates. No approved scholar identity was found in the local publication archive reviewed for M4b. A candidate ID identifies the person under review and does not express approval of the person's positions, verify an attributed text or grant rights to a work.
@@ -11,7 +13,7 @@ Search by part of a name on `/scholars`. The global exact resolver returns all m
 After reviewing the exact identity, the owner or authorized reviewer can record approval locally:
 
 ```sh
-./bin/salafipedia scholars approve --id ibn-taymiyyah \
+./bin/shiapedia scholars approve --id ibn-taymiyyah \
 	--reviewer "$REVIEWER" --attest-reviewed --data-dir "$LIBRARY"
 ```
 

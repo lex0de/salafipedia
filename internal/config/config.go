@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/config/config.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/config/config.go
 
 // Package config resolves flags over environment over validated local defaults.
 package config
@@ -29,20 +29,20 @@ func Load(flags map[string]string, lookup func(string) (string, bool)) (Config, 
 	var c Config
 	data, configured := flags["data-dir"]
 	if !configured {
-		data, configured = lookup("SALAFIPEDIA_DATA_DIR")
+		data, configured = lookup("SHIAPEDIA_DATA_DIR")
 	}
 	if !configured {
 		if xdg, ok := lookup("XDG_DATA_HOME"); ok && xdg != "" {
 			if !filepath.IsAbs(xdg) {
 				return c, fmt.Errorf("XDG_DATA_HOME must be absolute")
 			}
-			data = filepath.Join(xdg, "salafipedia")
+			data = filepath.Join(xdg, "shiapedia-production")
 		} else {
 			home, err := os.UserHomeDir()
 			if err != nil {
 				return c, err
 			}
-			data = filepath.Join(home, ".local", "share", "salafipedia")
+			data = filepath.Join(home, ".local", "share", "shiapedia-production")
 		}
 	}
 	value := func(flag, env, fallback string) string {
@@ -50,7 +50,7 @@ func Load(flags map[string]string, lookup func(string) (string, bool)) (Config, 
 			return v
 		}
 		if env != "" {
-			if v, ok := lookup("SALAFIPEDIA_" + env); ok {
+			if v, ok := lookup("SHIAPEDIA_" + env); ok {
 				return v
 			}
 		}

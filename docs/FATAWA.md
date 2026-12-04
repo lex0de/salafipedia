@@ -1,3 +1,5 @@
+> Legacy technical reference carried forward from Salafipedia. Historical measurements and private archive paths below are not new Shiapedia qualification claims. See [Shiapedia validation](VALIDATION.md) and [conversion](CONVERSION.md) for current results and commands. The original version is preserved under `legacy-salafipedia/`.
+
 # Contemporary fatawa
 
 Browse /fatawa by scholar, institution, editorial subject, language, source, Gregorian publication date and availability. The catalogue distinguishes a local, admitted record from an external destination. External destinations have independently written factual descriptions and a verification date. They use the provider's own public URL and need internet access to open. Their questions, answers and source-provided titles are not stored or searched. Local reading and searches make no outbound requests.
@@ -26,10 +28,10 @@ Use a fresh directory to keep invented catalogue maintenance examples separate f
 ```sh
 umask 077
 demo=$(mktemp -d)
-./bin/salafipedia migrate --data-dir "$demo"
-./bin/salafipedia dev writing-fixtures --data-dir "$demo" --confirm-synthetic
-./bin/salafipedia verify --data-dir "$demo"
-./bin/salafipedia serve --data-dir "$demo" --listen 127.0.0.1:8080
+./bin/shiapedia migrate --data-dir "$demo"
+./bin/shiapedia dev writing-fixtures --data-dir "$demo" --confirm-synthetic
+./bin/shiapedia verify --data-dir "$demo"
+./bin/shiapedia serve --data-dir "$demo" --listen 127.0.0.1:8080
 ```
 
 Browse /fatawa and /articles and search for `Fatwa C-1`, `sorting drawer` or `بطاقة`. The fixture contains 8 catalogue maintenance Q&A records and 8 writing records across four independent editions. There are 4 edited transcript examples within the writing records. The material is invented, clearly labelled and contains no religious ruling or attribution to an actual scholar. Some components demonstrate denied display or export.

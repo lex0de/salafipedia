@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/ingest/books/openiti.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/ingest/books/openiti.go
 
 package books
 
@@ -11,9 +11,9 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	model "github.com/lex0de/salafipedia/internal/books"
-	"github.com/lex0de/salafipedia/internal/catalog"
-	"github.com/lex0de/salafipedia/internal/hadith"
+	model "github.com/lex0de/shiapedia/internal/books"
+	"github.com/lex0de/shiapedia/internal/catalog"
+	"github.com/lex0de/shiapedia/internal/hadith"
 )
 
 var (
@@ -41,7 +41,13 @@ func openITI(ctx context.Context, scanner *bufio.Scanner, source catalog.Source,
 	seenVolumes := map[string]bool{}
 	volume := "unlabelled"
 	unsupportedInline := "@|~"
-	if spec.OpenITIProfile == "preserve-inline-bars" {
+	extended := spec.OpenITIProfile == "imami-2026-v2"
+	pages, tags := pageTag, analysisTag
+	if extended {
+		pages = regexp.MustCompile(`\bPageV([0-9]{2})P([0-9]{1,3})\b`)
+		tags = regexp.MustCompile(analysisTag.String() + `|@(?:HAD|QUR)[0-9]*\b@?`)
+	}
+	if spec.OpenITIProfile == "preserve-inline-bars" || extended {
 		unsupportedInline = "@~"
 	}
 	finishParagraph := func() {
@@ -80,7 +86,11 @@ func openITI(ctx context.Context, scanner *bufio.Scanner, source catalog.Source,
 		if !utf8.ValidString(raw) || strings.ContainsRune(raw, 0) {
 			return fmt.Errorf("invalid OpenITI text on line %d", line)
 		}
-		if line == 1 && raw != "######OpenITI#" {
+		signature := raw
+		if extended {
+			signature = strings.TrimPrefix(signature, "\ufeff")
+		}
+		if line == 1 && signature != "######OpenITI#" {
 			return fmt.Errorf("missing OpenITI signature")
 		}
 		if !headerEnded {
@@ -116,7 +126,7 @@ func openITI(ctx context.Context, scanner *bufio.Scanner, source catalog.Source,
 			}
 			section = fmt.Sprintf("section-%d", line)
 			sections = append(sections, section)
-			title := strings.TrimSpace(analysisTag.ReplaceAllString(pageTag.ReplaceAllString(match[2], ""), ""))
+			title := strings.TrimSpace(tags.ReplaceAllString(pages.ReplaceAllString(match[2], ""), ""))
 			h.Sections = append(h.Sections, hadith.Section{ID: section, Kind: "section", Parent: parent, Arabic: title, Position: len(h.Sections) + 1})
 			prefix, role, body = true, "heading", match[2]
 		case raw == "#":
@@ -126,9 +136,12 @@ func openITI(ctx context.Context, scanner *bufio.Scanner, source catalog.Source,
 			prefix, body = true, raw[2:]
 		case strings.HasPrefix(raw, "~~"):
 			body = raw[2:]
-		case pageTag.MatchString(raw) && strings.TrimSpace(pageTag.ReplaceAllString(raw, "")) == "":
+		case pages.MatchString(raw) && strings.TrimSpace(pages.ReplaceAllString(raw, "")) == "":
 		default:
-			return fmt.Errorf("unsupported OpenITI structure on line %d", line)
+			if !extended || strings.HasPrefix(raw, "#") {
+				return fmt.Errorf("unsupported OpenITI structure on line %d", line)
+			}
+			prefix = true
 		}
 		if editorial && role == "body" {
 			role = "editorial"
@@ -138,7 +151,10 @@ func openITI(ctx context.Context, scanner *bufio.Scanner, source catalog.Source,
 		}
 		start, piece := 0, 0
 		appendText := func(part string) error {
-			part = strings.TrimSpace(analysisTag.ReplaceAllString(part, ""))
+			if extended {
+				part = strings.ReplaceAll(part, "%~%", "\n")
+			}
+			part = strings.TrimSpace(tags.ReplaceAllString(part, ""))
 			if part == "" {
 				return nil
 			}
@@ -157,7 +173,7 @@ func openITI(ctx context.Context, scanner *bufio.Scanner, source catalog.Source,
 			paragraph.last = line
 			return nil
 		}
-		for _, m := range pageTag.FindAllStringSubmatchIndex(body, -1) {
+		for _, m := range pages.FindAllStringSubmatchIndex(body, -1) {
 			if err := appendText(body[start:m[0]]); err != nil {
 				return err
 			}

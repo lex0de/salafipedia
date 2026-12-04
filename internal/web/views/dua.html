@@ -1,8 +1,8 @@
-<!-- Salafipedia - Developed by lex0de (lex0de@tuta.com) -->
-<!-- salafipedia/internal/web/views/dua.html -->
+<!-- Shiapedia - Developed by lex0de (lex0de@tuta.com) -->
+<!-- shiapedia/internal/web/views/dua.html -->
 {{define "dua"}}
 <section class="dua-library {{if not .Dua.Printable}}no-export{{end}}">
-	<nav class="breadcrumb"><a href="/duas">Duas and adhkar</a> / <a href="/duas/hisn-al-muslim">Hisn al-Muslim</a></nav>
+	<nav class="breadcrumb"><a href="/duas">Duas and Ziyarat</a> / <a href="/devotions">Devotional occasions</a></nav>
 	<h1>{{.Title}}</h1>
 	{{with .Dua}}{{if .Reading}}
 	<form class="reader-controls" method="get">
@@ -13,7 +13,7 @@
 	</form>
 	{{range $i,$r := .Cards}}<article class="dua-record text-{{$.Dua.Size}}">
 		<header><span class="eyebrow">{{.Kind}} · {{.Language}}</span><h2><a href="{{.Path}}">{{.Title}} · {{.Locator}}</a></h2>
-		<p><a href="/duas/hisn-al-muslim/{{.Edition}}/chapters/{{.Chapter}}"><bdi lang="ar">{{.ArabicChapter}}</bdi> {{.EnglishChapter}}</a></p></header>
+		<p><a href="/duas/{{.Collection}}/{{.Edition}}/chapters/{{.Chapter}}"><bdi lang="ar">{{.ArabicChapter}}</bdi> {{.EnglishChapter}}</a></p></header>
 		{{range .Texts}}<section class="dua-passage {{if not .CanExport}}no-export{{end}}"><h3>{{.Role}}</h3>
 		<p class="original" lang="{{.Language}}" dir="{{direction .Language}}">{{.Text}}</p>
 		{{if .Scholar}}<p>{{.Scholar}} · {{.Work}}{{with .GradingEdition}} · {{.}}{{end}} · {{.Reference}} · {{.Revision}} · {{.Verification}}{{with .Qualification}} · {{.}}{{end}}</p>{{else if .Reference}}<p>{{.Reference}}</p>{{end}}
@@ -29,10 +29,10 @@
 	</article>{{else}}<p class="empty-state">No admitted text is available for this selection.</p>{{end}}
 	{{if .Combined}}<details><summary>Combined attributed text</summary><textarea id="dua-combined" readonly>{{.Combined}}</textarea><button type="button" class="copy-field" data-copy="dua-combined" hidden>Copy combined text</button><span role="status"></span></details>{{end}}
 	{{if .Next}}<a href="{{.Next}}">Next page</a>{{end}}
-	{{else if .Chapters}}<h2>Chapters</h2><ol>{{range .Chapters}}<li><a href="/duas/hisn-al-muslim/{{$.Dua.Selection.Edition}}/chapters/{{.ID}}">{{.Number}} · <bdi lang="ar">{{.Arabic}}</bdi> {{.English}}</a></li>{{end}}</ol>
+	{{else if .Chapters}}<h2>Chapters</h2><ol>{{range .Chapters}}<li><a href="/duas/{{$.Dua.Selection.Collection}}/{{$.Dua.Selection.Edition}}/chapters/{{.ID}}">{{.Number}} · <bdi lang="ar">{{.Arabic}}</bdi> {{.English}}</a></li>{{end}}</ol>
 	{{else}}
-	<p>Hisn al-Muslim min Adhkar al-Kitab wa-l-Sunnah · Sa'id ibn Ali ibn Wahf al-Qahtani</p>
-	<h2>Local editions</h2>{{range .Editions}}<p><a href="/duas/hisn-al-muslim/{{.ID}}">{{.Title}}</a> · {{.Language}} · {{.Count}} records · {{.Coverage}} · <a href="/sources/{{.Source}}">Source</a></p>{{else}}<p>Arabic, English and transliteration editions await source qualification and review.</p>{{end}}
+	<p>Each devotional edition preserves its own attribution, translation, occasions and repetition instructions. Popularity is not a grading assertion.</p><p><a href="/ziyarat">Ziyarat</a> · <a href="/devotions">Source-attested occasions</a></p>
+	<h2>Local editions</h2>{{range .Editions}}<p><a href="/duas/{{.Collection}}/{{.ID}}">{{.Title}}</a> · {{.Language}} · {{.Count}} records · {{.Coverage}} · <a href="/sources/{{.Source}}">Source</a></p>{{else}}<p>Arabic, English and transliteration editions await source qualification and review.</p>{{end}}
 	<h2>Daily adhkar</h2><ul>{{range .Daily}}<li><a href="/adhkar/{{.}}">{{.}}</a></li>{{end}}</ul>
 	{{if .Topics}}<h2>Available contexts</h2><ul>{{range .Topics}}<li><a href="/duas/topics/{{.}}">{{.}}</a></li>{{end}}</ul>{{end}}
 	{{end}}{{end}}

@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/rights/rights.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/rights/rights.go
 
 // Package rights defines independent, fail-closed content capabilities.
 package rights

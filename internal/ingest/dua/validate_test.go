@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/ingest/dua/validate_test.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/ingest/dua/validate_test.go
 
 package dua_test
 
@@ -12,10 +12,10 @@ import (
 	"os"
 	"testing"
 
-	model "github.com/lex0de/salafipedia/internal/dua"
-	"github.com/lex0de/salafipedia/internal/hadith"
-	"github.com/lex0de/salafipedia/internal/ingest/dua"
-	parser "github.com/lex0de/salafipedia/internal/ingest/hadith"
+	model "github.com/lex0de/shiapedia/internal/dua"
+	"github.com/lex0de/shiapedia/internal/hadith"
+	"github.com/lex0de/shiapedia/internal/ingest/dua"
+	parser "github.com/lex0de/shiapedia/internal/ingest/hadith"
 )
 
 func validate(body []byte) error {

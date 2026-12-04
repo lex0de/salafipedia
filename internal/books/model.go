@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/books/model.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/books/model.go
 
 // Package books defines the provenance of structured book passages.
 package books
@@ -12,12 +12,13 @@ type Header struct {
 
 // Location distinguishes edition-supplied print pagination from digital markers.
 type Location struct {
-	Volume     string      `json:"volume"`
-	Page       string      `json:"page,omitempty"`
-	Basis      string      `json:"basis"`
-	FirstLine  int         `json:"first_line,omitempty"`
-	LastLine   int         `json:"last_line,omitempty"`
-	References []Reference `json:"references,omitempty"`
+	Semantic   *SemanticLocator `json:"semantic,omitempty"`
+	Volume     string           `json:"volume"`
+	Page       string           `json:"page,omitempty"`
+	Basis      string           `json:"basis"`
+	FirstLine  int              `json:"first_line,omitempty"`
+	LastLine   int              `json:"last_line,omitempty"`
+	References []Reference      `json:"references,omitempty"`
 }
 
 // Reference retains its source wording as a permission-checked passage ordinal.

@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/store/book_ingest.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/store/book_ingest.go
 
 package store
 
@@ -9,9 +9,9 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/lex0de/salafipedia/internal/catalog"
-	"github.com/lex0de/salafipedia/internal/hadith"
-	"github.com/lex0de/salafipedia/internal/ingest"
+	"github.com/lex0de/shiapedia/internal/catalog"
+	"github.com/lex0de/shiapedia/internal/hadith"
+	"github.com/lex0de/shiapedia/internal/ingest"
 )
 
 func bookDocument(edition, id string) string {
@@ -89,6 +89,18 @@ func bookLocator(v hadith.Record) string {
 }
 
 func insertBookReferences(ctx context.Context, tx *sql.Tx, version string, v hadith.Record) error {
+	if loc := v.Location.Semantic; loc != nil {
+		if err := loc.Validate(); err != nil {
+			return err
+		}
+		var fs, fa, ls, la any
+		if loc.Kind == "tafsir" {
+			fs, fa, ls, la = loc.FirstSurah, loc.FirstAyah, loc.LastSurah, loc.LastAyah
+		}
+		if _, err := tx.ExecContext(ctx, `INSERT INTO scholarly_locators VALUES(?,?,?,?,?,?,?,?,?,?)`, version, loc.Kind, loc.Locator, fs, fa, ls, la, mustJSON(loc.Occasions), loc.Classification, loc.Evidence); err != nil {
+			return err
+		}
+	}
 	for _, r := range v.Location.References {
 		var target, external any
 		switch r.State {

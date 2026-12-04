@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/store/dua_read.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/store/dua_read.go
 
 package store
 
@@ -9,12 +9,13 @@ import (
 	"encoding/json"
 	"errors"
 
-	"github.com/lex0de/salafipedia/internal/hadith"
-	"github.com/lex0de/salafipedia/internal/ingest"
+	"github.com/lex0de/shiapedia/internal/hadith"
+	"github.com/lex0de/shiapedia/internal/ingest"
 )
 
 // DuaSelection selects an individual version or a page of admitted records.
 type DuaSelection struct {
+	Collection                                       string
 	Print                                            bool
 	Edition, Chapter, Topic, Document, Version, Mode string
 	Offset                                           int
@@ -30,6 +31,7 @@ type DuaText struct {
 
 // DuaReading identifies one edition-specific record on a reading page.
 type DuaReading struct {
+	Collection                                                                                                                                                 string
 	More                                                                                                                                                       bool
 	ID, Version, Edition, Title, Language, Source, Locator, Revision, Chapter, ArabicChapter, EnglishChapter, Kind, Notice, Provider, Author, Contributor, URL string
 	Position                                                                                                                                                   int
@@ -39,7 +41,11 @@ type DuaReading struct {
 
 // Path returns the version-specific reader path.
 func (r DuaReading) Path() string {
-	return "/duas/hisn-al-muslim/" + r.Edition + "/" + r.ID + "?version=" + r.Version
+	collection := r.Collection
+	if collection == "" {
+		collection = "hisn-al-muslim"
+	}
+	return "/duas/" + collection + "/" + r.Edition + "/" + r.ID + "?version=" + r.Version
 }
 
 // DuaEditions counts independently admitted titles.
@@ -103,7 +109,7 @@ func (s *Store) DuaRead(ctx context.Context, q DuaSelection) ([]DuaReading, erro
 		root = "dua-root-daily"
 	}
 	statement := "WITH selected(version_id) AS MATERIALIZED (" + query(root) + ") " + query("dua-reading")
-	rows, err := s.db.QueryContext(ctx, statement, sql.Named("page_limit", limit), sql.Named("edition", q.Edition), sql.Named("chapter", q.Chapter), sql.Named("document", q.Document), sql.Named("version", q.Version), sql.Named("topic", q.Topic), sql.Named("daily", q.Daily), sql.Named("offset", q.Offset), sql.Named("mode", q.Mode), sql.Named("include_links", q.Document != "" || q.Chapter != "" || q.Daily))
+	rows, err := s.db.QueryContext(ctx, statement, sql.Named("page_limit", limit), sql.Named("collection", q.Collection), sql.Named("edition", q.Edition), sql.Named("chapter", q.Chapter), sql.Named("document", q.Document), sql.Named("version", q.Version), sql.Named("topic", q.Topic), sql.Named("daily", q.Daily), sql.Named("offset", q.Offset), sql.Named("mode", q.Mode), sql.Named("include_links", q.Document != "" || q.Chapter != "" || q.Daily))
 	if err != nil {
 		return nil, err
 	}
@@ -115,7 +121,7 @@ func (s *Store) DuaRead(ctx context.Context, q DuaSelection) ([]DuaReading, erro
 		var reviewed bool
 		var p DuaText
 		var evidence, target, version, previous, pv, next, nv string
-		if err := rows.Scan(&r.ID, &r.Version, &r.Edition, &r.Title, &r.Language, &r.Source, &r.Locator, &r.Revision, &r.Chapter, &r.ArabicChapter, &r.EnglishChapter, &r.Position, &r.Kind, &r.Notice, &r.Provider, &r.Author, &r.Contributor, &r.URL, &p.Text, &evidence, &p.CanExport, &target, &version, &reviewed, &previous, &pv, &next, &nv, &r.More); err != nil {
+		if err := rows.Scan(&r.ID, &r.Version, &r.Edition, &r.Title, &r.Language, &r.Source, &r.Locator, &r.Revision, &r.Chapter, &r.ArabicChapter, &r.EnglishChapter, &r.Position, &r.Kind, &r.Notice, &r.Provider, &r.Author, &r.Contributor, &r.URL, &p.Text, &evidence, &p.CanExport, &target, &version, &reviewed, &previous, &pv, &next, &nv, &r.More, &r.Collection); err != nil {
 			return nil, err
 		}
 		size += len(p.Text) + len(evidence)

@@ -1,3 +1,5 @@
+> Legacy technical reference carried forward from Salafipedia. Historical measurements and private archive paths below are not new Shiapedia qualification claims. See [Shiapedia validation](VALIDATION.md) and [conversion](CONVERSION.md) for current results and commands. The original version is preserved under `legacy-salafipedia/`.
+
 # Foundational editions acquired in M7a
 
 Eight exact Arabic OpenITI files and two English publisher editions are retained privately at `$HOME/.local/share/salafipedia-m7a.C8WhmbFd/originals`. Seven Arabic files have passed the production staging parser. No new work was approved or published. The existing Arabic Wasitiyyah remains published and its artifact was reused through a verified production restore.

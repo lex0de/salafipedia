@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/ingest/quran/official_test.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/ingest/quran/official_test.go
 
 package quran_test
 
@@ -14,14 +14,14 @@ import (
 	"strings"
 	"testing"
 
-	parser "github.com/lex0de/salafipedia/internal/ingest/quran"
-	"github.com/lex0de/salafipedia/internal/quran"
+	parser "github.com/lex0de/shiapedia/internal/ingest/quran"
+	"github.com/lex0de/shiapedia/internal/quran"
 )
 
 // TestOfficialExportComparisons is an opt-in offline check against independently
 // acquired official exports/API responses. It never fetches or approves content.
 func TestOfficialExportComparisons(t *testing.T) {
-	dir := os.Getenv("SALAFIPEDIA_QURAN_VALIDATION_DIR")
+	dir := os.Getenv("SHIAPEDIA_QURAN_VALIDATION_DIR")
 	if dir == "" {
 		t.Skip("official private comparison files not configured")
 	}

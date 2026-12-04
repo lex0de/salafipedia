@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/store/backup.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/store/backup.go
 
 package store
 
@@ -18,8 +18,8 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/lex0de/salafipedia/internal/catalog"
-	"github.com/lex0de/salafipedia/internal/ingest"
+	"github.com/lex0de/shiapedia/internal/catalog"
+	"github.com/lex0de/shiapedia/internal/ingest"
 )
 
 // BackupManifest binds an inventory, snapshot and historical ledger together.
@@ -117,7 +117,7 @@ func operationDestination(path string) (string, error) {
 }
 
 func finishDirectory(temp, dest string) error {
-	// Reserve the exact name with mkdir so simultaneous Salafipedia operations
+	// Reserve the exact name with mkdir so simultaneous Shiapedia operations
 	// never replace another destination. The empty reservation is not serviceable.
 	if err := os.Mkdir(dest, 0700); err != nil {
 		return fmt.Errorf("reserve new destination %s: %w", dest, err)
@@ -401,7 +401,14 @@ func (b *openedBackup) verifyDatabase(ctx context.Context, path string) error {
 	defer db.Close()
 	db.SetMaxOpenConns(1)
 	s := Store{db: db, dir: path, root: b.root}
-	if err := s.Verify(ctx); err != nil {
+	installed, err := s.history(ctx)
+	if err != nil {
+		return err
+	}
+	if installed < 8 || installed != len(b.manifest.Inventory.Schema) {
+		return fmt.Errorf("%w: incompatible backup migration history", ErrIntegrity)
+	}
+	if err := s.verifyContents(ctx); err != nil {
 		return err
 	}
 	h := ledgerHandle{data: b.ledger}

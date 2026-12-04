@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/store/migrate.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/store/migrate.go
 
 package store
 
@@ -16,10 +16,10 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/lex0de/salafipedia/internal/catalog"
-	"github.com/lex0de/salafipedia/internal/hadith"
-	"github.com/lex0de/salafipedia/internal/ingest"
-	"github.com/lex0de/salafipedia/internal/quran"
+	"github.com/lex0de/shiapedia/internal/catalog"
+	"github.com/lex0de/shiapedia/internal/hadith"
+	"github.com/lex0de/shiapedia/internal/ingest"
+	"github.com/lex0de/shiapedia/internal/quran"
 )
 
 //go:embed migrations/001_catalog.sql
@@ -274,11 +274,16 @@ func (s *Store) migrate(ctx context.Context, registry *catalog.Registry, appVers
 	}
 	if len(sequence) >= 2 {
 		for _, c := range hadith.Collections() {
-			if _, err := tx.ExecContext(ctx, query("hadith-collection"), c.ID, c.Arabic, c.Title, c.Compiler, "https://sunnah.com/"); err != nil {
+			if _, err := tx.ExecContext(ctx, query("hadith-collection"), c.ID, c.Arabic, c.Title, c.Compiler, collectionEvidence(c.ID)); err != nil {
 				return err
 			}
 		}
 		if err := rebuild(ctx, tx); err != nil {
+			return err
+		}
+	}
+	if len(sequence) >= 9 {
+		if err := seedImami(ctx, tx, registry); err != nil {
 			return err
 		}
 	}
@@ -437,6 +442,12 @@ func (s *Store) Verify(ctx context.Context) error {
 	if err := s.CheckSchema(ctx); err != nil {
 		return err
 	}
+	return s.verifyContents(ctx)
+}
+
+// verifyContents also verifies compatible, immutable schema-008 backup snapshots.
+// Live libraries must pass CheckSchema through Verify before use.
+func (s *Store) verifyContents(ctx context.Context) error {
 	var integrity string
 	if err := s.db.QueryRowContext(ctx, query("integrity")).Scan(&integrity); err != nil {
 		return err
@@ -518,5 +529,17 @@ func (s *Store) Verify(ctx context.Context) error {
 	if err := s.verifyRetainedEvidence(ctx); err != nil {
 		return err
 	}
+	if err := s.verifyScholarlyLocators(ctx); err != nil {
+		return err
+	}
 	return s.verifyDossiers(ctx)
+}
+
+func collectionEvidence(id string) string {
+	for _, c := range hadith.PrimaryCollections() {
+		if c.ID == id {
+			return "https://thaqalayn.com/"
+		}
+	}
+	return "https://sunnah.com/"
 }

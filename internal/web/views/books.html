@@ -1,5 +1,5 @@
-<!-- Salafipedia - Developed by lex0de (lex0de@tuta.com) -->
-<!-- salafipedia/internal/web/views/books.html -->
+<!-- Shiapedia - Developed by lex0de (lex0de@tuta.com) -->
+<!-- shiapedia/internal/web/views/books.html -->
 {{define "book-list"}}<ul class="book-list">{{range .}}<li><a href="/books/{{.ID}}">{{.Title}}</a>{{if .Arabic}} · <bdi lang="ar">{{.Arabic}}</bdi>{{end}}<p>{{.Author}} · {{.Subject}} · {{if .Local}}Locally readable{{else}}Catalogue candidate{{end}}</p></li>{{else}}<li>No matching works.</li>{{end}}</ul>{{end}}
 {{define "scholars"}}
 <section class="book-library"><h1>{{.Title}}</h1>

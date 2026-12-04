@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/catalog/proposal.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/catalog/proposal.go
 
 package catalog
 

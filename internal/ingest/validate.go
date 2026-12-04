@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/ingest/validate.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/ingest/validate.go
 
 // Package ingest owns bounded acquisition and reproducible import evidence.
 package ingest
@@ -15,9 +15,9 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/lex0de/salafipedia/internal/catalog"
-	parser "github.com/lex0de/salafipedia/internal/ingest/quran"
-	"github.com/lex0de/salafipedia/internal/quran"
+	"github.com/lex0de/shiapedia/internal/catalog"
+	parser "github.com/lex0de/shiapedia/internal/ingest/quran"
+	"github.com/lex0de/shiapedia/internal/quran"
 )
 
 // Report contains no religious bodies. Hashes bind exact parsed fields and keys.

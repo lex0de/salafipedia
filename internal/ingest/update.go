@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/ingest/update.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/ingest/update.go
 
 package ingest
 
@@ -12,7 +12,7 @@ import (
 	"net/http"
 	"regexp"
 
-	"github.com/lex0de/salafipedia/internal/catalog"
+	"github.com/lex0de/shiapedia/internal/catalog"
 )
 
 // CheckVersion is an explicitly invoked metadata request, never a startup job.
@@ -37,7 +37,7 @@ func CheckVersion(ctx context.Context, source catalog.Source) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	req.Header.Set("User-Agent", "Salafipedia source update check (lex0de@tuta.com)")
+	req.Header.Set("User-Agent", "Shiapedia source update check (lex0de@tuta.com)")
 	response, err := client.Do(req)
 	if err != nil {
 		return "", err

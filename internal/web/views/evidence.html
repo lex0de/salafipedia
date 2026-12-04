@@ -1,5 +1,5 @@
-<!-- Salafipedia - Developed by lex0de (lex0de@tuta.com) -->
-<!-- salafipedia/internal/web/views/evidence.html -->
+<!-- Shiapedia - Developed by lex0de (lex0de@tuta.com) -->
+<!-- shiapedia/internal/web/views/evidence.html -->
 {{define "evidence"}}
 {{$v := .Evidence}}{{$q := $v.Search}}
 <header class="page-heading">
@@ -16,8 +16,9 @@
 	<div class="search-box"><input id="evidence-query" name="q" type="search" value="{{.Query}}" dir="auto" maxlength="256" placeholder="2:255, التوحيد, IslamQA 49030"><button>Find evidence</button></div>
 	<div class="research-filters">
 		<label>Search mode<select name="mode"><option value="normalized" {{if eq $q.Mode "normalized"}}selected{{end}}>Normalized</option><option value="exact" {{if eq $q.Mode "exact"}}selected{{end}}>Exact original wording</option><option value="expanded" {{if eq $q.Mode "expanded"}}selected{{end}}>Expanded with curated aliases</option><option value="reference" {{if eq $q.Mode "reference"}}selected{{end}}>Reference only</option></select></label>
+		<label><input type="checkbox" name="comparative" value="1" {{if $q.Comparative}}checked{{end}}> Include comparative traditions</label>
 		<label>Availability<select name="availability"><option value="">All resources</option><option value="local" {{if eq .Availability "local"}}selected{{end}}>Local text</option><option value="external" {{if eq .Availability "external"}}selected{{end}}>External metadata</option></select></label>
-		<label>Language<select name="language"><option value="">All languages</option><option value="ar" {{if eq $q.Language "ar"}}selected{{end}}>Arabic</option><option value="en" {{if eq $q.Language "en"}}selected{{end}}>English</option><option value="ar-Latn" {{if eq $q.Language "ar-Latn"}}selected{{end}}>Transliteration</option><option value="mul" {{if eq $q.Language "mul"}}selected{{end}}>Mixed language</option></select></label>
+		<label>Language<select name="language"><option value="">All languages</option><option value="ar" {{if eq $q.Language "ar"}}selected{{end}}>Arabic</option><option value="en" {{if eq $q.Language "en"}}selected{{end}}>English</option><option value="fa" {{if eq $q.Language "fa"}}selected{{end}}>Persian</option><option value="ar-Latn" {{if eq $q.Language "ar-Latn"}}selected{{end}}>Transliteration</option><option value="mul" {{if eq $q.Language "mul"}}selected{{end}}>Mixed language</option></select></label>
 		<label>Topic<select name="subject"><option value="">All topics</option>{{if and $q.Subject (not (knownResearchTopic $q.Subject))}}<option value="{{$q.Subject}}" selected>{{$q.Subject}}</option>{{end}}{{range evidenceTopics}}<option value="{{.ID}}" {{if eq $q.Subject .ID}}selected{{end}}>{{.Title}} · {{.Arabic}}</option>{{end}}</select></label>
 	</div>
 	<details {{if or $q.Corpora $q.Edition $q.Author $q.Work $q.Collection $q.Institution $q.Source $q.Grade $q.Scholar}}open{{end}}>

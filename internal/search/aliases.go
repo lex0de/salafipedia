@@ -1,12 +1,12 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/search/aliases.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/search/aliases.go
 
 package search
 
 import "strings"
 
 // DictionaryVersion identifies the bounded set of reviewed navigation aliases.
-const DictionaryVersion = "terminology-v1"
+const DictionaryVersion = "terminology-v2-imami"
 
 type termGroup struct {
 	spellings []string
@@ -15,6 +15,18 @@ type termGroup struct {
 
 // Each group names one concept. Arabic and Latin spellings are opt-in alternatives.
 var terminology = []termGroup{
+	{[]string{"ahl al-bayt", "ahlul bayt"}, "أهل البيت"},
+	{[]string{"imamah", "imamate"}, "الإمامة"},
+	{[]string{"ismah", "isma"}, "العصمة"},
+	{[]string{"adl"}, "العدل"},
+	{[]string{"marja", "marjaʿ"}, "المرجع"},
+	{[]string{"wilayah", "wilaya"}, "الولاية"},
+	{[]string{"ghaybah", "ghayba"}, "الغيبة"},
+	{[]string{"mahdawiyyah"}, "المهدوية"},
+	{[]string{"tawalla"}, "التولي"},
+	{[]string{"tabarra"}, "التبري"},
+	{[]string{"ziyarat", "ziyarah"}, "الزيارة"},
+	{[]string{"irfan", "ʿirfān"}, "العرفان"},
 	{[]string{"tawhid", "tawheed", "tawḥīd"}, "التوحيد"},
 	{[]string{"aqidah", "aqeedah", "ʿaqīdah"}, "العقيدة"},
 	{[]string{"sunnah", "sunna"}, "السنة"},

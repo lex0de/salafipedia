@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/citation/citation.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/citation/citation.go
 
 // Package citation formats metadata-only references to immutable reader versions.
 package citation
@@ -8,7 +8,7 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/lex0de/salafipedia/internal/catalog"
+	"github.com/lex0de/shiapedia/internal/catalog"
 )
 
 // Reference omits missing fields rather than inventing page or volume numbers.

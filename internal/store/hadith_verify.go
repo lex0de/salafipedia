@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/store/hadith_verify.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/store/hadith_verify.go
 
 package store
 
@@ -10,13 +10,13 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/lex0de/salafipedia/internal/hadith"
-	"github.com/lex0de/salafipedia/internal/ingest"
-	parser "github.com/lex0de/salafipedia/internal/ingest/hadith"
+	"github.com/lex0de/shiapedia/internal/hadith"
+	"github.com/lex0de/shiapedia/internal/ingest"
+	parser "github.com/lex0de/shiapedia/internal/ingest/hadith"
 )
 
 func (s *Store) verifyHadith(ctx context.Context) error {
-	rows, err := s.db.QueryContext(ctx, `SELECT id FROM import_runs WHERE parser_version IN('hadith-jsonl-v1','dua-jsonl-v1','book-jsonl-v1','openiti-v1','writing-jsonl-v1') AND state='published'`)
+	rows, err := s.db.QueryContext(ctx, `SELECT id FROM import_runs WHERE parser_version IN('hadith-jsonl-v1','dua-jsonl-v1','book-jsonl-v1','openiti-v1','openiti-v2','writing-jsonl-v1') AND state='published'`)
 	if err != nil {
 		return err
 	}

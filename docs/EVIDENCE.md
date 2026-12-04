@@ -1,3 +1,5 @@
+> Legacy technical reference carried forward from Salafipedia. Historical measurements and private archive paths below are not new Shiapedia qualification claims. See [Shiapedia validation](VALIDATION.md) and [conversion](CONVERSION.md) for current results and commands. The original version is preserved under `legacy-salafipedia/`.
+
 # Evidence Finder
 
 Start at [Evidence Finder on localhost](http://127.0.0.1:8080/evidence). Enter text in Arabic, English or Latin transliteration, or use an exact reference. Choose one or more corpora and optionally narrow by edition, source, topic, language, scholar, collection, institution or named grader. Selecting a facet applies it to a new search. Counts describe the current results page.

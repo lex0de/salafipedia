@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/search/query.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/search/query.go
 
 // Package search compiles bounded literal queries and separate Unicode projections.
 package search
@@ -61,6 +61,7 @@ type Query struct {
 
 // Filters retains explicit grading authority rather than inventing authenticity.
 type Filters struct {
+	Comparative                                                            bool
 	Collection, Book, Chapter, Language, Narrator, Scholar, Grade, Context string
 	Author, Work, Subject, Volume, Section                                 string
 	Source, Institution, Resource, Field                                   string
@@ -81,7 +82,7 @@ func (f Filters) Validate() error {
 			return fmt.Errorf("invalid hadith filter")
 		}
 	}
-	if f.Language != "" && f.Language != "ar" && f.Language != "en" && f.Language != "ar-Latn" && f.Language != "mul" {
+	if f.Language != "" && f.Language != "ar" && f.Language != "en" && f.Language != "fa" && f.Language != "ar-Latn" && f.Language != "mul" {
 		return fmt.Errorf("invalid language filter")
 	}
 	for _, s := range []string{f.Narrator, f.Scholar, f.Grade} {

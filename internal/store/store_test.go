@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/store/store_test.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/store/store_test.go
 
 package store
 
@@ -16,8 +16,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/lex0de/salafipedia/internal/catalog"
-	"github.com/lex0de/salafipedia/internal/search"
+	"github.com/lex0de/shiapedia/internal/catalog"
+	"github.com/lex0de/shiapedia/internal/search"
 )
 
 func newLibrary(t *testing.T, seed bool) (*Store, *catalog.Registry, string) {
@@ -58,7 +58,7 @@ func TestMigrations(t *testing.T) {
 		t.Fatal(err)
 	}
 	var count int
-	if err := s.db.QueryRow("SELECT count(*) FROM schema_migrations").Scan(&count); err != nil || count != 8 {
+	if err := s.db.QueryRow("SELECT count(*) FROM schema_migrations").Scan(&count); err != nil || count != 9 {
 		t.Fatalf("count=%d err=%v", count, err)
 	}
 	if _, err := s.db.Exec("UPDATE schema_migrations SET sha256=?", strings.Repeat("0", 64)); err != nil {

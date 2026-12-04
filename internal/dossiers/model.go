@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/dossiers/model.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/dossiers/model.go
 
 // Package dossiers defines the portable editorial dossier format.
 package dossiers
@@ -16,7 +16,7 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"github.com/lex0de/salafipedia/internal/catalog"
+	"github.com/lex0de/shiapedia/internal/catalog"
 )
 
 // MaxFileBytes bounds the private authoring input.
@@ -82,6 +82,17 @@ type Topic struct{ ID, Title, Arabic string }
 // Topics returns the established bilingual navigation vocabulary.
 func Topics() []Topic {
 	return []Topic{
+		{"adl", "Divine justice", "العدل"}, {"nubuwwah", "Prophethood", "النبوة"},
+		{"imamah", "Imamah", "الإمامة"}, {"maad", "Resurrection", "المعاد"},
+		{"salah", "Salah", "الصلاة"}, {"sawm", "Sawm", "الصوم"}, {"zakah", "Zakah", "الزكاة"},
+		{"khums", "Khums", "الخمس"}, {"hajj", "Hajj", "الحج"}, {"jihad", "Jihad", "الجهاد"},
+		{"amr-bil-maruf", "Enjoining the good", "الأمر بالمعروف"},
+		{"nahy-an-al-munkar", "Forbidding wrong", "النهي عن المنكر"},
+		{"tawalla", "Tawalla", "التولي"}, {"tabarra", "Tabarra", "التبري"},
+		{"irfan", "Irfan", "العرفان"}, {"philosophy", "Islamic philosophy", "الفلسفة الإسلامية"},
+		{"akhlaq", "Akhlaq", "الأخلاق"}, {"rijal", "Rijal", "علم الرجال"},
+		{"taqlid", "Taqlid", "التقليد"}, {"ijtihad", "Ijtihad", "الاجتهاد"},
+		{"ihtiyat", "Precaution", "الاحتياط"}, {"ziyarat", "Ziyarat", "الزيارات"},
 		{"tawhid", "Tawhid", "التوحيد"}, {"aqidah", "Aqidah", "العقيدة"},
 		{"iman", "Iman", "الإيمان"}, {"sunnah", "Sunnah", "السنة"},
 		{"manhaj", "Manhaj", "المنهج"}, {"fiqh", "Fiqh", "الفقه"},
@@ -127,7 +138,7 @@ func Text(s string, max int, optional bool) bool {
 
 // Validate checks editorial structure. Source resolution is a separate step.
 func (d Input) Validate() error {
-	if d.Schema != 1 || !Slug(d.Slug) || !slices.Contains([]string{"ar", "en", "mul"}, d.Language) || !slices.Contains([]string{"question", "attributed-claim"}, d.Kind) {
+	if d.Schema != 1 || !Slug(d.Slug) || !slices.Contains([]string{"ar", "en", "fa", "mul"}, d.Language) || !slices.Contains([]string{"question", "attributed-claim"}, d.Kind) {
 		return errors.New("invalid dossier schema, slug, language or question type")
 	}
 	if !Text(d.Title, 300, false) || !Text(d.Arabic, 300, true) || !Text(d.Author, 200, false) || !Text(d.Question, 4000, false) ||

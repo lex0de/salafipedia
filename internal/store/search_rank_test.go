@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/store/search_rank_test.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/store/search_rank_test.go
 
 package store
 
@@ -9,10 +9,10 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/lex0de/salafipedia/internal/catalog"
-	"github.com/lex0de/salafipedia/internal/dossiers"
-	"github.com/lex0de/salafipedia/internal/ingest/ingesttest"
-	"github.com/lex0de/salafipedia/internal/search"
+	"github.com/lex0de/shiapedia/internal/catalog"
+	"github.com/lex0de/shiapedia/internal/dossiers"
+	"github.com/lex0de/shiapedia/internal/ingest/ingesttest"
+	"github.com/lex0de/shiapedia/internal/search"
 )
 
 func TestRankedSearchTiers(t *testing.T) {

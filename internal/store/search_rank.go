@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/store/search_rank.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/store/search_rank.go
 
 package store
 
@@ -12,9 +12,9 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/lex0de/salafipedia/internal/catalog"
-	"github.com/lex0de/salafipedia/internal/ingest"
-	"github.com/lex0de/salafipedia/internal/search"
+	"github.com/lex0de/shiapedia/internal/catalog"
+	"github.com/lex0de/shiapedia/internal/ingest"
+	"github.com/lex0de/shiapedia/internal/search"
 )
 
 type searchCursor struct {
@@ -114,7 +114,7 @@ func rankStatement(q search.Query, offset int) (string, []any) {
 		n("language", q.Language), n("collection", q.Collection), n("book", q.Book), n("chapter", q.Chapter), n("context", q.Context),
 		n("narrator", q.Narrator), n("scholar", q.Scholar), n("grade", q.Grade), n("author", q.Author), n("work", q.Work),
 		n("subject", q.Subject), n("volume", q.Volume), n("section", q.Section), n("source", q.Source), n("institution", q.Institution),
-		n("resource", q.Resource), n("field", q.Field),
+		n("resource", q.Resource), n("field", q.Field), n("comparative", q.Comparative),
 	}
 	hits := query("search-hit-exact")
 	if q.Mode == "topic" {

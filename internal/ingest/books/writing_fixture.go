@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/ingest/books/writing_fixture.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/ingest/books/writing_fixture.go
 
 package books
 
@@ -9,11 +9,11 @@ import (
 	"encoding/json"
 	"fmt"
 
-	model "github.com/lex0de/salafipedia/internal/books"
-	"github.com/lex0de/salafipedia/internal/catalog"
-	"github.com/lex0de/salafipedia/internal/hadith"
-	"github.com/lex0de/salafipedia/internal/rights"
-	"github.com/lex0de/salafipedia/internal/writing"
+	model "github.com/lex0de/shiapedia/internal/books"
+	"github.com/lex0de/shiapedia/internal/catalog"
+	"github.com/lex0de/shiapedia/internal/hadith"
+	"github.com/lex0de/shiapedia/internal/rights"
+	"github.com/lex0de/shiapedia/internal/writing"
 )
 
 // WritingDevelopment produces invented catalogue maintenance records for testing.

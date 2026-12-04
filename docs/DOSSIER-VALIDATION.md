@@ -1,3 +1,5 @@
+> Legacy technical reference carried forward from Salafipedia. Historical measurements and private archive paths below are not new Shiapedia qualification claims. See [Shiapedia validation](VALIDATION.md) and [conversion](CONVERSION.md) for current results and commands. The original version is preserved under `legacy-salafipedia/`.
+
 # M5b dossier validation
 
 ## Exact production preservation
@@ -44,13 +46,13 @@ SQLite query-plan inspection showed a bounded candidate set, composite lookup on
 Use the retained copy and original draft if available. These commands have no authoring or approval side effects.
 
 ```sh
-export SALAFIPEDIA_DATA_DIR="$HOME/.local/share/salafipedia-m5b.3bNC7u/production-copy"
-./bin/salafipedia dossiers list
-./bin/salafipedia dossiers pick --record '112:1-4' --source tanzil-uthmani-hafs
-./bin/salafipedia dossiers pick --record '112:1-4' --edition quranenc-hilali-khan-english
-./bin/salafipedia dossiers show --id al-ikhlas-reference-study
-./bin/salafipedia dossiers validate --id al-ikhlas-reference-study
-./bin/salafipedia verify --timeout 2m
+export SHIAPEDIA_DATA_DIR="$HOME/.local/share/salafipedia-m5b.3bNC7u/production-copy"
+./bin/shiapedia dossiers list
+./bin/shiapedia dossiers pick --record '112:1-4' --source tanzil-uthmani-hafs
+./bin/shiapedia dossiers pick --record '112:1-4' --edition quranenc-hilali-khan-english
+./bin/shiapedia dossiers show --id al-ikhlas-reference-study
+./bin/shiapedia dossiers validate --id al-ikhlas-reference-study
+./bin/shiapedia verify --timeout 2m
 ```
 
 These commands need the same admitted versions and any applicable current verification. Use the verified private-copy authoring procedure for a fresh demonstration. [Authoring guide](DOSSIER-AUTHORING.md)

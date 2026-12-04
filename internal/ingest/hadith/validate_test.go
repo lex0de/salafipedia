@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/ingest/hadith/validate_test.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/ingest/hadith/validate_test.go
 
 package hadith
 
@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	model "github.com/lex0de/salafipedia/internal/hadith"
+	model "github.com/lex0de/shiapedia/internal/hadith"
 )
 
 func TestLocalContract(t *testing.T) {

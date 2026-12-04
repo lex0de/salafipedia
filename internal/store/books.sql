@@ -1,10 +1,11 @@
--- Salafipedia - Developed by lex0de (lex0de@tuta.com)
--- salafipedia/internal/store/books.sql
+-- Shiapedia - Developed by lex0de (lex0de@tuta.com)
+-- shiapedia/internal/store/books.sql
 
 -- name: book-catalogue
 SELECT w.id,w.title,b.arabic,b.subject,b.evidence,
 	coalesce((SELECT group_concat(DISTINCT a.name) FROM work_contributors wc JOIN agents a ON a.id=wc.agent_id WHERE wc.work_id=w.id AND wc.role='author'),''),
-	EXISTS(SELECT 1 FROM readable_versions v WHERE v.work_id=w.id AND v.kind='book')
+	EXISTS(SELECT 1 FROM readable_versions v WHERE v.work_id=w.id AND v.kind='book'),
+	EXISTS(SELECT 1 FROM work_contributors wc JOIN person_roles pr ON pr.agent_id=wc.agent_id WHERE wc.work_id=w.id)
 FROM book_titles b JOIN works w ON w.id=b.work_id
 WHERE (?='' OR w.id=?) AND (?='' OR EXISTS(SELECT 1 FROM work_contributors wc WHERE wc.work_id=w.id AND wc.agent_id=? AND wc.role='author'))
 ORDER BY w.title LIMIT 500;

@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/web/static/citation.js
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/web/static/citation.js
 
 'use strict';
 const citationButton = document.getElementById('copy-citation');

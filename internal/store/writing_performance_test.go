@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/store/writing_performance_test.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/store/writing_performance_test.go
 
 package store
 
@@ -11,14 +11,14 @@ import (
 	"testing"
 	"time"
 
-	"github.com/lex0de/salafipedia/internal/catalog"
-	"github.com/lex0de/salafipedia/internal/ingest/books"
-	"github.com/lex0de/salafipedia/internal/search"
+	"github.com/lex0de/shiapedia/internal/catalog"
+	"github.com/lex0de/shiapedia/internal/ingest/books"
+	"github.com/lex0de/shiapedia/internal/search"
 )
 
 // TestWritingPerformance measures representative mixed-corpus engineering fixtures.
 func TestWritingPerformance(t *testing.T) {
-	parent := os.Getenv("SALAFIPEDIA_WRITING_BENCH_DIR")
+	parent := os.Getenv("SHIAPEDIA_WRITING_BENCH_DIR")
 	if parent == "" {
 		t.Skip("explicit private benchmark directory required")
 	}

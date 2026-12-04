@@ -1,6 +1,8 @@
+> Legacy technical reference carried forward from Salafipedia. Historical measurements and private archive paths below are not new Shiapedia qualification claims. See [Shiapedia validation](VALIDATION.md) and [conversion](CONVERSION.md) for current results and commands. The original version is preserved under `legacy-salafipedia/`.
+
 # Refutation Library
 
-The Refutation Library presents reviewed research questions and attributed claims alongside existing evidence, scholarly responses and documented counterpositions. Salafipedia labels its own editorial commentary, explains coverage and leaves the source wording in the cited edition. A relationship records why the editor included the evidence. It carries no independent judgment about the claim.
+The Refutation Library presents reviewed research questions and attributed claims alongside existing evidence, scholarly responses and documented counterpositions. Shiapedia labels its own editorial commentary, explains coverage and leaves the source wording in the cited edition. A relationship records why the editor included the evidence. It carries no independent judgment about the claim.
 
 | Route                             | Purpose |
 | --------------------------------- | ------- |

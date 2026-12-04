@@ -1,13 +1,13 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/citation/hadith.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/citation/hadith.go
 
 package citation
 
 import (
 	"strings"
 
-	"github.com/lex0de/salafipedia/internal/catalog"
-	"github.com/lex0de/salafipedia/internal/hadith"
+	"github.com/lex0de/shiapedia/internal/catalog"
+	"github.com/lex0de/shiapedia/internal/hadith"
 )
 
 // Hadith cites the exact independently attributed edition and numbering context.

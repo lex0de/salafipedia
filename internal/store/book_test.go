@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/store/book_test.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/store/book_test.go
 
 package store
 
@@ -12,10 +12,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/lex0de/salafipedia/internal/hadith"
-	"github.com/lex0de/salafipedia/internal/ingest"
-	parser "github.com/lex0de/salafipedia/internal/ingest/books"
-	"github.com/lex0de/salafipedia/internal/search"
+	"github.com/lex0de/shiapedia/internal/hadith"
+	"github.com/lex0de/shiapedia/internal/ingest"
+	parser "github.com/lex0de/shiapedia/internal/ingest/books"
+	"github.com/lex0de/shiapedia/internal/search"
 )
 
 func TestBookPublication(t *testing.T) {
@@ -134,7 +134,7 @@ func TestScholarApprovalIsIndependent(t *testing.T) {
 	ctx := context.Background()
 	s, _, _ := newLibrary(t, false)
 	profiles, err := s.Scholars(ctx)
-	if err != nil || len(profiles) != 46 {
+	if err != nil || len(profiles) != 85 {
 		t.Fatal(len(profiles), err)
 	}
 	found := 0

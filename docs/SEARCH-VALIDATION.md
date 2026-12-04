@@ -1,3 +1,5 @@
+> Legacy technical reference carried forward from Salafipedia. Historical measurements and private archive paths below are not new Shiapedia qualification claims. See [Shiapedia validation](VALIDATION.md) and [conversion](CONVERSION.md) for current results and commands. The original version is preserved under `legacy-salafipedia/`.
+
 # Evidence Finder validation
 
 ## Production inventory and preservation
@@ -58,10 +60,10 @@ Reproduce the store measures on a new verified private copy with these commands 
 The following commands record the M5a procedure. For a current qualification copy, use the [M6a recovery drill](RESTORE.md).
 
 ```sh
-CGO_ENABLED=0 go build -trimpath -o bin/salafipedia ./cmd/salafipedia
-./bin/salafipedia library init --from "$HOME/.local/share/salafipedia-production" \
+CGO_ENABLED=0 go build -trimpath -o bin/shiapedia ./cmd/shiapedia
+./bin/shiapedia library init --from "$HOME/.local/share/salafipedia-production" \
 	--data-dir "$HOME/.local/share/salafipedia-search-qualification" --timeout 3m
-SALAFIPEDIA_EVIDENCE_BENCH_DIR="$HOME/.local/share/salafipedia-search-qualification" \
+SHIAPEDIA_EVIDENCE_BENCH_DIR="$HOME/.local/share/salafipedia-search-qualification" \
 	CGO_ENABLED=0 go test -v ./internal/store -run '^TestEvidenceMeasurements$' -count=1
 go test ./internal/web -run '^$' -bench '^BenchmarkEvidenceFacets$' -benchtime=1000x
 ```

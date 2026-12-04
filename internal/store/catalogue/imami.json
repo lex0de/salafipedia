@@ -1,0 +1,614 @@
+[
+	{
+		"ID": "prophet-muhammad",
+		"Name": "Prophet Muhammad (s)",
+		"Arabic": "محمد",
+		"Period": "early",
+		"Language": "ar",
+		"Status": "candidate",
+		"Sources": [
+			"https://al-islam.org/brief-history-fourteen-infallibles"
+		],
+		"Roles": [
+			"prophet"
+		],
+		"ImamNumber": 0,
+		"Tradition": "imami"
+	},
+	{
+		"ID": "fatimah-al-zahra",
+		"Name": "Lady Fatimah al-Zahra (a)",
+		"Arabic": "فاطمة الزهراء",
+		"Period": "early",
+		"Language": "ar",
+		"Status": "candidate",
+		"Sources": [
+			"https://al-islam.org/brief-history-fourteen-infallibles"
+		],
+		"Roles": [
+			"ahl-al-bayt"
+		],
+		"ImamNumber": 0,
+		"Tradition": "imami"
+	},
+	{
+		"ID": "ali-ibn-abi-talib",
+		"Name": "Imam Ali ibn Abi Talib (a)",
+		"Arabic": "علي بن أبي طالب",
+		"Period": "early",
+		"Language": "ar",
+		"Status": "candidate",
+		"Sources": [
+			"https://al-islam.org/brief-history-fourteen-infallibles"
+		],
+		"Roles": [
+			"imam"
+		],
+		"ImamNumber": 1,
+		"Tradition": "imami"
+	},
+	{
+		"ID": "hasan-al-mujtaba",
+		"Name": "Imam Hasan al-Mujtaba (a)",
+		"Arabic": "الحسن المجتبى",
+		"Period": "early",
+		"Language": "ar",
+		"Status": "candidate",
+		"Sources": [
+			"https://al-islam.org/brief-history-fourteen-infallibles"
+		],
+		"Roles": [
+			"imam"
+		],
+		"ImamNumber": 2,
+		"Tradition": "imami"
+	},
+	{
+		"ID": "husayn",
+		"Name": "Imam Husayn (a)",
+		"Arabic": "الحسين",
+		"Period": "early",
+		"Language": "ar",
+		"Status": "candidate",
+		"Sources": [
+			"https://al-islam.org/brief-history-fourteen-infallibles"
+		],
+		"Roles": [
+			"imam"
+		],
+		"ImamNumber": 3,
+		"Tradition": "imami"
+	},
+	{
+		"ID": "ali-zayn-al-abidin",
+		"Name": "Imam Ali Zayn al-Abidin (a)",
+		"Arabic": "علي زين العابدين",
+		"Period": "early",
+		"Language": "ar",
+		"Status": "candidate",
+		"Sources": [
+			"https://al-islam.org/brief-history-fourteen-infallibles"
+		],
+		"Roles": [
+			"imam"
+		],
+		"ImamNumber": 4,
+		"Tradition": "imami"
+	},
+	{
+		"ID": "muhammad-al-baqir",
+		"Name": "Imam Muhammad al-Baqir (a)",
+		"Arabic": "محمد الباقر",
+		"Period": "early",
+		"Language": "ar",
+		"Status": "candidate",
+		"Sources": [
+			"https://al-islam.org/brief-history-fourteen-infallibles"
+		],
+		"Roles": [
+			"imam"
+		],
+		"ImamNumber": 5,
+		"Tradition": "imami"
+	},
+	{
+		"ID": "jafar-al-sadiq",
+		"Name": "Imam Jafar al-Sadiq (a)",
+		"Arabic": "جعفر الصادق",
+		"Period": "early",
+		"Language": "ar",
+		"Status": "candidate",
+		"Sources": [
+			"https://al-islam.org/brief-history-fourteen-infallibles"
+		],
+		"Roles": [
+			"imam"
+		],
+		"ImamNumber": 6,
+		"Tradition": "imami"
+	},
+	{
+		"ID": "musa-al-kazim",
+		"Name": "Imam Musa al-Kazim (a)",
+		"Arabic": "موسى الكاظم",
+		"Period": "early",
+		"Language": "ar",
+		"Status": "candidate",
+		"Sources": [
+			"https://al-islam.org/brief-history-fourteen-infallibles"
+		],
+		"Roles": [
+			"imam"
+		],
+		"ImamNumber": 7,
+		"Tradition": "imami"
+	},
+	{
+		"ID": "ali-al-rida",
+		"Name": "Imam Ali al-Rida (a)",
+		"Arabic": "علي الرضا",
+		"Period": "early",
+		"Language": "ar",
+		"Status": "candidate",
+		"Sources": [
+			"https://al-islam.org/brief-history-fourteen-infallibles"
+		],
+		"Roles": [
+			"imam"
+		],
+		"ImamNumber": 8,
+		"Tradition": "imami"
+	},
+	{
+		"ID": "muhammad-al-jawad",
+		"Name": "Imam Muhammad al-Jawad (a)",
+		"Arabic": "محمد الجواد",
+		"Period": "early",
+		"Language": "ar",
+		"Status": "candidate",
+		"Sources": [
+			"https://al-islam.org/brief-history-fourteen-infallibles"
+		],
+		"Roles": [
+			"imam"
+		],
+		"ImamNumber": 9,
+		"Tradition": "imami"
+	},
+	{
+		"ID": "ali-al-hadi",
+		"Name": "Imam Ali al-Hadi (a)",
+		"Arabic": "علي الهادي",
+		"Period": "early",
+		"Language": "ar",
+		"Status": "candidate",
+		"Sources": [
+			"https://al-islam.org/brief-history-fourteen-infallibles"
+		],
+		"Roles": [
+			"imam"
+		],
+		"ImamNumber": 10,
+		"Tradition": "imami"
+	},
+	{
+		"ID": "hasan-al-askari",
+		"Name": "Imam Hasan al-Askari (a)",
+		"Arabic": "الحسن العسكري",
+		"Period": "early",
+		"Language": "ar",
+		"Status": "candidate",
+		"Sources": [
+			"https://al-islam.org/brief-history-fourteen-infallibles"
+		],
+		"Roles": [
+			"imam"
+		],
+		"ImamNumber": 11,
+		"Tradition": "imami"
+	},
+	{
+		"ID": "muhammad-al-mahdi",
+		"Name": "Imam Muhammad al-Mahdi (a)",
+		"Arabic": "محمد المهدي",
+		"Period": "early",
+		"Language": "ar",
+		"Status": "candidate",
+		"Sources": [
+			"https://al-islam.org/brief-history-fourteen-infallibles"
+		],
+		"Roles": [
+			"imam"
+		],
+		"ImamNumber": 12,
+		"Tradition": "imami"
+	},
+	{
+		"ID": "al-kulayni",
+		"Name": "Al-Kulayni",
+		"Arabic": "الكليني",
+		"Period": "classical",
+		"Language": "ar",
+		"Status": "candidate",
+		"Sources": [
+			"https://thaqalayn.com/"
+		],
+		"Roles": [
+			"scholar"
+		],
+		"Tradition": "imami"
+	},
+	{
+		"ID": "al-saduq",
+		"Name": "Al-Saduq",
+		"Arabic": "الصدوق",
+		"Period": "classical",
+		"Language": "ar",
+		"Status": "candidate",
+		"Sources": [
+			"https://thaqalayn.com/"
+		],
+		"Roles": [
+			"scholar"
+		],
+		"Tradition": "imami"
+	},
+	{
+		"ID": "al-mufid",
+		"Name": "Al-Mufid",
+		"Arabic": "المفيد",
+		"Period": "classical",
+		"Language": "ar",
+		"Status": "candidate",
+		"Sources": [
+			"https://thaqalayn.com/"
+		],
+		"Roles": [
+			"scholar"
+		],
+		"Tradition": "imami"
+	},
+	{
+		"ID": "al-sharif-al-murtada",
+		"Name": "Al-Sharif al-Murtada",
+		"Arabic": "الشريف المرتضى",
+		"Period": "classical",
+		"Language": "ar",
+		"Status": "candidate",
+		"Sources": [
+			"https://thaqalayn.com/"
+		],
+		"Roles": [
+			"scholar"
+		],
+		"Tradition": "imami"
+	},
+	{
+		"ID": "al-sharif-al-radi",
+		"Name": "Al-Sharif al-Radi",
+		"Arabic": "الشريف الرضي",
+		"Period": "classical",
+		"Language": "ar",
+		"Status": "candidate",
+		"Sources": [
+			"https://thaqalayn.com/"
+		],
+		"Roles": [
+			"scholar"
+		],
+		"Tradition": "imami"
+	},
+	{
+		"ID": "al-tusi",
+		"Name": "Shaykh al-Tusi",
+		"Arabic": "الشيخ الطوسي",
+		"Period": "classical",
+		"Language": "ar",
+		"Status": "candidate",
+		"Sources": [
+			"https://thaqalayn.com/"
+		],
+		"Roles": [
+			"scholar"
+		],
+		"Tradition": "imami"
+	},
+	{
+		"ID": "al-tabrisi",
+		"Name": "Al-Tabrisi",
+		"Arabic": "الطبرسي",
+		"Period": "classical",
+		"Language": "ar",
+		"Status": "candidate",
+		"Sources": [
+			"https://thaqalayn.com/"
+		],
+		"Roles": [
+			"scholar"
+		],
+		"Tradition": "imami"
+	},
+	{
+		"ID": "al-muhaqqiq-al-hilli",
+		"Name": "Al-Muhaqqiq al-Hilli",
+		"Arabic": "المحقق الحلي",
+		"Period": "classical",
+		"Language": "ar",
+		"Status": "candidate",
+		"Sources": [
+			"https://thaqalayn.com/"
+		],
+		"Roles": [
+			"scholar"
+		],
+		"Tradition": "imami"
+	},
+	{
+		"ID": "al-allamah-al-hilli",
+		"Name": "Al-Allamah al-Hilli",
+		"Arabic": "العلامة الحلي",
+		"Period": "classical",
+		"Language": "ar",
+		"Status": "candidate",
+		"Sources": [
+			"https://thaqalayn.com/"
+		],
+		"Roles": [
+			"scholar"
+		],
+		"Tradition": "imami"
+	},
+	{
+		"ID": "al-shahid-al-awwal",
+		"Name": "Al-Shahid al-Awwal",
+		"Arabic": "الشهيد الأول",
+		"Period": "classical",
+		"Language": "ar",
+		"Status": "candidate",
+		"Sources": [
+			"https://thaqalayn.com/"
+		],
+		"Roles": [
+			"scholar"
+		],
+		"Tradition": "imami"
+	},
+	{
+		"ID": "al-shahid-al-thani",
+		"Name": "Al-Shahid al-Thani",
+		"Arabic": "الشهيد الثاني",
+		"Period": "classical",
+		"Language": "ar",
+		"Status": "candidate",
+		"Sources": [
+			"https://thaqalayn.com/"
+		],
+		"Roles": [
+			"scholar"
+		],
+		"Tradition": "imami"
+	},
+	{
+		"ID": "al-hurr-al-amili",
+		"Name": "Al-Hurr al-Amili",
+		"Arabic": "الحر العاملي",
+		"Period": "classical",
+		"Language": "ar",
+		"Status": "candidate",
+		"Sources": [
+			"https://thaqalayn.com/"
+		],
+		"Roles": [
+			"scholar"
+		],
+		"Tradition": "imami"
+	},
+	{
+		"ID": "al-majlisi",
+		"Name": "Muhammad Baqir al-Majlisi",
+		"Arabic": "محمد باقر المجلسي",
+		"Period": "classical",
+		"Language": "ar",
+		"Status": "candidate",
+		"Sources": [
+			"https://thaqalayn.com/"
+		],
+		"Roles": [
+			"scholar"
+		],
+		"Tradition": "imami"
+	},
+	{
+		"ID": "al-wahid-al-bihbahani",
+		"Name": "Al-Wahid al-Bihbahani",
+		"Arabic": "الوحيد البهبهاني",
+		"Period": "later",
+		"Language": "ar",
+		"Status": "candidate",
+		"Sources": [
+			"https://al-islam.org/"
+		],
+		"Roles": [
+			"scholar"
+		],
+		"Tradition": "imami",
+		"Website": ""
+	},
+	{
+		"ID": "murtada-al-ansari",
+		"Name": "Shaykh Murtada al-Ansari",
+		"Arabic": "مرتضى الأنصاري",
+		"Period": "later",
+		"Language": "ar",
+		"Status": "candidate",
+		"Sources": [
+			"https://al-islam.org/"
+		],
+		"Roles": [
+			"scholar"
+		],
+		"Tradition": "imami",
+		"Website": ""
+	},
+	{
+		"ID": "akhund-al-khurasani",
+		"Name": "Akhund al-Khurasani",
+		"Arabic": "الآخوند الخراساني",
+		"Period": "later",
+		"Language": "ar",
+		"Status": "candidate",
+		"Sources": [
+			"https://al-islam.org/"
+		],
+		"Roles": [
+			"scholar"
+		],
+		"Tradition": "imami",
+		"Website": ""
+	},
+	{
+		"ID": "al-khoei",
+		"Name": "Abu al-Qasim al-Khoei",
+		"Arabic": "أبو القاسم الخوئي",
+		"Period": "later",
+		"Language": "ar",
+		"Status": "candidate",
+		"Sources": [
+			"https://al-islam.org/"
+		],
+		"Roles": [
+			"scholar"
+		],
+		"Tradition": "imami",
+		"Website": ""
+	},
+	{
+		"ID": "muhammad-baqir-al-sadr",
+		"Name": "Muhammad Baqir al-Sadr",
+		"Arabic": "محمد باقر الصدر",
+		"Period": "later",
+		"Language": "ar",
+		"Status": "candidate",
+		"Sources": [
+			"https://al-islam.org/"
+		],
+		"Roles": [
+			"scholar"
+		],
+		"Tradition": "imami",
+		"Website": ""
+	},
+	{
+		"ID": "tabatabai",
+		"Name": "Muhammad Husayn Tabatabai",
+		"Arabic": "محمد حسين الطباطبائي",
+		"Period": "later",
+		"Language": "ar",
+		"Status": "candidate",
+		"Sources": [
+			"https://al-islam.org/"
+		],
+		"Roles": [
+			"scholar"
+		],
+		"Tradition": "imami",
+		"Website": ""
+	},
+	{
+		"ID": "mutahhari",
+		"Name": "Murtada Mutahhari",
+		"Arabic": "مرتضى مطهري",
+		"Period": "later",
+		"Language": "ar",
+		"Status": "candidate",
+		"Sources": [
+			"https://al-islam.org/"
+		],
+		"Roles": [
+			"scholar"
+		],
+		"Tradition": "imami",
+		"Website": ""
+	},
+	{
+		"ID": "khomeini",
+		"Name": "Ruhollah Khomeini",
+		"Arabic": "روح الله الخميني",
+		"Period": "later",
+		"Language": "ar",
+		"Status": "candidate",
+		"Sources": [
+			"https://al-islam.org/"
+		],
+		"Roles": [
+			"scholar"
+		],
+		"Tradition": "imami",
+		"Website": ""
+	},
+	{
+		"ID": "bahjat",
+		"Name": "Muhammad Taqi Bahjat",
+		"Arabic": "محمد تقي بهجت",
+		"Period": "later",
+		"Language": "ar",
+		"Status": "candidate",
+		"Sources": [
+			"https://al-islam.org/"
+		],
+		"Roles": [
+			"scholar"
+		],
+		"Tradition": "imami",
+		"Website": ""
+	},
+	{
+		"ID": "fadlallah",
+		"Name": "Muhammad Husayn Fadlallah",
+		"Arabic": "محمد حسين فضل الله",
+		"Period": "later",
+		"Language": "ar",
+		"Status": "candidate",
+		"Sources": [
+			"https://al-islam.org/"
+		],
+		"Roles": [
+			"scholar"
+		],
+		"Tradition": "imami",
+		"Website": ""
+	},
+	{
+		"ID": "muhsini",
+		"Name": "Muhammad Asif Muhsini",
+		"Arabic": "محمد آصف محسني",
+		"Period": "later",
+		"Language": "ar",
+		"Status": "candidate",
+		"Sources": [
+			"https://al-islam.org/"
+		],
+		"Roles": [
+			"scholar"
+		],
+		"Tradition": "imami",
+		"Website": ""
+	},
+	{
+		"ID": "al-sistani",
+		"Name": "Sayyid Ali al-Sistani",
+		"Arabic": "السيد علي السيستاني",
+		"Period": "later",
+		"Language": "ar",
+		"Status": "candidate",
+		"Sources": [
+			"https://www.sistani.org/english/"
+		],
+		"Roles": [
+			"scholar",
+			"marja"
+		],
+		"Tradition": "imami",
+		"Website": "https://www.sistani.org/english/"
+	}
+]

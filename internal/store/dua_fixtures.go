@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/store/dua_fixtures.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/store/dua_fixtures.go
 
 package store
 
@@ -8,8 +8,8 @@ import (
 	"errors"
 	"os"
 
-	"github.com/lex0de/salafipedia/internal/ingest"
-	parser "github.com/lex0de/salafipedia/internal/ingest/dua"
+	"github.com/lex0de/shiapedia/internal/ingest"
+	parser "github.com/lex0de/shiapedia/internal/ingest/dua"
 )
 
 // SeedDuaDevelopment runs synthetic editions through the regular review workflow.

@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/store/writing_catalogue.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/store/writing_catalogue.go
 
 package store
 
@@ -11,9 +11,9 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/lex0de/salafipedia/internal/catalog"
-	"github.com/lex0de/salafipedia/internal/ingest"
-	"github.com/lex0de/salafipedia/internal/search"
+	"github.com/lex0de/shiapedia/internal/catalog"
+	"github.com/lex0de/shiapedia/internal/ingest"
+	"github.com/lex0de/shiapedia/internal/search"
 )
 
 //go:embed catalogue/writings.json
@@ -91,10 +91,11 @@ func (s *Store) ExternalResources(ctx context.Context, f WritingFilter, term str
 	LEFT JOIN writing_topics wt ON wt.id=x.topic_id
 	WHERE s.synthetic=0 AND s.status IN('link-only','conditional','approved')
 	AND (x.source_id<>'islamqa-info-links' OR s.status='link-only')
+	AND (?=0 OR NOT EXISTS(SELECT 1 FROM source_traditions st WHERE st.source_id=s.id AND st.tradition='comparative'))
 	AND (?='' OR x.kind=? OR x.kind IN('catalogue','book') AND ?='article')
 	AND (?='' OR x.source_id=?) AND (?='' OR x.agent_id=?) AND (?='' OR x.language=?)
 	AND (?='' OR x.topic_id=?) AND (?='' OR x.published>=?) AND (?='' OR x.published<>'' AND x.published<=?)
-	ORDER BY x.source_id,x.id LIMIT 100`, f.Kind, f.Kind, f.Kind, f.Source, f.Source, f.Agent, f.Agent, f.Language, f.Language,
+	ORDER BY x.source_id,x.id LIMIT 100`, f.PrimaryOnly, f.Kind, f.Kind, f.Kind, f.Source, f.Source, f.Agent, f.Agent, f.Language, f.Language,
 		f.Topic, f.Topic, f.From, f.From, f.To, f.To)
 	if err != nil {
 		return nil, err

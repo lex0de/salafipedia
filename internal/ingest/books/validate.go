@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/ingest/books/validate.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/ingest/books/validate.go
 
 // Package books reads and verifies bounded structured book editions.
 package books
@@ -14,10 +14,10 @@ import (
 	"io"
 	"unicode/utf8"
 
-	model "github.com/lex0de/salafipedia/internal/books"
-	"github.com/lex0de/salafipedia/internal/catalog"
-	"github.com/lex0de/salafipedia/internal/hadith"
-	"github.com/lex0de/salafipedia/internal/rights"
+	model "github.com/lex0de/shiapedia/internal/books"
+	"github.com/lex0de/shiapedia/internal/catalog"
+	"github.com/lex0de/shiapedia/internal/hadith"
+	"github.com/lex0de/shiapedia/internal/rights"
 )
 
 // Report binds artifact-derived inventories and exact canonical record hashes.
@@ -98,12 +98,18 @@ func validate(ctx context.Context, r io.Reader, s catalog.Source, head func(hadi
 		if err := ctx.Err(); err != nil {
 			return err
 		}
+		if v.Speaker != nil {
+			return fmt.Errorf("hadith speaker metadata outside a hadith edition")
+		}
 		loc := v.Location
 		if loc == nil || !catalog.ValidID(v.ID) || ids[v.ID] || v.Position != result.Records+1 || result.Records >= 100000 || !catalog.ValidID(loc.Volume) || !catalog.ValidID(v.Chapter) || len(v.Passages) == 0 || len(v.Passages) > 64 || len(v.Relations) > 32 || v.URL != "" && !catalog.SafeURL(v.URL) {
 			return fmt.Errorf("invalid book record %q", v.ID)
 		}
 		if spec.Format != "openiti-markdown" && (loc.FirstLine != 0 || loc.LastLine != 0) {
 			return fmt.Errorf("source line bounds require OpenITI")
+		}
+		if err := loc.Semantic.Validate(); err != nil {
+			return err
 		}
 		switch loc.Basis {
 		case "print", "digital":

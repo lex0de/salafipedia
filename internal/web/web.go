@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/web/web.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/web/web.go
 
 // Package web serves embedded, read-only catalogue and document pages.
 package web
@@ -20,13 +20,13 @@ import (
 	"strings"
 	"time"
 
-	"github.com/lex0de/salafipedia/internal/catalog"
-	"github.com/lex0de/salafipedia/internal/citation"
-	"github.com/lex0de/salafipedia/internal/config"
-	"github.com/lex0de/salafipedia/internal/hadith"
-	"github.com/lex0de/salafipedia/internal/quran"
-	"github.com/lex0de/salafipedia/internal/search"
-	"github.com/lex0de/salafipedia/internal/store"
+	"github.com/lex0de/shiapedia/internal/catalog"
+	"github.com/lex0de/shiapedia/internal/citation"
+	"github.com/lex0de/shiapedia/internal/config"
+	"github.com/lex0de/shiapedia/internal/hadith"
+	"github.com/lex0de/shiapedia/internal/quran"
+	"github.com/lex0de/shiapedia/internal/search"
+	"github.com/lex0de/shiapedia/internal/store"
 )
 
 //go:embed views/*.html static/*
@@ -42,6 +42,7 @@ type site struct {
 	synthetic bool
 }
 type page struct {
+	Imami                                             *imamiView
 	Evidence                                          *evidenceView
 	Dossier                                           *dossierView
 	Dossiers                                          []store.DossierCard
@@ -81,7 +82,17 @@ func New(ctx context.Context, cfg config.Config, s *store.Store, registry *catal
 	if err != nil {
 		return nil, err
 	}
-	functions := template.FuncMap{"dossierPath": dossierPath, "topicLabel": topicLabel, "addOne": func(n int) int { return n + 1 },
+	functions := template.FuncMap{"comparativeSource": func(id string) bool {
+		if strings.HasPrefix(id, "synthetic-") || id == "tanzil-uthmani-hafs" || id == "" {
+			return false
+		}
+		for _, src := range registry.Sources {
+			if src.ID == id {
+				return src.Tradition != "imami" && src.Tradition != "shared"
+			}
+		}
+		return true
+	}, "dossierPath": dossierPath, "topicLabel": topicLabel, "addOne": func(n int) int { return n + 1 },
 		"dossierEvidenceCitation": func(e store.DossierEvidence) string {
 			result := citation.Reference(cfg.BaseURL, e.Document)
 			if e.Editor != "" {
@@ -102,7 +113,7 @@ func New(ctx context.Context, cfg config.Config, s *store.Store, registry *catal
 			}
 			return s
 		}, "safeURL": catalog.SafeURL, "join": strings.Join, "reportPath": reportPath, "gradeCitation": citation.Grade, "direction": func(lang string) string {
-			if lang == "ar" {
+			if lang == "ar" || lang == "fa" {
 				return "rtl"
 			}
 			return "auto"
@@ -154,7 +165,7 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	}
 	if strings.HasPrefix(r.URL.Path, "/static/") {
 		name := strings.TrimPrefix(r.URL.Path, "/")
-		if name != "static/dossiers.css" && name != "static/evidence.css" && name != "static/books.css" && name != "static/dua.css" && name != "static/style.css" && name != "static/quran.css" && name != "static/hadith.css" && name != "static/citation.js" {
+		if name != "static/favicon.svg" && name != "static/dossiers.css" && name != "static/evidence.css" && name != "static/books.css" && name != "static/dua.css" && name != "static/style.css" && name != "static/quran.css" && name != "static/hadith.css" && name != "static/citation.js" {
 			s.error(w, r, 404, "This asset is not available.")
 			return
 		}
@@ -164,6 +175,9 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		mime := "text/css; charset=utf-8"
+		if strings.HasSuffix(name, ".svg") {
+			mime = "image/svg+xml"
+		}
 		if strings.HasSuffix(name, ".js") {
 			mime = "text/javascript; charset=utf-8"
 		}
@@ -173,6 +187,18 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 				s.log.Debug("asset response interrupted")
 			}
 		}
+		return
+	}
+	if slices.Contains([]string{"/ahl-al-bayt", "/maraji", "/tafsir", "/fiqh", "/ziyarat", "/devotions", "/nahj-al-balaghah", "/theology", "/comparative"}, r.URL.Path) || strings.HasPrefix(r.URL.Path, "/ahl-al-bayt/") || strings.HasPrefix(r.URL.Path, "/maraji/") {
+		s.imamiRoute(w, r)
+		return
+	}
+	if r.URL.Path == "/research" || strings.HasPrefix(r.URL.Path, "/research/") {
+		copy := r.Clone(r.Context())
+		u := *r.URL
+		u.Path = "/refutations" + strings.TrimPrefix(u.Path, "/research")
+		copy.URL = &u
+		s.dossierRoute(w, copy)
 		return
 	}
 	if r.URL.Path == "/refutations" || strings.HasPrefix(r.URL.Path, "/refutations/") {
@@ -328,7 +354,7 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 				break
 			}
 			if number, direct := fatwaNumber(p.Query); p.Availability != "external" && direct && (p.Corpus == "" || p.Corpus == "fatwa") {
-				f := store.WritingFilter{Kind: "fatwa", Number: number, Edition: p.Edition, Source: values.Get("source")}
+				f := store.WritingFilter{PrimaryOnly: !s.synthetic && values.Get("comparative") != "1", Kind: "fatwa", Number: number, Edition: p.Edition, Source: values.Get("source")}
 				if f.Validate() != nil {
 					s.error(w, r, 400, "Invalid fatwa reference filters.")
 					return
@@ -423,7 +449,7 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 				return
 			}
 			var results catalog.Page
-			filters := search.Filters{Source: values.Get("source"), Institution: values.Get("institution"), Resource: values.Get("resource"), Field: values.Get("field"), Author: values.Get("author"), Work: values.Get("work"), Subject: values.Get("subject"), Volume: values.Get("volume"), Section: values.Get("section"), Context: values.Get("context"), Collection: values.Get("collection"), Book: values.Get("book"), Chapter: values.Get("chapter"), Language: values.Get("language"), Narrator: values.Get("narrator"), Scholar: values.Get("scholar"), Grade: values.Get("grade")}
+			filters := search.Filters{Comparative: values.Get("comparative") == "1", Source: values.Get("source"), Institution: values.Get("institution"), Resource: values.Get("resource"), Field: values.Get("field"), Author: values.Get("author"), Work: values.Get("work"), Subject: values.Get("subject"), Volume: values.Get("volume"), Section: values.Get("section"), Context: values.Get("context"), Collection: values.Get("collection"), Book: values.Get("book"), Chapter: values.Get("chapter"), Language: values.Get("language"), Narrator: values.Get("narrator"), Scholar: values.Get("scholar"), Grade: values.Get("grade")}
 			if validateErr := filters.Validate(); validateErr != nil {
 				s.error(w, r, 400, validateErr.Error())
 				return
@@ -440,6 +466,9 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 				}
 				var links []store.ExternalResource
 				links, err = s.store.ExternalResources(ctx, store.WritingFilter{Kind: p.Corpus, Agent: agent, Source: filters.Source, Language: filters.Language, Topic: filters.Subject}, p.Query)
+				if !filters.Comparative && !s.synthetic {
+					links = slices.DeleteFunc(links, func(e store.ExternalResource) bool { return !s.primarySource(e.Source) })
+				}
 				p.Writings = &writingsView{External: links, Filter: store.WritingFilter{Source: filters.Source}}
 			}
 			if results.Next != "" {

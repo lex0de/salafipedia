@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/ingest/hadith/validate.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/ingest/hadith/validate.go
 
 // Package hadith reads bounded, explicitly identified local JSONL exports.
 package hadith
@@ -16,9 +16,9 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"github.com/lex0de/salafipedia/internal/catalog"
-	model "github.com/lex0de/salafipedia/internal/hadith"
-	dua "github.com/lex0de/salafipedia/internal/ingest/dua"
+	"github.com/lex0de/shiapedia/internal/catalog"
+	model "github.com/lex0de/shiapedia/internal/hadith"
+	dua "github.com/lex0de/shiapedia/internal/ingest/dua"
 )
 
 // ParserVersion changes only when this export contract or integrity rules change.
@@ -118,6 +118,11 @@ func Validate(ctx context.Context, r io.Reader, spec *catalog.HadithSource, sour
 		if err := decode(scanner.Bytes(), &v); err != nil {
 			return report, err
 		}
+		if speaker := v.Speaker; speaker != nil {
+			if isDua || strings.TrimSpace(speaker.Name) == "" || len(speaker.Name) > 256 || len(speaker.Reference) > 2048 || strings.TrimSpace(speaker.Reference) == "" || speaker.AgentID != "" && !catalog.ValidID(speaker.AgentID) {
+				return report, fmt.Errorf("invalid reported-speaker attribution")
+			}
+		}
 		if v.Location != nil || v.Writing != nil {
 			return report, fmt.Errorf("unexpected book locator")
 		}
@@ -163,7 +168,7 @@ func Validate(ctx context.Context, r io.Reader, spec *catalog.HadithSource, sour
 			if !isDua && ordinal == 0 && p.Role != "continuous" && p.Role != "isnad" && p.Role != "matn" {
 				return report, fmt.Errorf("first passage must be source-identified report text")
 			}
-			if p.Text == "" || len(p.Text) > 256<<10 || p.SourceID != source || (p.Language != spec.Language && (!isDua || ordinal == 0 || p.Language != "en" && p.Language != "ar" && p.Language != "ar-Latn")) || p.Permissions.Validate() != nil || !p.Permissions.Allows("fetch", "store") {
+			if p.Text == "" || len(p.Text) > 256<<10 || p.SourceID != source || (p.Language != spec.Language && (!isDua || ordinal == 0 || p.Language != "en" && p.Language != "fa" && p.Language != "ar" && p.Language != "ar-Latn")) || p.Permissions.Validate() != nil || !p.Permissions.Allows("fetch", "store") {
 				return report, fmt.Errorf("component provenance/permissions invalid")
 			}
 			if isDua {

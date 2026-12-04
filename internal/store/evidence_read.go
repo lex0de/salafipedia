@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/store/evidence_read.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/store/evidence_read.go
 
 package store
 
@@ -8,7 +8,7 @@ import (
 	"errors"
 	"slices"
 
-	"github.com/lex0de/salafipedia/internal/catalog"
+	"github.com/lex0de/shiapedia/internal/catalog"
 )
 
 // EvidenceCoverage describes searchable local editions and public availability.
@@ -21,6 +21,7 @@ type EvidenceCoverage struct {
 
 // EvidenceEdition reports the current searchable count for an independent edition.
 type EvidenceEdition struct {
+	Tradition                                                  string
 	ID, Title, Kind, Role, Language, Source, Revision, Release string
 	Count                                                      int
 }
@@ -39,7 +40,7 @@ func (s *Store) readEvidenceAvailability(ctx context.Context, registry *catalog.
 	var result EvidenceCoverage
 	rows, err := s.db.QueryContext(ctx, `SELECT v.edition_id,v.edition_title,v.kind,
 		coalesce((SELECT qc.role FROM quran_edition_conventions qc WHERE qc.edition_id=v.edition_id),''),
-		v.edition_language,v.source_id,rev.upstream_version,v.release_id,count(*)
+		v.edition_language,v.source_id,rev.upstream_version,v.release_id,count(*),coalesce((SELECT tradition FROM source_traditions st WHERE st.source_id=v.source_id),'shared')
 		FROM readable_versions v
 		JOIN edition_releases r ON r.id=v.release_id JOIN source_revisions rev ON rev.id=r.revision_id
 		WHERE v.source_index='allow' AND v.edition_index='allow'
@@ -53,7 +54,7 @@ func (s *Store) readEvidenceAvailability(ctx context.Context, registry *catalog.
 	}
 	for rows.Next() {
 		var e EvidenceEdition
-		if err := rows.Scan(&e.ID, &e.Title, &e.Kind, &e.Role, &e.Language, &e.Source, &e.Revision, &e.Release, &e.Count); err != nil {
+		if err := rows.Scan(&e.ID, &e.Title, &e.Kind, &e.Role, &e.Language, &e.Source, &e.Revision, &e.Release, &e.Count, &e.Tradition); err != nil {
 			return result, errors.Join(err, rows.Close())
 		}
 		result.Editions = append(result.Editions, e)

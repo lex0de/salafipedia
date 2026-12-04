@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/ingest/books/openiti_test.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/ingest/books/openiti_test.go
 
 package books
 
@@ -8,12 +8,12 @@ import (
 	"os"
 	"testing"
 
-	"github.com/lex0de/salafipedia/internal/catalog"
-	"github.com/lex0de/salafipedia/internal/hadith"
+	"github.com/lex0de/shiapedia/internal/catalog"
+	"github.com/lex0de/shiapedia/internal/hadith"
 )
 
 func TestRetainedOpenITI(t *testing.T) {
-	location := os.Getenv("SALAFIPEDIA_OPENITI_TEST_FILE")
+	location := os.Getenv("SHIAPEDIA_OPENITI_TEST_FILE")
 	if location == "" {
 		t.Skip("private artifact not supplied")
 	}

@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/store/review.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/store/review.go
 
 package store
 
@@ -13,8 +13,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/lex0de/salafipedia/internal/catalog"
-	"github.com/lex0de/salafipedia/internal/ingest"
+	"github.com/lex0de/shiapedia/internal/catalog"
+	"github.com/lex0de/shiapedia/internal/ingest"
 )
 
 // ReviewItem carries queue metadata without loading staged originals.
@@ -73,13 +73,7 @@ func (s *Store) PublicationReady(ctx context.Context, run ImportRun, source cata
 		expectedKind, expectedWork, expectedLanguage := source.Kind, "", ""
 		switch {
 		case source.Quran != nil:
-			expectedKind, expectedWork, expectedLanguage = "quran", "quran-work-"+source.Quran.Role, "ar"
-			if source.Quran.Role == "translation" {
-				expectedLanguage = "en"
-			}
-			if source.Quran.Role == "transliteration" {
-				expectedLanguage = "ar-Latn"
-			}
+			expectedKind, expectedWork, expectedLanguage = "quran", "quran-work-"+source.Quran.Role, source.QuranLanguage()
 		case source.LocalEdition() != nil:
 			spec := source.LocalEdition()
 			expectedWork, expectedLanguage = spec.CollectionID, spec.Language

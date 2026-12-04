@@ -1,3 +1,5 @@
+> Legacy technical reference carried forward from Salafipedia. Historical measurements and private archive paths below are not new Shiapedia qualification claims. See [Shiapedia validation](VALIDATION.md) and [conversion](CONVERSION.md) for current results and commands. The original version is preserved under `legacy-salafipedia/`.
+
 # IslamQA.info qualification
 
 ## Official terms and support
@@ -17,7 +19,7 @@ The current official answer interface includes actions labelled Download, Print 
 
 ## Exact verified link inventory
 
-Descriptions are editorial labels authored for Salafipedia. The two listed relationships were verified by following the answer-specific language menus in both directions. Matching IDs alone supply no alignment evidence.
+Descriptions are editorial labels authored for Shiapedia. The two listed relationships were verified by following the answer-specific language menus in both directions. Matching IDs alone supply no alignment evidence.
 
 | Answer locator | Verified pages | Editorial topic |
 | -------------- | -------------- | --------------- |
@@ -38,7 +40,7 @@ Obtain written permission specific to the identified source, version, edition an
 
 > Dear IslamQA.info administration,
 >
-> I maintain Salafipedia, a noncommercial, self-hosted Islamic reference library. Could you direct me to the appropriate rights-holder representative and let me know whether there are authorized, versioned offline exports for a small set of Arabic and English IslamQA.info answers?
+> I maintain Shiapedia, a noncommercial, self-hosted Islamic reference library. Could you direct me to the appropriate rights-holder representative and let me know whether there are authorized, versioned offline exports for a small set of Arabic and English IslamQA.info answers?
 >
 > For each edition, we would need provider answer IDs, original language and source URLs, actual authorship and reviewer or editor credits, named translation credits, and evidence of which Arabic revision an English translation corresponds to. Please clarify which uses you can authorize separately: obtaining and privately storing the original, noncommercial private hosting, offline search indexing, complete attributed display, attributed quotation, copying and printing, and redistribution if applicable.
 >

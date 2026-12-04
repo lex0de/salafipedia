@@ -1,5 +1,5 @@
--- Salafipedia - Developed by lex0de (lex0de@tuta.com)
--- salafipedia/internal/store/quran.sql
+-- Shiapedia - Developed by lex0de (lex0de@tuta.com)
+-- shiapedia/internal/store/quran.sql
 
 -- name: import-insert
 INSERT INTO import_runs(id,source_id,edition_id,upstream_version,artifact_hash,artifact_bytes,parser_version,registry_hash,specification,state,created_at,report,report_hash,synthetic) VALUES(?,?,?,?,?,?,?,?,?,'staging',?,'','',?);

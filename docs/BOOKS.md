@@ -1,3 +1,5 @@
+> Legacy technical reference carried forward from Salafipedia. Historical measurements and private archive paths below are not new Shiapedia qualification claims. See [Shiapedia validation](VALIDATION.md) and [conversion](CONVERSION.md) for current results and commands. The original version is preserved under `legacy-salafipedia/`.
+
 # Classical book library
 
 The [catalogue seed](../internal/store/catalogue/books.json) records the 20 priority work identities. Its subjects are editorial navigation labels. Independently admitted Arabic and English editions have separate release records and locators. An exact independently reviewed mapping is required to display paired passages. Tafsir uses the same structured book model.
@@ -31,14 +33,14 @@ The first passage is a body, heading or editorial passage. Additional passages a
 Acquire and store only a permitted edition. The limits are 256 MiB per artifact at most, 1 MiB per record line, 256 KiB per passage, 500 volumes, 5,000 sections, 16 levels and 100,000 reading units. Use tighter per-source bounds where possible. Keep the original PDF/EPUB separately when a permitted manual conversion is necessary. Record converter/version, exact artifact hash, source section or physical and printed page labels, and verify OCR against the source before review. `[body, note, reference]` data stays independent of source-derived search projections.
 
 ```sh
-./bin/salafipedia import --source "$SOURCE" --file "$ARTIFACT" --data-dir "$LIBRARY"
-./bin/salafipedia import report --run "$RUN" --data-dir "$LIBRARY"
-./bin/salafipedia import revalidate --run "$RUN" --data-dir "$LIBRARY"
+./bin/shiapedia import --source "$SOURCE" --file "$ARTIFACT" --data-dir "$LIBRARY"
+./bin/shiapedia import report --run "$RUN" --data-dir "$LIBRARY"
+./bin/shiapedia import revalidate --run "$RUN" --data-dir "$LIBRARY"
 # After actual exact-artifact review and publication authorization
-./bin/salafipedia import approve --run "$RUN" --report-sha256 "$HASH" \
+./bin/shiapedia import approve --run "$RUN" --report-sha256 "$HASH" \
 	--reviewer "$REVIEWER" --attest-reviewed --authorize-publication --data-dir "$LIBRARY"
-./bin/salafipedia import promote --run "$RUN" --data-dir "$LIBRARY"
-./bin/salafipedia verify --data-dir "$LIBRARY"
+./bin/shiapedia import promote --run "$RUN" --data-dir "$LIBRARY"
+./bin/shiapedia verify --data-dir "$LIBRARY"
 ```
 
 Use the same `--manifest` if you qualified a source with a private registry. Unchanged reimports reuse staging. Changed artifacts get a new report and a keyed diff.
@@ -46,12 +48,12 @@ Use the same `--manifest` if you qualified a source with a private registry. Unc
 ## Development library
 
 ```sh
-CGO_ENABLED=0 go build -trimpath -o bin/salafipedia ./cmd/salafipedia
+CGO_ENABLED=0 go build -trimpath -o bin/shiapedia ./cmd/shiapedia
 demo=$(mktemp -d)
-./bin/salafipedia migrate --data-dir "$demo"
-./bin/salafipedia dev book-fixtures --data-dir "$demo" --confirm-synthetic
-./bin/salafipedia verify --data-dir "$demo"
-./bin/salafipedia serve --data-dir "$demo"
+./bin/shiapedia migrate --data-dir "$demo"
+./bin/shiapedia dev book-fixtures --data-dir "$demo" --confirm-synthetic
+./bin/shiapedia verify --data-dir "$demo"
+./bin/shiapedia serve --data-dir "$demo"
 ```
 
 Open `http://127.0.0.1:8080/books/synthetic-workbook` and `/scholars`. The fixtures contain invented catalogue cards and annotations. The independent test library cannot admit a production source. On an authorized FreeBSD host, use the same commands and run `CGO_ENABLED=0 go test -count=1 ./...` to qualify native execution.

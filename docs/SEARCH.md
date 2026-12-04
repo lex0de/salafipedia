@@ -1,3 +1,5 @@
+> Legacy technical reference carried forward from Salafipedia. Historical measurements and private archive paths below are not new Shiapedia qualification claims. See [Shiapedia validation](VALIDATION.md) and [conversion](CONVERSION.md) for current results and commands. The original version is preserved under `legacy-salafipedia/`.
+
 # Evidence Finder retrieval
 
 The Evidence Finder and global search use one bounded Go search service, the existing SQLite FTS5 indexes and the same source, edition, release and passage permission checks. The evidence interface combines reference lookups, ranked originals and a separate catalogue metadata list. It interoperates with the existing corpus readers, relationship links and immutable citations.

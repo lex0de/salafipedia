@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/catalog/manifest_test.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/catalog/manifest_test.go
 
 package catalog
 
@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/lex0de/salafipedia/sources"
+	"github.com/lex0de/shiapedia/sources"
 )
 
 func TestRegistry(t *testing.T) {
@@ -17,7 +17,7 @@ func TestRegistry(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if r.Revision != 8 || len(r.Sources) != 63 {
+	if r.Revision != 11 || len(r.Sources) != 78 {
 		t.Fatalf("unexpected revision %d with %d sources", r.Revision, len(r.Sources))
 	}
 	for _, s := range r.Sources {

@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/store/dossier_search.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/store/dossier_search.go
 
 package store
 
@@ -12,11 +12,11 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/lex0de/salafipedia/internal/catalog"
-	"github.com/lex0de/salafipedia/internal/dossiers"
-	"github.com/lex0de/salafipedia/internal/hadith"
-	"github.com/lex0de/salafipedia/internal/quran"
-	"github.com/lex0de/salafipedia/internal/search"
+	"github.com/lex0de/shiapedia/internal/catalog"
+	"github.com/lex0de/shiapedia/internal/dossiers"
+	"github.com/lex0de/shiapedia/internal/hadith"
+	"github.com/lex0de/shiapedia/internal/quran"
+	"github.com/lex0de/shiapedia/internal/search"
 )
 
 // DossierFilter selects a bounded page of public editorial curation.
@@ -67,7 +67,7 @@ func (s *Store) DossierAdminList(ctx context.Context) ([]DossierAdminCard, error
 // DossierCatalogue searches public editorial projections and currently permitted source metadata.
 func (s *Store) DossierCatalogue(ctx context.Context, f DossierFilter) ([]DossierCard, bool, error) {
 	if f.Offset < 0 || f.Offset > 2000 || f.Sort != "" && f.Sort != "title" && f.Sort != "recent" ||
-		f.Language != "" && !slices.Contains([]string{"ar", "en", "mul"}, f.Language) {
+		f.Language != "" && !slices.Contains([]string{"ar", "en", "fa", "mul"}, f.Language) {
 		return nil, false, ErrCursor
 	}
 	for _, id := range []string{f.Topic, f.Source, f.Edition, f.Work, f.Author, f.Citation} {

@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/scripts/bench-http.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/scripts/bench-http.go
 
 // Command bench-http measures a bounded, private loopback workload.
 package main
@@ -34,8 +34,8 @@ var workload = []route{
 	{"common-arabic", "/evidence?q=" + url.QueryEscape("الله")},
 	{"english", "/evidence?q=the+heavens+and+the+earth"}, {"exact", "/evidence?mode=exact&q=the+heavens"},
 	{"expanded", "/evidence?mode=expanded&q=tawheed"}, {"books", "/evidence?corpus=book&q=" + url.QueryEscape("الله")},
-	{"external", "/evidence?q=IslamQA+49030"}, {"topics", "/topics/tawhid"}, {"dossiers", "/refutations"},
-	{"pagination", "/evidence?q=" + url.QueryEscape("الله")},
+	{"external", "/evidence?q=IslamQA+49030"}, {"topics", "/topics/tawhid"}, {"dossiers", "/research"},
+	{"pagination", "/evidence?q=" + url.QueryEscape("من")},
 }
 
 type bench struct {
@@ -71,8 +71,10 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	if expected, err := filepath.EvalSymlinks(filepath.Join(home, ".local/share/salafipedia-production")); err == nil && root == expected {
-		log.Fatal("use a private qualification restore")
+	for _, name := range []string{"shiapedia-production", "salafipedia-production"} {
+		if expected, err := filepath.EvalSymlinks(filepath.Join(home, ".local/share", name)); err == nil && root == expected {
+			log.Fatal("use a private qualification restore; production libraries are excluded")
+		}
 	}
 	p, err := strconv.Atoi(*port)
 	if err != nil || p < 1024 || p > 65535 {

@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/app/source_proposal.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/app/source_proposal.go
 
 package app
 
@@ -16,11 +16,12 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/lex0de/salafipedia/internal/catalog"
-	"github.com/lex0de/salafipedia/internal/config"
-	"github.com/lex0de/salafipedia/internal/ingest"
-	"github.com/lex0de/salafipedia/internal/ingest/books"
-	"github.com/lex0de/salafipedia/internal/rights"
+	"github.com/lex0de/shiapedia/internal/catalog"
+	"github.com/lex0de/shiapedia/internal/config"
+	"github.com/lex0de/shiapedia/internal/ingest"
+	"github.com/lex0de/shiapedia/internal/ingest/books"
+	"github.com/lex0de/shiapedia/internal/quran"
+	"github.com/lex0de/shiapedia/internal/rights"
 )
 
 const proposalBookLimit = 64 << 20
@@ -47,13 +48,19 @@ func proposeSource(t terminal, cfg config.Config, r *catalog.Registry, output st
 			return err
 		}
 		op, cancel := context.WithTimeout(t.ctx, cfg.Timeout)
-		err := inspectProposalBook(op, &s, provided)
+		var err error
+		if s.Quran != nil {
+			err = inspectProposalQuran(op, &s, provided)
+		} else {
+			err = inspectProposalBook(op, &s, provided)
+		}
 		cancel()
 		if err != nil {
 			return err
 		}
 	} else {
 		s.Book = nil
+		s.Quran = nil
 		s.Blockers = append(s.Blockers, "No qualified machine-readable artifact or structural inventory")
 	}
 	if output == "" {
@@ -91,7 +98,7 @@ func proposeSource(t terminal, cfg config.Config, r *catalog.Registry, output st
 }
 
 func sourceIdentity(t terminal) (catalog.Source, string, error) {
-	var s catalog.Source
+	s := catalog.Source{Tradition: "imami"}
 	var work, arabic, author, authorID, translator, editor, publisher, edition, statement, language, version, format, corpusURI, file string
 	fields := []struct {
 		prompt string
@@ -101,7 +108,7 @@ func sourceIdentity(t terminal) (catalog.Source, string, error) {
 		{"Work title", &s.Title}, {"Arabic title (optional)", &arabic}, {"Original author or institution", &author},
 		{"Scholar catalogue ID (optional)", &authorID}, {"Translator (optional for a candidate)", &translator}, {"Editor (optional)", &editor},
 		{"Original publisher (optional)", &publisher}, {"Source provider", &s.Provider}, {"Official source HTTPS URL", &s.URL},
-		{"Edition ID", &edition}, {"Edition and coverage description", &statement}, {"Language code (ar, en, ar-Latn or exact candidate language)", &language},
+		{"Edition ID", &edition}, {"Edition and coverage description", &statement}, {"Language code (ar, en, fa, ar-Latn or exact candidate language)", &language},
 		{"Pinned edition version", &version}, {"Format (book-jsonl, openiti-markdown, or exact candidate format)", &format},
 		{"Exact OpenITI URI (only for OpenITI)", &corpusURI}, {"Authorized local structured book file (blank for metadata only)", &file},
 	}
@@ -134,6 +141,12 @@ func sourceIdentity(t terminal) (catalog.Source, string, error) {
 	}
 	if file != "" {
 		switch format {
+		case "shiapedia-quran-jsonl-v1":
+			if s.Kind != "quran-translation" || (language != "en" && language != "fa") || translator == "" {
+				return s, "", fmt.Errorf("a local Quran translation needs an exact English or Persian edition and named translator")
+			}
+			s.Quran = &catalog.QuranSource{EditionID: edition, Role: "translation", Format: format, Version: version, MaxBytes: 16 << 20, URL: s.URL, Conventions: statement}
+			return s, file, nil
 		case "book-jsonl":
 			format = "salafipedia-book-jsonl-v1"
 		case "openiti-markdown":
@@ -143,7 +156,7 @@ func sourceIdentity(t terminal) (catalog.Source, string, error) {
 		default:
 			return s, "", fmt.Errorf("registration can inspect only an existing book JSONL or OpenITI export; leave the file blank for this format")
 		}
-		if s.Kind != "book" || !catalog.ValidID(work) || language != "ar" && language != "en" || language == "en" && translator == "" {
+		if s.Kind != "book" || !catalog.ValidID(work) || language != "ar" && language != "en" && language != "fa" || language == "en" && translator == "" {
 			return s, "", fmt.Errorf("structured books need an exact work ID, supported language and translation credit where applicable")
 		}
 		s.Book = &catalog.LocalSource{CollectionID: work, EditionID: edition, Language: language, Version: version, Format: format, ArabicTitle: arabic, AuthorID: authorID, Editor: editor, CorpusURI: corpusURI, MaxBytes: proposalBookLimit}
@@ -271,4 +284,40 @@ func sourceOptional(v string) *string {
 		return nil
 	}
 	return &v
+}
+
+// inspectProposalQuran uses the same full keyed validation as production ingestion.
+func inspectProposalQuran(ctx context.Context, s *catalog.Source, path string) error {
+	f, err := os.OpenFile(path, os.O_RDONLY|syscall.O_NOFOLLOW|syscall.O_NONBLOCK, 0)
+	if err != nil {
+		return err
+	}
+	defer f.Close()
+	info, err := f.Stat()
+	if err != nil {
+		return err
+	}
+	if !info.Mode().IsRegular() || info.Size() < 1 || info.Size() > 16<<20 {
+		return fmt.Errorf("translation must be a nonempty regular file within 16 MiB")
+	}
+	hash := sha256.New()
+	q := s.Quran
+	q.Bytes = info.Size()
+	q.Notice = *s.Rights.Attribution
+	var report ingest.Report
+	if _, err := ingest.Validate(ctx, io.TeeReader(f, hash), q, &report, func(quran.Verse) error { return nil }); err != nil {
+		return err
+	}
+	q.SHA256 = hex.EncodeToString(hash.Sum(nil))
+	q.Qualified = true
+	q.AcquiredAt = time.Now().UTC().Format(time.RFC3339)
+	q.VerifiedAt = q.AcquiredAt
+	q.Validation = "structurally-validated-awaiting-editorial-review"
+	parser := "quran-jsonl-v1"
+	s.Acquisition.Method = "pinned-local-file"
+	s.Acquisition.Parser = &parser
+	s.Acquisition.Hash = &q.SHA256
+	s.Acquisition.URL = &q.URL
+	s.Coverage.Expected = &report.Records
+	return nil
 }

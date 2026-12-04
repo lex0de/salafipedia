@@ -1,5 +1,5 @@
-// Salafipedia - Developed by lex0de (lex0de@tuta.com)
-// salafipedia/internal/ingest/books/fixture.go
+// Shiapedia - Developed by lex0de (lex0de@tuta.com)
+// shiapedia/internal/ingest/books/fixture.go
 
 package books
 
@@ -9,10 +9,10 @@ import (
 	"encoding/json"
 	"fmt"
 
-	model "github.com/lex0de/salafipedia/internal/books"
-	"github.com/lex0de/salafipedia/internal/catalog"
-	"github.com/lex0de/salafipedia/internal/hadith"
-	"github.com/lex0de/salafipedia/internal/rights"
+	model "github.com/lex0de/shiapedia/internal/books"
+	"github.com/lex0de/shiapedia/internal/catalog"
+	"github.com/lex0de/shiapedia/internal/hadith"
+	"github.com/lex0de/shiapedia/internal/rights"
 )
 
 // Development produces invented reading units and annotations in the JSONL format.

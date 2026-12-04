@@ -1,13 +1,15 @@
+> Legacy technical reference carried forward from Salafipedia. Historical measurements and private archive paths below are not new Shiapedia qualification claims. See [Shiapedia validation](VALIDATION.md) and [conversion](CONVERSION.md) for current results and commands. The original version is preserved under `legacy-salafipedia/`.
+
 # Offline library maintenance
 
 Use the normal production path and a timeout appropriate for the size of the library.
 
 ```sh
-export SALAFIPEDIA_DATA_DIR="$HOME/.local/share/salafipedia-production"
-./bin/salafipedia library status --timeout 2m
-./bin/salafipedia maintenance status --timeout 2m
-./bin/salafipedia index status --timeout 2m
-./bin/salafipedia verify --timeout 3m
+export SHIAPEDIA_DATA_DIR="$HOME/.local/share/salafipedia-production"
+./bin/shiapedia library status --timeout 2m
+./bin/shiapedia maintenance status --timeout 2m
+./bin/shiapedia index status --timeout 2m
+./bin/shiapedia verify --timeout 3m
 ```
 
 Status compares published with currently readable content. It performs a fresh SQLite quick check and reports ledger reconciliation, recorded backup inventory, free pages, stored artifact size, current provider checks and search projection status. JSON is available for all read commands. A recorded backup verification date is not a new check of that backup.
@@ -15,11 +17,11 @@ Status compares published with currently readable content. It performs a fresh S
 Stop the library for writes and full verification. `index verify` checks current eligibility, text projections and FTS5 integrity. An expired provider check can leave an ineligible projection until maintenance; search and readers enforce the live restriction independently. `index rebuild` transactionally replaces eligible corpus projections and the dossier editorial index. It preserves original text and advances catalogue generation.
 
 ```sh
-./bin/salafipedia index rebuild --timeout 3m
-./bin/salafipedia index verify --timeout 3m
-./bin/salafipedia maintenance checkpoint --timeout 3m
-./bin/salafipedia maintenance optimize --timeout 3m
-./bin/salafipedia maintenance vacuum --timeout 3m
+./bin/shiapedia index rebuild --timeout 3m
+./bin/shiapedia index verify --timeout 3m
+./bin/shiapedia maintenance checkpoint --timeout 3m
+./bin/shiapedia maintenance optimize --timeout 3m
+./bin/shiapedia maintenance vacuum --timeout 3m
 ```
 
 Checkpoint requires a free WAL lock. Optimize runs the native SQLite housekeeping pragma and checkpoints. Vacuum compacts the stopped database and checks integrity before and after. It is refused when current rights or a withdrawal prohibit a temporary complete copy. Plan for free space of up to twice the current database size, verify a backup first and type the exact library directory name when asked. Vacuum is not physical purge.

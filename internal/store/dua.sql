@@ -1,5 +1,5 @@
--- Salafipedia - Developed by lex0de (lex0de@tuta.com)
--- salafipedia/internal/store/dua.sql
+-- Shiapedia - Developed by lex0de (lex0de@tuta.com)
+-- shiapedia/internal/store/dua.sql
 
 -- name: dua-editions
 SELECT d.collection_id,e.id,e.title,e.language,e.active_release_id,r.upstream_version,e.source_id,
@@ -26,7 +26,7 @@ WHERE dc.topic=:topic AND dc.role='context' AND dc.origin='source'
 -- name: dua-reading
 , candidates AS MATERIALIZED (
 	SELECT e.version_id,e.release_id,e.edition_id,e.position FROM selected CROSS JOIN dua_entries e ON e.version_id=selected.version_id CROSS JOIN permitted_versions v ON v.id=e.version_id
-	WHERE (:edition='' OR e.edition_id=:edition) AND (:chapter='' OR e.chapter_id=:chapter)
+	WHERE (:collection='' OR e.collection_id=:collection) AND (:edition='' OR e.edition_id=:edition) AND (:chapter='' OR e.chapter_id=:chapter)
 	AND (:document='' OR v.document_id=:document)
 	AND ((:version='' AND v.release_id=(SELECT active_release_id FROM editions WHERE id=v.edition_id)) OR v.id=:version)
 	AND (:include_links=1 OR :mode='combined' OR (:mode='arabic' AND v.edition_language='ar') OR (:mode='english' AND v.edition_language='en'))
@@ -45,7 +45,7 @@ SELECT v.document_id,v.id,v.edition_id,json_extract(i.specification,'$.title'),v
 	v.source_url,p.original,dc.evidence,p.component_export AND v.can_export,
 	coalesce(target.document_id,''),coalesce(target.id,''),rr.id IS NOT NULL,
 	coalesce(prev.document_id,''),coalesce(prev.id,''),coalesce(nxt.document_id,''),coalesce(nxt.id,''),
- EXISTS(SELECT 1 FROM candidates LIMIT 1 OFFSET :page_limit)
+ EXISTS(SELECT 1 FROM candidates LIMIT 1 OFFSET :page_limit),e.collection_id
 FROM links l JOIN permitted_versions v ON v.id=l.version_id JOIN dua_entries e ON e.version_id=v.id
 JOIN dua_chapters c ON c.release_id=e.release_id AND c.id=e.chapter_id JOIN import_runs i ON i.release_id=e.release_id
 JOIN source_revisions rev ON rev.id=v.revision_id JOIN permitted_passages p ON p.version_id=v.id JOIN dua_components dc ON dc.passage_id=p.id

@@ -170,7 +170,7 @@ func run(binary, dir, port string, workers []int, samples, repeats int, smoke bo
 		}}
 	defer httpClient.CloseIdleConnections()
 	b := bench{httpClient, base}
-	until := time.Now().Add(10 * time.Second)
+	until := time.Now().Add(5 * time.Minute)
 startup:
 	for {
 		select {

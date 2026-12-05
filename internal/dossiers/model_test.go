@@ -28,6 +28,20 @@ func TestQuoteBoundaries(t *testing.T) {
 	}
 }
 
+func TestImamiResearchOutlinesHaveNoInventedEvidence(t *testing.T) {
+	for _, id := range []string{"imamah-research", "ghadir-khumm", "hadith-al-thaqalayn", "hadith-al-kisa", "succession-after-prophet", "divine-justice", "ismah-research", "occultation-research", "ziyara-research", "jafari-jurisprudence", "comparative-theology"} {
+		d, err := Template(id)
+		if err != nil || d.Validate() != nil || d.Author != TemplateAuthor || d.Kind != "question" {
+			t.Fatal(id, err)
+		}
+		for _, section := range d.Sections {
+			if len(section.Evidence) != 0 || section.Editorial != "" {
+				t.Fatal("template asserted evidence or an editorial conclusion", id)
+			}
+		}
+	}
+}
+
 func TestAuthoringDigest(t *testing.T) {
 	d, _ := Template("tawhid-terminology")
 	raw, sha, err := Canonical(d)

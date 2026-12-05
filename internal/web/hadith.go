@@ -76,8 +76,8 @@ func (s *site) hadithRoute(w http.ResponseWriter, r *http.Request) {
 	if v.Mode == "" {
 		v.Mode = "bilingual"
 	}
-	if v.Mode != "arabic" && v.Mode != "english" && v.Mode != "bilingual" {
-		s.error(w, r, 400, "Choose Arabic, English or bilingual reading.")
+	if v.Mode != "arabic" && v.Mode != "english" && v.Mode != "persian" && v.Mode != "bilingual" {
+		s.error(w, r, 400, "Choose Arabic, English, Persian or paired reading.")
 		return
 	}
 	p := page{Kind: "hadith", Title: "Hadith collections", Synthetic: s.synthetic, Hadith: v}
@@ -181,7 +181,7 @@ func (s *site) hadithRoute(w http.ResponseWriter, r *http.Request) {
 		}
 		v.CanPrint = true
 		for _, read := range readers {
-			if v.Mode == "arabic" && read.Document.Language != "ar" || v.Mode == "english" && read.Document.Language != "en" {
+			if v.Mode == "arabic" && read.Document.Language != "ar" || v.Mode == "english" && read.Document.Language != "en" || v.Mode == "persian" && read.Document.Language != "fa" {
 				continue
 			}
 			text := hadithText{HadithReader: read, Citation: citation.Hadith(s.cfg.BaseURL, read.Document, read.Collection, read.Numbers, sectionLabel(read)), Path: hadithPath(read.Document, read.Collection)}

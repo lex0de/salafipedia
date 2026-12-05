@@ -4,13 +4,79 @@
 package web
 
 import (
+	"bytes"
 	"context"
+	"encoding/json"
 	"net/http/httptest"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 
+	"github.com/lex0de/shiapedia/internal/hadith"
+	"github.com/lex0de/shiapedia/internal/ingest"
+	parser "github.com/lex0de/shiapedia/internal/ingest/books"
 	"github.com/lex0de/shiapedia/internal/store"
 )
+
+func TestPersianBookReadingAndReviewedPair(t *testing.T) {
+	h, s, dir := hadithSiteLibrary(t)
+	ctx := t.Context()
+	if err := s.SeedBookDevelopment(ctx); err != nil {
+		t.Fatal(err)
+	}
+	arabic, _, err := s.ReadBook(ctx, store.BookQuery{Work: "synthetic-workbook", Edition: "synthetic-book-ar"})
+	if err != nil || len(arabic) == 0 {
+		t.Fatal(err)
+	}
+	source, raw := parser.Development("fa", arabic[0].Version, 4)
+	source.Translators = []string{"SYNTHETIC Persian translator"}
+	lines := bytes.Split(raw, []byte("\n"))
+	var record hadith.Record
+	if err := json.Unmarshal(lines[1], &record); err != nil {
+		t.Fatal(err)
+	}
+	record.Passages[0].Text = "این یک کارت آزمایشی است."
+	lines[1], err = json.Marshal(record)
+	if err != nil {
+		t.Fatal(err)
+	}
+	raw = bytes.Join(lines, []byte("\n"))
+	source.Book.Bytes, source.Book.SHA256 = int64(len(raw)), ingest.Hash(raw)
+	file := filepath.Join(t.TempDir(), "synthetic-persian.jsonl")
+	if err := os.WriteFile(file, raw, 0600); err != nil {
+		t.Fatal(err)
+	}
+	_, _, registry, err := s.State(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	artifact, err := ingest.Acquire(ctx, dir, source, file, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	run, err := s.StageImport(ctx, registry, source, artifact, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := s.ApproveImport(ctx, run.ID, run.ReportSHA256, "SYNTHETIC review fixture", true, true, source, registry); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.PromoteImport(ctx, run.ID, source, registry); err != nil {
+		t.Fatal(err)
+	}
+	for _, mode := range []string{"persian", "side-by-side"} {
+		w := httptest.NewRecorder()
+		h.ServeHTTP(w, httptest.NewRequest("GET", arabic[0].Path()+"&reading="+mode, nil))
+		body := w.Body.String()
+		if w.Code != 200 || !strings.Contains(body, `lang="fa" dir="rtl"`) || !strings.Contains(body, record.Passages[0].Text) {
+			t.Fatalf("Persian mode %s: %d", mode, w.Code)
+		}
+		if mode == "side-by-side" && !strings.Contains(body, "book-parallel-grid") {
+			t.Fatal("explicit reviewed Persian correspondence not rendered")
+		}
+	}
+}
 
 func TestScholarlyRoutes(t *testing.T) {
 	h, s := hadithSite(t)
@@ -41,7 +107,7 @@ func TestScholarlyRoutes(t *testing.T) {
 		{records[0].Path() + "&reading=english", 200, "SYNTHETIC blue catalogue card"},
 		{records[0].Path() + "&reading=arabic", 200, `lang="ar" dir="rtl"`},
 		{records[0].Path() + "&reading=side-by-side&print=1", 200, "Scholarly citation"},
-		{records[1].Path() + "&reading=side-by-side", 200, "No currently permitted Arabic-English alignment"},
+		{records[1].Path() + "&reading=side-by-side", 200, "No currently permitted Arabic-translation alignment"},
 		{records[1].Path() + "&reading=english", 404, "No currently permitted reviewed passage"},
 		{base + "?reading=side-by-side", 400, "Choose a specific passage"},
 		{base + "?reading=wrong", 400, "Unknown reading layout"},

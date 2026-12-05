@@ -91,7 +91,7 @@ func (s *Store) DuaTopics(ctx context.Context) ([]string, error) {
 
 // DuaRead loads an ordered page, related versions and their rights in one snapshot.
 func (s *Store) DuaRead(ctx context.Context, q DuaSelection) ([]DuaReading, error) {
-	if q.Offset < 0 || q.Offset > 100000 || q.Mode != "combined" && q.Mode != "arabic" && q.Mode != "english" {
+	if q.Offset < 0 || q.Offset > 100000 || q.Mode != "combined" && q.Mode != "arabic" && q.Mode != "english" && q.Mode != "persian" {
 		return nil, ErrCursor
 	}
 	limit := 20

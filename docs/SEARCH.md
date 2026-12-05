@@ -1,5 +1,3 @@
-> Legacy technical reference carried forward from Salafipedia. Historical measurements and private archive paths below are not new Shiapedia qualification claims. See [Shiapedia validation](VALIDATION.md) and [conversion](CONVERSION.md) for current results and commands. The original version is preserved under `legacy-salafipedia/`.
-
 # Evidence Finder retrieval
 
 The Evidence Finder and global search use one bounded Go search service, the existing SQLite FTS5 indexes and the same source, edition, release and passage permission checks. The evidence interface combines reference lookups, ranked originals and a separate catalogue metadata list. It interoperates with the existing corpus readers, relationship links and immutable citations.
@@ -18,12 +16,16 @@ Titles and source locators that are independently established resolve through th
 
 ## Unicode and terminology
 
-The existing conservative normalization still removes the documented Arabic vowel and annotation marks and tatweel, normalizes Arabic-Indic and Persian digits, folds Latin diacritics and preserves hamzah, maddah, waslah, ayn, ya, alef maqsura, ta marbuta and ha distinctions. No stemming or broader Arabic letter folding is introduced.
+The existing conservative normalization still removes the documented Arabic vowel and annotation marks and tatweel, normalizes Arabic-Indic and Persian digits, folds Latin diacritics and preserves hamzah, maddah, waslah, ayn, ya, alef maqsura, ta marbuta and ha distinctions. No stemming or broader Arabic letter folding is introduced. Persian ya and kaf remain distinct from Arabic forms; displayed text is never normalized.
 
-The versioned `terminology-v1` list in `internal/search/aliases.go` records spellings separately from the curated Arabic concept form. For example `tawhid`, `tawheed` and `tawḥīd` belong to one spelling group whose Arabic navigation form is `التوحيد`. Aqidah and bid'ah have separate groups. A whole term can expand in either direction. Queries such as `wiping over socks` are ordinary English lexical searches and are not translated.
+The versioned `terminology-v2` list in `internal/search/aliases.go` records spellings separately from the curated Arabic concept form. For example `tawhid`, `tawheed` and `tawḥīd` belong to one spelling group whose Arabic navigation form is `التوحيد`. Aqidah and bid'ah have separate groups. A whole term can expand in either direction. Queries such as `wiping over socks` are ordinary English lexical searches and are not translated.
 
 The response locates matches in original UTF-8 ranges. Accepted normalized matches highlight their unchanged original forms. If it cannot reliably identify an original range, it shows an unhighlighted contiguous excerpt. Truncation marks sit outside the quotation. Imported text is HTML-escaped; the application owns the mark element. The exact edition and revision remain in the citation even when a provider is temporarily unavailable.
 
 ## Bounds and limitations
 
 Search accepts at most 256 UTF-8 characters and 16 normalized terms. It returns up to 20 grouped local records per page, with an offset limit of 2,000 and a request deadline. Cursors bind the compiled search and filters, library generation, index/ranking version and provider freshness. Rights and freshness are reapplied when the page or version-specific reader is opened. Metadata appears on the first page in a separately bounded list. There is no client or server copy of research selection state. Passage export and context permissions remain independent of citation copying. [Measured validation](SEARCH-VALIDATION.md)
+
+## Imami and comparative scope
+
+Default SQL eligibility excludes comparative sources before ranking, document grouping and pagination. The explicit `comparative=1` filter participates in cursor identity. Imami aliases include Ahl al-Bayt, Imamah, Ismah, Adl, Marja, Taqlid, Ijtihad, Wilayah, Ghaybah, Mahdawiyyah, Tawalla, Tabarra, Ziyarat and Irfan as separate navigation concepts. Expanded mode is explicit and labelled. Source-attested tafsir, Nahj, Sahifah and ruling references bind to their own work and immutable edition, never an arbitrary matching number. [Current examples](EVIDENCE.md).

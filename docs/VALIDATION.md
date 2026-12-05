@@ -1,6 +1,6 @@
 # Shiapedia conversion validation
 
-Date: 2026-12-04. Application: `0.8.0-dev.shiapedia`. Native host: Linux/amd64, kernel 7.0.0-44-generic, Ryzen 7 6800HS, 16 logical CPUs, local ext4. Go 1.27.4 and all dependency pins are unchanged. This record concerns software and digital preservation, not religious authentication or complete corpus availability.
+Dates: 2026-12-04 through 2026-12-05. Application: `0.8.0-dev.shiapedia`. Native host: Linux/amd64, kernel 7.0.0-44-generic, Ryzen 7 6800HS, 16 logical CPUs, local ext4. Go 1.27.4 and all dependency pins are unchanged. This record concerns software and digital preservation, not religious authentication or complete corpus availability.
 
 ## Preservation and conversion
 
@@ -14,7 +14,7 @@ The new library retains the three original publications: 6,236 Arabic Quran reco
 
 The complete CGO-free tests passed with `go test -mod=readonly -count=1 -timeout 15m ./...`. The complete supported race suite passed with CGO enabled for testing and a 35-minute budget; the store package took 967 seconds. Production executables remain CGO-free. Formatting, vet and module verification passed. `govulncheck` v1.10.0 with `-test ./...` reported no vulnerabilities.
 
-Eight-second, two-worker fuzz runs passed for keyed Quran JSONL, OpenITI structural parsing and safe search compilation. They executed 55,836, 87,895 and 210,808 cases respectively. Synthetic full-Persian Quran round-trip tests check all 6,236 keys without presenting their invented fixture strings as religious text. Synthetic semantic-locator publication and subsequent permission denial test private staging, exact version ownership and suppressed public access. Existing import, dossier, citation, backup, withdrawal, rollback and recovery regressions remain in the suite.
+Eight-second, two-worker fuzz runs passed for keyed Quran JSONL, OpenITI structural parsing and safe search compilation. They executed 55,836, 87,895 and 210,808 cases respectively. Synthetic full-Persian Quran round-trip tests check all 6,236 keys without presenting their invented fixture strings as religious text. A synthetic Persian book test checks actual RTL rendering, explicit reviewed pairing and Persian-only reading without inventing a real translation. Synthetic semantic-locator publication and subsequent permission denial test private staging, exact version ownership and suppressed public access. Existing import, dossier, citation, backup, withdrawal, rollback and recovery regressions remain in the suite.
 
 `./scripts/qualify-native.sh --smoke-only` passed on native Linux. It exercised selected SQLite, filesystem and recovery checks, synthetic initialization, backup, withdrawal, stale-checkpoint rejection, restoration, index verification, loopback HTTP and graceful SIGTERM. Its broader test and race skips are separate from the full runs above. No native FreeBSD execution or power-loss experiment was performed.
 

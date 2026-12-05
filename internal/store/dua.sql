@@ -29,7 +29,7 @@ WHERE dc.topic=:topic AND dc.role='context' AND dc.origin='source'
 	WHERE (:collection='' OR e.collection_id=:collection) AND (:edition='' OR e.edition_id=:edition) AND (:chapter='' OR e.chapter_id=:chapter)
 	AND (:document='' OR v.document_id=:document)
 	AND ((:version='' AND v.release_id=(SELECT active_release_id FROM editions WHERE id=v.edition_id)) OR v.id=:version)
-	AND (:include_links=1 OR :mode='combined' OR (:mode='arabic' AND v.edition_language='ar') OR (:mode='english' AND v.edition_language='en'))
+	AND (:include_links=1 OR :mode='combined' OR (:mode='arabic' AND v.edition_language='ar') OR (:mode='english' AND v.edition_language='en') OR (:mode='persian' AND v.edition_language='fa'))
 	ORDER BY e.edition_id,e.position LIMIT (:page_limit+1) OFFSET :offset
 ), roots AS MATERIALIZED (SELECT * FROM candidates ORDER BY edition_id,position LIMIT :page_limit), links AS (
 	SELECT version_id FROM roots
@@ -53,5 +53,5 @@ LEFT JOIN dua_reference_reviews rr ON rr.id=(SELECT rr2.id FROM dua_reference_re
 LEFT JOIN permitted_versions target ON target.id=coalesce(rr.target_version,json_extract(dc.evidence,'$.dua.target')) AND target.kind IN('quran','hadith')
 LEFT JOIN dua_entries pe ON :document!='' AND pe.release_id=e.release_id AND pe.position=e.position-1 LEFT JOIN permitted_versions prev ON prev.id=pe.version_id
 LEFT JOIN dua_entries ne ON :document!='' AND ne.release_id=e.release_id AND ne.position=e.position+1 LEFT JOIN permitted_versions nxt ON nxt.id=ne.version_id
-WHERE (:daily=0 OR dc.role!='repetition' OR dc.topic=:topic) AND (:mode='combined' OR (:mode='arabic' AND v.edition_language='ar') OR (:mode='english' AND v.edition_language='en'))
+WHERE (:daily=0 OR dc.role!='repetition' OR dc.topic=:topic) AND (:mode='combined' OR (:mode='arabic' AND v.edition_language='ar') OR (:mode='english' AND v.edition_language='en') OR (:mode='persian' AND v.edition_language='fa'))
 ORDER BY e.position,CASE v.edition_language WHEN 'ar' THEN 0 WHEN 'ar-Latn' THEN 1 ELSE 2 END,v.edition_id,v.id,p.ordinal;

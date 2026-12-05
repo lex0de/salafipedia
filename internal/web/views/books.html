@@ -34,20 +34,20 @@
 		<ol>{{range .Sections}}<li class="book-depth-{{.Depth}}"><a href="/books/{{$.Scholarly.Book.ID}}/{{$.Scholarly.Edition}}/sections/{{.ID}}" dir="auto">{{if .Title}}{{.Title}}{{else}}{{.ID}}{{end}}</a></li>{{end}}</ol>
 		<form action="/books/{{.Book.ID}}/{{.Edition}}" class="reader-controls"><label>Printed volume <input name="volume" maxlength="20" required></label><label>Printed page <input name="page" maxlength="20" required></label><button>Go to page</button></form>
 	</details>{{end}}
-	{{if and .Mode (not .ReviewedPair)}}<p>No currently permitted Arabic-English alignment is recorded for this passage. Available editions can be opened independently.</p>{{end}}
+	{{if and .Mode (not .ReviewedPair)}}<p>No currently permitted Arabic-translation alignment is recorded for this passage. Available editions can be opened independently.</p>{{end}}
 	{{if .ReviewedPair}}<p>Reviewed passage correspondence. Each edition retains its own version, source and citation.</p>{{end}}
 	<div class="{{if and .ReviewedPair (eq .Mode "side-by-side")}}book-parallel-grid{{end}}">
 	{{range $i,$r:=.Reading}}
 	<article class="book-passage" id="{{.ID}}"><header><h2>{{.Edition}}</h2><p><a href="{{.Path}}">{{.Locator}}</a>{{with .SectionTitle}} · <bdi dir="auto">{{.}}</bdi>{{end}}</p></header>
 		{{if .Source.Translators}}<p>Translator · {{join .Source.Translators ", "}}</p>{{end}}
-		{{range .Parts}}<div class="book-part" lang="{{$r.Language}}" dir="{{if eq $r.Language "ar"}}rtl{{else}}ltr{{end}}">{{if ne .Role "body"}}<small>{{.Role}}</small>{{end}}<p>{{.Original}}</p>{{if .Kind}}<small>{{.Kind}} · {{.State}}{{if .Link}} · <a href="{{.Link}}" rel="noopener noreferrer">Referenced source</a>{{end}}{{with .Evidence}} · {{.}}{{end}}</small>{{end}}</div>{{end}}
+		{{range .Parts}}<div class="book-part" lang="{{$r.Language}}" dir="{{direction $r.Language}}">{{if ne .Role "body"}}<small>{{.Role}}</small>{{end}}<p>{{.Original}}</p>{{if .Kind}}<small>{{.Kind}} · {{.State}}{{if .Link}} · <a href="{{.Link}}" rel="noopener noreferrer">Referenced source</a>{{end}}{{with .Evidence}} · {{.}}{{end}}</small>{{end}}</div>{{end}}
 		<p class="source-notice">Revision {{.Revision}}{{if safeURL .URL}} · <a href="{{.URL}}" rel="noopener noreferrer">Original source</a>{{end}}{{if .FirstLine}} · Artifact lines {{.FirstLine}}–{{.LastLine}}{{end}}</p>
 		<p class="source-notice">{{.Source.Book.Notice}}</p>
 		<p class="book-print-citation">{{.Citation}}</p>
 		<details class="book-controls" {{if eq $i 0}}id="quotation-tools"{{end}}><summary>Copy citation or passage</summary><label>Scholarly citation <textarea readonly id="book-citation-{{$i}}">{{.Citation}}</textarea></label><button class="copy-field" data-copy="book-citation-{{$i}}" type="button" hidden>Copy reference</button><span role="status"></span>
 		{{if .Copy}}<label>Attributed original <textarea readonly id="book-copy-{{$i}}">{{.Copy}}</textarea></label><button class="copy-field" data-copy="book-copy-{{$i}}" type="button" hidden>Copy passage</button><span role="status"></span>{{end}}</details>
 		{{if .Previous}}<a href="{{.Previous}}">Previous passage</a>{{end}} {{if .Next}}<a href="{{.Next}}">Next passage</a>{{end}}
-		{{if and (eq $i 0) (not $.Scholarly.Sections)}}<nav class="book-controls" aria-label="Passage reading layout"><a href="{{.Path}}">Single edition</a> · <a href="{{.Path}}&amp;reading=stacked">Bilingual stacked</a> · <a href="{{.Path}}&amp;reading=side-by-side">Bilingual side by side</a> · <a href="{{.Path}}&amp;reading=arabic">Arabic</a> · <a href="{{.Path}}&amp;reading=english">English</a></nav>{{end}}
+		{{if and (eq $i 0) (not $.Scholarly.Sections)}}<nav class="book-controls" aria-label="Passage reading layout"><a href="{{.Path}}">Single edition</a> · <a href="{{.Path}}&amp;reading=stacked">Bilingual stacked</a> · <a href="{{.Path}}&amp;reading=side-by-side">Bilingual side by side</a> · <a href="{{.Path}}&amp;reading=arabic">Arabic</a> · <a href="{{.Path}}&amp;reading=english">English</a> · <a href="{{.Path}}&amp;reading=persian">Persian</a></nav>{{end}}
 	</article>{{end}}</div>
 	{{if .Combined}}<details class="book-controls"><summary>Copy attributed parallel passages</summary><textarea id="parallel-book-copy" readonly>{{.Combined}}</textarea><button class="copy-field" data-copy="parallel-book-copy" type="button" hidden>Copy parallel passages</button><span role="status"></span></details>{{end}}
 	{{if .Next}}<a href="{{.Next}}">Next reading page</a>{{end}}

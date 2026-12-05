@@ -8,16 +8,16 @@ Go 1.27.4, dependency pins unchanged, `CGO_ENABLED=0`, flags `-mod=readonly -tri
 
 | Target | Bytes | SHA-256 |
 | ------ | ----- | ------- |
-| linux/amd64 | 24886328 | `0d00e113434db3cd794bf8f01f36ce6db12eaed9031b8976f914df480f2a25a4` |
-| linux/arm64 | 23309094 | `a85704876904acb08baaf7aacb767d270f0bb6860b11f0a7b73d297b13217ace` |
-| freebsd/amd64 | 24395445 | `befbdccc0ddcba6c878faf1df305282c1dcafabe85552440473a70825835a54b` |
-| freebsd/arm64 | 22792371 | `560ce941b88b5c2718f2815f1c6e851f7c33402030de3307b41ab7f5aafbf4b5` |
+| linux/amd64 | 24885704 | `a57b2884eb610fe263b765fbdd38e7ab19b821e0d6ec953beed827bd1da6ba02` |
+| linux/arm64 | 23309558 | `cc00adf5c69caaa989c3254a96ce3dec4c7ec7fc748d61b3ec0a2ec2802e0d7a` |
+| freebsd/amd64 | 24393981 | `d675575e85061ad6ae4156dfee4ee99c3b2aa421e47439cb66aac1ab0a3e48a7` |
+| freebsd/arm64 | 22793347 | `409fb57c674db650ec065957b0ac367b278c0b8c250b6e2f33512da3d279469f` |
 
 Native Linux tests, race tests, targeted fuzzing, vet, module verification, vulnerability scanning, operational smoke and actual Firefox checks passed. See [validation](VALIDATION.md). Cross-builds passed; native FreeBSD remains pending.
 
 ## Hosted workflow
 
-The pinned GitHub Actions workflow retains formatting, verified modules, CGO-free tests, supported race tests, vet, vulnerability scanning, native Linux operational smoke and all four builds. Actual execution results will be recorded after pushing the conversion. Workflow configuration alone is not a hosted pass.
+The pinned GitHub Actions workflow retains formatting, verified modules, CGO-free tests, supported race tests, vet, vulnerability scanning, native Linux operational smoke and all four builds. The first hosted run passed ordinary Linux tests and all cross-builds, but a race fixture hit the default two-second initialization deadline. That setup now has an explicit 30-second budget, retaining the permission-denial assertions. Follow the [actual hosted run history](https://github.com/lex0de/shiapedia/actions) for completed results; workflow configuration alone is not a hosted pass.
 
 ## Remaining gates
 

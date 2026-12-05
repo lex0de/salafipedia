@@ -1,5 +1,3 @@
-> Legacy technical reference carried forward from Salafipedia. Historical measurements and private archive paths below are not new Shiapedia qualification claims. See [Shiapedia validation](VALIDATION.md) and [conversion](CONVERSION.md) for current results and commands. The original version is preserved under `legacy-salafipedia/`.
-
 # Recover after an interrupted operation
 
 1. Stop the affected service and preserve the directory, log and sidecars. Select the same data directory and applicable current manifest.
@@ -10,12 +8,12 @@
 ```sh
 (
 	set -eu
-	export SHIAPEDIA_DATA_DIR="$HOME/.local/share/salafipedia-production"
+	export SHIAPEDIA_DATA_DIR="$HOME/.local/share/shiapedia-production"
 	printf 'Independently recorded current ledger head: '
-	IFS= read -r salafipedia_recovery_head
+	IFS= read -r shiapedia_recovery_head
 	./bin/shiapedia maintenance recover \
 		--ledger "$HOME/.local/share/salafipedia-production.operations" \
-		--head "$salafipedia_recovery_head" --timeout 3m
+		--head "$shiapedia_recovery_head" --timeout 3m
 	./bin/shiapedia verify --timeout 3m
 )
 ```

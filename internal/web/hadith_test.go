@@ -24,6 +24,12 @@ import (
 
 func hadithSite(t *testing.T) (http.Handler, *store.Store) {
 	t.Helper()
+	h, s, _ := hadithSiteLibrary(t)
+	return h, s
+}
+
+func hadithSiteLibrary(t *testing.T) (http.Handler, *store.Store, string) {
+	t.Helper()
 	ctx := context.Background()
 	r, err := catalog.Load("")
 	if err != nil {
@@ -53,7 +59,7 @@ func hadithSite(t *testing.T) (http.Handler, *store.Store) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	return h, s
+	return h, s, dir
 }
 func TestHadithHTTP(t *testing.T) {
 	h, s := hadithSite(t)

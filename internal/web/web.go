@@ -107,7 +107,7 @@ func New(ctx context.Context, cfg config.Config, s *store.Store, registry *catal
 			return result
 		}, "evidenceCorpora": func() any { return corpusOptions }, "evidenceTopics": func() []researchTopic { return researchTopics }, "knownResearchTopic": func(id string) bool {
 			return slices.ContainsFunc(researchTopics, func(t researchTopic) bool { return t.ID == id })
-		}, "selectedCorpus": func(q search.Query, id string) bool { return slices.Contains(q.Corpora, id) }, "corpusLabel": corpusLabel, "duaCount": duaCountLabel, "duaModes": func() []string { return []string{"combined", "arabic", "english"} }, "sizeOptions": func() []string { return []string{"small", "medium", "large", "extra"} }, "roleOptions": func() []string { return quranRoles }, "known": func(s string) string {
+		}, "selectedCorpus": func(q search.Query, id string) bool { return slices.Contains(q.Corpora, id) }, "corpusLabel": corpusLabel, "duaCount": duaCountLabel, "duaModes": func() []string { return []string{"combined", "arabic", "english", "persian"} }, "sizeOptions": func() []string { return []string{"small", "medium", "large", "extra"} }, "roleOptions": func() []string { return quranRoles }, "known": func(s string) string {
 			if s == "" {
 				return "Not recorded"
 			}

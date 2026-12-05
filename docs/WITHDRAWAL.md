@@ -1,5 +1,3 @@
-> Legacy technical reference carried forward from Salafipedia. Historical measurements and private archive paths below are not new Shiapedia qualification claims. See [Shiapedia validation](VALIDATION.md) and [conversion](CONVERSION.md) for current results and commands. The original version is preserved under `legacy-salafipedia/`.
-
 # Withdrawal, retention and source lifecycle
 
 ## Restrict publication
@@ -7,7 +5,7 @@
 Withdrawal is an explicit operator operation for the stated scope. It is available for a whole source, one edition, or one release belonging to that edition. The terminal displays affected records, citations, projections, dossiers, artifacts and registered backups.
 
 ```sh
-export SHIAPEDIA_DATA_DIR="$HOME/.local/share/salafipedia-production"
+export SHIAPEDIA_DATA_DIR="$HOME/.local/share/shiapedia-production"
 ./bin/shiapedia sources withdrawal-status --source tanzil-uthmani-hafs --timeout 2m
 ./bin/shiapedia sources withdrawals
 ```
@@ -18,11 +16,11 @@ Under the exclusive library and trusted ledger locks, the application writes and
 
 ## Independent ledger
 
-The default sibling directory is `$HOME/.local/share/salafipedia-production.operations`. It contains the separate private `ledger.json`, a lock file and a directory of backup registrations. The database records its authorized data directory, the ledger identity and minimum applied sequence and digest. A raw copy at another path cannot be opened as an active library. Every ledger entry is chained to the previous entry and the genesis includes the lineage and mode. A missing, divergent, older or unapplied ledger blocks ordinary opening of a bound database. Other running copies of the same library hold the ledger read lock. Stop them before recording new withdrawals.
+The converted installation deliberately retains its existing independent authority at `$HOME/.local/share/salafipedia-production.operations`. This is historical legal-withdrawal lineage, not a directory to rename or replace. It contains the separate private `ledger.json`, a lock file and a directory of backup registrations. The database records its authorized data directory, the ledger identity and minimum applied sequence and digest. A raw copy at another path cannot be opened as an active library. Every ledger entry is chained to the previous entry and the genesis includes the lineage and mode. A missing, divergent, older or unapplied ledger blocks ordinary opening of a bound database. Other running copies of the same library hold the ledger read lock. Stop them before recording new withdrawals.
 
 After every withdrawal, independently record the current ledger identity, revision and head. Keep the actual latest ledger and that record separately under operator control. A hash chain detects inconsistent changes. The externally recorded latest trusted checkpoint prevents an older, internally consistent chain from being mistaken for the current one during restore. A malicious party with control of the process, directory and independent operator record is outside this model.
 
-`maintenance adopt` is only for the original verified installation at first rollout. It is an explicit trust decision for that predecessor. It cannot certify an archive of unknown lineage. An interrupted initial binding may use an independently recorded matching genesis via `maintenance adopt --head` with the same authority. Ordinary restore requires the exact current external head and rejects a backup directory as the current ledger. A snapshot with a known ledger cannot be rebound to a fresh genesis.
+The converted installation is already bound. Do not repeat `maintenance adopt`. That command is only for an original verified installation at first rollout. It is an explicit trust decision for that predecessor. It cannot certify an archive of unknown lineage. An interrupted initial binding may use an independently recorded matching genesis via `maintenance adopt --head` with the same authority. Ordinary restore requires the exact current external head and rejects a backup directory as the current ledger. A snapshot with a known ledger cannot be rebound to a fresh genesis.
 
 ## Inventory and physical removal
 
@@ -37,4 +35,6 @@ A retention denial or unknown decision blocks another full backup or restoration
 
 Physical purge remains an operational acceptance gate. Even with exact typed confirmation, the command refuses destructive deletion. SQLite core `secure_delete` does not independently cover FTS shadow tables. FTS5 has its own setting and file format implications. Checkpointing and vacuuming reduce retained pages or sidecars but do not remove live immutable originals. A future qualified reconstruction must verify the material retained, including shared artifacts, provenance and citations, then handle all known backups independently. Neither SQLite nor Shiapedia can certify erasure from SSDs, filesystem snapshots or distributed copies. [SQLite secure_delete](https://sqlite.org/pragma.html#pragma_secure_delete) · [FTS5 secure-delete](https://sqlite.org/fts5.html#the_secure_delete_configuration_option)
 
-M6b includes pending run and parsed staging counts in purge inventory. Vacuum refuses a temporary complete copy if the current retention decision or storage grants forbid it. Physical purge remains blocked while the treatment of immutable citation and dossier dependencies and the recovery transition await qualification. [Purge verification and remaining tests](PURGE-VALIDATION.md)
+The purge inventory includes pending run and parsed staging counts in purge inventory. Vacuum refuses a temporary complete copy if the current retention decision or storage grants forbid it. Physical purge remains blocked while the treatment of immutable citation and dossier dependencies and the recovery transition await qualification. [Purge verification and remaining tests](PURGE-VALIDATION.md)
+
+Comparative editorial exclusion is separate from rights withdrawal. Do not record a legal withdrawal merely because an inherited work is outside the primary Imami scope. New tafsir, Nahj, devotional and ruling locators use the same current source rights, immutable readers and withdrawal checks.

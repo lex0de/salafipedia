@@ -173,7 +173,7 @@ func (s *site) bookRoute(w http.ResponseWriter, r *http.Request) {
 	}
 	v.Edition = parts[2]
 	mode := params.Get("reading")
-	if !slices.Contains([]string{"", "arabic", "english", "stacked", "side-by-side"}, mode) {
+	if !slices.Contains([]string{"", "arabic", "english", "persian", "stacked", "side-by-side"}, mode) {
 		s.error(w, r, 400, "Unknown reading layout.")
 		return
 	}
@@ -244,14 +244,14 @@ func (s *site) bookRoute(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if q.Parallel {
-		var arabic, english bool
+		var arabic, translation bool
 		for _, rec := range records {
 			arabic = arabic || rec.Language == "ar"
-			english = english || rec.Language == "en"
+			translation = translation || rec.Language == "en" || rec.Language == "fa"
 		}
-		v.ReviewedPair = arabic && english
-		if v.Mode == "english" || v.Mode == "arabic" {
-			language := map[string]string{"arabic": "ar", "english": "en"}[v.Mode]
+		v.ReviewedPair = arabic && translation
+		if v.Mode == "english" || v.Mode == "arabic" || v.Mode == "persian" {
+			language := map[string]string{"arabic": "ar", "english": "en", "persian": "fa"}[v.Mode]
 			records = slices.DeleteFunc(records, func(v store.BookReading) bool { return v.Language != language })
 			if len(records) == 0 {
 				s.error(w, r, 404, "No currently permitted reviewed passage in that language.")

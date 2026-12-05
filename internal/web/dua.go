@@ -53,7 +53,7 @@ func (s *site) duaRoute(w http.ResponseWriter, r *http.Request) {
 	if view.Size == "" {
 		view.Size = "medium"
 	}
-	if !slices.Contains([]string{"small", "medium", "large", "extra"}, view.Size) || !slices.Contains([]string{"combined", "arabic", "english"}, q.Mode) {
+	if !slices.Contains([]string{"small", "medium", "large", "extra"}, view.Size) || !slices.Contains([]string{"combined", "arabic", "english", "persian"}, q.Mode) {
 		s.error(w, r, 400, "Invalid reading mode or text size.")
 		return
 	}

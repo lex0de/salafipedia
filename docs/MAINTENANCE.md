@@ -1,11 +1,9 @@
-> Legacy technical reference carried forward from Salafipedia. Historical measurements and private archive paths below are not new Shiapedia qualification claims. See [Shiapedia validation](VALIDATION.md) and [conversion](CONVERSION.md) for current results and commands. The original version is preserved under `legacy-salafipedia/`.
-
 # Offline library maintenance
 
 Use the normal production path and a timeout appropriate for the size of the library.
 
 ```sh
-export SHIAPEDIA_DATA_DIR="$HOME/.local/share/salafipedia-production"
+export SHIAPEDIA_DATA_DIR="$HOME/.local/share/shiapedia-production"
 ./bin/shiapedia library status --timeout 2m
 ./bin/shiapedia maintenance status --timeout 2m
 ./bin/shiapedia index status --timeout 2m

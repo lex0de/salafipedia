@@ -119,6 +119,11 @@ func TestQuranHTTPReadersAndRights(t *testing.T) {
 			}
 		})
 	}
+	printed := httptest.NewRecorder()
+	h.ServeHTTP(printed, httptest.NewRequest("GET", "/quran/112?mode=ar&print=1", nil))
+	if printed.Code != 200 || strings.Count(printed.Body.String(), "<dt>Notices</dt>") != 1 || strings.Count(printed.Body.String(), "<dt>Document / version</dt>") != 4 || strings.Count(printed.Body.String(), "<dt>Source</dt>") != 4 {
+		t.Fatal("print must preserve each verse citation and original URL while printing identical edition notices once")
+	}
 	res := httptest.NewRecorder()
 	h.ServeHTTP(res, httptest.NewRequest("GET", "/quran/2/1?mode=en", nil))
 	if strings.Contains(res.Body.String(), `id="copy-translation"`) || strings.Contains(res.Body.String(), ">Printable view<") {

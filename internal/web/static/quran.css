@@ -53,8 +53,14 @@ summary { cursor: pointer; text-underline-offset: .2em; }
 	body { background: white; color: black; }
 	.quran-controls, .quran-jump, .reader-navigation, .quran-copies, .skip, .development { display: none; }
 	.quran-reader { max-width: none; }
-	.ayah { padding: .5rem 0; border: 0; background: white; }
-	.quran-provenance > * { display: block; }
+	.quran-heading { margin: .5rem 0 1rem; }
+	.quran-heading h1 { font-size: 1.6rem; margin: .3rem 0; }
+	.quran-heading [lang="ar"] { font-size: 1.8rem; }
+	.ayah { margin-top: .7rem; padding: .4rem 0; border: 0; background: white; }
+	.quran-original[lang="ar"], .quran-header-text { font-size: 20pt; line-height: 1.9; }
+	.quran-provenance { margin-top: .4rem; }
+	.quran-provenance .metadata { display: grid; grid-template-columns: 7rem 1fr; font-size: 8pt; line-height: 1.4; }
+	.quran-provenance .metadata dt, .quran-provenance .metadata dd { padding: .15rem .3rem .15rem 0; border: 0; }
 	.quran-provenance summary { display: none; }
 	.quran-original { orphans: 3; widows: 3; }
 }

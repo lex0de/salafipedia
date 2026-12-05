@@ -6,12 +6,12 @@ Shiapedia `0.8.0-dev.shiapedia` is an engineering conversion with a usable local
 
 Go 1.27.4, dependency pins unchanged, `CGO_ENABLED=0`, flags `-mod=readonly -trimpath -buildvcs=false`. Each target was built twice from the same source and toolchain and produced identical bytes. Build provenance is recorded separately; these flags deliberately omit an embedded VCS stamp. Documentation-only commits do not change these executables.
 
-| Target | Bytes | SHA-256 |
-| ------ | ----- | ------- |
-| linux/amd64 | 24894161 | `05d18b4848d81067e5729a00343c0021d37d0e385adbd90eb2689b219a19d024` |
-| linux/arm64 | 23308847 | `39beed6d45b112af58e2802f6fb5d28630dcb940f32ab6e961390ebe2f4e8752` |
-| freebsd/amd64 | 24403382 | `66312d34b5968d1c62d789d193e48876d5cc1304b113030f2af130262067db4b` |
-| freebsd/arm64 | 22793228 | `4cbc65355b0fa9583873588657c6225267cbc41580be43a0f5041db3f263e173` |
+| Target        | Bytes    | SHA-256                                                            |
+| ------------- | -------- | ------------------------------------------------------------------ |
+| linux/amd64   | 24897305 | `de714806a2cc95104e790b7c916c5fe5aaa228fb121f6b729de6c6eb528230c7` |
+| linux/arm64   | 23310895 | `b614c7fa36aebe02d9097cc9b0d4a0851fcacbb465ef521202b03d3c9643b8ec` |
+| freebsd/amd64 | 24406222 | `9b1074b92680581e5b3265c23bda2a36093b68d235d98d8e859dbc26bd13dd68` |
+| freebsd/arm64 | 22859900 | `aa1fe0f5a12fad057fe150da8c7b9355e0a229b7ed3c66c45207fb3e57245efa` |
 
 Native Linux tests, race tests, targeted fuzzing, vet, module verification, vulnerability scanning, operational smoke and actual Firefox checks passed. See [validation](VALIDATION.md). Cross-builds passed; native FreeBSD remains pending.
 

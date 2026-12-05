@@ -20,8 +20,9 @@ import (
 )
 
 type quranPanel struct {
-	Label string
-	Text  *store.QuranText
+	Label         string
+	Text          *store.QuranText
+	SourceDetails bool
 }
 type quranVerseView struct {
 	Number int
@@ -272,6 +273,7 @@ func (s *site) quranRoute(w http.ResponseWriter, r *http.Request) {
 		}
 		view.HasContent = true
 	}
+	printedDetails := make(map[[8]string]bool)
 	for ayah := view.First; ayah <= view.Last; ayah++ {
 		row := quranVerseView{Number: ayah, Link: fmt.Sprintf("/quran/%d/%d?%s", surah, ayah, pinned.Encode())}
 		for _, role := range quranRoles {
@@ -282,6 +284,11 @@ func (s *site) quranRoute(w http.ResponseWriter, r *http.Request) {
 			if text, ok := byVerse[ayah][role]; ok {
 				copy := text
 				panel.Text = &copy
+				// Repeated edition notices print once only when every field is
+				// identical. Verse text, notes, locators and URLs remain separate.
+				key := [8]string{text.EditionID, text.Translators, text.Title, text.Version, text.ReleaseID, text.Conventions, text.Notice, text.FrontMatter}
+				panel.SourceDetails = !printedDetails[key]
+				printedDetails[key] = true
 			}
 			row.Panels = append(row.Panels, panel)
 		}

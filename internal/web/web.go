@@ -48,7 +48,6 @@ type page struct {
 	Dossiers                                          []store.DossierCard
 	Scholarly                                         *scholarlyView
 	Writings                                          *writingsView
-	IslamQA                                           *islamqaView
 	Availability                                      string
 	Kind, Title, Query, Mode, Next, Citation, Message string
 	Status, Count                                     int
@@ -82,17 +81,11 @@ func New(ctx context.Context, cfg config.Config, s *store.Store, registry *catal
 	if err != nil {
 		return nil, err
 	}
-	functions := template.FuncMap{"comparativeSource": func(id string) bool {
-		if strings.HasPrefix(id, "synthetic-") || id == "tanzil-uthmani-hafs" || id == "" {
-			return false
-		}
-		for _, src := range registry.Sources {
-			if src.ID == id {
-				return src.Tradition != "imami" && src.Tradition != "shared"
-			}
-		}
-		return true
-	}, "dossierPath": dossierPath, "topicLabel": topicLabel, "addOne": func(n int) int { return n + 1 },
+	referenceLabels := map[string]string{}
+	for _, source := range registry.Sources {
+		referenceLabels[source.ID] = store.ReferenceLabel(source)
+	}
+	functions := template.FuncMap{"referenceLabel": func(source string) string { return referenceLabels[source] }, "dossierPath": dossierPath, "topicLabel": topicLabel, "addOne": func(n int) int { return n + 1 },
 		"dossierEvidenceCitation": func(e store.DossierEvidence) string {
 			result := citation.Reference(cfg.BaseURL, e.Document)
 			if e.Editor != "" {
@@ -189,7 +182,11 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		}
 		return
 	}
-	if slices.Contains([]string{"/ahl-al-bayt", "/maraji", "/tafsir", "/fiqh", "/ziyarat", "/devotions", "/nahj-al-balaghah", "/theology", "/comparative"}, r.URL.Path) || strings.HasPrefix(r.URL.Path, "/ahl-al-bayt/") || strings.HasPrefix(r.URL.Path, "/maraji/") {
+	if r.URL.Path == "/comparative" || strings.HasPrefix(r.URL.Path, "/comparative/") || r.URL.Path == "/fatawa/islamqa" || strings.HasPrefix(r.URL.Path, "/fatawa/islamqa/") {
+		s.error(w, r, http.StatusNotFound, "This resource is outside the active Twelver library.")
+		return
+	}
+	if slices.Contains([]string{"/ahl-al-bayt", "/maraji", "/tafsir", "/fiqh", "/ziyarat", "/devotions", "/nahj-al-balaghah", "/theology"}, r.URL.Path) || strings.HasPrefix(r.URL.Path, "/ahl-al-bayt/") || strings.HasPrefix(r.URL.Path, "/maraji/") {
 		s.imamiRoute(w, r)
 		return
 	}
@@ -207,10 +204,6 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	}
 	if r.URL.Path == "/evidence" || r.URL.Path == "/topics" || strings.HasPrefix(r.URL.Path, "/topics/") {
 		s.evidenceRoute(w, r)
-		return
-	}
-	if r.URL.Path == "/fatawa/islamqa" || strings.HasPrefix(r.URL.Path, "/fatawa/islamqa/") {
-		s.islamqaRoute(w, r)
 		return
 	}
 	if r.URL.Path == "/fatawa" || strings.HasPrefix(r.URL.Path, "/fatawa/") || r.URL.Path == "/articles" || strings.HasPrefix(r.URL.Path, "/articles/") ||
@@ -332,29 +325,8 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 					}
 				}
 			}
-			if ref, exact, refErr := catalog.ParseIslamQAReference(search.Normalize(p.Query)); exact && p.Availability != "local" && (p.Corpus == "" || p.Corpus == "fatwa") && (values.Get("source") == "" || values.Get("source") == catalog.IslamQALinks) {
-				if refErr != nil {
-					s.error(w, r, 400, refErr.Error())
-					return
-				}
-				language := values.Get("language")
-				if (language == "ar" || language == "en") && ref.Language == "" {
-					ref.Language = language
-				}
-				if language != "" && language != ref.Language {
-					s.error(w, r, 400, "The language filter conflicts with the provider reference.")
-					return
-				}
-				links, err := s.store.IslamQAResults(ctx, ref, values.Get("subject"))
-				if err != nil {
-					s.error(w, r, 503, "IslamQA metadata is temporarily unavailable.")
-					return
-				}
-				p.IslamQA = &islamqaView{Links: links, Reference: true}
-				break
-			}
 			if number, direct := fatwaNumber(p.Query); p.Availability != "external" && direct && (p.Corpus == "" || p.Corpus == "fatwa") {
-				f := store.WritingFilter{PrimaryOnly: !s.synthetic && values.Get("comparative") != "1", Kind: "fatwa", Number: number, Edition: p.Edition, Source: values.Get("source")}
+				f := store.WritingFilter{PrimaryOnly: !s.synthetic, Kind: "fatwa", Number: number, Edition: p.Edition, Source: values.Get("source")}
 				if f.Validate() != nil {
 					s.error(w, r, 400, "Invalid fatwa reference filters.")
 					return
@@ -449,7 +421,7 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 				return
 			}
 			var results catalog.Page
-			filters := search.Filters{Comparative: values.Get("comparative") == "1", Source: values.Get("source"), Institution: values.Get("institution"), Resource: values.Get("resource"), Field: values.Get("field"), Author: values.Get("author"), Work: values.Get("work"), Subject: values.Get("subject"), Volume: values.Get("volume"), Section: values.Get("section"), Context: values.Get("context"), Collection: values.Get("collection"), Book: values.Get("book"), Chapter: values.Get("chapter"), Language: values.Get("language"), Narrator: values.Get("narrator"), Scholar: values.Get("scholar"), Grade: values.Get("grade")}
+			filters := search.Filters{Comparative: false, Source: values.Get("source"), Institution: values.Get("institution"), Resource: values.Get("resource"), Field: values.Get("field"), Author: values.Get("author"), Work: values.Get("work"), Subject: values.Get("subject"), Volume: values.Get("volume"), Section: values.Get("section"), Context: values.Get("context"), Collection: values.Get("collection"), Book: values.Get("book"), Chapter: values.Get("chapter"), Language: values.Get("language"), Narrator: values.Get("narrator"), Scholar: values.Get("scholar"), Grade: values.Get("grade")}
 			if validateErr := filters.Validate(); validateErr != nil {
 				s.error(w, r, 400, validateErr.Error())
 				return
@@ -601,7 +573,10 @@ func (s *site) plain(w http.ResponseWriter, r *http.Request, status int, body st
 
 // Serve bounds connections and shuts down active requests on operator signals.
 func Serve(ctx context.Context, cfg config.Config, s *store.Store, registry *catalog.Registry, logger *slog.Logger) error {
-	startup, cancel := context.WithTimeout(ctx, cfg.Timeout)
+	// Whole-library integrity checks scale with corpus size, unlike a reader query.
+	// Keep request deadlines unchanged and retain bounded, cancellable startup.
+	startup, cancel := context.WithTimeout(ctx, 5*time.Minute)
+	logger.Info("verifying library before opening the reading server")
 	handler, err := New(startup, cfg, s, registry, logger)
 	cancel()
 	if err != nil {

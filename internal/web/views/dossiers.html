@@ -22,7 +22,7 @@
 {{define "dossiers"}}
 {{with .Dossier}}
 {{if not .Read}}
-<header class="page-heading"><h1>Research and Comparative Theology</h1><p>Reviewed research dossiers organize existing evidence, scholarly responses and documented counterpositions.</p></header>
+<header class="page-heading"><h1>Research Library</h1><p>Reviewed research dossiers organize existing evidence, scholarly responses and documented counterpositions.</p></header>
 <form action="/research" method="get" class="search-form" role="search" aria-label="Search dossiers">
 	<label for="dossier-query">Title, research question or cited source</label>
 	<div class="search-box"><input id="dossier-query" name="q" value="{{.Filter.Term}}" dir="auto" maxlength="256" type="search"><button>Find dossiers</button></div>
@@ -39,7 +39,7 @@
 {{$v:=.}}{{$d:=.Read}}
 {{if not $d.CanPrint}}<p class="dossier-print-message">Printing this dossier requires currently available evidence and affirmative quotation export rights.</p>{{end}}
 <article class="dossier-reader {{if not $d.CanPrint}}dossier-screen-only{{end}}" aria-labelledby="dossier-title">
-	<nav class="breadcrumb" aria-label="Dossier navigation"><a href="/refutations">Research and Comparative Theology</a> / Research dossier</nav>
+	<nav class="breadcrumb" aria-label="Dossier navigation"><a href="/refutations">Research Library</a> / Research dossier</nav>
 	<header class="page-heading">
 		<p class="eyebrow">Editorial research · Revision {{$d.Number}}{{if $d.Synthetic}} · Synthetic demonstration{{end}}</p>
 		<h1 id="dossier-title" dir="auto">{{$d.Input.Title}}</h1>

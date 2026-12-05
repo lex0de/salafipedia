@@ -325,6 +325,10 @@ func Parse(b []byte) (*Registry, error) {
 				return nil, fmt.Errorf("invalid Quran validation status")
 			}
 			switch s.ID {
+			case "tanzil-qarai-en":
+				if s.Tradition != "imami" || s.Quran.Format != "tanzil-translation-txt-v1" || s.Quran.Role != "translation" || s.QuranLanguage() != "en" || len(s.Translators) != 1 || s.Translators[0] != "Ali Quli Qarai" || *s.Acquisition.Parser != "quran-tanzil-translation-v1" {
+					return nil, fmt.Errorf("invalid exact Tanzil Qarai contract")
+				}
 			case "tanzil-uthmani-hafs", "quranenc-hilali-khan", "tanzil-latin-transliteration", "understandquran-transliteration", "eliyasee-publisher-edition":
 			default:
 				if s.Quran.Format != "shiapedia-quran-jsonl-v1" || s.Quran.Role != "translation" || s.Acquisition.Network || s.Acquisition.Method != "pinned-local-file" || (s.QuranLanguage() != "en" && s.QuranLanguage() != "fa") || len(s.Translators) == 0 || len(s.Rights.Evidence) == 0 || *s.Acquisition.Parser != "quran-jsonl-v1" {

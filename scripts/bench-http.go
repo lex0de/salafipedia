@@ -34,7 +34,7 @@ var workload = []route{
 	{"common-arabic", "/evidence?q=" + url.QueryEscape("الله")},
 	{"english", "/evidence?q=the+heavens+and+the+earth"}, {"exact", "/evidence?mode=exact&q=the+heavens"},
 	{"expanded", "/evidence?mode=expanded&q=tawheed"}, {"books", "/evidence?corpus=book&q=" + url.QueryEscape("الله")},
-	{"external", "/evidence?q=IslamQA+49030"}, {"topics", "/topics/tawhid"}, {"dossiers", "/research"},
+	{"external", "/evidence?q=Sistani&availability=external&source=sistani-official"}, {"topics", "/topics/tawhid"}, {"dossiers", "/research"},
 	{"pagination", "/evidence?q=" + url.QueryEscape("من")},
 }
 

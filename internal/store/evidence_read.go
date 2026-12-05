@@ -66,7 +66,7 @@ func (s *Store) readEvidenceAvailability(ctx context.Context, registry *catalog.
 		JOIN works w ON w.id=e.work_id JOIN sources s ON s.id=e.source_id
 		JOIN rights_grants sg ON sg.source_id=s.id AND sg.edition_id IS NULL JOIN rights_grants eg ON eg.edition_id=e.id
 		JOIN edition_releases r ON r.id=e.active_release_id JOIN source_revisions rev ON rev.id=r.revision_id
-		WHERE r.state='published' AND s.enabled=1 AND s.status='approved' AND s.synthetic=0
+		WHERE EXISTS(SELECT 1 FROM active_sources active WHERE active.id=s.id) AND r.state='published' AND s.enabled=1 AND s.status='approved' AND s.synthetic=0
 		AND sg.store='allow' AND sg.display='allow' AND eg.store='allow' AND eg.display='allow' ORDER BY w.kind,e.title`)
 	if err != nil {
 		return result, err
@@ -84,12 +84,12 @@ func (s *Store) readEvidenceAvailability(ctx context.Context, registry *catalog.
 		return result, err
 	}
 	if err := s.db.QueryRowContext(ctx, `SELECT count(DISTINCT i.edition_id) FROM import_runs i
-		JOIN sources s ON s.id=i.source_id JOIN rights_grants g ON g.source_id=s.id AND g.edition_id IS NULL
+		JOIN active_sources s ON s.id=i.source_id JOIN rights_grants g ON g.source_id=s.id AND g.edition_id IS NULL
 		WHERE i.state IN('awaiting-review','approved') AND g.store='allow' AND s.status IN('conditional','approved')`).Scan(&result.Pending); err != nil {
 		return result, err
 	}
 	for _, src := range registry.Sources {
-		if src.ID == "quranenc-hilali-khan" && src.Quran != nil && src.Quran.RequiresCurrent {
+		if src.EditoriallyEligible() && src.ID == "quranenc-hilali-khan" && src.Quran != nil && src.Quran.RequiresCurrent {
 			result.Provider, err = s.providerStatus(ctx, src)
 			break
 		}

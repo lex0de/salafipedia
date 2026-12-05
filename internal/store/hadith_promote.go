@@ -38,8 +38,8 @@ func (s *Store) promoteHadith(ctx context.Context, id string, current catalog.So
 	if run.State != "approved" {
 		return fmt.Errorf("%w: exact report approval required", ingest.ErrPermission)
 	}
-	var review int64
-	if err := s.db.QueryRowContext(ctx, query("import-approved"), id, run.ReportSHA256, run.Synthetic).Scan(&review); err != nil {
+	review, err := s.importApproval(ctx, run, current)
+	if err != nil {
 		return ingest.ErrPermission
 	}
 	h := current.LocalEdition()
@@ -403,7 +403,7 @@ func (s *Store) promoteHadith(ctx context.Context, id string, current catalog.So
 	if err := exec("import-published", release, id); err != nil {
 		return err
 	}
-	if err := exec("admission-insert", release, id, review, run.Synthetic); err != nil {
+	if err := insertAdmission(ctx, tx, release, run, review); err != nil {
 		return err
 	}
 	if err := exec("source-publish", current.ID, run.Synthetic); err != nil {

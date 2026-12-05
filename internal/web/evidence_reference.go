@@ -22,7 +22,6 @@ var duaLocator = regexp.MustCompile(`^(?:hisn al-muslim|hisn al muslim|حصن ا
 type evidenceReference struct {
 	Recognized bool
 	Choices    []scholarlyChoice
-	External   []store.IslamQALink
 }
 
 func versionPath(id, version string) string {
@@ -32,19 +31,10 @@ func versionPath(id, version string) string {
 func (s *site) evidenceReferences(r *http.Request, q search.Query, available string, editions []store.EvidenceEdition) (evidenceReference, error) {
 	ctx := r.Context()
 	var result evidenceReference
-	if ref, ok, err := catalog.ParseIslamQAReference(search.Normalize(q.Original)); ok {
+	// Recognize historical provider syntax only to give an honest unavailable state.
+	if _, ok, _ := catalog.ParseIslamQAReference(search.Normalize(q.Original)); ok {
 		result.Recognized = true
-		if err != nil || !s.synthetic && !q.Comparative || available == "local" || !allowsCorpus(q, "fatwa") || !externalEligible(q) || q.Source != "" && q.Source != catalog.IslamQALinks {
-			return result, nil
-		}
-		if q.Language != "" {
-			if ref.Language != "" && ref.Language != q.Language || q.Language == "ar-Latn" {
-				return result, nil
-			}
-			ref.Language = q.Language
-		}
-		result.External, err = s.store.IslamQAResults(ctx, ref, q.Subject)
-		return result, err
+		return result, nil
 	}
 	if ref, ok := imamiReference(q.Original); ok {
 		result.Recognized = true
@@ -128,7 +118,7 @@ func (s *site) evidenceReferences(r *http.Request, q search.Query, available str
 			return result, err
 		}
 		for _, m := range matches {
-			if !s.synthetic && !q.Comparative && !s.primarySource(m.Source) {
+			if !s.synthetic && !s.primarySource(m.Source) {
 				continue
 			}
 			if matchesIdentity(q, m.Edition, m.Language, m.Source) {
@@ -142,7 +132,7 @@ func (s *site) evidenceReferences(r *http.Request, q search.Query, available str
 		if available == "external" || !allowsCorpus(q, "fatwa") || !simpleReference(q) || q.Work != "" || q.Collection != "" {
 			return result, nil
 		}
-		f := store.WritingFilter{PrimaryOnly: !s.synthetic && !q.Comparative, Kind: "fatwa", Number: number, Edition: q.Edition, Source: q.Source, Language: q.Language}
+		f := store.WritingFilter{PrimaryOnly: !s.synthetic, Kind: "fatwa", Number: number, Edition: q.Edition, Source: q.Source, Language: q.Language}
 		if q.Author != "" {
 			f.Agent = q.Author
 			if !strings.HasPrefix(f.Agent, "scholar-") {

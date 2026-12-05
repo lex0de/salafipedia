@@ -85,7 +85,7 @@ func (s *site) scholarRoute(w http.ResponseWriter, r *http.Request) {
 	if len(parts) == 1 {
 		name, period, region, language, specialization := params.Get("name"), params.Get("period"), params.Get("region"), params.Get("language"), params.Get("specialization")
 		for _, sc := range all {
-			if !s.synthetic && params.Get("comparative") != "1" && sc.Tradition != "imami" {
+			if !s.synthetic && sc.Tradition != "imami" {
 				continue
 			}
 			if store.MatchScholar(sc, name, false) && (period == "" || sc.Period == period) && (region == "" || sc.Region == region) && (language == "" || sc.Language == language) && (specialization == "" || slices.Contains(sc.Specializations, specialization)) && (params.Get("local") != "1" || sc.Local) {
@@ -132,7 +132,7 @@ func (s *site) bookRoute(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		for _, b := range all {
-			if !s.synthetic && params.Get("comparative") != "1" && !b.Imami {
+			if !s.synthetic && !b.Imami {
 				continue
 			}
 			term := search.Normalize(params.Get("title"))
@@ -155,7 +155,7 @@ func (s *site) bookRoute(w http.ResponseWriter, r *http.Request) {
 	v.Book = &all[0]
 	p.Title = v.Book.Title
 	for _, source := range s.registry.Sources {
-		if source.BookWork == v.Book.ID || slices.Contains(source.BookWorks, v.Book.ID) || source.Book != nil && source.Book.CollectionID == v.Book.ID {
+		if source.CatalogueEligible() && (source.BookWork == v.Book.ID || slices.Contains(source.BookWorks, v.Book.ID) || source.Book != nil && source.Book.CollectionID == v.Book.ID) {
 			v.Candidates = append(v.Candidates, source.Public())
 		}
 	}
@@ -324,7 +324,7 @@ func (s *site) scholarlyReference(r *http.Request, q, edition string) (*scholarl
 		return nil, err
 	}
 	for _, b := range all {
-		if !s.synthetic && r.URL.Query().Get("comparative") != "1" && !b.Imami {
+		if !s.synthetic && !b.Imami {
 			continue
 		}
 		titles := append([]string{b.Arabic, b.Title}, books.Aliases(b.ID)...)
@@ -362,7 +362,7 @@ func (s *site) scholarlyReference(r *http.Request, q, edition string) (*scholarl
 			return nil, err
 		}
 		for _, sc := range profiles {
-			if !s.synthetic && r.URL.Query().Get("comparative") != "1" && sc.Tradition != "imami" {
+			if !s.synthetic && sc.Tradition != "imami" {
 				continue
 			}
 			if store.MatchScholar(sc, q, true) {

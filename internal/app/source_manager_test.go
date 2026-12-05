@@ -26,9 +26,13 @@ func TestSourceManagerCoverageAndProposal(t *testing.T) {
 		code := run(t.Context(), append(args, "--data-dir", filepath.Join(dir, "uninitialized")), strings.NewReader(input), &out, &out, lookup)
 		return out.String(), code
 	}
-	out, code := invoke("work\nal-qawaid-al-arba\nexit\n", "sources", "manage")
-	if code != 0 || !strings.Contains(out, "openiti-qawaid-jk006873") || !strings.Contains(out, "islamhouse-usul-rowad-en") || strings.Contains(out, "openiti-tawhid-jk006870") {
+	out, code := invoke("work\nal-itiqadat\nexit\n", "sources", "manage")
+	if code != 0 || !strings.Contains(out, "openiti-imami-saduq-itiqadat") || strings.Contains(out, "openiti-tawhid-jk006870") {
 		t.Fatal(code, out)
+	}
+	out, code = invoke("", "sources", "inventory", "--work", "quran")
+	if code != 0 || strings.Contains(out, "hilali") || strings.Contains(out, "eliyasee") {
+		t.Fatal("excluded counterpart recommendation", code, out)
 	}
 	proposal := filepath.Join(dir, "proposed.json")
 	answers := []string{"test-book-lead", "book", "test-book", "Test cataloguing card", "", "Test author", "", "", "", "", "Test provider", "https://example.org/catalogue", "test-card-en", "Unverified edition", "en", "test-1", "pdf", "", ""}

@@ -140,7 +140,7 @@ func validate(ctx context.Context, r io.Reader, s catalog.Source, head func(hadi
 				return fmt.Errorf("invalid original component")
 			}
 			if !isWriting && i == 0 {
-				if p.Role != "body" && p.Role != "heading" && p.Role != "editorial" || !p.Permissions.Allows("display") {
+				if p.Role != "body" && p.Role != "heading" && p.Role != "editorial" && !(spec.OpenITIProfile == "imami-2026-v3" && p.Role == "note") || !p.Permissions.Allows("display") {
 					return fmt.Errorf("invalid primary passage")
 				}
 			} else if !isWriting && p.Role != "note" && p.Role != "reference" {

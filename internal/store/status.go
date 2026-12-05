@@ -58,7 +58,7 @@ func (s *Store) Status(ctx context.Context, r *catalog.Registry) (LibraryStatus,
 		if len(src.Blockers) > 0 || !src.Rights.Permissions.Allows("fetch", "store", "index", "display") {
 			out.Restricted = append(out.Restricted, src)
 		}
-		if out.Schema >= 2 && src.Quran != nil && src.Quran.RequiresCurrent {
+		if src.EditoriallyEligible() && out.Schema >= 2 && src.Quran != nil && src.Quran.RequiresCurrent {
 			check, err := s.providerStatus(ctx, src)
 			if err != nil {
 				return out, err
@@ -109,14 +109,14 @@ func (s *Store) Status(ctx context.Context, r *catalog.Registry) (LibraryStatus,
 	}
 	if out.Schema >= 5 {
 		var all, approved int
-		if err := s.db.QueryRowContext(ctx, `SELECT count(*),coalesce(sum(status='approved'),0) FROM scholars`).Scan(&all, &approved); err != nil {
+		if err := s.db.QueryRowContext(ctx, `SELECT count(*),coalesce(sum(status='approved'),0) FROM scholars WHERE json_extract(metadata,'$.Tradition')='imami'`).Scan(&all, &approved); err != nil {
 			return out, err
 		}
 		out.Counts["scholars"], out.Counts["approved-scholars"] = all, approved
 	}
 	if out.Schema >= 6 {
 		var n int
-		if err := s.db.QueryRowContext(ctx, `SELECT count(*) FROM external_resources x JOIN sources s ON s.id=x.source_id WHERE s.status IN('approved','conditional','link-only') AND s.synthetic=0`).Scan(&n); err != nil {
+		if err := s.db.QueryRowContext(ctx, `SELECT count(*) FROM external_resources x JOIN active_sources s ON s.id=x.source_id WHERE s.status IN('approved','conditional','link-only') AND s.synthetic=0`).Scan(&n); err != nil {
 			return out, err
 		}
 		out.Counts["external-links"] = n

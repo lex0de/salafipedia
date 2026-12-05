@@ -102,6 +102,9 @@ func initLibrary(ctx context.Context, o options, cfg config.Config, r *catalog.R
 func adminSources(o options, cfg config.Config, r *catalog.Registry, out io.Writer) (int, error) {
 	var list []catalog.Source
 	for _, s := range r.Sources {
+		if !s.CatalogueEligible() && o.source != s.ID {
+			continue
+		}
 		if o.source != "" && s.ID != o.source {
 			continue
 		}
@@ -118,6 +121,7 @@ func adminSources(o options, cfg config.Config, r *catalog.Registry, out io.Writ
 	}
 	for _, s := range list {
 		fmt.Fprintf(out, "\n%s · %s (%s)\n", terminalText(s.Title), s.ID, s.Status)
+		fmt.Fprintln(out, "Editorial status:", s.EditorialClass())
 		printRights(out, s)
 		if o.command == "sources inspect" {
 			fmt.Fprintf(out, "Original source: %s\n", s.URL)

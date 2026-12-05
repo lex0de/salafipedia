@@ -122,6 +122,7 @@ func TestQualifiedWritingEdition(t *testing.T) {
 	s, registry, archiveDir := newLibrary(t, false)
 	src, raw := books.WritingDevelopment("article", "en", "", 1)
 	id := "test-authorized-writing"
+	src.Tradition = "imami"
 	raw = bytes.ReplaceAll(raw, []byte(src.ID), []byte(id))
 	raw = bytes.ReplaceAll(raw, []byte("synthetic-editor-a"), []byte("credit-"+id+"-editor"))
 	src.ID, src.Writing.EditionID, src.Editions[0].ID = id, id, id

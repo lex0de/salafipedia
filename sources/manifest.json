@@ -1,11 +1,11 @@
 {
 	"default_policy": {
 		"admission_requires": [
-			"exact artifact and SHA-256",
-			"rights for each intended operation",
-			"edition/corpus validation",
-			"named qualified editorial review",
-			"explicit owner admission"
+			"exact retained artifact and SHA-256",
+			"independent rights for every intended operation",
+			"whole-edition structural and text-fidelity validation",
+			"S2 owner-authorized source-faithful local reference evidence, or genuine qualified review where required",
+			"explicit auditable edition publication"
 		],
 		"application_code_license": "ISC; not applied to third-party content",
 		"body_ingestion_enabled": false,
@@ -15,10 +15,10 @@
 		"unknown_permissions": "deny"
 	},
 	"project_use": "noncommercial",
-	"registry_revision": 11,
-	"reviewed_at": "2026-12-04",
+	"registry_revision": 12,
+	"reviewed_at": "2026-12-05",
 	"schema_version": 1,
-	"scope": "Mainstream Usuli Twelver Shia library; shared Quran and deliberately selected comparative scholarship. Historic Salafipedia specifications remain unchanged.",
+	"scope": "Exclusively mainstream Usuli Twelver Shia active library. Historical source specifications retained only for provenance and backup compatibility; S2 editorial exclusion is independent of rights withdrawal.",
 	"sources": [
 		{
 			"acquisition": {
@@ -6895,6 +6895,941 @@
 			"blockers": [
 				"Exact publisher, digitization rights and licensed work exports must be established before acquisition."
 			],
+			"tradition": "imami"
+		},
+		{
+			"source_id": "openiti-imami-al-faqih",
+			"title": "Man la Yahduruhu al-Faqih (OpenITI Arabic digital transcription)",
+			"kind": "book",
+			"provider": "OpenITI",
+			"original_publisher": null,
+			"authors": [
+				"Al-Saduq"
+			],
+			"translators": [],
+			"languages": [
+				"ar"
+			],
+			"formats": [
+				"openiti-markdown"
+			],
+			"canonical_url": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0381IbnBabawayhSaduq/0381IbnBabawayhSaduq.ManLaYahduruhuFaqih/0381IbnBabawayhSaduq.ManLaYahduruhuFaqih.Shia001149Vols-ara1.mARkdown",
+			"status": "conditional",
+			"enabled": false,
+			"upstream": {
+				"version": "v2025.1.9",
+				"commit": "cfc4157a3cf2054c0888f133970a4eaa3e22e58c",
+				"revision_kind": "git-commit"
+			},
+			"editions": [
+				{
+					"edition_id": "al-faqih-openiti-ar",
+					"title": "Man la Yahduruhu al-Faqih - OpenITI 0381IbnBabawayhSaduq.ManLaYahduruhuFaqih.Shia001149Vols-ara1.mARkdown",
+					"language": "ar",
+					"edition_statement": "Cleaned digital version from v2025.1.9; print details unverified",
+					"authors": [
+						"Al-Saduq"
+					],
+					"translators": [],
+					"publisher": null,
+					"numbering_scheme": "OpenITI digital markers",
+					"human_review_status": "awaiting exact artifact review",
+					"upstream_edition": "0381IbnBabawayhSaduq.ManLaYahduruhuFaqih.Shia001149Vols-ara1"
+				}
+			],
+			"acquisition": {
+				"method": "openiti-pinned-file",
+				"network_enabled": true,
+				"artifact_url": "https://raw.githubusercontent.com/OpenITI/RELEASE/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0381IbnBabawayhSaduq/0381IbnBabawayhSaduq.ManLaYahduruhuFaqih/0381IbnBabawayhSaduq.ManLaYahduruhuFaqih.Shia001149Vols-ara1.mARkdown",
+				"artifact_sha256": "e9a5bd43b7414f01fd7abb47788c606dca6d1a254191fdc9ef06f3e73622f141",
+				"parser_version": "openiti-v3",
+				"artifact_bytes": 3311846,
+				"acquired_at": "2026-12-05T14:02:02.056211Z"
+			},
+			"rights": {
+				"license": "CC BY-NC-SA 4.0, OpenITI cleaned artifact",
+				"terms_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+				"evidence_urls": [
+					"https://openiti.org/documentation/",
+					"https://creativecommons.org/licenses/by-nc-sa/4.0/",
+					"https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0381IbnBabawayhSaduq/0381IbnBabawayhSaduq.ManLaYahduruhuFaqih/0381IbnBabawayhSaduq.ManLaYahduruhuFaqih.Shia001149Vols-ara1.yml"
+				],
+				"permissions": {
+					"fetch": "allow",
+					"store": "allow",
+					"index": "allow",
+					"display": "allow",
+					"export": "allow",
+					"redistribute": "allow"
+				},
+				"conditions": [
+					"Noncommercial use",
+					"Attribute OpenITI, exact URI and commit; preserve upstream annotation and cleaning credits",
+					"Share adapted corpus under CC BY-NC-SA 4.0",
+					"Local source-faithful admission or qualified review required; no independent religious authentication implied"
+				],
+				"attribution": "OpenITI v2025.1.9, 0381IbnBabawayhSaduq.ManLaYahduruhuFaqih.Shia001149Vols-ara1.mARkdown, commit cfc4157a3cf2054c0888f133970a4eaa3e22e58c. CC BY-NC-SA 4.0. Digital transcription, not an independently verified printed edition."
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-12-05",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "Entire pinned cleaned digital artifact. Reading-unit counts are not hadith or prayer counts; print completeness remains unverified.",
+				"expected_records": 10796,
+				"claimed_records": null,
+				"observed_records": 10796,
+				"complete": false
+			},
+			"blockers": [
+				"Conventional hadith or prayer mapping not yet independently established",
+				"English translation absent"
+			],
+			"book_ingestion": {
+				"collection_id": "al-faqih",
+				"edition_id": "al-faqih-openiti-ar",
+				"language": "ar",
+				"version": "v2025.1.9",
+				"format": "openiti-markdown",
+				"sha256": "e9a5bd43b7414f01fd7abb47788c606dca6d1a254191fdc9ef06f3e73622f141",
+				"bytes": 3311846,
+				"max_bytes": 33554432,
+				"expected_records": 10796,
+				"inventory_sha256": "55ef76d97954aa7a7bc6e9c1779c17ddf8b277a9a79ddb53534a7a11e40935dd",
+				"expected_chapters": 729,
+				"chapter_inventory_sha256": "0a7988ef3f457f0bff931a998a95bba61a86d016a98de2d54084fb6baeeb9690",
+				"expected_volumes": 4,
+				"corpus_uri": "0381IbnBabawayhSaduq.ManLaYahduruhuFaqih.Shia001149Vols-ara1",
+				"inventory_evidence": "S2 reproducible whole-artifact inventory; retained original and OpenITI YAML; digital units only",
+				"conventions": "Exact OpenITI digital transcription; no hadith-level mapping or independently verified print completeness. Preserve source-supplied text and disclose metadata limitations.",
+				"notice": "OpenITI; CC BY-NC-SA 4.0. Noncommercial, attributed, share-alike reuse. Digital transcription; religious authentication not independently assessed.",
+				"acquisition_qualified": true,
+				"coverage": "partial",
+				"author_id": "al-saduq",
+				"subject": "aqidah",
+				"openiti_profile": "imami-2026-v3",
+				"arabic_title": "من لا يحضره الفقيه"
+			},
+			"book_work_id": "al-faqih",
+			"tradition": "imami"
+		},
+		{
+			"source_id": "openiti-imami-al-istibsar",
+			"title": "Al-Istibsar (OpenITI Arabic digital transcription)",
+			"kind": "book",
+			"provider": "OpenITI",
+			"original_publisher": null,
+			"authors": [
+				"Shaykh al-Tusi"
+			],
+			"translators": [],
+			"languages": [
+				"ar"
+			],
+			"formats": [
+				"openiti-markdown"
+			],
+			"canonical_url": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0460ShaykhTusi/0460ShaykhTusi.Istibsar/0460ShaykhTusi.Istibsar.Shia001157Vols-ara1.completed",
+			"status": "conditional",
+			"enabled": false,
+			"upstream": {
+				"version": "v2025.1.9",
+				"commit": "cfc4157a3cf2054c0888f133970a4eaa3e22e58c",
+				"revision_kind": "git-commit"
+			},
+			"editions": [
+				{
+					"edition_id": "al-istibsar-openiti-ar",
+					"title": "Al-Istibsar - OpenITI 0460ShaykhTusi.Istibsar.Shia001157Vols-ara1.completed",
+					"language": "ar",
+					"edition_statement": "Cleaned digital version from v2025.1.9; print details unverified",
+					"authors": [
+						"Shaykh al-Tusi"
+					],
+					"translators": [],
+					"publisher": null,
+					"numbering_scheme": "OpenITI digital markers",
+					"human_review_status": "awaiting exact artifact review",
+					"upstream_edition": "0460ShaykhTusi.Istibsar.Shia001157Vols-ara1"
+				}
+			],
+			"acquisition": {
+				"method": "openiti-pinned-file",
+				"network_enabled": true,
+				"artifact_url": "https://raw.githubusercontent.com/OpenITI/RELEASE/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0460ShaykhTusi/0460ShaykhTusi.Istibsar/0460ShaykhTusi.Istibsar.Shia001157Vols-ara1.completed",
+				"artifact_sha256": "17d7fee567770f6d9a380ecaf7805806cb1d6f1268622ee39cf6e352fea8772f",
+				"parser_version": "openiti-v3",
+				"artifact_bytes": 3317887,
+				"acquired_at": "2026-12-05T14:02:05.075209Z"
+			},
+			"rights": {
+				"license": "CC BY-NC-SA 4.0, OpenITI cleaned artifact",
+				"terms_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+				"evidence_urls": [
+					"https://openiti.org/documentation/",
+					"https://creativecommons.org/licenses/by-nc-sa/4.0/",
+					"https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0460ShaykhTusi/0460ShaykhTusi.Istibsar/0460ShaykhTusi.Istibsar.Shia001157Vols-ara1.yml"
+				],
+				"permissions": {
+					"fetch": "allow",
+					"store": "allow",
+					"index": "allow",
+					"display": "allow",
+					"export": "allow",
+					"redistribute": "allow"
+				},
+				"conditions": [
+					"Noncommercial use",
+					"Attribute OpenITI, exact URI and commit; preserve upstream annotation and cleaning credits",
+					"Share adapted corpus under CC BY-NC-SA 4.0",
+					"Local source-faithful admission or qualified review required; no independent religious authentication implied"
+				],
+				"attribution": "OpenITI v2025.1.9, 0460ShaykhTusi.Istibsar.Shia001157Vols-ara1.completed, commit cfc4157a3cf2054c0888f133970a4eaa3e22e58c. CC BY-NC-SA 4.0. Digital transcription, not an independently verified printed edition."
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-12-05",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "Entire pinned cleaned digital artifact. Reading-unit counts are not hadith or prayer counts; print completeness remains unverified.",
+				"expected_records": 10206,
+				"claimed_records": null,
+				"observed_records": 10206,
+				"complete": false
+			},
+			"blockers": [
+				"Conventional hadith or prayer mapping not yet independently established",
+				"English translation absent"
+			],
+			"book_ingestion": {
+				"collection_id": "al-istibsar",
+				"edition_id": "al-istibsar-openiti-ar",
+				"language": "ar",
+				"version": "v2025.1.9",
+				"format": "openiti-markdown",
+				"sha256": "17d7fee567770f6d9a380ecaf7805806cb1d6f1268622ee39cf6e352fea8772f",
+				"bytes": 3317887,
+				"max_bytes": 33554432,
+				"expected_records": 10206,
+				"inventory_sha256": "5b279c815d9c9aa70b4adc898c065c211920e9e2fca6a76e35246d83f14a7e3e",
+				"expected_chapters": 939,
+				"chapter_inventory_sha256": "d7fec34f30b955c4869b21f107ab0ec63c207554d63f5c52fdab5f10b2507608",
+				"expected_volumes": 4,
+				"corpus_uri": "0460ShaykhTusi.Istibsar.Shia001157Vols-ara1",
+				"inventory_evidence": "S2 reproducible whole-artifact inventory; retained original and OpenITI YAML; digital units only",
+				"conventions": "Exact OpenITI digital transcription; no hadith-level mapping or independently verified print completeness. Preserve source-supplied text and disclose metadata limitations.",
+				"notice": "OpenITI; CC BY-NC-SA 4.0. Noncommercial, attributed, share-alike reuse. Digital transcription; religious authentication not independently assessed.",
+				"acquisition_qualified": true,
+				"coverage": "partial",
+				"author_id": "al-tusi",
+				"subject": "aqidah",
+				"openiti_profile": "imami-2026-v3",
+				"arabic_title": "الاستبصار"
+			},
+			"book_work_id": "al-istibsar",
+			"tradition": "imami"
+		},
+		{
+			"source_id": "openiti-imami-tahdhib-al-ahkam",
+			"title": "Tahdhib al-Ahkam (OpenITI Arabic digital transcription)",
+			"kind": "book",
+			"provider": "OpenITI",
+			"original_publisher": null,
+			"authors": [
+				"Shaykh al-Tusi"
+			],
+			"translators": [],
+			"languages": [
+				"ar"
+			],
+			"formats": [
+				"openiti-markdown"
+			],
+			"canonical_url": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0460ShaykhTusi/0460ShaykhTusi.TahdhibAhkam/0460ShaykhTusi.TahdhibAhkam.Shia001161Vols-ara1.completed",
+			"status": "conditional",
+			"enabled": false,
+			"upstream": {
+				"version": "v2025.1.9",
+				"commit": "cfc4157a3cf2054c0888f133970a4eaa3e22e58c",
+				"revision_kind": "git-commit"
+			},
+			"editions": [
+				{
+					"edition_id": "tahdhib-al-ahkam-openiti-ar",
+					"title": "Tahdhib al-Ahkam - OpenITI 0460ShaykhTusi.TahdhibAhkam.Shia001161Vols-ara1.completed",
+					"language": "ar",
+					"edition_statement": "Uncleaned source transcription; header discrepancy and editorial rights unresolved",
+					"authors": [
+						"Shaykh al-Tusi"
+					],
+					"translators": [],
+					"publisher": null,
+					"numbering_scheme": "OpenITI digital markers",
+					"human_review_status": "Qualified assessment required",
+					"upstream_edition": "0460ShaykhTusi.TahdhibAhkam.Shia001161Vols-ara1"
+				}
+			],
+			"acquisition": {
+				"method": "openiti-pinned-file",
+				"network_enabled": true,
+				"artifact_url": "https://raw.githubusercontent.com/OpenITI/RELEASE/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0460ShaykhTusi/0460ShaykhTusi.TahdhibAhkam/0460ShaykhTusi.TahdhibAhkam.Shia001161Vols-ara1.completed",
+				"artifact_sha256": "e51e93ac927d37a404361b5fa9006ec59b1745b5a04299c39aac27e780e587ad",
+				"parser_version": "openiti-v3",
+				"artifact_bytes": 8488344,
+				"acquired_at": "2026-12-05T14:02:03.599210Z"
+			},
+			"rights": {
+				"license": "CC BY-NC-SA 4.0, OpenITI cleaned artifact",
+				"terms_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+				"evidence_urls": [
+					"https://openiti.org/documentation/",
+					"https://creativecommons.org/licenses/by-nc-sa/4.0/",
+					"https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0460ShaykhTusi/0460ShaykhTusi.TahdhibAhkam/0460ShaykhTusi.TahdhibAhkam.Shia001161Vols-ara1.yml"
+				],
+				"permissions": {
+					"fetch": "allow",
+					"store": "allow",
+					"index": "unknown",
+					"display": "unknown",
+					"export": "deny",
+					"redistribute": "deny"
+				},
+				"conditions": [
+					"Noncommercial use",
+					"Attribute OpenITI, exact URI and commit; preserve upstream annotation and cleaning credits",
+					"Share adapted corpus under CC BY-NC-SA 4.0",
+					"Local source-faithful admission or qualified review required; no independent religious authentication implied"
+				],
+				"attribution": "OpenITI v2025.1.9, 0460ShaykhTusi.TahdhibAhkam.Shia001161Vols-ara1.completed, commit cfc4157a3cf2054c0888f133970a4eaa3e22e58c. CC BY-NC-SA 4.0. Digital transcription, not an independently verified printed edition."
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-12-05",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "Entire pinned cleaned digital artifact. Reading-unit counts are not hadith or prayer counts; print completeness remains unverified.",
+				"expected_records": 23567,
+				"claimed_records": null,
+				"observed_records": 23567,
+				"complete": false
+			},
+			"blockers": [
+				"Uncleaned edition: modern editorial matter is not established as cleared.",
+				"Header full-title field conflicts with the short title and version URI; print correspondence requires assessment.",
+				"Use a separately identified cleaned partial edition where eligible; do not silently substitute it."
+			],
+			"book_ingestion": {
+				"collection_id": "tahdhib-al-ahkam",
+				"edition_id": "tahdhib-al-ahkam-openiti-ar",
+				"language": "ar",
+				"version": "v2025.1.9",
+				"format": "openiti-markdown",
+				"sha256": "e51e93ac927d37a404361b5fa9006ec59b1745b5a04299c39aac27e780e587ad",
+				"bytes": 8488344,
+				"max_bytes": 33554432,
+				"expected_records": 23567,
+				"inventory_sha256": "fcea5fcc8b186c1da1b00d9db7a11bae9473e4101b3b1297b4b7317f736f86bd",
+				"expected_chapters": 369,
+				"chapter_inventory_sha256": "b38214e0a687123855d83f5cea7c4add5a3c5b9e30f0f3dc1ca88ddb108eec11",
+				"expected_volumes": 10,
+				"corpus_uri": "0460ShaykhTusi.TahdhibAhkam.Shia001161Vols-ara1",
+				"inventory_evidence": "S2 reproducible whole-artifact inventory; retained original and OpenITI YAML; digital units only",
+				"conventions": "Exact OpenITI digital transcription; no hadith-level mapping or independently verified print completeness. Preserve source-supplied text and disclose metadata limitations.",
+				"notice": "OpenITI; CC BY-NC-SA 4.0. Noncommercial, attributed, share-alike reuse. Digital transcription; religious authentication not independently assessed.",
+				"acquisition_qualified": true,
+				"coverage": "partial",
+				"author_id": "al-tusi",
+				"subject": "aqidah",
+				"openiti_profile": "imami-2026-v3",
+				"arabic_title": "تهذيب الأحكام"
+			},
+			"book_work_id": "tahdhib-al-ahkam",
+			"tradition": "imami"
+		},
+		{
+			"source_id": "openiti-imami-sahifa-sajjadiyya",
+			"title": "Al-Sahifah al-Sajjadiyyah: conventional collection (OpenITI Arabic digital transcription)",
+			"kind": "book",
+			"provider": "OpenITI",
+			"original_publisher": null,
+			"authors": [
+				"Attributed to Imam Ali Zayn al-Abidin"
+			],
+			"translators": [],
+			"languages": [
+				"ar"
+			],
+			"formats": [
+				"openiti-markdown"
+			],
+			"canonical_url": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0786ShahidAwwal/0786ShahidAwwal.SahifaSajjadiyya/0786ShahidAwwal.SahifaSajjadiyya.Shia001112-ara1.completed",
+			"status": "conditional",
+			"enabled": false,
+			"upstream": {
+				"version": "v2025.1.9",
+				"commit": "cfc4157a3cf2054c0888f133970a4eaa3e22e58c",
+				"revision_kind": "git-commit"
+			},
+			"editions": [
+				{
+					"edition_id": "sahifa-sajjadiyya-openiti-ar",
+					"title": "Al-Sahifah al-Sajjadiyyah: conventional collection - OpenITI 0786ShahidAwwal.SahifaSajjadiyya.Shia001112-ara1.completed",
+					"language": "ar",
+					"edition_statement": "Uncleaned OpenITI digital edition with modern Persian preface; not admitted",
+					"authors": [
+						"Attributed to Imam Ali Zayn al-Abidin"
+					],
+					"translators": [],
+					"publisher": null,
+					"numbering_scheme": "OpenITI digital markers",
+					"human_review_status": "Rights and attribution assessment required",
+					"upstream_edition": "0786ShahidAwwal.SahifaSajjadiyya.Shia001112-ara1"
+				}
+			],
+			"acquisition": {
+				"method": "openiti-pinned-file",
+				"network_enabled": true,
+				"artifact_url": "https://raw.githubusercontent.com/OpenITI/RELEASE/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0786ShahidAwwal/0786ShahidAwwal.SahifaSajjadiyya/0786ShahidAwwal.SahifaSajjadiyya.Shia001112-ara1.completed",
+				"artifact_sha256": "eb1a2695b677202c640fd0b127fee5d1df551c8e00bc958c8b8d7ba92aad2838",
+				"parser_version": "openiti-v3",
+				"artifact_bytes": 263394,
+				"acquired_at": "2026-12-05T14:02:05.526208Z"
+			},
+			"rights": {
+				"license": "CC BY-NC-SA 4.0, OpenITI cleaned artifact",
+				"terms_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+				"evidence_urls": [
+					"https://openiti.org/documentation/",
+					"https://creativecommons.org/licenses/by-nc-sa/4.0/",
+					"https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0786ShahidAwwal/0786ShahidAwwal.SahifaSajjadiyya/0786ShahidAwwal.SahifaSajjadiyya.Shia001112-ara1.yml"
+				],
+				"permissions": {
+					"fetch": "allow",
+					"store": "allow",
+					"index": "unknown",
+					"display": "unknown",
+					"export": "deny",
+					"redistribute": "deny"
+				},
+				"conditions": [
+					"Noncommercial use",
+					"Attribute OpenITI, exact URI and commit; preserve upstream annotation and cleaning credits",
+					"Share adapted corpus under CC BY-NC-SA 4.0",
+					"Local source-faithful admission or qualified review required; no independent religious authentication implied"
+				],
+				"attribution": "OpenITI v2025.1.9, 0786ShahidAwwal.SahifaSajjadiyya.Shia001112-ara1.completed, commit cfc4157a3cf2054c0888f133970a4eaa3e22e58c. CC BY-NC-SA 4.0. Digital transcription, not an independently verified printed edition."
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-12-05",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "Entire pinned cleaned digital artifact. Reading-unit counts are not hadith or prayer counts; print completeness remains unverified.",
+				"expected_records": 566,
+				"claimed_records": null,
+				"observed_records": 566,
+				"complete": false
+			},
+			"blockers": [
+				"The uncleaned digital edition contains a modern Persian preface attributed to Muhammad Baqir al-Sadr and an explanatory endnote; specific reproduction and translation rights are unresolved.",
+				"Retain privately as a structurally inventoried candidate; do not publish as a source-faithful reference.",
+				"A second investigated Zaydiyya version also contains a modern Sadr preface; it is not a cleared substitute."
+			],
+			"book_ingestion": {
+				"collection_id": "sahifa-sajjadiyya",
+				"edition_id": "sahifa-sajjadiyya-openiti-ar",
+				"language": "ar",
+				"version": "v2025.1.9",
+				"format": "openiti-markdown",
+				"sha256": "eb1a2695b677202c640fd0b127fee5d1df551c8e00bc958c8b8d7ba92aad2838",
+				"bytes": 263394,
+				"max_bytes": 33554432,
+				"expected_records": 566,
+				"inventory_sha256": "65db521824403f0a26d9869f7152f66b756a1892a7e0adfb8b8279bdc40e8801",
+				"expected_chapters": 56,
+				"chapter_inventory_sha256": "c17157e6a286e726aefe60b504711789ec851b6f0e759988738c0aa2ffc4d9b6",
+				"expected_volumes": 1,
+				"corpus_uri": "0786ShahidAwwal.SahifaSajjadiyya.Shia001112-ara1",
+				"inventory_evidence": "S2 reproducible whole-artifact inventory; retained original and OpenITI YAML; digital units only",
+				"conventions": "Exact OpenITI digital transcription; no hadith-level mapping or independently verified print completeness. Preserve source-supplied text and disclose metadata limitations.",
+				"notice": "OpenITI; CC BY-NC-SA 4.0. Noncommercial, attributed, share-alike reuse. Digital transcription; religious authentication not independently assessed.",
+				"acquisition_qualified": true,
+				"coverage": "partial",
+				"author_id": "ali-zayn-al-abidin",
+				"subject": "ibadah",
+				"openiti_profile": "imami-2026-v3",
+				"arabic_title": "الصحيفة السجادية"
+			},
+			"book_work_id": "sahifa-sajjadiyya",
+			"tradition": "imami"
+		},
+		{
+			"acquisition": {
+				"artifact_sha256": "1207b98ee7ae47891b4dd01b608416da2278820acf54cdaf3943d0a6f9823fdf",
+				"artifact_url": "https://tanzil.net/trans/?transID=en.qarai&type=txt-2",
+				"method": "pinned-provider-export",
+				"network_enabled": true,
+				"parser_version": "quran-tanzil-translation-v1",
+				"artifact_bytes": 866832,
+				"acquired_at": "2026-12-05T14:00:44.629104Z"
+			},
+			"authors": [],
+			"blockers": [
+				"Independent translation evaluation is not claimed; source-faithful digital reference only",
+				"Export and redistribution remain disabled; noncommercial local use only"
+			],
+			"canonical_url": "https://tanzil.net/trans/",
+			"coverage": {
+				"target": "Complete provider en.qarai digital text, all 6236 ayah keys; not an independent critical translation review",
+				"expected_records": 6236,
+				"observed_records": 6236,
+				"claimed_records": 6236,
+				"complete": true
+			},
+			"editions": [
+				{
+					"edition_id": "qarai-tanzil-en",
+					"title": "Ali Quli Qarai - Tanzil en.qarai, updated 2022-04-11",
+					"language": "en",
+					"edition_statement": "Complete keyed provider digital edition; no independent critical print collation",
+					"authors": [],
+					"translators": [
+						"Ali Quli Qarai"
+					],
+					"publisher": "Tanzil digital distribution",
+					"numbering_scheme": "hafs-6236",
+					"human_review_status": "source-faithful reference eligibility; not independently assessed",
+					"upstream_edition": "en.qarai"
+				}
+			],
+			"enabled": false,
+			"formats": [
+				"tanzil-translation-txt-v1"
+			],
+			"kind": "quran-translation",
+			"languages": [
+				"en"
+			],
+			"original_publisher": "Tanzil digital distribution; print publisher not independently established",
+			"provider": "Tanzil",
+			"quran_ingestion": {
+				"acquired_at": "2026-12-05T14:00:44.629104Z",
+				"acquisition_qualified": true,
+				"bytes": 866832,
+				"conventions": "6236 explicit surah|ayah keys. Bracketed insertions, punctuation and wording retained. No separate footnote export is supplied. Complete TXT/XML text comparisons; XML metadata comment is malformed, so the exact TXT is the retained reading artifact.",
+				"edition_id": "qarai-tanzil-en",
+				"format": "tanzil-translation-txt-v1",
+				"max_bytes": 4194304,
+				"notice": "Translation: Ali Quli Qarai. Source: Tanzil.net, en.qarai, last update April 11, 2022. Noncommercial local reference use under https://tanzil.net/trans/. Exact source wording; independent translation assessment not performed.",
+				"requires_current": false,
+				"role": "translation",
+				"sha256": "1207b98ee7ae47891b4dd01b608416da2278820acf54cdaf3943d0a6f9823fdf",
+				"url": "https://tanzil.net/trans/?transID=en.qarai&type=txt-2",
+				"validation_status": "structurally-validated-awaiting-editorial-review",
+				"verified_at": "2026-12-05T14:07:27.139898Z",
+				"version": "2022-04-11"
+			},
+			"rights": {
+				"license": "Provider permission for noncommercial use; not a public-domain claim",
+				"terms_url": "https://tanzil.net/trans/",
+				"evidence_urls": [
+					"https://tanzil.net/trans/"
+				],
+				"permissions": {
+					"fetch": "allow",
+					"store": "allow",
+					"index": "allow",
+					"display": "allow",
+					"export": "deny",
+					"redistribute": "deny"
+				},
+				"conditions": [
+					"Private noncommercial local use only",
+					"Attribute Ali Quli Qarai and Tanzil; retain source notices",
+					"Do not republish the provider translation catalogue",
+					"No bulk export or redistribution grant asserted"
+				],
+				"attribution": "Translation: Ali Quli Qarai. Source: Tanzil.net, en.qarai, last update April 11, 2022. Noncommercial local reference use under https://tanzil.net/trans/. Exact source wording; independent translation assessment not performed."
+			},
+			"source_id": "tanzil-qarai-en",
+			"status": "conditional",
+			"title": "Quran translation of meanings: Ali Quli Qarai (Tanzil digital edition)",
+			"translators": [
+				"Ali Quli Qarai"
+			],
+			"upstream": {
+				"version": "2022-04-11",
+				"commit": null,
+				"revision_kind": "provider-version"
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-12-05",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"tradition": "imami"
+		},
+		{
+			"source_id": "openiti-imami-mufid-irshad",
+			"title": "Kitab al-Irshad",
+			"kind": "book",
+			"provider": "OpenITI",
+			"original_publisher": null,
+			"authors": [
+				"Al-Mufid"
+			],
+			"translators": [],
+			"languages": [
+				"ar"
+			],
+			"formats": [
+				"openiti-markdown"
+			],
+			"canonical_url": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0413ShaykhMufid/0413ShaykhMufid.Irshad/0413ShaykhMufid.Irshad.Masaha001842Vols-ara1",
+			"status": "conditional",
+			"enabled": false,
+			"upstream": {
+				"version": "v2025.1.9",
+				"commit": "cfc4157a3cf2054c0888f133970a4eaa3e22e58c",
+				"revision_kind": "git-commit"
+			},
+			"editions": [
+				{
+					"edition_id": "kitab-al-irshad-openiti-ar",
+					"title": "Kitab al-Irshad · pinned OpenITI Arabic",
+					"language": "ar",
+					"edition_statement": "Cleaned digital version from v2025.1.9; print details unverified",
+					"authors": [
+						"Al-Mufid"
+					],
+					"translators": [],
+					"publisher": null,
+					"numbering_scheme": "OpenITI digital markers",
+					"human_review_status": "awaiting exact artifact review",
+					"upstream_edition": "0413ShaykhMufid.Irshad.Masaha001842Vols-ara1"
+				}
+			],
+			"acquisition": {
+				"method": "pinned-local-file",
+				"network_enabled": false,
+				"artifact_url": null,
+				"artifact_sha256": "eef5a3b5f7c84ef3903f0d440795c40b2e9a04989ea75ef7b0282efc6faf208c",
+				"parser_version": "openiti-v3",
+				"artifact_bytes": 1090353,
+				"acquired_at": "2026-12-04T17:40:34.833127Z"
+			},
+			"rights": {
+				"license": "CC BY-NC-SA 4.0, OpenITI cleaned artifact",
+				"terms_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+				"evidence_urls": [
+					"https://openiti.org/documentation/",
+					"https://creativecommons.org/licenses/by-nc-sa/4.0/",
+					"https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0413ShaykhMufid/0413ShaykhMufid.Irshad/0413ShaykhMufid.Irshad.Masaha001842Vols-ara1.yml"
+				],
+				"permissions": {
+					"fetch": "allow",
+					"store": "allow",
+					"index": "allow",
+					"display": "allow",
+					"export": "allow",
+					"redistribute": "allow"
+				},
+				"conditions": [
+					"Noncommercial use",
+					"Attribute exact OpenITI URI, release commit and cleaning metadata",
+					"Share adapted corpus text under CC BY-NC-SA 4.0",
+					"Source-faithful digital reference only; print provenance limitations must be displayed"
+				],
+				"attribution": "OpenITI v2025.1.9, 0413ShaykhMufid.Irshad.Masaha001842Vols-ara1, commit cfc4157a3cf2054c0888f133970a4eaa3e22e58c. CC BY-NC-SA 4.0: https://creativecommons.org/licenses/by-nc-sa/4.0/. Cleaned corpus version; removed paratext must not be represented as preserved print footnotes. Attribution and source-specific cleaning credits in retained YAML. Structural annotations rendered separately; no claim of independent religious authentication."
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-12-05",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "Entire pinned cleaned Arabic digital file; no print completeness claim",
+				"expected_records": 2991,
+				"claimed_records": null,
+				"observed_records": 2991,
+				"complete": false
+			},
+			"blockers": [
+				"Print publisher and edition identity not independently established; this is an explicitly identified digital reference",
+				"No independent scholarly authentication",
+				"No admitted English translation"
+			],
+			"book_ingestion": {
+				"collection_id": "kitab-al-irshad",
+				"edition_id": "kitab-al-irshad-openiti-ar",
+				"language": "ar",
+				"version": "v2025.1.9",
+				"format": "openiti-markdown",
+				"sha256": "eef5a3b5f7c84ef3903f0d440795c40b2e9a04989ea75ef7b0282efc6faf208c",
+				"bytes": 1090353,
+				"max_bytes": 33554432,
+				"expected_records": 2991,
+				"inventory_sha256": "b21edd491cd41a66570947ee5fe3261b39f7ffce28847337912edebf6b90212b",
+				"expected_chapters": 267,
+				"chapter_inventory_sha256": "c10d91214911af9862cee4e7ffe4a6594e6ca3965b1a204d92165d03bb4b57ac",
+				"expected_volumes": 2,
+				"corpus_uri": "0413ShaykhMufid.Irshad.Masaha001842Vols-ara1",
+				"inventory_evidence": "Exact Git blob e8e87a898e637f72b5da9d71cdca968c219a7af6 and audited structural inventory",
+				"conventions": "Exact pinned OpenITI Masaha digital transcription. Skipped heading levels attach to the nearest actual preceding heading without invented titles. All original reading units retained. No printed-edition identity or critical collation is claimed.",
+				"notice": "OpenITI v2025.1.9, 0413ShaykhMufid.Irshad.Masaha001842Vols-ara1, commit cfc4157a3cf2054c0888f133970a4eaa3e22e58c. CC BY-NC-SA 4.0: https://creativecommons.org/licenses/by-nc-sa/4.0/. Cleaned corpus version; removed paratext must not be represented as preserved print footnotes. Attribution and source-specific cleaning credits in retained YAML. Structural annotations rendered separately; no claim of independent religious authentication.",
+				"acquisition_qualified": true,
+				"coverage": "partial",
+				"author_id": "al-mufid",
+				"subject": "imamah",
+				"openiti_profile": "imami-2026-v3"
+			},
+			"book_work_id": "kitab-al-irshad",
+			"tradition": "imami"
+		},
+		{
+			"source_id": "openiti-imami-mafatih-jinan",
+			"title": "Mafatih al-Jinan (OpenITI cleaned Arabic digital reference)",
+			"kind": "book",
+			"provider": "OpenITI",
+			"original_publisher": null,
+			"authors": [
+				"Abbas al-Qummi"
+			],
+			"translators": [],
+			"languages": [
+				"ar"
+			],
+			"formats": [
+				"openiti-markdown"
+			],
+			"canonical_url": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/1359CabbasQummi/1359CabbasQummi.MafatihJinan/1359CabbasQummi.MafatihJinan.Zaydiyya0000236-ara1",
+			"status": "conditional",
+			"enabled": false,
+			"upstream": {
+				"version": "v2025.1.9",
+				"commit": "cfc4157a3cf2054c0888f133970a4eaa3e22e58c",
+				"revision_kind": "git-commit"
+			},
+			"editions": [
+				{
+					"edition_id": "mafatih-openiti-ar",
+					"title": "Mafatih al-Jinan - exact OpenITI 1359CabbasQummi.MafatihJinan.Zaydiyya0000236-ara1",
+					"language": "ar",
+					"edition_statement": "Cleaned digital version from v2025.1.9; print details unverified",
+					"authors": [
+						"Abbas al-Qummi"
+					],
+					"translators": [],
+					"publisher": null,
+					"numbering_scheme": "OpenITI digital markers",
+					"human_review_status": "awaiting exact artifact review",
+					"upstream_edition": "1359CabbasQummi.MafatihJinan.Zaydiyya0000236-ara1"
+				}
+			],
+			"acquisition": {
+				"method": "openiti-pinned-file",
+				"network_enabled": true,
+				"artifact_url": "https://raw.githubusercontent.com/OpenITI/RELEASE/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/1359CabbasQummi/1359CabbasQummi.MafatihJinan/1359CabbasQummi.MafatihJinan.Zaydiyya0000236-ara1",
+				"artifact_sha256": "3593a81f3a19b8adae9a60532c5de51d80b46606c6868d05ab95b281de619f3b",
+				"parser_version": "openiti-v3",
+				"artifact_bytes": 1546910,
+				"acquired_at": "2026-12-05T14:30:43.270386Z"
+			},
+			"rights": {
+				"license": "CC BY-NC-SA 4.0, OpenITI cleaned artifact",
+				"terms_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+				"evidence_urls": [
+					"https://openiti.org/documentation/",
+					"https://creativecommons.org/licenses/by-nc-sa/4.0/",
+					"https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/1359CabbasQummi/1359CabbasQummi.MafatihJinan/1359CabbasQummi.MafatihJinan.Zaydiyya0000236-ara1.yml"
+				],
+				"permissions": {
+					"fetch": "allow",
+					"store": "allow",
+					"index": "allow",
+					"display": "allow",
+					"export": "allow",
+					"redistribute": "allow"
+				},
+				"conditions": [
+					"Noncommercial use",
+					"Attribute OpenITI, exact URI and commit; preserve upstream annotation and cleaning credits",
+					"Share adapted corpus under CC BY-NC-SA 4.0",
+					"Local source-faithful admission or qualified review required; no independent religious authentication implied"
+				],
+				"attribution": "OpenITI v2025.1.9, 1359CabbasQummi.MafatihJinan.Zaydiyya0000236-ara1, commit cfc4157a3cf2054c0888f133970a4eaa3e22e58c. CC BY-NC-SA 4.0. Cleaned digital transcription, not an independently verified printed edition."
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-12-05",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "Entire pinned cleaned digital artifact. Reading-unit counts are not hadith or prayer counts; print completeness remains unverified.",
+				"expected_records": 2433,
+				"claimed_records": null,
+				"observed_records": 2433,
+				"complete": false
+			},
+			"blockers": [
+				"Conventional hadith or prayer mapping not yet independently established",
+				"English translation absent"
+			],
+			"book_ingestion": {
+				"collection_id": "mafatih-al-jinan",
+				"edition_id": "mafatih-openiti-ar",
+				"language": "ar",
+				"version": "v2025.1.9",
+				"format": "openiti-markdown",
+				"sha256": "3593a81f3a19b8adae9a60532c5de51d80b46606c6868d05ab95b281de619f3b",
+				"bytes": 1546910,
+				"max_bytes": 33554432,
+				"expected_records": 2433,
+				"inventory_sha256": "7c2a8132f28251eeab82afff87523348fd1e6fa9bb93c671897a5e6ecaa8954b",
+				"expected_chapters": 42,
+				"chapter_inventory_sha256": "52f3252c697bb1be7fb19238f21d45fa1af898cf446cd257f80f2d8181d779a2",
+				"expected_volumes": 1,
+				"corpus_uri": "1359CabbasQummi.MafatihJinan.Zaydiyya0000236-ara1",
+				"inventory_evidence": "S2 reproducible whole-artifact inventory; retained original and OpenITI YAML; digital units only",
+				"conventions": "Exact OpenITI digital transcription; no hadith-level mapping or independently verified print completeness. Preserve source-supplied text and disclose metadata limitations.",
+				"notice": "OpenITI v2025.1.9, 1359CabbasQummi.MafatihJinan.Zaydiyya0000236-ara1, commit cfc4157a3cf2054c0888f133970a4eaa3e22e58c. CC BY-NC-SA 4.0. Cleaned digital transcription, not an independently verified printed edition.",
+				"acquisition_qualified": true,
+				"coverage": "partial",
+				"author_id": "abbas-al-qummi",
+				"subject": "ibadah",
+				"openiti_profile": "imami-2026-v3",
+				"arabic_title": "مفاتيح الجنان"
+			},
+			"book_work_id": "mafatih-al-jinan",
+			"tradition": "imami"
+		},
+		{
+			"source_id": "openiti-imami-tahdhib-cleaned-partial",
+			"title": "Tahdhib al-Ahkam: cleaned partial OpenITI digital edition",
+			"kind": "book",
+			"provider": "OpenITI",
+			"original_publisher": null,
+			"authors": [
+				"Shaykh al-Tusi"
+			],
+			"translators": [],
+			"languages": [
+				"ar"
+			],
+			"formats": [
+				"openiti-markdown"
+			],
+			"canonical_url": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0460ShaykhTusi/0460ShaykhTusi.TahdhibAhkam/0460ShaykhTusi.TahdhibAhkam.Zaydiyya0000302-ara1.mARkdown",
+			"status": "conditional",
+			"enabled": false,
+			"upstream": {
+				"version": "v2025.1.9",
+				"commit": "cfc4157a3cf2054c0888f133970a4eaa3e22e58c",
+				"revision_kind": "git-commit"
+			},
+			"editions": [
+				{
+					"edition_id": "tahdhib-openiti-zaydiyya-partial-ar",
+					"title": "Tahdhib al-Ahkam: cleaned partial OpenITI digital edition",
+					"language": "ar",
+					"edition_statement": "Cleaned partial transcription; known missing V05P430-493; print correspondence not independently established",
+					"authors": [
+						"Shaykh al-Tusi"
+					],
+					"translators": [],
+					"publisher": null,
+					"numbering_scheme": "OpenITI digital markers",
+					"human_review_status": "awaiting exact artifact review",
+					"upstream_edition": "0460ShaykhTusi.TahdhibAhkam.Zaydiyya0000302-ara1"
+				}
+			],
+			"acquisition": {
+				"method": "openiti-pinned-file",
+				"network_enabled": true,
+				"artifact_url": "https://raw.githubusercontent.com/OpenITI/RELEASE/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0460ShaykhTusi/0460ShaykhTusi.TahdhibAhkam/0460ShaykhTusi.TahdhibAhkam.Zaydiyya0000302-ara1.mARkdown",
+				"artifact_sha256": "caf76855b126f59973346d9d3e6ede6628f2d3127fbbcf4f27f217b278d43968",
+				"parser_version": "openiti-v3",
+				"artifact_bytes": 8253370,
+				"acquired_at": "2026-12-05T14:42:14.664220Z"
+			},
+			"rights": {
+				"license": "CC BY-NC-SA 4.0, OpenITI cleaned artifact",
+				"terms_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+				"evidence_urls": [
+					"https://openiti.org/documentation/",
+					"https://creativecommons.org/licenses/by-nc-sa/4.0/",
+					"https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0460ShaykhTusi/0460ShaykhTusi.TahdhibAhkam/0460ShaykhTusi.TahdhibAhkam.Zaydiyya0000302-ara1.yml"
+				],
+				"permissions": {
+					"fetch": "allow",
+					"store": "allow",
+					"index": "allow",
+					"display": "allow",
+					"export": "allow",
+					"redistribute": "allow"
+				},
+				"conditions": [
+					"Noncommercial use",
+					"Attribute OpenITI, exact URI and commit; preserve upstream annotation and cleaning credits",
+					"Share adapted corpus under CC BY-NC-SA 4.0",
+					"Local source-faithful admission or qualified review required; no independent religious authentication implied"
+				],
+				"attribution": "OpenITI v2025.1.9, 0460ShaykhTusi.TahdhibAhkam.Zaydiyya0000302-ara1, commit cfc4157a3cf2054c0888f133970a4eaa3e22e58c. CC BY-NC-SA 4.0. Partial digital reference; preserve known gap notice."
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-12-05",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "Partial source-faithful digital reference. Upstream metadata explicitly reports missing volume 5 pages 430-493; no missing text is reconstructed. Digital reading units and markers only. Upstream print comparison limitations and header discrepancies remain disclosed.",
+				"expected_records": 20015,
+				"claimed_records": null,
+				"observed_records": 20015,
+				"complete": false
+			},
+			"blockers": [
+				"Partial edition: known volume 5 pages 430-493 gap; never described as a complete printed edition",
+				"No independently admitted English edition or verified hadith crosswalk"
+			],
+			"book_ingestion": {
+				"collection_id": "tahdhib-al-ahkam",
+				"edition_id": "tahdhib-openiti-zaydiyya-partial-ar",
+				"language": "ar",
+				"version": "v2025.1.9",
+				"format": "openiti-markdown",
+				"sha256": "caf76855b126f59973346d9d3e6ede6628f2d3127fbbcf4f27f217b278d43968",
+				"bytes": 8253370,
+				"max_bytes": 33554432,
+				"expected_records": 20015,
+				"inventory_sha256": "8f8cdb0f0c50c7459f01d630fd63be5506967922a8498f0c084be17f1ddf6cf3",
+				"expected_chapters": 421,
+				"chapter_inventory_sha256": "3402fd1c98934addb4cee490ba28beb7063dc6fdd3c78b12a5451a062fe74535",
+				"expected_volumes": 10,
+				"corpus_uri": "0460ShaykhTusi.TahdhibAhkam.Zaydiyya0000302-ara1",
+				"inventory_evidence": "S2 reproducible whole-artifact inventory; retained original and OpenITI YAML; digital units only",
+				"conventions": "Partial source-faithful digital reference. Upstream metadata explicitly reports missing volume 5 pages 430-493; no missing text is reconstructed. Digital reading units and markers only. Upstream print comparison limitations and header discrepancies remain disclosed.",
+				"notice": "OpenITI v2025.1.9; CC BY-NC-SA 4.0. PARTIAL digital Tahdhib: upstream reports volume 5 pages 430-493 absent. No complete printed-edition or hadith-numbering claim.",
+				"acquisition_qualified": true,
+				"coverage": "partial",
+				"author_id": "al-tusi",
+				"subject": "aqidah",
+				"openiti_profile": "imami-2026-v3",
+				"arabic_title": "تهذيب الأحكام"
+			},
+			"book_work_id": "tahdhib-al-ahkam",
 			"tradition": "imami"
 		}
 	]

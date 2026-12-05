@@ -26,6 +26,8 @@ func Parse(ctx context.Context, r io.Reader, format string, emit func(model.Vers
 	switch format {
 	case "shiapedia-quran-jsonl-v1":
 		return localJSONL(ctx, r, emit)
+	case "tanzil-translation-txt-v1":
+		return transliteration(ctx, r, emit)
 	case "tanzil-xml":
 		return tanzil(ctx, r, emit)
 	case "quranenc-csv":

@@ -72,6 +72,9 @@ func (s Source) LocalParser() string {
 	}
 	if s.Book != nil {
 		if s.Book.Format == "openiti-markdown" {
+			if s.Book.OpenITIProfile == "imami-2026-v3" {
+				return "openiti-v3"
+			}
 			if s.Book.OpenITIProfile == "imami-2026-v2" {
 				return "openiti-v2"
 			}

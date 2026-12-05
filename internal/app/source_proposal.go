@@ -29,6 +29,7 @@ const proposalBookLimit = 64 << 20
 func proposeSource(t terminal, cfg config.Config, r *catalog.Registry, output string) error {
 	fmt.Fprintln(t.out, "Register an edition in a new manifest proposal. Publisher permission for this specific text is required before granting a capability. A software licence or free download is insufficient.")
 	s, provided, err := sourceIdentity(t)
+	s.Tradition = "imami"
 	if err != nil {
 		return err
 	}

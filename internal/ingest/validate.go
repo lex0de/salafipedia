@@ -103,6 +103,9 @@ func Validate(ctx context.Context, r io.Reader, spec *catalog.QuranSource, repor
 		return front, fmt.Errorf("Tanzil edition requires 112 explicit unnumbered basmalah headings")
 	}
 	if !spec.Synthetic {
+		if spec.Format == "tanzil-translation-txt-v1" && (!strings.Contains(front, "Translator: Ali Quli Qarai") || !strings.Contains(front, "ID: en.qarai") || !strings.Contains(front, "Last Update: April 11, 2022") || spec.Version != "2022-04-11") {
+			return front, fmt.Errorf("Tanzil Qarai edition notice mismatch")
+		}
 		if spec.Format == "tanzil-xml" && (!strings.Contains(front, "Uthmani, Version "+spec.Version) || !strings.Contains(front, "Tanzil Project")) {
 			return front, fmt.Errorf("Tanzil edition/version notice mismatch")
 		}
@@ -111,7 +114,11 @@ func Validate(ctx context.Context, r io.Reader, spec *catalog.QuranSource, repor
 		}
 	}
 	report.Valid = true
-	report.Warnings = append(report.Warnings, "Structural validation does not certify religious accuracy; exact-artifact human review and publication authorization remain required.")
+	if spec.Format == "tanzil-translation-txt-v1" {
+		report.Warnings = append(report.Warnings, "Structural validation does not independently assess translation accuracy. Exact source-fidelity evidence and applicable publication authorization are required.")
+	} else {
+		report.Warnings = append(report.Warnings, "Structural validation does not certify religious accuracy; exact-artifact human review and publication authorization remain required.")
+	}
 	return front, nil
 }
 

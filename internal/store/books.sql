@@ -7,7 +7,7 @@ SELECT w.id,w.title,b.arabic,b.subject,b.evidence,
 	EXISTS(SELECT 1 FROM readable_versions v WHERE v.work_id=w.id AND v.kind='book'),
 	EXISTS(SELECT 1 FROM work_contributors wc JOIN person_roles pr ON pr.agent_id=wc.agent_id WHERE wc.work_id=w.id)
 FROM book_titles b JOIN works w ON w.id=b.work_id
-WHERE (?='' OR w.id=?) AND (?='' OR EXISTS(SELECT 1 FROM work_contributors wc WHERE wc.work_id=w.id AND wc.agent_id=? AND wc.role='author'))
+WHERE (EXISTS(SELECT 1 FROM work_contributors wc JOIN person_roles pr ON pr.agent_id=wc.agent_id WHERE wc.work_id=w.id) OR EXISTS(SELECT 1 FROM readable_versions v WHERE v.work_id=w.id)) AND (?='' OR w.id=?) AND (?='' OR EXISTS(SELECT 1 FROM work_contributors wc WHERE wc.work_id=w.id AND wc.agent_id=? AND wc.role='author'))
 ORDER BY w.title LIMIT 500;
 -- name: book-editions
 SELECT e.id,e.title,e.language,e.source_id,r.upstream_version,

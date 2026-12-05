@@ -610,5 +610,26 @@
 		],
 		"Tradition": "imami",
 		"Website": "https://www.sistani.org/english/"
+	},
+	{
+		"ID": "abbas-al-qummi",
+		"Name": "Abbas al-Qummi",
+		"Arabic": "عباس القمي",
+		"Tradition": "imami",
+		"Roles": [
+			"scholar"
+		],
+		"Status": "candidate",
+		"Sources": [
+			"https://en.wikishia.net/view/Mafatih_al-jinan",
+			"https://github.com/OpenITI/RELEASE/tree/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/1359CabbasQummi"
+		],
+		"Aliases": [
+			"Shaykh Abbas Qummi"
+		],
+		"Specializations": [
+			"Devotional compilations"
+		],
+		"Facts": []
 	}
 ]

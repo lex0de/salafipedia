@@ -20,7 +20,8 @@ import (
 
 type hadithShelf struct {
 	hadith.Collection
-	Editions []store.HadithEdition
+	Editions   []store.HadithEdition
+	References []store.ReferenceBook
 }
 type hadithText struct {
 	store.HadithReader
@@ -72,6 +73,10 @@ func (s *site) hadithRoute(w http.ResponseWriter, r *http.Request) {
 	if len(parts) == 1 && parts[0] == "" {
 		parts = nil
 	}
+	if !s.synthetic && len(parts) > 0 && !isPrimaryHadith(parts[0]) {
+		s.error(w, r, 404, "This collection is outside the active Twelver catalogue.")
+		return
+	}
 	v := &hadithView{Mode: values.Get("mode"), Print: values.Get("print") == "1"}
 	if v.Mode == "" {
 		v.Mode = "bilingual"
@@ -92,11 +97,21 @@ func (s *site) hadithRoute(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if len(parts) == 0 {
+		references, err := s.store.ReferenceBooks(r.Context(), []string{"al-kafi", "al-faqih", "tahdhib-al-ahkam", "al-istibsar"})
+		if err != nil {
+			s.error(w, r, 503, "Reference editions unavailable.")
+			return
+		}
 		for _, c := range collections {
-			if !s.synthetic && values.Get("comparative") != "1" && !isPrimaryHadith(c.ID) {
+			if !s.synthetic && !isPrimaryHadith(c.ID) {
 				continue
 			}
 			sh := hadithShelf{Collection: c}
+			for _, e := range references {
+				if e.Work == c.ID {
+					sh.References = append(sh.References, e)
+				}
+			}
 			for _, e := range all {
 				if e.Collection == c.ID {
 					sh.Editions = append(sh.Editions, e)

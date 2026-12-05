@@ -23,6 +23,7 @@ type Book struct {
 // BookEdition identifies a currently admitted edition of a work.
 type BookEdition struct {
 	ID, Title, Language, SourceID, Revision string
+	ReferenceLabel                          string
 	Volumes, Records                        int
 	Source                                  catalog.Source
 }
@@ -47,6 +48,7 @@ type BookReading struct {
 	Source                                                                                    catalog.Source
 	Parts                                                                                     []BookPart
 	Previous, Next                                                                            string
+	ReferenceLabel                                                                            string
 }
 
 // Path returns the permanent version-specific reading route.
@@ -100,6 +102,7 @@ func (s *Store) BookEditions(ctx context.Context, work string) ([]BookEdition, e
 		if err := json.Unmarshal([]byte(raw), &e.Source); err != nil {
 			return nil, err
 		}
+		e.ReferenceLabel = ReferenceLabel(e.Source)
 		out = append(out, e)
 	}
 	return out, rows.Err()
@@ -209,6 +212,7 @@ func (s *Store) ReadBook(ctx context.Context, q BookQuery) ([]BookReading, int, 
 			if r.URL == "" {
 				r.URL = r.Source.URL
 			}
+			r.ReferenceLabel = ReferenceLabel(r.Source)
 			result = append(result, r)
 		}
 		result[len(result)-1].Parts = append(result[len(result)-1].Parts, p)
@@ -273,4 +277,31 @@ func (s *Store) BookLinks(ctx context.Context, work string) ([]BookWorkLink, err
 		links = append(links, link)
 	}
 	return links, rows.Err()
+}
+
+// ReferenceBook is a permitted whole-book edition without inferred narration numbering.
+type ReferenceBook struct {
+	Work, Title, Edition, Language string
+	Records                        int
+}
+
+// ReferenceBooks returns a bounded shelf with one permission-aware grouped query.
+func (s *Store) ReferenceBooks(ctx context.Context, works []string) ([]ReferenceBook, error) {
+	if len(works) > 24 {
+		return nil, fmt.Errorf("too many shelf works")
+	}
+	rows, err := s.db.QueryContext(ctx, `SELECT v.work_id,v.edition_title,v.edition_id,v.edition_language,count(*) FROM readable_versions v WHERE v.kind='book' AND v.work_id IN(SELECT value FROM json_each(?)) GROUP BY v.edition_id ORDER BY v.work_id,v.edition_id LIMIT 48`, mustJSON(works))
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var out []ReferenceBook
+	for rows.Next() {
+		var e ReferenceBook
+		if err := rows.Scan(&e.Work, &e.Title, &e.Edition, &e.Language, &e.Records); err != nil {
+			return nil, err
+		}
+		out = append(out, e)
+	}
+	return out, rows.Err()
 }

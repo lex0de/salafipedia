@@ -24,7 +24,7 @@ func TestDossierRoutesPrivacyAndCitations(t *testing.T) {
 	d.Scope, d.Limitations = "Catalogue fixture scope.", "Invented engineering data only."
 	d.Sections[1].Evidence = []dossiers.Evidence{
 		{Target: choices[0].Target, Relation: "context", Reason: "Shows a test passage.", Context: "The complete invented paragraph."},
-		{Target: dossiers.Target{External: "islamqa-en-49030"}, Relation: "related", Reason: "Metadata reader test.", Context: "The external catalogue is used as a link."},
+		{Target: dossiers.Target{External: "imami-sistani-laws"}, Relation: "related", Reason: "Metadata reader test.", Context: "The external catalogue is used as a link."},
 	}
 	d.Sections[2].Editorial = "Synthetic counterposition text <b>escaped</b>."
 	r, err := s.SaveDossier(ctx, d, false)
@@ -63,7 +63,7 @@ func TestDossierRoutesPrivacyAndCitations(t *testing.T) {
 	assert("/search?q=filing+drawer", 200, "SYNTHETIC filing drawer dossier", "Markup is plain text")
 	assert("/search?q=filing+drawer&corpus=dossier", 200, "SYNTHETIC filing drawer dossier", "Markup is plain text")
 	assert("/topics/tawhid", 200, "Editorial research dossiers", "Markup is plain text")
-	assert("/evidence?q=IslamQA+49030&mode=reference", 200, "SYNTHETIC filing drawer dossier", "Markup is plain text")
+	assert("/evidence?q=filing+drawer&corpus=dossier", 200, "SYNTHETIC filing drawer dossier", "Markup is plain text")
 	assert("/refutations?page=999", 400, "Invalid dossier page", "Synthetic editor")
 	w := httptest.NewRecorder()
 	h.ServeHTTP(w, httptest.NewRequest("POST", path, nil))

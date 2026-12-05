@@ -93,10 +93,10 @@ func TestScholarlyRoutes(t *testing.T) {
 		code int
 		want string
 	}{
-		{"/books", 200, "Al-Aqidah al-Wasitiyyah"},
-		{"/scholars?name=taymiyah", 200, "Ibn Taymiyyah"},
-		{"/scholars/ibn-taymiyyah", 200, "1263–1328"},
-		{"/books/al-aqidah-al-wasitiyyah", 200, "No edition is admitted"},
+		{"/books", 200, "Al-Itiqadat"},
+		{"/scholars?name=kulayni", 200, "Al-Kulayni"},
+		{"/scholars/ibn-taymiyyah", 404, ""},
+		{"/books/al-aqidah-al-wasitiyyah", 404, "Unknown work"},
 		{"/books/not-a-work", 404, "Unknown work"},
 		{base, 200, "Volume 2"},
 		{base + "/volumes/2", 200, "vol. 2"},
@@ -111,10 +111,10 @@ func TestScholarlyRoutes(t *testing.T) {
 		{records[1].Path() + "&reading=english", 404, "No currently permitted reviewed passage"},
 		{base + "?reading=side-by-side", 400, "Choose a specific passage"},
 		{base + "?reading=wrong", 400, "Unknown reading layout"},
-		{"/books/al-usul-al-thalathah", 200, "direct translation"},
+		{"/books/al-usul-al-thalathah", 404, "Unknown work"},
 		{"/artifacts/sha256/619db1644ce242edb597fc73323f83446d47b4fe57e29a7d6db30d0f13466647", 404, ""},
-		{"/search?q=Ibn+Taymiyyah", 303, "/scholars/ibn-taymiyyah"},
-		{"/search?q=Majmoo+al-Fatawa+3%3A25", 200, "No admitted edition verifies this locator"},
+		{"/search?q=Ibn+Taymiyyah", 200, "No matching admitted text"},
+		{"/search?q=Majmoo+al-Fatawa+3%3A25", 200, "No matching admitted text"},
 		{"/search?q=SYNTHETIC+catalogue+workbook+1%2F25", 200, "Exact reference choices"},
 		{"/search?corpus=book&work=synthetic-workbook&q=blue", 200, "Book body"},
 		{"/documents/" + records[0].ID + "/versions/" + records[0].Version, 303, records[0].Path()},

@@ -38,11 +38,16 @@ func openITI(ctx context.Context, scanner *bufio.Scanner, source catalog.Source,
 	var paragraph fragment
 	var pendingBytes, position, line int
 	var headerEnded, editorial bool
+	endnotes := false
 	seenVolumes := map[string]bool{}
 	volume := "unlabelled"
 	unsupportedInline := "@|~"
-	extended := spec.OpenITIProfile == "imami-2026-v2"
-	pages, tags := pageTag, analysisTag
+	expanded := spec.OpenITIProfile == "imami-2026-v3"
+	extended := spec.OpenITIProfile == "imami-2026-v2" || expanded
+	pages, tags, headings := pageTag, analysisTag, heading
+	if expanded {
+		headings = regexp.MustCompile(`^#{1,3} *(\|+) *(.*)$`)
+	}
 	if extended {
 		pages = regexp.MustCompile(`\bPageV([0-9]{2})P([0-9]{1,3})\b`)
 		tags = regexp.MustCompile(analysisTag.String() + `|@(?:HAD|QUR)[0-9]*\b@?`)
@@ -107,18 +112,32 @@ func openITI(ctx context.Context, scanner *bufio.Scanner, source catalog.Source,
 		}
 		prefix, role, body := false, "body", raw
 		switch {
+		case expanded && raw == "#####ENDNOTES#":
+			finishParagraph()
+			endnotes = true
+			continue
+		case expanded && strings.HasPrefix(raw, "### $ "):
+			prefix, body = true, strings.TrimPrefix(raw, "### $ ")
+		case expanded && strings.HasPrefix(raw, "#. "):
+			// Retain this irregular source prefix literally rather than guessing punctuation.
+			prefix, body = true, raw
 		case raw == "### |EDITOR|":
 			finishParagraph()
 			editorial = true
 			continue
-		case heading.MatchString(raw):
-			match := heading.FindStringSubmatch(raw)
+		case headings.MatchString(raw):
+			match := headings.FindStringSubmatch(raw)
 			depth := len(match[1])
-			if depth > len(sections)+1 || len(h.Sections) >= 5000 {
+			if (!expanded && depth > len(sections)+1) || depth > 16 || len(h.Sections) >= 5000 {
 				return fmt.Errorf("invalid OpenITI heading depth on line %d", line)
 			}
 			finishParagraph()
 			editorial = false
+			if expanded && depth > len(sections)+1 {
+				// A skipped source heading level attaches to the nearest actual ancestor.
+				// No synthetic heading or religious text is introduced.
+				depth = len(sections) + 1
+			}
 			sections = sections[:depth-1]
 			var parent string
 			if len(sections) > 0 {
@@ -134,6 +153,8 @@ func openITI(ctx context.Context, scanner *bufio.Scanner, source catalog.Source,
 			continue
 		case strings.HasPrefix(raw, "# "):
 			prefix, body = true, raw[2:]
+		case expanded && strings.HasPrefix(raw, "#") && !strings.HasPrefix(raw, "##"):
+			prefix, body = true, strings.TrimPrefix(raw, "#")
 		case strings.HasPrefix(raw, "~~"):
 			body = raw[2:]
 		case pages.MatchString(raw) && strings.TrimSpace(pages.ReplaceAllString(raw, "")) == "":
@@ -142,6 +163,9 @@ func openITI(ctx context.Context, scanner *bufio.Scanner, source catalog.Source,
 				return fmt.Errorf("unsupported OpenITI structure on line %d", line)
 			}
 			prefix = true
+		}
+		if endnotes && role == "body" {
+			role = "note"
 		}
 		if editorial && role == "body" {
 			role = "editorial"

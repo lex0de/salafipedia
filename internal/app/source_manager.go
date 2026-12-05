@@ -23,7 +23,7 @@ import (
 
 func isSourceManager(command string) bool {
 	switch command {
-	case "sources manage", "sources inventory", "sources acquire", "sources propose", "sources review-batch", "sources publish-batch":
+	case "sources audit", "sources missing-translations", "sources references", "sources publish-references", "sources acquire-eligible", "sources manage", "sources inventory", "sources acquire", "sources propose", "sources review-batch", "sources publish-batch":
 		return true
 	}
 	return false
@@ -33,10 +33,10 @@ func validateSourceManagerOptions(o options) error {
 	if o.identity != "" || o.edition != "" || o.revision != 0 || o.record != "" || o.position != 1 || o.recordVersion != "" || o.targetVersion != "" || o.locator != "" || o.evidence != "" || o.ordinal != -1 || o.run != "" || o.confirm || o.reportHash != "" || o.reviewer != "" || o.network || o.attest || o.authorize || o.online || o.label != "" || o.ledger != "" || o.head != "" || o.actor != "" || o.reason != "" || o.scopeKind != "" || o.retention != "" || o.release != "" {
 		return fmt.Errorf("flags do not apply to this Source Manager command")
 	}
-	if o.command != "sources inventory" && (o.corpus != "" || o.author != "" || o.work != "" || o.language != "") {
+	if o.command != "sources inventory" && o.command != "sources missing-translations" && (o.corpus != "" || o.author != "" || o.work != "" || o.language != "") {
 		return fmt.Errorf("coverage filters require sources inventory")
 	}
-	if o.command != "sources propose" && o.output != "" || o.command != "sources acquire" && (o.file != "" || o.from != "" || o.dryRun) || o.command != "sources acquire" && o.command != "sources publish-batch" && o.typed != "" {
+	if o.command != "sources propose" && o.output != "" || o.command != "sources acquire" && (o.file != "" || o.from != "" || o.dryRun) || o.command != "sources acquire" && o.command != "sources publish-batch" && o.command != "sources publish-references" && o.command != "sources acquire-eligible" && o.typed != "" {
 		return fmt.Errorf("file, preview, output or confirmation flags do not apply to this command")
 	}
 	if o.file != "" && o.from != "" {
@@ -106,6 +106,12 @@ func inventoryRow(s catalog.Source) sourceInventory {
 	} else if s.Acquisition.AcquiredAt != "" {
 		row.Acquisition, row.Validation = "exact original retained privately", "format or qualified conversion outstanding"
 	}
+	if !s.Rights.Permissions.Allows("index", "display") {
+		row.Validation = "Indexing/display rights unresolved; no reference publication"
+	}
+	if !s.CatalogueEligible() {
+		row.Class, row.Acquisition, row.Validation = s.EditorialClass(), "editorially excluded; preserved privately", "not eligible for active admission"
+	}
 	return row
 }
 
@@ -147,15 +153,37 @@ func readSourceInventory(ctx context.Context, cfg config.Config, r *catalog.Regi
 	}
 	for _, s := range r.Sources {
 		row := inventoryRow(s)
-		if o.source != "" && o.source != s.ID || o.corpus != "" && !sourceInCorpus(s.Kind, strings.ToLower(o.corpus)) || o.language != "" && !slices.Contains(s.Languages, o.language) || o.work != "" && !hasSourceWork(s, o.work) && !matchesSourceFilter(s.Title, o.work) || o.author != "" && !slices.ContainsFunc(s.Authors, func(a string) bool { return matchesSourceFilter(a, o.author) }) && (s.LocalEdition() == nil || s.LocalEdition().AuthorID != o.author) {
+		if !s.CatalogueEligible() && o.source != s.ID && o.command != "sources audit" {
+			continue
+		}
+		if o.source != "" && o.source != s.ID || o.corpus != "" && !sourceInCorpus(s.Kind, strings.ToLower(o.corpus)) || o.command != "sources missing-translations" && o.language != "" && !slices.Contains(s.Languages, o.language) || o.work != "" && !hasSourceWork(s, o.work) && !matchesSourceFilter(s.Title, o.work) || o.author != "" && !slices.ContainsFunc(s.Authors, func(a string) bool { return matchesSourceFilter(a, o.author) }) && (s.LocalEdition() == nil || s.LocalEdition().AuthorID != o.author) {
 			continue
 		}
 		if row.Work != "" {
 			for _, peer := range r.Sources {
-				if peer.ID != s.ID && (hasSourceWork(peer, row.Work) || hasSourceWork(s, sourceWork(peer))) && !slices.Equal(peer.Languages, s.Languages) {
+				if peer.EditoriallyEligible() && peer.ID != s.ID && (hasSourceWork(peer, row.Work) || hasSourceWork(s, sourceWork(peer))) && !slices.Equal(peer.Languages, s.Languages) {
 					row.Counterparts = append(row.Counterparts, peer.ID+" ("+strings.Join(peer.Languages, ", ")+")")
 				}
 			}
+		}
+		if o.command == "sources missing-translations" {
+			wanted := o.language
+			if wanted == "" {
+				wanted = "en"
+			}
+			if row.Work == "" || slices.Contains(s.Languages, wanted) {
+				continue
+			}
+			found := false
+			for _, peer := range r.Sources {
+				if peer.EditoriallyEligible() && hasSourceWork(peer, row.Work) && slices.Contains(peer.Languages, wanted) && ingest.CheckSource(peer) == nil {
+					found = true
+				}
+			}
+			if found {
+				continue
+			}
+			row.Validation = "Missing qualified " + wanted + " edition; candidate links do not establish availability"
 		}
 		for _, e := range status.Editions {
 			if e.Source == s.ID {
@@ -248,6 +276,22 @@ func runSourceManager(ctx context.Context, o options, cfg config.Config, r *cata
 
 func sourceAction(ctx context.Context, t terminal, cfg config.Config, r *catalog.Registry, o options) (int, error) {
 	switch o.command {
+	case "sources references", "sources publish-references":
+		return referenceBatch(ctx, cfg, r, o, t.out)
+	case "sources acquire-eligible":
+		var ids []string
+		for _, source := range r.Sources {
+			if ingest.CheckSource(source) == nil {
+				if _, err := ingest.ProviderURL(source); err == nil && source.Rights.Permissions.Allows("index", "display") {
+					ids = append(ids, source.ID)
+				}
+			}
+		}
+		if len(ids) == 0 {
+			return 0, fmt.Errorf("no qualified network artifacts in the registry")
+		}
+		o.command, o.source = "sources acquire", strings.Join(ids, ",")
+		return sourceBatch(ctx, t, cfg, r, o)
 	case "sources acquire", "sources review-batch", "sources publish-batch":
 		return sourceBatch(ctx, t, cfg, r, o)
 	case "sources propose":
@@ -272,12 +316,22 @@ func sourceAction(ctx context.Context, t terminal, cfg config.Config, r *catalog
 func manageSources(ctx context.Context, t terminal, cfg config.Config, r *catalog.Registry) (int, error) {
 	fmt.Fprintf(t.out, "Shiapedia Source Manager\nLibrary: %s\n", terminalText(cfg.DataDir))
 	for {
-		answer, err := t.ask("Choose list, corpus, scholar, work, language, inspect, propose, acquire, local, queue, review, publish, updates or exit: ")
+		answer, err := t.ask("Choose list, corpus, scholar, work, language, inspect, propose, acquire, local, queue, review, publish, updates, references, publish-references, acquire-eligible or exit: ")
 		if err != nil {
 			return 0, err
 		}
 		o := options{command: "sources inventory", position: 1, ordinal: -1}
 		switch answer {
+		case "references", "publish-references":
+			o.command = "sources " + answer
+			if answer == "publish-references" {
+				if err := t.confirm("Publish all independently eligible source-faithful reference editions?", "local-reference"); err != nil {
+					return 0, err
+				}
+				o.typed = "local-reference"
+			}
+		case "acquire-eligible":
+			o.command = "sources acquire-eligible"
 		case "exit":
 			return 0, nil
 		case "list":
@@ -312,7 +366,7 @@ func manageSources(ctx context.Context, t terminal, cfg config.Config, r *catalo
 				}
 			}
 			if err == nil && answer == "updates" {
-				if o.source != "tanzil-uthmani-hafs" && o.source != "quranenc-hilali-khan" {
+				if o.source != "tanzil-uthmani-hafs" {
 					fmt.Fprintln(t.out, "No supported provider version lookup for this source. Compare the pinned edition with current provider documentation.")
 					continue
 				}

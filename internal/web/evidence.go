@@ -121,7 +121,7 @@ func evidenceRequest(values url.Values) (search.Query, string, error) {
 	}
 	q.Corpora, q.Strict = corpora, true
 	q.Filters = search.Filters{
-		Comparative: values.Get("comparative") == "1",
+		Comparative: false,
 		Collection:  values.Get("collection"), Book: values.Get("book"), Chapter: values.Get("chapter"), Language: values.Get("language"),
 		Narrator: values.Get("narrator"), Scholar: values.Get("scholar"), Grade: values.Get("grade"), Context: values.Get("context"),
 		Author: values.Get("author"), Work: values.Get("work"), Subject: values.Get("subject"), Volume: values.Get("volume"), Section: values.Get("section"),
@@ -178,13 +178,13 @@ func (s *site) evidenceRoute(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 	view.Coverage, err = s.store.EvidenceAvailability(ctx, s.registry)
 	if err == nil {
-		if !q.Comparative && !s.synthetic {
+		if !s.synthetic {
 			view.Coverage.Editions = slices.DeleteFunc(view.Coverage.Editions, func(e store.EvidenceEdition) bool { return e.Tradition == "comparative" })
 		}
 		view.Missing = missingEvidence(view.Coverage)
 		var links []store.ExternalResource
 		links, err = s.store.ExternalResources(ctx, store.WritingFilter{}, "")
-		if !q.Comparative && !s.synthetic {
+		if !s.synthetic {
 			links = slices.DeleteFunc(links, func(e store.ExternalResource) bool {
 				for _, src := range s.registry.Sources {
 					if src.ID == e.Source {

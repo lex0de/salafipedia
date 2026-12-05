@@ -48,13 +48,13 @@ func (s *site) writingsRoute(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	v := &writingsView{Path: r.URL.Path, Section: heading, Availability: values.Get("availability")}
-	f := store.WritingFilter{PrimaryOnly: !s.synthetic && values.Get("comparative") != "1", Kind: kind, Source: values.Get("source"), Language: values.Get("language"), From: values.Get("from"), To: values.Get("to")}
+	f := store.WritingFilter{PrimaryOnly: !s.synthetic, Kind: kind, Source: values.Get("source"), Language: values.Get("language"), From: values.Get("from"), To: values.Get("to")}
 	options, err := s.store.WritingOptions(r.Context())
 	if err != nil {
 		s.error(w, r, 503, "Contemporary catalogue unavailable.")
 		return
 	}
-	if !s.synthetic && values.Get("comparative") != "1" {
+	if !s.synthetic {
 		options = slices.DeleteFunc(options, func(o store.WritingOption) bool {
 			if o.Kind == "topic" || o.ID == "sistani-office" {
 				return false

@@ -19,6 +19,9 @@ import (
 
 // VersionFor preserves all earlier parser contracts and names the local contract.
 func VersionFor(format string) string {
+	if format == "tanzil-translation-txt-v1" {
+		return "quran-tanzil-translation-v1"
+	}
 	if format == "shiapedia-quran-jsonl-v1" {
 		return "quran-jsonl-v1"
 	}

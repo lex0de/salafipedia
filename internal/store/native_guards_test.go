@@ -99,9 +99,9 @@ func TestAvailabilityCacheTracksProviderClock(t *testing.T) {
 		t.Fatal(err)
 	}
 	reader := &Store{db: s.db} // Same test-owned database, with reader caching.
-	before, err := reader.EvidenceAvailability(ctx, registry)
-	if err != nil || before.Provider.State != "expires soon" {
-		t.Fatal(before.Provider.State, err)
+	before, err := reader.providerStatus(ctx, registry.Sources[1])
+	if err != nil || before.State != "expires soon" {
+		t.Fatal(before.State, err)
 	}
 	key, err := reader.availabilityKey(ctx, registry.Hash)
 	if err != nil {
@@ -114,9 +114,9 @@ func TestAvailabilityCacheTracksProviderClock(t *testing.T) {
 		t.Fatal(ctx.Err())
 	case <-timer.C:
 	}
-	after, err := reader.EvidenceAvailability(ctx, registry)
-	if err != nil || after.Provider.State != "expired" {
-		t.Fatal(after.Provider.State, err)
+	after, err := reader.providerStatus(ctx, registry.Sources[1])
+	if err != nil || after.State != "expired" {
+		t.Fatal(after.State, err)
 	}
 	newKey, err := reader.availabilityKey(ctx, registry.Hash)
 	if err != nil || newKey.generation != key.generation || newKey.providers == key.providers {

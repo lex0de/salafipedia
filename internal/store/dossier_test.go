@@ -122,27 +122,27 @@ func TestDossierWorkflowAndRights(t *testing.T) {
 func TestDossierExternalAndInvalidTargets(t *testing.T) {
 	s, _, _ := newLibrary(t, true)
 	ctx := context.Background()
-	d := syntheticDossier(dossiers.Target{External: "islamqa-en-49030"})
+	d := syntheticDossier(dossiers.Target{External: "imami-sistani-laws"})
 	r, err := s.SaveDossier(ctx, d, false)
 	if err != nil {
 		t.Fatal(err)
 	}
 	publishSyntheticDossier(t, s, r)
 	pub, err := s.Dossier(ctx, d.Slug, 0, true)
-	if err != nil || pub.Sections[1][0].Quote != "" || pub.Sections[1][0].Link.AnswerNumber != "49030" {
+	if err != nil || pub.Sections[1][0].Quote != "" || pub.Sections[1][0].Link.Source != "sistani-official" {
 		t.Fatal("external metadata", err)
 	}
-	if m, _, err := s.DossierCatalogue(ctx, DossierFilter{Term: "IslamQA 49030", Mode: "reference"}); err != nil || len(m) != 1 {
+	if m, _, err := s.DossierCatalogue(ctx, DossierFilter{Term: "official office", Mode: "normalized"}); err != nil || len(m) != 1 {
 		t.Fatal(m, err)
 	}
-	if _, err := s.db.Exec(`UPDATE external_resources SET description='Unreviewed replacement description' WHERE id='islamqa-en-49030'`); err != nil {
+	if _, err := s.db.Exec(`UPDATE external_resources SET description='Unreviewed replacement description' WHERE id='imami-sistani-laws'`); err != nil {
 		t.Fatal(err)
 	}
 	pub, err = s.Dossier(ctx, d.Slug, 0, true)
 	if err != nil || !pub.ReviewRequired || pub.Sections[1][0].Link.Description != "" {
 		t.Fatal("changed external metadata", err)
 	}
-	if m, _, err := s.DossierCatalogue(ctx, DossierFilter{Term: "IslamQA 49030", Mode: "reference"}); err != nil || len(m) != 0 {
+	if m, _, err := s.DossierCatalogue(ctx, DossierFilter{Term: "official office", Mode: "normalized"}); err != nil || len(m) != 0 {
 		t.Fatal(m, err)
 	}
 	d.Slug = "synthetic-invalid-target"

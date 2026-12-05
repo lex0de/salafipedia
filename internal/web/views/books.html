@@ -42,7 +42,7 @@
 		{{if .Source.Translators}}<p>Translator · {{join .Source.Translators ", "}}</p>{{end}}
 		{{range .Parts}}<div class="book-part" lang="{{$r.Language}}" dir="{{direction $r.Language}}">{{if ne .Role "body"}}<small>{{.Role}}</small>{{end}}<p>{{.Original}}</p>{{if .Kind}}<small>{{.Kind}} · {{.State}}{{if .Link}} · <a href="{{.Link}}" rel="noopener noreferrer">Referenced source</a>{{end}}{{with .Evidence}} · {{.}}{{end}}</small>{{end}}</div>{{end}}
 		<p class="source-notice">Revision {{.Revision}}{{if safeURL .URL}} · <a href="{{.URL}}" rel="noopener noreferrer">Original source</a>{{end}}{{if .FirstLine}} · Artifact lines {{.FirstLine}}–{{.LastLine}}{{end}}</p>
-		<p class="source-notice">{{.Source.Book.Notice}}</p>
+		<p class="source-notice">{{.Source.Book.Notice}}</p>{{if .ReferenceLabel}}<p class="source-notice">{{.ReferenceLabel}}</p>{{end}}
 		<p class="book-print-citation">{{.Citation}}</p>
 		<details class="book-controls" {{if eq $i 0}}id="quotation-tools"{{end}}><summary>Copy citation or passage</summary><label>Scholarly citation <textarea readonly id="book-citation-{{$i}}">{{.Citation}}</textarea></label><button class="copy-field" data-copy="book-citation-{{$i}}" type="button" hidden>Copy reference</button><span role="status"></span>
 		{{if .Copy}}<label>Attributed original <textarea readonly id="book-copy-{{$i}}">{{.Copy}}</textarea></label><button class="copy-field" data-copy="book-copy-{{$i}}" type="button" hidden>Copy passage</button><span role="status"></span>{{end}}</details>
@@ -53,7 +53,7 @@
 	{{if .Next}}<a href="{{.Next}}">Next reading page</a>{{end}}
 {{else if .Book}}
 	<p><bdi lang="ar">{{.Book.Arabic}}</bdi> · {{.Book.Author}} · {{.Book.Subject}}</p>
-	<h2>Admitted editions</h2>{{range .Editions}}<p><a href="/books/{{$.Scholarly.Book.ID}}/{{.ID}}">{{.Title}}</a> · {{.Language}} · {{.Volumes}} volume identities · {{.Records}} reading units · {{.Revision}} · {{.Source.Book.Coverage}} digital coverage · <a href="/sources/{{.SourceID}}">Source</a>{{if .Source.Translators}} · Translator {{join .Source.Translators ", "}}{{end}}{{if .Source.Book.Editor}} · Editor {{.Source.Book.Editor}}{{end}}</p>{{else}}<p>No edition is admitted for reading.</p>{{end}}
+	<h2>Admitted editions</h2>{{range .Editions}}<p><a href="/books/{{$.Scholarly.Book.ID}}/{{.ID}}">{{.Title}}</a> · {{.Language}} · {{.Volumes}} volume identities · {{.Records}} reading units · {{.Revision}} · {{.Source.Book.Coverage}} digital coverage · <a href="/sources/{{.SourceID}}">Source</a>{{if .ReferenceLabel}} · {{.ReferenceLabel}}{{end}}{{if .Source.Translators}} · Translator {{join .Source.Translators ", "}}{{end}}{{if .Source.Book.Editor}} · Editor {{.Source.Book.Editor}}{{end}}</p>{{else}}<p>No edition is admitted for reading.</p>{{end}}
 	{{if .WorkLinks}}<h2>Related works</h2><ul>{{range .WorkLinks}}<li>{{.Kind}} · <a href="/books/{{.Target}}">{{.Title}}</a> · {{if safeURL .Evidence}}<a href="{{.Evidence}}" rel="noopener noreferrer">Evidence</a>{{else}}{{.Evidence}}{{end}}</li>{{end}}</ul>{{end}}
 	{{if .Candidates}}<h2>Identified source editions</h2>{{range .Candidates}}<p><a href="/sources/{{.ID}}">{{.Provider}} · {{.Version}}</a> · {{join .Languages ", "}} · {{.Coverage}}</p>
 		{{range .Editions}}{{if .Relationship}}<p>{{.Title}} · {{.RelationshipLabel}}{{if .Translators}} · {{join .Translators ", "}}{{end}}{{if .Publisher}} · {{.Publisher}}{{end}}</p>{{end}}{{end}}{{end}}{{end}}

@@ -64,7 +64,14 @@ func seedImami(ctx context.Context, tx *sql.Tx, registry *catalog.Registry) erro
 			return err
 		}
 	}
+	if _, err := tx.ExecContext(ctx, `INSERT INTO editorial_policies VALUES(?,?,strftime('%Y-%m-%dT%H:%M:%SZ','now')) ON CONFLICT DO NOTHING`, catalog.EditorialPolicy,
+		"Owner S2 authorization: exclusively Twelver local noncommercial library; source-faithful reference admission subject to independent rights and reproducible technical fidelity; no human scholarly authentication implied"); err != nil {
+		return err
+	}
 	for _, source := range registry.Sources {
+		if _, err := tx.ExecContext(ctx, `INSERT INTO editorial_sources VALUES(?,?,?,?) ON CONFLICT(source_id) DO UPDATE SET classification=excluded.classification,included=excluded.included,policy_id=excluded.policy_id`, source.ID, source.EditorialClass(), source.EditoriallyEligible(), catalog.EditorialPolicy); err != nil {
+			return err
+		}
 		tradition := source.Tradition
 		if tradition == "" {
 			tradition = "comparative"

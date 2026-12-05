@@ -18,18 +18,18 @@ func TestImamiCataloguesAndHonestUnavailableStates(t *testing.T) {
 		{"/ahl-al-bayt?imams=1", "Imam 12", "/ahl-al-bayt/fatimah-al-zahra"},
 		{"/maraji/al-sistani", "https://www.sistani.org/english/", "All maraji agree"},
 		{"/hadith", "Al-Kafi", "Sahih al-Bukhari"},
-		{"/hadith?comparative=1", "Sahih al-Bukhari", ""},
+		{"/hadith?comparative=1", "Al-Kafi", "Sahih al-Bukhari"},
 		{"/books", "Al-Itiqadat", "Al-Aqidah al-Wasitiyyah"},
-		{"/books?comparative=1", "Al-Aqidah al-Wasitiyyah", ""},
+		{"/books?comparative=1", "Al-Itiqadat", "Al-Aqidah al-Wasitiyyah"},
 		{"/theology", "العدل", ""},
 		{"/tafsir?surah=112&ayah=1", "No admitted units", "Automatically authenticated"},
 		{"/fiqh", "Marja", "Generated ruling"},
 		{"/ziyarat", "No admitted units", "Guaranteed reward"},
 		{"/duas", "Duas and Ziyarat", "Sa'id ibn Ali"},
 		{"/devotions", "Source-attested occasion", "Guaranteed reward"},
-		{"/research", "Research and Comparative Theology", "Published religious refutation"},
+		{"/research", "Research Library", "Published religious refutation"},
 		{"/evidence?q=IslamQA+49030", "No verified, currently available reference", "/fatawa/islamqa/en/49030"},
-		{"/evidence?q=IslamQA+49030&comparative=1", "/fatawa/islamqa/en/49030", "Answer body"},
+		{"/evidence?q=IslamQA+49030&comparative=1", "No verified, currently available reference", "/fatawa/islamqa/en/49030"},
 	} {
 		t.Run(tc.path, func(t *testing.T) {
 			w := httptest.NewRecorder()

@@ -279,7 +279,7 @@ func (s *Store) RollbackRelease(ctx context.Context, edition, release, actor, re
 	FROM edition_releases r JOIN editions e ON e.id=r.edition_id JOIN sources s ON s.id=r.source_id
 	JOIN rights_grants sg ON sg.source_id=s.id AND sg.edition_id IS NULL JOIN rights_grants eg ON eg.edition_id=e.id
 	JOIN source_revisions rev ON rev.id=r.revision_id LEFT JOIN quran_edition_conventions q ON q.edition_id=e.id
-	WHERE e.id=? AND r.id=? AND s.enabled=1 AND s.status='approved'`, edition, release).Scan(&source, &state, &active, &version, &synthetic, &provider, &permitted)
+	WHERE e.id=? AND r.id=? AND EXISTS(SELECT 1 FROM active_sources active WHERE active.id=s.id) AND s.enabled=1 AND s.status='approved'`, edition, release).Scan(&source, &state, &active, &version, &synthetic, &provider, &permitted)
 	if err != nil || state != "published" || !permitted {
 		return fmt.Errorf("%w: release is not a currently permitted, published member of the edition", ingest.ErrPermission)
 	}
@@ -290,10 +290,9 @@ func (s *Store) RollbackRelease(ctx context.Context, edition, release, actor, re
 		}
 	}
 	var runID string
-	err = s.db.QueryRowContext(ctx, `SELECT ir.id FROM release_admissions a JOIN import_runs ir ON ir.id=a.run_id
-		JOIN import_reviews rr ON rr.id=a.review_id WHERE a.release_id=? AND ir.release_id=a.release_id AND rr.run_id=ir.id
-		AND rr.report_hash=ir.report_hash AND ir.state='published' AND rr.publication_authorized=1
-		AND a.synthetic=? AND ir.synthetic=? AND rr.synthetic=?`, release, synthetic, synthetic, synthetic).Scan(&runID)
+	err = s.db.QueryRowContext(ctx, `SELECT ir.id FROM admitted_imports a JOIN import_runs ir ON ir.id=a.run_id
+		WHERE a.release_id=? AND ir.release_id=a.release_id AND a.report_hash=ir.report_hash AND ir.state='published'
+		AND a.synthetic=? AND ir.synthetic=?`, release, synthetic, synthetic).Scan(&runID)
 	if err != nil {
 		return fmt.Errorf("%w: original exact-report approval is unavailable", ingest.ErrPermission)
 	}

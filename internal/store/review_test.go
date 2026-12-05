@@ -54,12 +54,12 @@ func TestReviewBindsDisplayedReportAndRights(t *testing.T) {
 	}
 }
 
-func TestIslamQACatalogueWithdrawsWithMetadataDecision(t *testing.T) {
+func TestIslamQACatalogueRemainsEditoriallyExcluded(t *testing.T) {
 	ctx := t.Context()
 	s, registry, _ := newLibrary(t, false)
 	ref := catalog.IslamQAReference{}
 	first, err := s.IslamQAResults(ctx, ref, "")
-	if err != nil || len(first) != 12 {
+	if err != nil || len(first) != 0 {
 		t.Fatalf("initial catalogue: %d, %v", len(first), err)
 	}
 	updated := *registry

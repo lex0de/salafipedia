@@ -48,6 +48,9 @@ func NewID() (string, error) {
 
 // CheckSource requires an individually qualified edition and supported acquisition contract.
 func CheckSource(s catalog.Source) error {
+	if !s.EditoriallyEligible() {
+		return fmt.Errorf("%w: source is editorially excluded or not classified for this Twelver library", ErrPermission)
+	}
 	if !s.CanStage() {
 		return ErrPermission
 	}
@@ -74,10 +77,14 @@ func CheckSource(s catalog.Source) error {
 		}
 		return nil
 	}
-	if q.Format != "shiapedia-quran-jsonl-v1" && !regexp.MustCompile(`^[0-9]+\.[0-9]+(\.[0-9]+)?$`).MatchString(q.Version) {
+	if q.Format != "shiapedia-quran-jsonl-v1" && q.Format != "tanzil-translation-txt-v1" && !regexp.MustCompile(`^[0-9]+\.[0-9]+(\.[0-9]+)?$`).MatchString(q.Version) {
 		return fmt.Errorf("%w: invalid provider version", ErrIntegrity)
 	}
 	switch s.ID {
+	case "tanzil-qarai-en":
+		if q.Role != "translation" || q.Format != "tanzil-translation-txt-v1" || s.Tradition != "imami" || len(s.Translators) != 1 || s.Translators[0] != "Ali Quli Qarai" {
+			return ErrPermission
+		}
 	case "tanzil-uthmani-hafs":
 		if q.Role != "arabic" || q.Format != "tanzil-xml" {
 			return ErrPermission
@@ -115,6 +122,8 @@ func ProviderURL(s catalog.Source) (string, error) {
 	}
 	expected := ""
 	switch s.ID {
+	case "tanzil-qarai-en":
+		expected = "https://tanzil.net/trans/?transID=en.qarai&type=txt-2"
 	case "tanzil-uthmani-hafs":
 		expected = "https://tanzil.net/pub/download/index.php?quranType=uthmani&outType=xml&marks=true&sajdah=true&tatweel=true&agree=true"
 	case "quranenc-hilali-khan":
@@ -189,6 +198,14 @@ func Acquire(ctx context.Context, dataDir string, s catalog.Source, file string,
 		location, err := ProviderURL(s)
 		if err != nil {
 			return Artifact{}, err
+		}
+		// Reuse an unchanged retained original before making any outbound request.
+		hash, bytes, _ := s.ArtifactPins()
+		a := Artifact{SHA256: hash, Bytes: bytes, Path: "artifacts/sha256/" + hash}
+		if err := VerifyArtifact(ctx, dataDir, a); err == nil {
+			return a, nil
+		} else if !errors.Is(err, os.ErrNotExist) {
+			return Artifact{}, fmt.Errorf("retained original verification: %w", err)
 		}
 		u, _ := url.Parse(location)
 		client := Client(u.Hostname())

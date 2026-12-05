@@ -57,8 +57,7 @@ func (s *Store) PublicationReady(ctx context.Context, run ImportRun, source cata
 	if !source.Rights.Permissions.Allows("store", "index", "display") {
 		return fmt.Errorf("%w: storage, indexing and display grants are required", ingest.ErrPermission)
 	}
-	var id int64
-	if err := s.db.QueryRowContext(ctx, query("import-approved"), run.ID, run.ReportSHA256, run.Synthetic).Scan(&id); err != nil {
+	if _, err := s.importApproval(ctx, run, source); err != nil {
 		return fmt.Errorf("%w: matching recorded approval required", ingest.ErrPermission)
 	}
 	if source.Quran != nil && source.Quran.RequiresCurrent {

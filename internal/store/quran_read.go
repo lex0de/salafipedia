@@ -115,11 +115,14 @@ func (s *Store) RuntimeSources(ctx context.Context, r *catalog.Registry) ([]cata
 	}
 	result := make([]catalog.PublicSource, 0, len(r.Sources))
 	for _, source := range r.Sources {
+		if !source.CatalogueEligible() {
+			continue
+		}
 		public := source.Public()
 		if current := catalogue.sources[source.ID]; current.enabled {
 			public.ReadableRecords = current.count
 			public.Status = current.status
-			public.Verification = "Exact-artifact operator approval recorded; availability remains subject to current permissions and provider conditions"
+			public.Verification = "Admission is bound to exact evidence; source-faithful technical validation and actual human reviews remain distinct. Current rights and provider conditions still apply"
 			if current.count > 0 {
 				public.Availability = fmt.Sprintf("%d currently readable local records", current.count)
 			} else {

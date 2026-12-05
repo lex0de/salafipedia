@@ -263,14 +263,16 @@ func (s *Store) migrate(ctx context.Context, registry *catalog.Registry, appVers
 	if err := seedWritingCatalogue(ctx, tx); err != nil {
 		return err
 	}
-	if err := seedIslamQA(ctx, tx, registry); err != nil {
-		return err
-	}
 	if _, err := tx.ExecContext(ctx, query("registry-update"), registry.Hash); err != nil {
 		return err
 	}
 	if _, err := tx.ExecContext(ctx, query("registry-snapshot"), registry.Hash, registry.Snapshot()); err != nil {
 		return err
+	}
+	if len(sequence) >= 9 {
+		if err := seedImami(ctx, tx, registry); err != nil {
+			return err
+		}
 	}
 	if len(sequence) >= 2 {
 		for _, c := range hadith.Collections() {
@@ -279,11 +281,6 @@ func (s *Store) migrate(ctx context.Context, registry *catalog.Registry, appVers
 			}
 		}
 		if err := rebuild(ctx, tx); err != nil {
-			return err
-		}
-	}
-	if len(sequence) >= 9 {
-		if err := seedImami(ctx, tx, registry); err != nil {
 			return err
 		}
 	}

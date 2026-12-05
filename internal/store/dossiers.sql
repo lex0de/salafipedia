@@ -50,7 +50,7 @@ FROM targets t JOIN passages p ON p.id=t.passage ORDER BY t.n;
 -- name: dossier-external-targets
 SELECT CAST(j.key AS INTEGER),x.id,x.source_id,x.url,x.language,x.description,x.verified_at,coalesce(a.name,''),x.kind,json_array(x.source_id,x.url,x.language,x.description,x.verified_at,coalesce(a.name,''),x.kind)
 FROM json_each(?) j JOIN external_resources x ON x.id=json_extract(j.value,'$.external')
-JOIN sources s ON s.id=x.source_id LEFT JOIN agents a ON a.id=x.agent_id
+JOIN active_sources s ON s.id=x.source_id LEFT JOIN agents a ON a.id=x.agent_id
 WHERE s.synthetic=0 AND s.status IN('link-only','conditional','approved')
 AND (x.source_id<>'islamqa-info-links' OR s.status='link-only')
 ORDER BY CAST(j.key AS INTEGER);
@@ -95,7 +95,7 @@ SELECT p.slug,p.revision,p.digest,json_extract(r.authoring,'$.title'),coalesce(j
 			NOT EXISTS(SELECT 1 FROM permitted_versions v JOIN editions e ON e.id=v.edition_id WHERE v.id=b.version AND coalesce(e.active_release_id,'')=b.active_release) OR
 			NOT EXISTS(SELECT 1 FROM permitted_passages x WHERE x.id=b.passage)))
 		OR (b.external IS NOT NULL AND NOT EXISTS(
-			SELECT 1 FROM external_resources x JOIN sources s ON s.id=x.source_id LEFT JOIN agents a ON a.id=x.agent_id WHERE x.id=b.external AND x.url=b.external_url
+			SELECT 1 FROM external_resources x JOIN active_sources s ON s.id=x.source_id LEFT JOIN agents a ON a.id=x.agent_id WHERE x.id=b.external AND x.url=b.external_url
 			AND b.external_stamp=json_array(x.source_id,x.url,x.language,x.description,x.verified_at,coalesce(a.name,''),x.kind)
 			AND s.synthetic=0 AND s.status IN('link-only','conditional','approved') AND (x.source_id<>'islamqa-info-links' OR s.status='link-only')
 		))
@@ -137,7 +137,7 @@ AND (
 	)
 	OR (:edition='' AND :work='' AND :citation='' AND EXISTS(
 		SELECT 1 FROM dossier_evidence b JOIN external_resources x ON x.id=b.external AND x.url=b.external_url
-		JOIN sources sx ON sx.id=x.source_id LEFT JOIN agents ax ON ax.id=x.agent_id
+		JOIN active_sources sx ON sx.id=x.source_id LEFT JOIN agents ax ON ax.id=x.agent_id
 		WHERE b.slug=p.slug AND b.revision=p.revision AND sx.synthetic=0 AND sx.status IN('link-only','conditional','approved')
 		AND (x.source_id<>'islamqa-info-links' OR sx.status='link-only')
 		AND b.external_stamp=json_array(x.source_id,x.url,x.language,x.description,x.verified_at,coalesce(ax.name,''),x.kind)

@@ -134,19 +134,19 @@ func TestScholarApprovalIsIndependent(t *testing.T) {
 	ctx := context.Background()
 	s, _, _ := newLibrary(t, false)
 	profiles, err := s.Scholars(ctx)
-	if err != nil || len(profiles) != 85 {
+	if err != nil || len(profiles) != 40 {
 		t.Fatal(len(profiles), err)
 	}
 	found := 0
 	for _, p := range profiles {
-		if MatchScholar(p, "Ibn Taymiyah", true) {
+		if MatchScholar(p, "Al-Kulayni", true) {
 			found++
 		}
 	}
 	if found != 1 {
 		t.Fatal("alias not found", found)
 	}
-	if err := s.ApproveScholar(ctx, "ibn-taymiyyah", "Synthetic test reviewer"); err != nil {
+	if err := s.ApproveScholar(ctx, "al-kulayni", "Synthetic test reviewer"); err != nil {
 		t.Fatal(err)
 	}
 	profiles, err = s.Scholars(ctx)
@@ -154,7 +154,7 @@ func TestScholarApprovalIsIndependent(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, p := range profiles {
-		if p.ID == "ibn-taymiyyah" && (p.Status != "approved" || p.Local) {
+		if p.ID == "al-kulayni" && (p.Status != "approved" || p.Local) {
 			t.Fatal("identity review admitted a work", p)
 		}
 	}

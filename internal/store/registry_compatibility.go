@@ -41,7 +41,11 @@ func (s *Store) unchangedAdmissions(ctx context.Context, version int, current *c
 			}
 		}
 	}
-	rows, err := s.db.QueryContext(ctx, `SELECT s.id FROM sources s WHERE s.synthetic=0 AND s.enabled=1 AND s.status='approved' AND EXISTS(SELECT 1 FROM edition_releases r JOIN release_admissions a ON a.release_id=r.id WHERE r.source_id=s.id AND r.state='published')`)
+	admissions := "release_admissions"
+	if version >= 10 {
+		admissions = "admitted_imports"
+	}
+	rows, err := s.db.QueryContext(ctx, `SELECT s.id FROM sources s WHERE s.synthetic=0 AND s.enabled=1 AND s.status='approved' AND EXISTS(SELECT 1 FROM edition_releases r JOIN `+admissions+` a ON a.release_id=r.id WHERE r.source_id=s.id AND r.state='published')`)
 	if err != nil {
 		return nil, err
 	}

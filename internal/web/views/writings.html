@@ -22,7 +22,7 @@
 {{define "writings"}}
 	{{$v := .Writings}}
 	<div class="page-heading"><h1>{{.Title}}</h1>
-		{{if eq $v.Filter.Kind "fatwa"}}<p>Attributed questions and answers, alongside links to scholarly collections.</p><p><a href="/fatawa/islamqa">Browse the IslamQA.info link catalogue</a></p>{{else}}<p>Articles, treatises, letters and existing textual lessons.</p>{{end}}
+		{{if eq $v.Filter.Kind "fatwa"}}<p>Attributed questions and answers, alongside links to scholarly collections.</p>{{else}}<p>Articles, treatises, letters and existing textual lessons.</p>{{end}}
 	</div>
 	<form class="search-form" action="{{$v.Path}}" method="get" aria-label="Catalogue filters">
 		<label>Language <select name="language"><option value="">Any language</option><option value="ar" {{if eq $v.Filter.Language "ar"}}selected{{end}}>Arabic</option><option value="en" {{if eq $v.Filter.Language "en"}}selected{{end}}>English</option><option value="fa" {{if eq $v.Filter.Language "fa"}}selected{{end}}>Persian</option></select></label>

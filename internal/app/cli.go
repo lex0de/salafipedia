@@ -23,7 +23,7 @@ import (
 )
 
 // Version identifies this milestone; release automation may set it with -ldflags.
-var Version = "0.8.0-dev.shiapedia"
+var Version = "0.9.0-dev.s2"
 
 const help = `Shiapedia - a local Islamic reference library
 
@@ -47,9 +47,16 @@ Usage: shiapedia [options] COMMAND [options]
                                  Select a dossier with --id SLUG
   sources status | sources pending | sources inspect --source ID
   sources manage                  Browse and manage source editions
+  sources audit                   Inspect every active and historical source classification
   sources inventory [--corpus TYPE] [--author NAME] [--work ID] [--language CODE]
   sources propose [--output PATH]  Prepare a new private manifest proposal
   sources acquire --source IDS [--file PATH | --from DIR] [--dry-run] [--confirm IDS]
+  sources acquire-eligible         Plan and acquire qualified Twelver artifacts
+  sources missing-translations [--language en|ar|fa]
+                                  Identify missing qualified counterpart editions
+  sources references [--source ID] Assess source-faithful local-reference eligibility
+  sources publish-references [--source ID] --confirm local-reference
+                                  Publish individually eligible editions under S2 authorization
   sources review-batch [--source ID]
   sources publish-batch --source IDS [--confirm IDS]
   sources refresh --source ID --online

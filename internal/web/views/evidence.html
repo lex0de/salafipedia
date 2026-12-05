@@ -13,10 +13,9 @@
 {{else if not $v.Topic}}
 <form class="search-form research-form" action="/evidence" method="get" role="search" aria-label="Evidence Finder">
 	<label for="evidence-query">Text or reference</label>
-	<div class="search-box"><input id="evidence-query" name="q" type="search" value="{{.Query}}" dir="auto" maxlength="256" placeholder="2:255, التوحيد, IslamQA 49030"><button>Find evidence</button></div>
+	<div class="search-box"><input id="evidence-query" name="q" type="search" value="{{.Query}}" dir="auto" maxlength="256" placeholder="2:255, التوحيد, Al-Kafi"><button>Find evidence</button></div>
 	<div class="research-filters">
 		<label>Search mode<select name="mode"><option value="normalized" {{if eq $q.Mode "normalized"}}selected{{end}}>Normalized</option><option value="exact" {{if eq $q.Mode "exact"}}selected{{end}}>Exact original wording</option><option value="expanded" {{if eq $q.Mode "expanded"}}selected{{end}}>Expanded with curated aliases</option><option value="reference" {{if eq $q.Mode "reference"}}selected{{end}}>Reference only</option></select></label>
-		<label><input type="checkbox" name="comparative" value="1" {{if $q.Comparative}}checked{{end}}> Include comparative traditions</label>
 		<label>Availability<select name="availability"><option value="">All resources</option><option value="local" {{if eq .Availability "local"}}selected{{end}}>Local text</option><option value="external" {{if eq .Availability "external"}}selected{{end}}>External metadata</option></select></label>
 		<label>Language<select name="language"><option value="">All languages</option><option value="ar" {{if eq $q.Language "ar"}}selected{{end}}>Arabic</option><option value="en" {{if eq $q.Language "en"}}selected{{end}}>English</option><option value="fa" {{if eq $q.Language "fa"}}selected{{end}}>Persian</option><option value="ar-Latn" {{if eq $q.Language "ar-Latn"}}selected{{end}}>Transliteration</option><option value="mul" {{if eq $q.Language "mul"}}selected{{end}}>Mixed language</option></select></label>
 		<label>Topic<select name="subject"><option value="">All topics</option>{{if and $q.Subject (not (knownResearchTopic $q.Subject))}}<option value="{{$q.Subject}}" selected>{{$q.Subject}}</option>{{end}}{{range evidenceTopics}}<option value="{{.ID}}" {{if eq $q.Subject .ID}}selected{{end}}>{{.Title}} · {{.Arabic}}</option>{{end}}</select></label>
@@ -44,8 +43,8 @@
 	<section aria-label="Reference results">
 		<h2>Reference results</h2>
 		{{if $v.References.Choices}}<ul>{{range $v.References.Choices}}<li><a href="{{.Path}}"><bdi>{{.Label}}</bdi></a></li>{{end}}</ul>{{end}}
-		{{if $v.References.External}}{{template "islamqa-links" $v.References.External}}{{end}}
-		{{if not (or $v.References.Choices $v.References.External .Dossiers)}}<p>No verified, currently available reference matches this locator and the current filters. Check the spelling, numbering or edition.</p>{{end}}
+
+		{{if not (or $v.References.Choices .Dossiers)}}<p>No verified, currently available reference matches this locator and the current filters. Check the spelling, numbering or edition.</p>{{end}}
 	</section>
 	{{else}}
 	{{if $v.Facets}}<details class="evidence-facets"><summary>Refine these results</summary><p>Counts cover results on this page.</p><dl>{{range $v.Facets}}<dt>{{.Label}}</dt><dd>{{range .Options}}{{if .Path}}<a href="{{.Path}}"><bdi>{{.Label}}</bdi> · {{.Count}}</a>{{else}}<span><bdi>{{.Label}}</bdi> · {{.Count}}</span>{{end}}{{end}}</dd>{{end}}</dl></details>{{end}}
@@ -63,7 +62,7 @@
 		{{if $v.Notices}}<aside class="evidence-attribution" aria-label="Source attribution"><h3>Source attribution</h3><ul>{{range $v.Notices}}<li><a href="/sources/{{.ID}}">{{.ID}}</a> · {{.Text}}</li>{{end}}</ul></aside>{{end}}
 	</section>{{end}}
 	{{if $v.External}}<section aria-label="External evidence resources"><h2>External resources</h2><p>Only factual catalogue metadata was searched. Opening original resources requires internet access.</p>
-		{{range $v.External}}<article class="result evidence-card"><p class="eyebrow">Metadata · {{.Match}} · {{.Language}}{{if .AnswerNumber}} · IslamQA.info <bdi>{{.AnswerNumber}}</bdi>{{end}}</p>
+		{{range $v.External}}<article class="result evidence-card"><p class="eyebrow">Metadata · {{.Match}} · {{.Language}}</p>
 			<h3>{{if .Path}}<a href="{{.Path}}" dir="auto">{{.Description}}</a>{{else}}<span dir="auto">{{.Description}}</span>{{end}}</h3>
 			<p>{{.Attribution}} · {{.Source}} · Verified {{.Verified}}{{if .TopicEnglish}} · Editorial topic: {{.TopicEnglish}}{{end}}</p>
 			<a href="{{.URL}}" rel="noopener noreferrer">Open original resource</a>{{if .RelatedPath}} · <a href="{{.RelatedPath}}">Provider-linked language entry</a>{{end}}
@@ -80,6 +79,6 @@
 	{{if $v.Missing}}<p>Unavailable for local full-text search: {{join $v.Missing ", "}}.</p>{{end}}
 	{{if $v.Coverage.Pending}}<p>{{$v.Coverage.Pending}} acquired editions await review or publication.</p>{{end}}
 	{{with $v.Coverage.Provider}}{{if .State}}<p>QuranEnc version check: <strong>{{.State}}</strong>{{if .ValidUntil}} · <time datetime="{{.ValidUntil}}">{{.ValidUntil}}</time>{{end}}</p>{{end}}{{end}}
-	<p>{{$v.ExternalCount}} external catalogue entries available as metadata. <a href="/sources">Browse sources and permissions</a>. <a href="/fatawa/islamqa">Browse the IslamQA.info link catalogue</a>.</p>
+	<p>{{$v.ExternalCount}} external catalogue entries available as metadata. <a href="/sources">Browse sources and permissions</a>.</p>
 </section>
 {{end}}

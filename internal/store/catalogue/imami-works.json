@@ -103,5 +103,40 @@
 		"",
 		"al-sistani",
 		"fiqh"
+	],
+	[
+		"al-faqih",
+		"Man la Yahduruhu al-Faqih",
+		"من لا يحضره الفقيه",
+		"al-saduq",
+		"hadith-sciences"
+	],
+	[
+		"tahdhib-al-ahkam",
+		"Tahdhib al-Ahkam",
+		"تهذيب الأحكام",
+		"al-tusi",
+		"hadith-sciences"
+	],
+	[
+		"al-istibsar",
+		"Al-Istibsar",
+		"الاستبصار",
+		"al-tusi",
+		"hadith-sciences"
+	],
+	[
+		"sahifa-sajjadiyya",
+		"Al-Sahifah al-Sajjadiyyah",
+		"الصحيفة السجادية",
+		"ali-zayn-al-abidin",
+		"ibadah"
+	],
+	[
+		"mafatih-al-jinan",
+		"Mafatih al-Jinan",
+		"مفاتيح الجنان",
+		"abbas-al-qummi",
+		"ibadah"
 	]
 ]

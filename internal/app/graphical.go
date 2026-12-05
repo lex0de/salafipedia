@@ -4,6 +4,7 @@
 package app
 
 import (
+	"bufio"
 	"bytes"
 	"context"
 	"crypto/rand"
@@ -18,11 +19,14 @@ import (
 	"net"
 	"net/http"
 	"os"
+	"slices"
 	"strconv"
+	"strings"
 	"time"
 
 	"github.com/lex0de/shiapedia/internal/catalog"
 	"github.com/lex0de/shiapedia/internal/config"
+	"github.com/lex0de/shiapedia/internal/ingest"
 	"github.com/lex0de/shiapedia/internal/store"
 )
 
@@ -38,10 +42,25 @@ type graphicalAdmin struct {
 	template                    *template.Template
 }
 
+type graphicalAcquisition struct {
+	ID, Title, License string
+	Bytes              int64
+}
+
+type graphicalSource struct {
+	Source                  catalog.Source
+	State, Reason, Category string
+	Records                 int
+}
+
 type graphicalPage struct {
 	Login                                                       bool
 	CSRF, DataDir, Message, Detail, Source, Run, Report, Status string
+	Filter                                                      string
 	Sources                                                     []catalog.Source
+	Inventory                                                   []graphicalSource
+	Plan                                                        []graphicalAcquisition
+	PlanBytes                                                   int64
 	Queue                                                       []store.ReviewItem
 	CanReview                                                   bool
 }
@@ -132,7 +151,21 @@ func (a *graphicalAdmin) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	}
 	ctx, cancel := context.WithTimeout(r.Context(), 5*time.Minute)
 	defer cancel()
-	p := graphicalPage{CSRF: a.csrf, DataDir: a.cfg.DataDir, Sources: a.registry.Sources}
+	p := graphicalPage{CSRF: a.csrf, DataDir: a.cfg.DataDir, Filter: r.URL.Query().Get("filter")}
+	for _, source := range a.registry.Sources {
+		if _, err := ingest.ProviderURL(source); err == nil && source.Rights.Permissions.Allows("index", "display") {
+			_, n, _ := source.ArtifactPins()
+			license := ""
+			if source.Rights.License != nil {
+				license = *source.Rights.License
+			}
+			p.Plan = append(p.Plan, graphicalAcquisition{source.ID, source.Title, license, n})
+			p.PlanBytes += n
+		}
+		if source.CatalogueEligible() && p.Filter != "historical" || !source.CatalogueEligible() && p.Filter == "historical" {
+			p.Sources = append(p.Sources, source)
+		}
+	}
 	if r.Method == "POST" {
 		select {
 		case a.operations <- struct{}{}:
@@ -143,6 +176,7 @@ func (a *graphicalAdmin) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		}
 		p.Message = a.action(ctx, r, &p)
 	}
+	referenceReady := map[string]bool{}
 	s, err := store.Open(ctx, a.cfg.DataDir, false, false)
 	if err != nil {
 		p.Message += " Library unavailable: " + err.Error()
@@ -152,6 +186,22 @@ func (a *graphicalAdmin) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		}
 		if err == nil {
 			p.Queue, err = s.ReviewQueue(ctx, "")
+		}
+		if err == nil {
+			for _, item := range p.Queue {
+				if item.State != "awaiting-review" && item.State != "approved" {
+					continue
+				}
+				source, e := sourceByID(a.registry, item.Source)
+				if e != nil {
+					continue
+				}
+				run, e := s.ImportRun(ctx, item.ID)
+				if e == nil {
+					_, e = store.ReferenceBasis(run, source)
+					referenceReady[item.Source] = e == nil
+				}
+			}
 		}
 		if err == nil {
 			if status, e := s.Status(ctx, a.registry); e == nil {
@@ -164,6 +214,60 @@ func (a *graphicalAdmin) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		err = errors.Join(err, s.Close())
 		if err != nil {
 			p.Message += " " + err.Error()
+		}
+	}
+	for _, source := range p.Sources {
+		row := graphicalSource{Source: source, State: "rights-unresolved", Reason: strings.Join(source.Blockers, "; "), Category: "Qualified assessment required unless individual reference evidence exists"}
+		if !source.CatalogueEligible() {
+			row.State = "historical"
+		} else if ingest.CheckSource(source) == nil {
+			row.State = "available-for-acquisition"
+			if !source.Rights.Permissions.Allows("index", "display") {
+				row.State = "rights-unresolved"
+			}
+		}
+		if source.Status == "link-only" && source.CatalogueEligible() {
+			row.State = "external-only"
+		}
+		for _, item := range p.Queue {
+			if item.Source != source.ID {
+				continue
+			}
+			row.Records = item.Records
+			row.State = item.State
+			if item.State == "published" {
+				row.State = "published"
+			}
+			// Eligibility is fully revalidated under the exclusive lock before publication.
+			if source.EditoriallyEligible() && store.ReferenceLabel(source) != "" {
+				row.Category = "Source-faithful reference; scholarly authentication not independently assessed"
+				if referenceReady[source.ID] {
+					row.State = "ready-to-publish"
+				}
+			}
+		}
+		keep := p.Filter == "" || p.Filter == "historical" || p.Filter == row.State
+		if p.Filter == "missing-english" {
+			keep = source.Book != nil && !slices.Contains(source.Languages, "en")
+			for _, peer := range a.registry.Sources {
+				if peer.EditoriallyEligible() && sourceWork(peer) == sourceWork(source) && slices.Contains(peer.Languages, "en") && ingest.CheckSource(peer) == nil {
+					keep = false
+				}
+			}
+		}
+		if keep {
+			p.Inventory = append(p.Inventory, row)
+		}
+	}
+	queue := p.Queue
+	p.Queue = nil
+	for _, item := range queue {
+		source, e := sourceByID(a.registry, item.Source)
+		if e != nil {
+			continue
+		}
+		if p.Filter == "historical" && !source.CatalogueEligible() || p.Filter != "historical" && source.CatalogueEligible() && (item.State != "published" || p.Filter == "published") {
+			p.Queue = append(p.Queue, item)
 		}
 	}
 	a.render(w, p)
@@ -180,6 +284,27 @@ func (a *graphicalAdmin) render(w http.ResponseWriter, p graphicalPage) {
 }
 
 func (a *graphicalAdmin) action(ctx context.Context, r *http.Request, p *graphicalPage) string {
+	action := r.PostForm.Get("action")
+	if action == "publish-references" || action == "acquire-eligible" {
+		required := "local-reference"
+		if action == "acquire-eligible" {
+			required = "acquire"
+		}
+		if r.PostForm.Get("confirm") != required {
+			return "Type " + required + " to confirm the displayed batch policy."
+		}
+		var out bytes.Buffer
+		t := terminal{ctx, bufio.NewScanner(strings.NewReader(required + "\n")), &out}
+		o := options{command: "sources " + action, position: 1, ordinal: -1}
+		if action == "publish-references" {
+			o.typed = required
+		}
+		code, err := sourceAction(ctx, t, a.cfg, a.registry, o)
+		if err != nil {
+			return out.String() + " " + err.Error()
+		}
+		return fmt.Sprintf("Batch exit %d. %s", code, out.String())
+	}
 	sourceID := r.PostForm.Get("source")
 	var source catalog.Source
 	for _, s := range a.registry.Sources {
@@ -192,7 +317,9 @@ func (a *graphicalAdmin) action(ctx context.Context, r *http.Request, p *graphic
 		return "Choose a known source."
 	}
 	p.Source = source.ID
-	action := r.PostForm.Get("action")
+	if !source.CatalogueEligible() {
+		return "Historical excluded source: active acquisition, preview and publication are unavailable."
+	}
 	if action == "acquire" {
 		if r.PostForm.Get("confirm") != "acquire" {
 			return "Type acquire to authorize this exact qualified artifact."

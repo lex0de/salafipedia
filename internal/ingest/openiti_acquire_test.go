@@ -19,12 +19,16 @@ func TestOpenITIAcquisitionRequiresExactEditionPin(t *testing.T) {
 	}
 	var exact catalog.Source
 	for _, s := range r.Sources {
-		if s.ID == "openiti-qawaid-jk006873" {
+		if s.ID == "openiti-imami-saduq-itiqadat" {
 			exact = s
 		}
 	}
+	exact.Acquisition.Network = true
+	exact.Acquisition.Method = "openiti-pinned-file"
+	location := strings.Replace(exact.URL, "https://github.com/OpenITI/RELEASE/blob/", "https://raw.githubusercontent.com/OpenITI/RELEASE/", 1)
+	exact.Acquisition.URL = &location
 	want, err := ProviderURL(exact)
-	if err != nil || !strings.HasSuffix(want, "/1206IbnCabdWahhab.QawacidArbaca.JK006873-ara1") {
+	if err != nil || !strings.HasSuffix(want, "/0381IbnBabawayhSaduq.Ictiqadat.Shia001135-ara1.completed") {
 		t.Fatal(want, err)
 	}
 	for _, url := range []string{

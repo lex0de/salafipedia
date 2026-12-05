@@ -86,7 +86,7 @@ type ExternalResource struct {
 // ExternalResources exposes catalogue leads independently of full-text search.
 func (s *Store) ExternalResources(ctx context.Context, f WritingFilter, term string) ([]ExternalResource, error) {
 	all, err := s.db.QueryContext(ctx, `SELECT x.id,x.source_id,coalesce(x.agent_id,''),x.kind,x.url,x.language,x.published,x.description,x.verified_at,coalesce(x.topic_id,''),coalesce(a.name,''),coalesce(i.arabic,json_extract(sc.metadata,'$.Arabic'),''),coalesce(wt.english,''),coalesce(wt.arabic,'')
-	FROM external_resources x JOIN sources s ON s.id=x.source_id
+	FROM external_resources x JOIN active_sources s ON s.id=x.source_id
 	LEFT JOIN agents a ON a.id=x.agent_id LEFT JOIN institutions i ON i.agent_id=a.id LEFT JOIN scholars sc ON sc.agent_id=a.id
 	LEFT JOIN writing_topics wt ON wt.id=x.topic_id
 	WHERE s.synthetic=0 AND s.status IN('link-only','conditional','approved')
@@ -144,10 +144,10 @@ type WritingOption struct {
 
 // WritingOptions returns candidate institutions, attributed contributors and editorial topics.
 func (s *Store) WritingOptions(ctx context.Context) ([]WritingOption, error) {
-	rows, err := s.db.QueryContext(ctx, `SELECT a.id,a.name,i.arabic,'institution',i.homepage FROM institutions i JOIN agents a ON a.id=i.agent_id
+	rows, err := s.db.QueryContext(ctx, `SELECT a.id,a.name,i.arabic,'institution',i.homepage FROM institutions i JOIN agents a ON a.id=i.agent_id WHERE EXISTS(SELECT 1 FROM external_resources x JOIN active_sources src ON src.id=x.source_id WHERE x.agent_id=a.id)
 	UNION ALL SELECT id,english,arabic,'topic','' FROM writing_topics
 	UNION ALL SELECT a.id,a.name,coalesce(json_extract(sc.metadata,'$.Arabic'),''),'scholar','' FROM agents a LEFT JOIN scholars sc ON sc.agent_id=a.id
-	WHERE EXISTS(SELECT 1 FROM external_resources x JOIN sources src ON src.id=x.source_id WHERE x.agent_id=a.id AND src.status IN('link-only','conditional','approved'))
+	WHERE EXISTS(SELECT 1 FROM external_resources x JOIN active_sources src ON src.id=x.source_id WHERE x.agent_id=a.id AND src.status IN('link-only','conditional','approved'))
 	OR EXISTS(SELECT 1 FROM writing_credits c JOIN readable_versions v ON v.id=c.version_id WHERE c.agent_id=a.id AND c.role IN('author','speaker'))
 	EXCEPT SELECT a.id,a.name,coalesce(json_extract(sc.metadata,'$.Arabic'),''),'scholar','' FROM institutions i JOIN agents a ON a.id=i.agent_id LEFT JOIN scholars sc ON sc.agent_id=a.id
 	ORDER BY 4,2`)

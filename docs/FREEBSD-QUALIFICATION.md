@@ -7,7 +7,7 @@ On an actual FreeBSD kernel, use the checkout and Go 1.27.4 as an unprivileged u
 ```sh
 cd "$HOME/Projects/shiapedia"
 go version
-go mod download
+go mod download all
 ./scripts/qualify-native.sh
 ```
 

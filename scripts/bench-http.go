@@ -265,7 +265,8 @@ func (b bench) smoke() error {
 		{"/evidence?q=blue+notebook", "blue notebook"},
 		{"/evidence?q=" + url.QueryEscape("مكتبة"), "مَكْتَبَةٌ"},
 		{"/books/synthetic-workbook", "SYNTHETIC"},
-		{"/refutations", "Refutation"},
+		{"/research", "Research and Comparative Theology"},
+		{"/refutations", "Research and Comparative Theology"},
 	} {
 		body, err := b.request(context.Background(), check.path)
 		if err != nil || !strings.Contains(body, check.marker) {

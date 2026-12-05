@@ -54,7 +54,7 @@ Public routes include `/quran`, `/tafsir`, `/ahl-al-bayt`, `/hadith`, `/maraji`,
 | SHIAPEDIA_READ_TIMEOUT    | 10s                                       |
 | SHIAPEDIA_WRITE_TIMEOUT   | 15s                                       |
 
-Explicit flags take precedence. Old `SALAFIPEDIA_` variables are intentionally ignored, preventing accidental selection of the old production library. Environment files are optional and are not automatically sourced. [Example configuration](.env.example).
+Public query deadlines default to two seconds; offline administration defaults to five minutes. `--timeout` overrides either. Explicit flags take precedence. Old `SALAFIPEDIA_` variables are intentionally ignored, preventing accidental selection of the old production library. Environment files are optional and are not automatically sourced. [Example configuration](.env.example).
 
 ## Sources and rights
 

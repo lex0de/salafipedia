@@ -19,7 +19,8 @@ jobs:
           check-latest: false
       - name: Formatting
         run: test -z "$(gofmt -l cmd internal sources scripts tools)"
-      - run: go mod download
+      - name: Prepare complete pinned graph for offline native qualification
+        run: go mod download all
       - run: go mod verify
       - run: go vet ./...
       - run: go test -mod=readonly -count=1 -timeout 15m ./...

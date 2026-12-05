@@ -18,3 +18,5 @@ New proposals default to the Imami editorial collection. The wizard records exac
 Manifest proposals are validated and saved privately; applying one requires stopping the server and explicitly migrating with that manifest. Unchanged prior source specifications and reviews remain reusable. OpenITI acquisition validates immutable commits, exact work paths and supported filename suffixes; arbitrary URLs are refused. Batch acquisition/publication require the exact displayed selections and independently valid permissions/reviews. No force-import option exists.
 
 The five acquired sources already have retained originals and pending runs. Use `review` or `review-batch`; do not download or restage them simply to make them appear in a queue. [Admission details](CONTENT-READINESS.md), [graphical complement](LOCAL-ADMIN.md).
+
+Offline administration defaults to a five-minute operation budget; `--timeout` overrides it. Public reading and search retain their separate two-second query deadline. This prevents a normal qualified book import from inheriting a short interactive-search timeout.

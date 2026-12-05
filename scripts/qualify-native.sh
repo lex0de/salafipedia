@@ -30,7 +30,17 @@ esac
 trial=$(mktemp -d "${TMPDIR:-/tmp}/shiapedia-native.XXXXXXXX")
 log="$trial/qualification.log"
 printf 'Private qualification directory: %s\n' "$trial"
-trap 'printf "Qualification logs: %s\n" "$log" >&2' 0
+finish_qualification() {
+	qualification_exit=$?
+	trap - 0
+	printf 'Qualification logs: %s\n' "$log" >&2
+	if [ "$qualification_exit" -ne 0 ] && [ -f "$log" ]; then
+		printf 'Last synthetic qualification diagnostics:\n' >&2
+		tail -n 80 "$log" >&2
+	fi
+	exit "$qualification_exit"
+}
+trap finish_qualification 0
 {
 	printf 'Native mode: %s\n' "$mode"
 	uname -a

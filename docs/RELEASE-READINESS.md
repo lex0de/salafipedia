@@ -8,10 +8,10 @@ Go 1.27.4, dependency pins unchanged, `CGO_ENABLED=0`, flags `-mod=readonly -tri
 
 | Target        | Bytes    | SHA-256                                                            |
 | ------------- | -------- | ------------------------------------------------------------------ |
-| linux/amd64   | 24897305 | `de714806a2cc95104e790b7c916c5fe5aaa228fb121f6b729de6c6eb528230c7` |
-| linux/arm64   | 23310895 | `b614c7fa36aebe02d9097cc9b0d4a0851fcacbb465ef521202b03d3c9643b8ec` |
-| freebsd/amd64 | 24406222 | `9b1074b92680581e5b3265c23bda2a36093b68d235d98d8e859dbc26bd13dd68` |
-| freebsd/arm64 | 22859900 | `aa1fe0f5a12fad057fe150da8c7b9355e0a229b7ed3c66c45207fb3e57245efa` |
+| linux/amd64   | 24897121 | `0a74805844c030553956eba792d5196c54c3de3760209d66b5ae222d6a1a1eed` |
+| linux/arm64   | 23311095 | `a9697f5b02396f287e8aeff32eb9b7012a7785aff65dd58d903640b4620bb4fb` |
+| freebsd/amd64 | 24406070 | `2744a70800efd2b1b8260b7e54a50b07cf94a7ffb929eb645c68806a975895f0` |
+| freebsd/arm64 | 22859772 | `8b5a2b59f84a0cd12beba58fe00d49fe730f16acc9fbe4ad7b625aa3fb6662f1` |
 
 Native Linux tests, race tests, targeted fuzzing, vet, module verification, vulnerability scanning, operational smoke and actual Firefox checks passed. See [validation](VALIDATION.md). Cross-builds passed; native FreeBSD remains pending.
 

@@ -12,6 +12,24 @@ import (
 	"testing"
 )
 
+func TestCommandTimeoutDefaults(t *testing.T) {
+	for _, tc := range []struct {
+		args []string
+		want string
+	}{
+		{[]string{"serve"}, ""},
+		{[]string{"sources", "manage"}, "5m"},
+		{[]string{"library", "init", "--data-dir", "/tmp/unused-synthetic-parser-test"}, "5m"},
+		{[]string{"sources", "inventory", "--timeout", "30s"}, "30s"},
+		{[]string{"serve", "--timeout", "1s"}, "1s"},
+	} {
+		o, err := parse(tc.args)
+		if err != nil || o.flags["timeout"] != tc.want {
+			t.Fatal(tc.args, o.flags["timeout"], err)
+		}
+	}
+}
+
 func TestCLI(t *testing.T) {
 	lookup := func(string) (string, bool) { return "", false }
 	for _, tc := range []struct {

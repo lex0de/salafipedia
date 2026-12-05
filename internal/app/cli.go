@@ -194,6 +194,11 @@ func parse(args []string) (options, error) {
 		}
 	})
 	o.command = strings.Join(words, " ")
+	// Offline acquisition and maintenance need a separate budget from public
+	// reader queries. Explicit operator deadlines always take precedence.
+	if o.command != "serve" && o.flags["timeout"] == "" {
+		o.flags["timeout"] = "5m"
+	}
 	if o.command == "sources refresh" {
 		o.command = "sources check"
 	}

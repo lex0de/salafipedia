@@ -53,7 +53,11 @@ func referenceBatch(ctx context.Context, cfg config.Config, r *catalog.Registry,
 			return 0, err
 		}
 		if len(items) == 0 {
-			results = append(results, referenceResult{Source: source.ID, State: "not-acquired", Reason: "Acquire and validate this pinned edition first"})
+			result := referenceResult{Source: source.ID, State: "not-acquired", Reason: "Acquire and validate this pinned edition first"}
+			if !source.Rights.Permissions.Allows("fetch", "store", "index", "display") {
+				result.State, result.Reason = "rights-unresolved", "Reference admission blocked by current source permissions. "+strings.Join(source.Blockers, "; ")
+			}
+			results = append(results, result)
 			continue
 		}
 		for _, item := range items {

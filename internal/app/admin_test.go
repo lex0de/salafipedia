@@ -126,7 +126,10 @@ func TestIslamQABodyDeniedBeforeAcquisition(t *testing.T) {
 	dir := filepath.Join(t.TempDir(), "production")
 	lookup := func(string) (string, bool) { return "", false }
 	var out bytes.Buffer
-	if code := Run(t.Context(), []string{"library", "init", "--data-dir", dir}, &out, &out, lookup); code != 0 {
+	// Race instrumentation on a shared runner can exceed the ordinary query
+	// deadline while initializing all migrations. This is fixture setup, not
+	// the acquisition-denial operation being asserted below.
+	if code := Run(t.Context(), []string{"library", "init", "--data-dir", dir, "--timeout", "30s"}, &out, &out, lookup); code != 0 {
 		t.Fatal(out.String())
 	}
 	for _, plan := range [][]string{{"--file", filepath.Join(dir, "does-not-exist.jsonl")}, {"--network"}} {

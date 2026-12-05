@@ -28,6 +28,8 @@ func TestImamiCataloguesAndHonestUnavailableStates(t *testing.T) {
 		{"/duas", "Duas and Ziyarat", "Sa'id ibn Ali"},
 		{"/devotions", "Source-attested occasion", "Guaranteed reward"},
 		{"/research", "Research and Comparative Theology", "Published religious refutation"},
+		{"/evidence?q=IslamQA+49030", "No verified, currently available reference", "/fatawa/islamqa/en/49030"},
+		{"/evidence?q=IslamQA+49030&comparative=1", "/fatawa/islamqa/en/49030", "Answer body"},
 	} {
 		t.Run(tc.path, func(t *testing.T) {
 			w := httptest.NewRecorder()

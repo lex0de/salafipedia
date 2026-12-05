@@ -112,8 +112,8 @@ type LocatorCard struct{ Kind, Locator, Evidence, Classification, Occasions, Doc
 
 // LocatorFilter selects genuine edition-specific units with current rights.
 type LocatorFilter struct {
-	Kind, Locator, Edition, Work, Source, Author, Occasion, After string
-	Surah, Ayah                                                   int
+	Kind, Locator, Edition, Work, Source, Author, Language, Occasion, After string
+	Surah, Ayah                                                             int
 }
 
 // ScholarlyLocators enumerates only currently permitted versions, bounded to 40 units.
@@ -126,8 +126,9 @@ func (s *Store) ScholarlyLocators(ctx context.Context, f LocatorFilter) ([]Locat
 	AND (?7='' OR v.work_id=?7) AND (?8='' OR v.source_id=?8)
  AND (?9='' OR EXISTS(SELECT 1 FROM work_contributors wc WHERE wc.work_id=v.work_id AND wc.agent_id=?9))
  AND (?10='' OR EXISTS(SELECT 1 FROM json_each(l.occasions) WHERE value=?10))
+ AND (?11='' OR v.edition_language=?11)
  AND NOT EXISTS(SELECT 1 FROM source_traditions st WHERE st.source_id=v.source_id AND st.tradition='comparative')
- ORDER BY v.document_id LIMIT 40`, f.Kind, f.Locator, f.Edition, f.Surah, f.Ayah, f.After, f.Work, f.Source, f.Author, f.Occasion)
+ ORDER BY v.document_id LIMIT 40`, f.Kind, f.Locator, f.Edition, f.Surah, f.Ayah, f.After, f.Work, f.Source, f.Author, f.Occasion, f.Language)
 	if err != nil {
 		return nil, err
 	}

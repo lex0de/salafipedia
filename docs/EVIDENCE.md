@@ -4,16 +4,16 @@
 
 Default retrieval includes shared Quran and Imami sources. `/evidence?comparative=1` deliberately includes the preserved Sunni/Salafi catalogue and eligible bodies. Comparative membership is editorial and does not revoke rights or prior approvals. Restricted or expired bodies remain unavailable even in comparative mode.
 
-| Query | Current behavior |
-| ----- | ---------------- |
-| `2:255`, `٢:٢٥٥`, `۲:۲۵۵` | Exact admitted Quran reference; translation availability is independently checked |
-| `112:1-4` | Exact edition-specific reading range |
-| `Al-Kafi 1/2/3` | Recognized numbering request; no numbered hadith edition is currently admitted |
-| `Nahj al-Balaghah sermon 1` | Exact work/category request, awaiting verified edition-specific mapping |
-| `Sahifa Sajjadiyya 20` | Does not substitute the acquired expanded Sahifah for the standard numbering |
-| `Al-Mizan 2:255` | Source-attested commentary-range lookup, currently unavailable |
-| `Sistani ruling 1` | Exact manual/ruling lookup, currently unavailable |
-| `IslamQA 49030` | Comparative metadata only when deliberately included; no answer body |
+| Query                       | Current behavior                                                                  |
+| --------------------------- | --------------------------------------------------------------------------------- |
+| `2:255`, `٢:٢٥٥`, `۲:۲۵۵`   | Exact admitted Quran reference; translation availability is independently checked |
+| `112:1-4`                   | Exact edition-specific reading range                                              |
+| `Al-Kafi 1/2/3`             | Recognized numbering request; no numbered hadith edition is currently admitted    |
+| `Nahj al-Balaghah sermon 1` | Exact work/category request, awaiting verified edition-specific mapping           |
+| `Sahifa Sajjadiyya 20`      | Does not substitute the acquired expanded Sahifah for the standard numbering      |
+| `Al-Mizan 2:255`            | Source-attested commentary-range lookup, currently unavailable                    |
+| `Sistani ruling 1`          | Exact manual/ruling lookup, currently unavailable                                 |
+| `IslamQA 49030`             | Comparative metadata only when deliberately included; no answer body              |
 
 Results distinguish original body matches, candidate catalogue metadata, external-only resources and editorial research dossiers. Original excerpts preserve spelling, diacritics, punctuation and attribution. Context links open the immutable version through the normal rights-aware reader. Bibliographic citation actions and quotation export remain separately checked. Unavailable or zero results describe local coverage, not the absence of Islamic evidence.
 

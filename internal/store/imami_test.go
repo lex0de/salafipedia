@@ -42,6 +42,9 @@ func TestImamiSourceLocatorPublicationAndWithdrawal(t *testing.T) {
 		t.Fatal(cards, err)
 	}
 	version, document := cards[0].Version, cards[0].Document
+	if cards, err := s.ScholarlyLocators(ctx, LocatorFilter{Kind: "tafsir", Language: "fa"}); err != nil || len(cards) != 0 {
+		t.Fatal("exact reference ignored the requested edition language", cards, err)
+	}
 	if _, err := s.db.Exec(`UPDATE scholarly_locators SET locator='changed' WHERE version_id=?`, version); err == nil {
 		t.Fatal("source locator changed without revision")
 	}

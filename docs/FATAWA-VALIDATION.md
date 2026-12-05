@@ -66,9 +66,9 @@ The isolated local benchmark used 8,000 book passages, 2,000 article/lesson reco
 
 | Measurement                        | Result                         |
 | ---------------------------------- | ------------------------------ |
-| Book artifact and staging         | 3,079,973 bytes, 0.555 s       |
+| Book artifact and staging          | 3,079,973 bytes, 0.555 s       |
 | Book publication                   | 5.001 s                        |
-| Article artifact and staging      | 1,193,517 bytes, 0.173 s       |
+| Article artifact and staging       | 1,193,517 bytes, 0.173 s       |
 | Article publication                | 1.767 s                        |
 | Peak process RSS                   | 63,432 KiB                     |
 | Mixed library database             | 40,108,032 bytes               |
@@ -79,7 +79,7 @@ The isolated local benchmark used 8,000 book passages, 2,000 article/lesson reco
 | Article reader                     | 2.10 ms mean                   |
 | Scholar profile data               | 2.52 ms mean                   |
 | Article catalogue                  | 26.43 ms mean                  |
-| 48 mixed reads on four workers    | 1.726 s elapsed                |
+| 48 mixed reads on four workers     | 1.726 s elapsed                |
 | Wasitiyyah migrated database       | 1,662,976 bytes                |
 | Small synthetic smoke database     | 1,179,648 bytes                |
 

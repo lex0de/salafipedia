@@ -18,14 +18,14 @@ Bibliographic checking compared the named underlying issue with the independent 
 
 At `~/.local/share/salafipedia-m4a-review/`:
 
-| Item                 | Local name or identifier                                          |
-| -------------------- | ----------------------------------------------------------------- |
-| Authored edition ID  | `wasitiyyah-openiti-jk000359-ar`                                  |
-| Source ID            | `openiti-wasitiyyah-jk000359`                                     |
+| Item                 | Local name or identifier                                           |
+| -------------------- | ------------------------------------------------------------------ |
+| Authored edition ID  | `wasitiyyah-openiti-jk000359-ar`                                   |
+| Source ID            | `openiti-wasitiyyah-jk000359`                                      |
 | Run                  | `23947350143e0853fa9d19cfb56c6700`                                 |
-| Exact report         | `wasitiyyah-report.json`                                          |
-| Acquisition original | `0728IbnTaymiyya.CaqidaWasitiyya.JK000359-ara1`                     |
-| Staging library      | `review-library/library.sqlite`                                  |
+| Exact report         | `wasitiyyah-report.json`                                           |
+| Acquisition original | `0728IbnTaymiyya.CaqidaWasitiyya.JK000359-ara1`                    |
+| Staging library      | `review-library/library.sqlite`                                    |
 | Stored original      | `review-library/artifacts/sha256/{artifact-sha256}`                |
 | Inventory metadata   | `CaqidaWasitiyya.json`, `MajmucFatawa.json`, version YAML and tags |
 | State                | Awaiting exact editorial review and publication authority          |

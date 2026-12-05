@@ -26,7 +26,7 @@ Actual browser testing found a `no-referrer` conflict with Firefox's native form
 
 ## Performance and builds
 
-[Performance](PERFORMANCE.md) records three repetitions at one and four readers, with 900 measured HTTP requests and no request errors. Four-reader p95 was 131.15 to 143.79 ms. The five new Arabic editions remain staged and are not included in searchable-corpus measurements. English provider unavailability and absent Imami full-text corpora limit what those measurements establish.
+[Performance](PERFORMANCE.md) records three repetitions at one and four readers, with 1,080 measured HTTP requests and no request errors. Four-reader p95 was 121.79 to 129.92 ms. The five new Arabic editions remain staged and are not included in searchable-corpus measurements. English provider unavailability and absent Imami full-text corpora limit what those measurements establish.
 
 Four CGO-free target builds passed, with identical output from two builds using the same source, toolchain and flags. [Release readiness](RELEASE-READINESS.md) records sizes, hashes and hosted workflow results. Cross-compilation is not native FreeBSD qualification.
 

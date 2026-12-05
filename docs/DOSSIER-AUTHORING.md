@@ -16,17 +16,17 @@ umask 077
 
 The template has no selected sources. Use your own editorial name and complete the scope, context and coverage limitations in your text editor. Each template is private until an actual review and authorization. A draft can be created before all evidence is ready.
 
-| Template ID                  | Research outline |
-| ---------------------------- | ---------------- |
-| `tawhid-terminology`          | Tawhid and terminology |
-| `divine-names-and-attributes` | Divine names and attributes |
-| `quran-and-sunnah`            | The relationship between Quran and Sunnah |
-| `hadith-authority`            | The authority of hadith |
-| `religious-innovation`        | Religious innovation and its definitions |
-| `following-the-salaf`         | The meaning and scope of following the Salaf |
+| Template ID                   | Research outline                               |
+| ----------------------------- | ---------------------------------------------- |
+| `tawhid-terminology`          | Tawhid and terminology                         |
+| `divine-names-and-attributes` | Divine names and attributes                    |
+| `quran-and-sunnah`            | The relationship between Quran and Sunnah      |
+| `hadith-authority`            | The authority of hadith                        |
+| `religious-innovation`        | Religious innovation and its definitions       |
+| `following-the-salaf`         | The meaning and scope of following the Salaf   |
 | `scholarly-disagreement`      | Scholarly disagreement and following a madhhab |
-| `intercession-and-tawassul`    | Intercession and tawassul |
-| `hadith-grading`               | Differing attributed grading assessments |
+| `intercession-and-tawassul`   | Intercession and tawassul                      |
+| `hadith-grading`              | Differing attributed grading assessments       |
 
 ```sh
 ./bin/shiapedia dossiers create --file "$SHIAPEDIA_DATA_DIR/tawhid-draft.json"
@@ -77,14 +77,14 @@ The application binds the canonical fields and independently verified evidence i
 
 ## Relationships
 
-| Relationship      | Editorial meaning |
-| ----------------- | ----------------- |
-| `supports`        | The editor cites the evidence in support of a specified claim or reading |
-| `responds`        | An attributed source addresses the defined argument |
-| `context`         | The source supplies background or limits needed to read the dossier correctly |
-| `related`         | The source is relevant for further reading |
+| Relationship      | Editorial meaning                                                                 |
+| ----------------- | --------------------------------------------------------------------------------- |
+| `supports`        | The editor cites the evidence in support of a specified claim or reading          |
+| `responds`        | An attributed source addresses the defined argument                               |
+| `context`         | The source supplies background or limits needed to read the dossier correctly     |
+| `related`         | The source is relevant for further reading                                        |
 | `counterposition` | The source presents an actual different interpretation or documented disagreement |
-| `qualification`  | The source records a condition, exception or limit |
-| `explanation`     | The source explains terminology, context or another cited source |
+| `qualification`   | The source records a condition, exception or limit                                |
+| `explanation`     | The source explains terminology, context or another cited source                  |
 
 Assess whether a writer is quoting someone else or presenting their own position. Scholarly interpretation and relevance require review. [Review and publication](DOSSIER-REVIEW.md)

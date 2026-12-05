@@ -48,8 +48,8 @@ Public routes include `/quran`, `/tafsir`, `/ahl-al-bayt`, `/hadith`, `/maraji`,
 | Variable                  | Default                                   |
 | ------------------------- | ----------------------------------------- |
 | SHIAPEDIA_DATA_DIR        | XDG data directory / shiapedia-production |
-| SHIAPEDIA_LISTEN          | 127.0.0.1:8080                             |
-| SHIAPEDIA_BASE_URL        | http://127.0.0.1:8080                      |
+| SHIAPEDIA_LISTEN          | 127.0.0.1:8080                            |
+| SHIAPEDIA_BASE_URL        | http://127.0.0.1:8080                     |
 | SHIAPEDIA_LOG_LEVEL       | info                                      |
 | SHIAPEDIA_READ_TIMEOUT    | 10s                                       |
 | SHIAPEDIA_WRITE_TIMEOUT   | 15s                                       |

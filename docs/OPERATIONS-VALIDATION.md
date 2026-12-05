@@ -40,8 +40,8 @@ See the [performance record](PERFORMANCE.md) for repeatable HTTP and SQL measure
 
 The live production directory was inspected read-only at schema 007 and registry revision 7. The original `library.sqlite` remained 40,316,928 bytes and SHA-256 `cebf80649aef7d9f84e28b3ebb9b7928fbdde50b73040cf150bd48df85b66733` before and after these operations. No production withdrawal, purge, re-import, schema migration, provider request or approval occurred. The original M2 and M4a review library database digests and the Osoul Center PDF and inspection report matched earlier recorded values. The Wasitiyyah, Tanzil and Hilali-Khan artifact files retained the exact digests below in the original, migrated snapshot and restored library.
 
-| Artifact              | SHA-256                                                          |
-| --------------------- | ---------------------------------------------------------------- |
+| Artifact              | SHA-256                                                            |
+| --------------------- | ------------------------------------------------------------------ |
 | Tanzil Uthmani Hafs   | `8c5aeae20363a98f6963720d29fce040ca8b56a8e75f8b564c257fce7f6d0417` |
 | Hilali-Khan meanings  | `819ba5c14495ebd37c0b12005ed5d145bf9bdbfa0943e9224ac26cf077e3c9f8` |
 | Wasitiyyah OpenITI    | `dc1e19adcacfcb5561ff01390b840305655edceb4596a899bbe073f343725d6f` |
@@ -70,22 +70,22 @@ Tanzil and Wasitiyyah were immediately readable on the restored copy. The 6,236 
 
 One warm local Linux/amd64 run on an AMD Ryzen 7 6800HS with NVMe storage. RSS is peak process memory from GNU time. Real timings use private production copies. The synthetic product is an isolated development library containing two 48-unit book editions and small scaffold records.
 
-| Operation                        | Seconds | Peak RSS KiB |
-| -------------------------------- | ------- | ------------ |
-| Adopt and migrate private copy   | 1.68    | 36,128       |
-| Verified production-copy backup  | 1.27    | 35,656       |
-| Backup inspect                   | 0.49    | 31,116       |
-| Backup verify plus current ledger| 0.50    | 30,720       |
-| Restore and internal verification| 1.66    | 38,816       |
-| Separate restored library verify | 0.44    | 30,348       |
-| Rebuild restored eligible index  | 0.79    | 34,912       |
-| Verify restored index            | 0.27    | 26,820       |
-| WAL checkpoint                   | 0.01    | 18,792       |
-| SQLite optimize                  | 0.05    | 22,120       |
-| Verified vacuum, private copy    | 1.13    | 38,220       |
-| Synthetic backup                 | 0.12    | 29,220       |
-| Synthetic withdrawal             | 0.05    | 19,592       |
-| Synthetic purge inventory        | 0.01    | 19,760       |
+| Operation                         | Seconds | Peak RSS KiB |
+| --------------------------------- | ------- | ------------ |
+| Adopt and migrate private copy    | 1.68    | 36,128       |
+| Verified production-copy backup   | 1.27    | 35,656       |
+| Backup inspect                    | 0.49    | 31,116       |
+| Backup verify plus current ledger | 0.50    | 30,720       |
+| Restore and internal verification | 1.66    | 38,816       |
+| Separate restored library verify  | 0.44    | 30,348       |
+| Rebuild restored eligible index   | 0.79    | 34,912       |
+| Verify restored index             | 0.27    | 26,820       |
+| WAL checkpoint                    | 0.01    | 18,792       |
+| SQLite optimize                   | 0.05    | 22,120       |
+| Verified vacuum, private copy     | 1.13    | 38,220       |
+| Synthetic backup                  | 0.12    | 29,220       |
+| Synthetic withdrawal              | 0.05    | 19,592       |
+| Synthetic purge inventory         | 0.01    | 19,760       |
 
 The final backup used 43,580,104 file bytes, including a 40,357,888-byte database and 3,214,967 artifact bytes. The restored database was 40,357,888 bytes before compaction. The vacuumed qualification copy was 35,278,848 bytes. The synthetic database was 1,597,440 bytes. The restored index held 6,286 eligible projections during the provider refresh hold. FTS shadow storage was 659,456 original, 499,712 normalized and 20,480 editorial bytes. Preserve free space for a complete temporary package or restore. Vacuum estimates reserve up to twice the database size. No synthetic physical purge duration exists.
 
@@ -93,8 +93,8 @@ The final backup used 43,580,104 file bytes, including a 40,357,888-byte databas
 
 The same-content M5b and M6a private copies each had all three local editions readable. Each single-route case used 24 loopback requests. The mixed sample used 36 requests across six routes and four workers. Timings are sample observations while the broader local qualification was running.
 
-| Library                                  | Verse p95 ms | Lexical p95 ms | Mixed p95 ms | Requests/s |
-| ---------------------------------------- | ------------ | -------------- | ------------ | ---------- |
+| Library                                   | Verse p95 ms | Lexical p95 ms | Mixed p95 ms | Requests/s |
+| ----------------------------------------- | ------------ | -------------- | ------------ | ---------- |
 | M5b same-inventory baseline               | 12.61        | 109.32         | 341.90       | 20.29      |
 | M6a same-inventory migration copy         | 11.19        | 110.43         | 338.81       | 20.67      |
 | M6a restore with provider refresh pending | 50.37        | 111.06         | 335.92       | 17.79      |
@@ -103,12 +103,12 @@ The same-inventory samples showed similar ordinary search and reader timings. Th
 
 ## Native and cross-build outputs
 
-| CGO-free target | Bytes      | Result |
-| --------------- | ---------- | ------ |
+| CGO-free target | Bytes      | Result                 |
+| --------------- | ---------- | ---------------------- |
 | Linux/amd64     | 24,328,678 | Built and ran natively |
-| Linux/arm64     | 22,831,076 | Cross-compiled |
-| FreeBSD/amd64   | 23,826,827 | Cross-compiled |
-| FreeBSD/arm64   | 22,315,065 | Cross-compiled |
+| Linux/arm64     | 22,831,076 | Cross-compiled         |
+| FreeBSD/amd64   | 23,826,827 | Cross-compiled         |
+| FreeBSD/arm64   | 22,315,065 | Cross-compiled         |
 
 Native FreeBSD and hosted CI were not executed. The native Linux routine, maintenance and HTTP trials used no application provider requests. All three final loopback servers shut down cleanly on SIGTERM.
 

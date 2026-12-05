@@ -6,15 +6,15 @@
 
 The review library at `$HOME/.local/share/salafipedia-m7a.C8WhmbFd/review-library` has seven exact stages, 1,616 reading units, 310 section identities and seven digital volume identities. Section counts include their navigation roots. All seven are awaiting qualified editorial review and explicit publication. No real approval, real release or new real search projection was created. The source matrix distinguishes eight acquired Arabic originals, including the parser-blocked Tadmuriyyah, and two exact English PDFs retained outside structured ingestion. [Rights, artifact hashes and filenames](FOUNDATIONAL-WORKS.md)
 
-| Source ID | Units / sections | Exact run | Exact report SHA-256 |
-| --------- | ---------------- | --------- | -------------------- |
-| `openiti-tawhid-jk006870` | 220 / 137 | `c222b2512bba66df0eb31a579e56a93a` | `37868e89157c7b1dfe1bab12e50892783bb6e507fd276da2a3205a4f2ebbd18a` |
-| `openiti-usul-jk006872` | 15 / 5 | `ace0354b8211843317624ab365f5c484` | `a2d65539b54671042d93b31e273616de90014a72f8e09a97e4c5144cad916fd4` |
-| `openiti-qawaid-jk006873` | 7 / 5 | `48c62dd71b519a578cda2110264f29a7` | `3e6d25e19b7319a2292b5778d537c048c4a6b90ed4d5d29f8561decfa09262f9` |
-| `openiti-kashf-jk006871` | 28 / 3 | `7850c06b5a2b6efedb8355c5d5cfef37` | `fb69b643a780edffb6e96b577ba82de5eec4e143bf0e4e9c441c3195ec2927be` |
-| `openiti-lumat-jk000352` | 113 / 8 | `3293e26b77398ada03088b260f224916` | `716b33dcd72ccb4af850d6d39e11ae2e29bcab82256b7a120f5bf06c9de1f85a` |
-| `openiti-sharh-sunna-jk000752` | 165 / 1 | `4dc5593736fcfb2b36ee828b5ef00a7b` | `16dd19e2321fa26eec10a6e42ce28216bcb38b224b264050b2e0a0ab99a0ea3e` |
-| `openiti-hamawiyyah-shamela0018381` | 1,068 / 151 | `c3e35cd191807c6d859309cceecf298f` | `764a0201b728d6d78d0b800b26354af7e778dae19bcb97e2e0ce31fc85bbd734` |
+| Source ID                           | Units / sections | Exact run                          | Exact report SHA-256                                               |
+| ----------------------------------- | ---------------- | ---------------------------------- | ------------------------------------------------------------------ |
+| `openiti-tawhid-jk006870`           | 220 / 137        | `c222b2512bba66df0eb31a579e56a93a` | `37868e89157c7b1dfe1bab12e50892783bb6e507fd276da2a3205a4f2ebbd18a` |
+| `openiti-usul-jk006872`             | 15 / 5           | `ace0354b8211843317624ab365f5c484` | `a2d65539b54671042d93b31e273616de90014a72f8e09a97e4c5144cad916fd4` |
+| `openiti-qawaid-jk006873`           | 7 / 5            | `48c62dd71b519a578cda2110264f29a7` | `3e6d25e19b7319a2292b5778d537c048c4a6b90ed4d5d29f8561decfa09262f9` |
+| `openiti-kashf-jk006871`            | 28 / 3           | `7850c06b5a2b6efedb8355c5d5cfef37` | `fb69b643a780edffb6e96b577ba82de5eec4e143bf0e4e9c441c3195ec2927be` |
+| `openiti-lumat-jk000352`            | 113 / 8          | `3293e26b77398ada03088b260f224916` | `716b33dcd72ccb4af850d6d39e11ae2e29bcab82256b7a120f5bf06c9de1f85a` |
+| `openiti-sharh-sunna-jk000752`      | 165 / 1          | `4dc5593736fcfb2b36ee828b5ef00a7b` | `16dd19e2321fa26eec10a6e42ce28216bcb38b224b264050b2e0a0ab99a0ea3e` |
+| `openiti-hamawiyyah-shamela0018381` | 1,068 / 151      | `c3e35cd191807c6d859309cceecf298f` | `764a0201b728d6d78d0b800b26354af7e778dae19bcb97e2e0ce31fc85bbd734` |
 
 All original SHA-256 pins matched. Seven exact reports revalidated, and an independent token-order comparison of the originals and stored reading units matched all 66,074 tokens after excluding the documented OpenITI structural annotations. This is digital structural evidence. A comparison against the underlying print edition remains part of appropriate editorial review where the publication claims that identity. The English artifacts were inspected as exact files with 18 and 32 PDF pages respectively and no PDF JavaScript reported. The Al-Ibaanah file's copying and modification restrictions remain in force. Neither PDF has structured-stage reports or approved passage alignments.
 
@@ -46,11 +46,11 @@ Firefox 161 verified two columns at 1280 CSS pixels, stacked panels at 390 CSS p
 
 All four targets were built with Go 1.27.4, `CGO_ENABLED=0`, `-mod=readonly -trimpath -buildvcs=true` and the existing dependency pins. Only Linux/amd64 ran natively.
 
-| Target | Executable bytes | SHA-256 |
-| ------ | ---------------- | ------- |
-| Linux/amd64 | 24,613,072 | `d8c73b9951047002e6915103e9092fefbcde0a9bd9be9f0f038bfb6ccde35dab` |
-| Linux/arm64 | 23,070,742 | `8c66d465018d9208cd7f7284a1c9626881184f37e5ea51c1506702c43ed859f9` |
-| FreeBSD/amd64 | 24,116,837 | `1e716cd0a57a4e1c845affa76855071dc4f1865df25c52b7781a5b9b48a65226` |
-| FreeBSD/arm64 | 22,556,299 | `bc757cbc5f40e8e71af8ff68805cdadfb0a5f09081564fa8f11d50aebb63c981` |
+| Target        | Executable bytes | SHA-256                                                            |
+| ------------- | ---------------- | ------------------------------------------------------------------ |
+| Linux/amd64   | 24,613,072       | `d8c73b9951047002e6915103e9092fefbcde0a9bd9be9f0f038bfb6ccde35dab` |
+| Linux/arm64   | 23,070,742       | `8c66d465018d9208cd7f7284a1c9626881184f37e5ea51c1506702c43ed859f9` |
+| FreeBSD/amd64 | 24,116,837       | `1e716cd0a57a4e1c845affa76855071dc4f1865df25c52b7781a5b9b48a65226` |
+| FreeBSD/arm64 | 22,556,299       | `bc757cbc5f40e8e71af8ff68805cdadfb0a5f09081564fa8f11d50aebb63c981` |
 
 Native FreeBSD, hosted CI, physical purge and filesystem power-loss qualification remain outstanding.

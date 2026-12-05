@@ -14,23 +14,23 @@ Thaqalayn's official terms dated 2026-10-01 license its public library content a
 
 Each following work is a separate owner-requested acquisition candidate. No artifact, translation, complete edition, grading dataset or rights grant is inferred from the title. Exact edition qualification and authorization must precede acquisition. None is locally admitted by this conversion.
 
-| Work | Arabic | English / Persian |
-| ---- | ------ | ----------------- |
-| Wasail al-Shia | Not acquired | Not acquired |
-| Mustadrak al-Wasail | Not acquired | Not acquired |
-| Bihar al-Anwar | Not acquired | Not acquired |
-| Al-Tawhid | Arabic book staged, exact edition in SOURCES.md | Not acquired |
-| Al-Khisal | Not acquired | Not acquired |
-| Ma'ani al-Akhbar | Not acquired | Not acquired |
-| Uyun Akhbar al-Rida | Not acquired | Not acquired |
-| Kamal al-Din wa Tamam al-Nimah | Not acquired | Not acquired |
-| Al-Amali of al-Saduq | Not acquired | Not acquired |
-| Al-Amali of al-Mufid | Not acquired | Not acquired |
-| Al-Amali of al-Tusi | Not acquired | Not acquired |
-| Kamil al-Ziyarat | Not acquired | Not acquired |
-| Al-Mahasin | Not acquired | Not acquired |
-| Al-Mumin | Not acquired | Not acquired |
-| Kitab al-Ghaybah of al-Numani | Not acquired | Not acquired |
-| Kitab al-Ghaybah of al-Tusi | Not acquired | Not acquired |
+| Work                           | Arabic                                          | English / Persian |
+| ------------------------------ | ----------------------------------------------- | ----------------- |
+| Wasail al-Shia                 | Not acquired                                    | Not acquired      |
+| Mustadrak al-Wasail            | Not acquired                                    | Not acquired      |
+| Bihar al-Anwar                 | Not acquired                                    | Not acquired      |
+| Al-Tawhid                      | Arabic book staged, exact edition in SOURCES.md | Not acquired      |
+| Al-Khisal                      | Not acquired                                    | Not acquired      |
+| Ma'ani al-Akhbar               | Not acquired                                    | Not acquired      |
+| Uyun Akhbar al-Rida            | Not acquired                                    | Not acquired      |
+| Kamal al-Din wa Tamam al-Nimah | Not acquired                                    | Not acquired      |
+| Al-Amali of al-Saduq           | Not acquired                                    | Not acquired      |
+| Al-Amali of al-Mufid           | Not acquired                                    | Not acquired      |
+| Al-Amali of al-Tusi            | Not acquired                                    | Not acquired      |
+| Kamil al-Ziyarat               | Not acquired                                    | Not acquired      |
+| Al-Mahasin                     | Not acquired                                    | Not acquired      |
+| Al-Mumin                       | Not acquired                                    | Not acquired      |
+| Kitab al-Ghaybah of al-Numani  | Not acquired                                    | Not acquired      |
+| Kitab al-Ghaybah of al-Tusi    | Not acquired                                    | Not acquired      |
 
 Primary Four Books coverage: Al-Kafi is staged as an unapproved structured Arabic book; the other three are candidate catalogue entries without acquired editions. This is not a complete Four Books hadith database.

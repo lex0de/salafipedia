@@ -34,7 +34,7 @@ func (s *site) evidenceReferences(r *http.Request, q search.Query, available str
 	var result evidenceReference
 	if ref, ok, err := catalog.ParseIslamQAReference(search.Normalize(q.Original)); ok {
 		result.Recognized = true
-		if err != nil || available == "local" || !allowsCorpus(q, "fatwa") || !externalEligible(q) || q.Source != "" && q.Source != catalog.IslamQALinks {
+		if err != nil || !s.synthetic && !q.Comparative || available == "local" || !allowsCorpus(q, "fatwa") || !externalEligible(q) || q.Source != "" && q.Source != catalog.IslamQALinks {
 			return result, nil
 		}
 		if q.Language != "" {
@@ -48,10 +48,10 @@ func (s *site) evidenceReferences(r *http.Request, q search.Query, available str
 	}
 	if ref, ok := imamiReference(q.Original); ok {
 		result.Recognized = true
-		if available == "external" || ref.Kind == "tafsir" && !allowsCorpus(q, "book") {
+		if available == "external" || !allowsCorpus(q, "book") || !simpleReference(q) || q.Collection != "" || q.Work != "" && q.Work != ref.Work {
 			return result, nil
 		}
-		cards, err := s.store.ScholarlyLocators(ctx, store.LocatorFilter{Kind: ref.Kind, Locator: ref.Locator, Edition: q.Edition, Work: ref.Work, Source: q.Source, Surah: ref.Surah, Ayah: ref.Ayah})
+		cards, err := s.store.ScholarlyLocators(ctx, store.LocatorFilter{Kind: ref.Kind, Locator: ref.Locator, Edition: q.Edition, Work: ref.Work, Source: q.Source, Author: q.Author, Language: q.Language, Surah: ref.Surah, Ayah: ref.Ayah})
 		for _, c := range cards {
 			result.Choices = append(result.Choices, scholarlyChoice{c.Title + " · " + c.Edition, versionPath(c.Document, c.Version)})
 		}
@@ -128,6 +128,9 @@ func (s *site) evidenceReferences(r *http.Request, q search.Query, available str
 			return result, err
 		}
 		for _, m := range matches {
+			if !s.synthetic && !q.Comparative && !s.primarySource(m.Source) {
+				continue
+			}
 			if matchesIdentity(q, m.Edition, m.Language, m.Source) {
 				result.Choices = append(result.Choices, scholarlyChoice{m.Title + " · " + m.Locator + " · " + m.Edition, versionPath(m.ID, m.Version)})
 			}

@@ -32,10 +32,10 @@ Warm loopback requests on Linux/amd64 with Go 1.27.4, an AMD Ryzen 7 6800HS and 
 | Synthetic versioned source context                   | 15.21     | 18.71  |
 | Synthetic permission-sensitive citation lookup       | 6.23      | 8.72   |
 | Production Quran source context                      | 11.05     | 12.49  |
-| Synthetic global search with dossier results          | 10.63     | 11.36   |
-| Synthetic Evidence Finder with dossier results        | 9.54      | 10.57   |
+| Synthetic global search with dossier results         | 10.63     | 11.36  |
+| Synthetic Evidence Finder with dossier results       | 9.54      | 10.57  |
 | Production Evidence Finder lexical search            | 112.11    | 120.89 |
-| Real al-Ikhlas draft validation                       | 19.13     | 21.93  |
+| Real al-Ikhlas draft validation                      | 19.13     | 21.93  |
 
 The production and synthetic mixed run used 48 requests and four workers. It reached 39.64 requests/s, 13.86 ms median and 313.06 ms p95. The separate production-only comparison used the M5a six-route shape over 36 requests and four workers. It reached 22.42 requests/s, 215.99 ms median and 309.78 ms p95. Both final concurrent samples leave the 300 ms objective open. The production and synthetic HTTP processes peaked at 76,660 KiB and 33,660 KiB RSS. The migrated production copy with its private draft used 40,321,024 database bytes. The synthetic database used 1,638,400 bytes. Dossier FTS shadow pages used 20,480 bytes in each database. The production copy held zero editorial index rows.
 
@@ -69,9 +69,9 @@ Native terminal and HTTP smoke checks exercised the private production copy and 
 
 ## Native and cross-compiled executables
 
-| CGO-free target   | Bytes      | Outcome |
-| ----------------- | ---------- | ------- |
+| CGO-free target   | Bytes      | Outcome                      |
+| ----------------- | ---------- | ---------------------------- |
 | Linux/amd64       | 23,906,743 | Built and exercised natively |
-| Linux/arm64       | 22,477,949 | Cross-compiled |
-| FreeBSD/amd64     | 23,406,038 | Cross-compiled |
-| FreeBSD/arm64     | 21,895,924 | Cross-compiled |
+| Linux/arm64       | 22,477,949 | Cross-compiled               |
+| FreeBSD/amd64     | 23,406,038 | Cross-compiled               |
+| FreeBSD/arm64     | 21,895,924 | Cross-compiled               |

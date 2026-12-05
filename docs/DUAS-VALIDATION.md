@@ -60,7 +60,7 @@ Thirty serial loopback HTTP GETs per route, including HTML rendering and respons
 
 | Route / selection                           | Mean     |
 | ------------------------------------------- | -------- |
-| Transliteration search, first page          | 8.40 ms |
+| Transliteration search, first page          | 8.40 ms  |
 | Two-card chapter with three linked editions | 14.43 ms |
 | One card with three linked editions         | 12.76 ms |
 | Morning routine with three edition records  | 19.50 ms |

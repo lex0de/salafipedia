@@ -17,7 +17,7 @@ Native Linux tests, race tests, targeted fuzzing, vet, module verification, vuln
 
 ## Hosted workflow
 
-The pinned GitHub Actions workflow retains formatting, verified modules, CGO-free tests, supported race tests, vet, vulnerability scanning, native Linux operational smoke and all four builds. The first hosted run passed ordinary Linux tests and all cross-builds, but a race fixture hit the default two-second initialization deadline. That setup now has an explicit 30-second budget, retaining the permission-denial assertions. Follow the [actual hosted run history](https://github.com/lex0de/shiapedia/actions) for completed results; workflow configuration alone is not a hosted pass.
+The pinned GitHub Actions workflow retains formatting, verified modules, CGO-free tests, supported race tests, vet, vulnerability scanning, native Linux operational smoke and all four builds. The first hosted run passed ordinary Linux tests and all cross-builds, but a race fixture hit the default two-second initialization deadline. That setup now has an explicit 30-second budget, retaining the permission-denial assertions. The final [hosted qualification run](https://github.com/lex0de/shiapedia/actions/runs/47459901522) passed on code commit `fddb0e738b7bb041c6c26c80727c5e7a4d64431f` on 2026-12-05: Linux formatting, module verification, vet, full CGO-free tests, full race tests, native build, synthetic operational smoke, vulnerability scan and all four cross-build jobs. The subsequent documentation-only record changes no executable source; workflow configuration alone is not a hosted pass.
 
 ## Remaining gates
 

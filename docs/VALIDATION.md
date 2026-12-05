@@ -39,3 +39,7 @@ Open gates: qualified editorial review of the five acquired Arabic editions; act
 Hosted clean-cache diagnosis reproduced an offline full-module-graph inventory failure after the ordinary build-subset download. CI now prepares `go mod download all` before module verification and offline native qualification; no dependency version was changed. Failed synthetic native qualification now prints the last diagnostic log lines as well as retaining the private log path.
 
 The clean-cache Linux operational smoke then passed with the complete pinned graph. Its Research and historical Refutation route checks use the current rendered title. Additional eight-second fuzz runs passed for dossier authoring, original-text highlighting and the independent ledger parser; native Firefox also passed synthetic Persian single-edition and reviewed parallel readers at both desktop and mobile widths.
+
+## Completed hosted qualification
+
+[GitHub Actions run 47459901522](https://github.com/lex0de/shiapedia/actions/runs/47459901522) passed all five jobs on code commit `fddb0e738b7bb041c6c26c80727c5e7a4d64431f`, including the complete supported race suite, clean-cache operational smoke and vulnerability scan. Earlier failed runs remain recorded; their fixture deadline, full-graph cache preparation and stale smoke-title findings were corrected without disabling integrity checks. Native FreeBSD, physical purge and power-loss qualification remain open.

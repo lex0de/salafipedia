@@ -32,3 +32,18 @@ go build -trimpath -o bin/bench-http ./scripts
 ```
 
 The existing conversion qualification directory is an operator-owned private copy, not production. Do not move a bound database manually. The harness records each route and aggregate, errors, startup, CPU and RSS, then shuts the server down. Larger synthetic measurements and their limitations remain in the archived record and regression benchmarks. New bilingual, numbered hadith, tafsir and ruling performance must be measured after genuine editions are admitted.
+
+## Supplemental Source Manager and portal checks
+
+A separate private performance copy was prepared through supported original-artifact imports, retaining all five unapproved editions. Its 33,831 staged record payloads, artifact hashes, parser versions and exact source specifications matched the canonical staging library. Full report hashes intentionally differ with their private run and registry bindings; no human approval was transferred or generated. Five CLI Source Manager inventory requests measured 120.60, 106.52, 105.22, 106.36 and 106.44 ms, including process startup.
+
+A separate 1,080-request portal workload covered the Twelve Imams directory, an Imam profile, the marja profile, source and candidate book catalogues, and honest empty tafsir, fiqh, hadith, devotional and ziyarat routes. These measurements do not establish full-text reader performance for those unavailable corpora.
+
+| Readers | Repetition | Median ms | p95 ms | Errors |
+| ------- | ---------- | --------- | ------ | ------ |
+| 1 | 1 | 1.51 | 13.38 | 0 |
+| 1 | 2 | 1.50 | 13.49 | 0 |
+| 1 | 3 | 1.49 | 13.47 | 0 |
+| 4 | 1 | 2.27 | 28.77 | 0 |
+| 4 | 2 | 2.27 | 27.15 | 0 |
+| 4 | 3 | 2.17 | 26.96 | 0 |
